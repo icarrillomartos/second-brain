@@ -1,0 +1,27 @@
+{
+  "scope": "Documentation and release distribution only; the published 5.3.0 source archive is unchanged.",
+  "date": "2026-12-13",
+  "readme_before_sha256": "3af20d0f1f2ab77d3c2c70a5ae570a9eb89dfc64a291f5177d431f9422f7a344",
+  "readme_after_sha256": "faf035255204877b57d1597b2ada92572a1b674b6cf596c661990d54f7e7ad1c",
+  "changes": [
+    "Canonical repository URL",
+    "Links to version catalog and stable manifest",
+    "Release publication instructions"
+  ],
+  "runtime_source_changed": false,
+  "published_archive_sha256": "05589ed9e61d7002b80bcfaa408f9a18beec187122712409f69ffc643e055813",
+  "checks": {
+    "documentation_links": 297,
+    "local_suite": {
+      "tests": 274,
+      "skipped": 4,
+      "passed": true
+    },
+    "prior_distribution_commit_mac_windows_ci": "passed at 8e25c4ebfd22739a2ecbee3e68b0505fefbad0bb",
+    "anonymous_github_runtime_install": "Python 3.12 on Mac; isolated fixture integrity ok; no native desktop or personal instance changes"
+  },
+  "limits": [
+    "This documentation review does not certify new native desktop trajectories.",
+    "Automatic publication workflow registered; no new product version was published to exercise its upload step."
+  ]
+}
