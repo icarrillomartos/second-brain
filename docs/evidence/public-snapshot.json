@@ -25,7 +25,7 @@
       "path": ".github/workflows/remote-continuity.yml",
       "public_bytes": 3058,
       "public_sha256": "af4192a6b5699e2afd08723e08a3d4ea5fe0348d87b7a4a2dcf4bebf35904196",
-      "selection": "explicit_release_addition",
+      "selection": "tracked",
       "source_bytes": 3058,
       "source_sha256": "af4192a6b5699e2afd08723e08a3d4ea5fe0348d87b7a4a2dcf4bebf35904196"
     },
@@ -1385,7 +1385,7 @@
       "path": "docs/evidence/official-release/dropbox-cloud.json",
       "public_bytes": 476,
       "public_sha256": "842c96c8482e1ea4786cbadb4e93fcafad0e62c4fd8836be46ed44a63f6170b8",
-      "selection": "explicit_release_addition",
+      "selection": "tracked",
       "source_bytes": 476,
       "source_sha256": "842c96c8482e1ea4786cbadb4e93fcafad0e62c4fd8836be46ed44a63f6170b8"
     },
@@ -1394,7 +1394,7 @@
       "path": "docs/evidence/official-release/github-roundtrip.json",
       "public_bytes": 14811,
       "public_sha256": "2cb2ed3426ed168418e2febb98461eab8540097eea07d77b86fc50835193fa1d",
-      "selection": "explicit_release_addition",
+      "selection": "tracked",
       "source_bytes": 14811,
       "source_sha256": "2cb2ed3426ed168418e2febb98461eab8540097eea07d77b86fc50835193fa1d"
     },
@@ -1403,7 +1403,7 @@
       "path": "docs/evidence/official-release/semantic-5.3-attestation.json",
       "public_bytes": 5258,
       "public_sha256": "fc9985b98232bc523247554a14973a98e152d96cb0eb9d0567c4af1c78f35b69",
-      "selection": "explicit_release_addition",
+      "selection": "tracked",
       "source_bytes": 5258,
       "source_sha256": "fc9985b98232bc523247554a14973a98e152d96cb0eb9d0567c4af1c78f35b69"
     },
@@ -1412,7 +1412,7 @@
       "path": "docs/evidence/official-release/semantic-5.3.json",
       "public_bytes": 212012,
       "public_sha256": "3b45f5ae8583d8780be103644ce4de93896c6118c15b52fbacc6fa24a064b504",
-      "selection": "explicit_release_addition",
+      "selection": "tracked",
       "source_bytes": 212012,
       "source_sha256": "3b45f5ae8583d8780be103644ce4de93896c6118c15b52fbacc6fa24a064b504"
     },
@@ -1421,7 +1421,7 @@
       "path": "docs/evidence/official-release/source-package-licenses.json",
       "public_bytes": 1240,
       "public_sha256": "b4987ac5039842673c86944da2b28b346faf0df4a57b91181f81bdd58ea290fa",
-      "selection": "explicit_release_addition",
+      "selection": "tracked",
       "source_bytes": 1240,
       "source_sha256": "b4987ac5039842673c86944da2b28b346faf0df4a57b91181f81bdd58ea290fa"
     },
@@ -1430,7 +1430,7 @@
       "path": "docs/evidence/official-release/three-mcp-two-devices.json",
       "public_bytes": 5821,
       "public_sha256": "bc8de5176fdd2833440f6cf51ef6461476e537f567919fa375991a41ebd75e14",
-      "selection": "explicit_release_addition",
+      "selection": "tracked",
       "source_bytes": 5821,
       "source_sha256": "bc8de5176fdd2833440f6cf51ef6461476e537f567919fa375991a41ebd75e14"
     },
@@ -1439,7 +1439,7 @@
       "path": "docs/evidence/official-release/upgrade-5.1-5.3.json",
       "public_bytes": 3913,
       "public_sha256": "6f4c7a0175b315ed7d0903073aee2696dd183191ffca7685cf2a9ac11337594e",
-      "selection": "explicit_release_addition",
+      "selection": "tracked",
       "source_bytes": 3913,
       "source_sha256": "6f4c7a0175b315ed7d0903073aee2696dd183191ffca7685cf2a9ac11337594e"
     },
@@ -1448,7 +1448,7 @@
       "path": "docs/evidence/official-release/validation.md",
       "public_bytes": 9798,
       "public_sha256": "28b0ba99aac94d3cc7f091898c4efb45665d63cbdb4f1c74031a6b0391ec3810",
-      "selection": "explicit_release_addition",
+      "selection": "tracked",
       "source_bytes": 9798,
       "source_sha256": "28b0ba99aac94d3cc7f091898c4efb45665d63cbdb4f1c74031a6b0391ec3810"
     },
@@ -2269,7 +2269,7 @@
       "path": "docs/requirements/release-5.3.md",
       "public_bytes": 10369,
       "public_sha256": "3367a13ee7abdfc15ec7df5c96422e9bee465fe611ac792c57bcfc8cf58f4403",
-      "selection": "explicit_release_addition",
+      "selection": "tracked",
       "source_bytes": 10369,
       "source_sha256": "3367a13ee7abdfc15ec7df5c96422e9bee465fe611ac792c57bcfc8cf58f4403"
     },
@@ -2420,11 +2420,11 @@
     {
       "changes": [],
       "path": "scripts/build-site.py",
-      "public_bytes": 35781,
-      "public_sha256": "3b6e64a2541410670d1890aae0242a736097a074a65bcc74a94d59bda1a44e5b",
+      "public_bytes": 35789,
+      "public_sha256": "abb3c775744310bead03deede0ed1a5b4858f274a10321544f81ae3f1cc5e1f9",
       "selection": "tracked",
-      "source_bytes": 35781,
-      "source_sha256": "3b6e64a2541410670d1890aae0242a736097a074a65bcc74a94d59bda1a44e5b"
+      "source_bytes": 35789,
+      "source_sha256": "abb3c775744310bead03deede0ed1a5b4858f274a10321544f81ae3f1cc5e1f9"
     },
     {
       "changes": [],
@@ -2485,7 +2485,7 @@
       "path": "scripts/check-github-roundtrip.py",
       "public_bytes": 10824,
       "public_sha256": "c27034542bb029df379cd9e14cb056aee97281c8dd2a634f74c5636ab51e6bb8",
-      "selection": "explicit_release_addition",
+      "selection": "tracked",
       "source_bytes": 10824,
       "source_sha256": "c27034542bb029df379cd9e14cb056aee97281c8dd2a634f74c5636ab51e6bb8"
     },
@@ -2548,7 +2548,7 @@
       "path": "scripts/check-three-client-continuity.py",
       "public_bytes": 17836,
       "public_sha256": "234fa7bb783ec3d6ec193d19ac252ae4cc3ae54972902f4949a57cecc4e31c87",
-      "selection": "explicit_release_addition",
+      "selection": "tracked",
       "source_bytes": 17836,
       "source_sha256": "234fa7bb783ec3d6ec193d19ac252ae4cc3ae54972902f4949a57cecc4e31c87"
     },
@@ -2557,7 +2557,7 @@
       "path": "scripts/check-upgrade-parity.py",
       "public_bytes": 13364,
       "public_sha256": "1a0505ac0fdb0096415a3e9844b65942445446bd7f1f84b1293bdfe61189d574",
-      "selection": "explicit_release_addition",
+      "selection": "tracked",
       "source_bytes": 13364,
       "source_sha256": "1a0505ac0fdb0096415a3e9844b65942445446bd7f1f84b1293bdfe61189d574"
     },
@@ -2663,11 +2663,11 @@
     {
       "changes": [],
       "path": "scripts/redact-evidence.py",
-      "public_bytes": 1559,
-      "public_sha256": "17f4bce199b71d211c20cbfebb8d8162873b34a8150471a57d441015355949c4",
+      "public_bytes": 1826,
+      "public_sha256": "38720c5200ecdebf7b03a75024b6b26da1b5abc43c6516a8953e934c9814b14d",
       "selection": "tracked",
-      "source_bytes": 1559,
-      "source_sha256": "17f4bce199b71d211c20cbfebb8d8162873b34a8150471a57d441015355949c4"
+      "source_bytes": 1826,
+      "source_sha256": "38720c5200ecdebf7b03a75024b6b26da1b5abc43c6516a8953e934c9814b14d"
     },
     {
       "changes": [],
@@ -2926,7 +2926,7 @@
       "path": "tests/fixtures/second-brain-5.1-runtime.tar.gz",
       "public_bytes": 102559,
       "public_sha256": "219589244279fdb7cf5ae062a6f6bc191f48c51aa910b622712a913f1dab56ba",
-      "selection": "explicit_release_addition",
+      "selection": "tracked",
       "source_bytes": 102559,
       "source_sha256": "219589244279fdb7cf5ae062a6f6bc191f48c51aa910b622712a913f1dab56ba"
     },
@@ -3028,6 +3028,15 @@
       "selection": "tracked",
       "source_bytes": 11588,
       "source_sha256": "84706ed652b593675cb994976d03cfa7304c931437f8c54d9d77f20b827851bb"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_evidence_redaction.py",
+      "public_bytes": 2093,
+      "public_sha256": "c27e32d31e23cc7de6a1f36b2df6bb2ec8e166be33ea7b8c2583f9bc07f10537",
+      "selection": "tracked",
+      "source_bytes": 2093,
+      "source_sha256": "c27e32d31e23cc7de6a1f36b2df6bb2ec8e166be33ea7b8c2583f9bc07f10537"
     },
     {
       "changes": [],
@@ -3214,7 +3223,7 @@
       "path": "tests/test_source_package.py",
       "public_bytes": 4934,
       "public_sha256": "024b4aacd567e1e9df19800df640471ba0b8aad3b5243a30d66a2ac472022276",
-      "selection": "explicit_release_addition",
+      "selection": "tracked",
       "source_bytes": 4934,
       "source_sha256": "024b4aacd567e1e9df19800df640471ba0b8aad3b5243a30d66a2ac472022276"
     },

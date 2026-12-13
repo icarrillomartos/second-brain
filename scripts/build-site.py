@@ -32,8 +32,8 @@ SITE = ROOT / "site"
 DOCS = ROOT / "docs"
 OUT_DOCS = SITE / "docs"
 DOWNLOADS = SITE / "descargas"
-REPO = "https://github.com/icarrillomartos/second-brain"
-BRANCH = "5.0"
+REPO = "https://github.com/icarrillomartos/second-brain-public"
+BRANCH = "main"
 MERMAID = "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"
 IMAGE_EXT = {".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp"}
 

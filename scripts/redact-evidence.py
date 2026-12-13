@@ -4,11 +4,15 @@ import sys
 from pathlib import Path
 
 KEEP = {"product", "migrator", "dry_run", "originals_mode", "started", "finished", "complete", "source_untouched",
-        "summary", "source_counts", "issues_total", "onboarding_profile_created", "writes"}
+        "summary", "issues_total", "onboarding_profile_created", "writes"}
 for name in sys.argv[1:]:
     path = Path(name)
     data = json.loads(path.read_text())
     out = {k: data[k] for k in KEEP if k in data}
+    if "source_counts" in data:
+        # Its per-folder breakdown has private names as dictionary keys even
+        # though the leaves are counts. Keep only the aggregate totals.
+        out["source_counts"] = {k: v for k, v in data["source_counts"].items() if k != "not_migrated"}
     out["from"] = "<bóveda Second Brain 4.3.1 (ruta privada omitida)>"
     out["destination"] = "<espacio 5.0 de ensayo (ruta omitida)>"
     verification = data.get("verification", {})
