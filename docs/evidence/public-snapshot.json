@@ -37,8 +37,8 @@
       "public_bytes": 814,
       "public_sha256": "9bfe2f4476264c0097892289e5652c7e91e5c1650015a9c4a869150840d9de48",
       "selection": "tracked",
-      "source_bytes": 815,
-      "source_sha256": "bdf3484a0fddcdd0b62d981472a09684eef7db8228b47c696e48c7e142833ee9"
+      "source_bytes": 814,
+      "source_sha256": "9bfe2f4476264c0097892289e5652c7e91e5c1650015a9c4a869150840d9de48"
     },
     {
       "changes": [],
@@ -52,29 +52,29 @@
     {
       "changes": [],
       "path": "AGENTS.md",
-      "public_bytes": 1379,
-      "public_sha256": "e6b7df8f49438ae9943538bf0503366dcb20fa566bad3cf48061a8e55e6b79db",
+      "public_bytes": 1434,
+      "public_sha256": "1e519625c59e8b4a68f8fcc4fb6c95ea78aadd04473772834daa2e55ae58a70b",
       "selection": "tracked",
-      "source_bytes": 1379,
-      "source_sha256": "e6b7df8f49438ae9943538bf0503366dcb20fa566bad3cf48061a8e55e6b79db"
+      "source_bytes": 1434,
+      "source_sha256": "1e519625c59e8b4a68f8fcc4fb6c95ea78aadd04473772834daa2e55ae58a70b"
     },
     {
       "changes": [],
       "path": "INSTALAR-ANTIGRAVITY.md",
-      "public_bytes": 4266,
-      "public_sha256": "12a1be2892dbf8f3874011da068adf8b36d7ca4f8d2b2b1cfb725676cc12b56c",
+      "public_bytes": 4256,
+      "public_sha256": "27e35c5a99ba6b87cc1fe94abb5e2587bc5b9c8abaa9451ea7d39b2b64512d62",
       "selection": "tracked",
-      "source_bytes": 4266,
-      "source_sha256": "12a1be2892dbf8f3874011da068adf8b36d7ca4f8d2b2b1cfb725676cc12b56c"
+      "source_bytes": 4256,
+      "source_sha256": "27e35c5a99ba6b87cc1fe94abb5e2587bc5b9c8abaa9451ea7d39b2b64512d62"
     },
     {
       "changes": [],
       "path": "README.md",
-      "public_bytes": 6034,
-      "public_sha256": "c2052a9c149ae9a1503bab7f7f5cdb58490717f8b90ca9f96de95049bf62bb4d",
+      "public_bytes": 6077,
+      "public_sha256": "9b925e5d0b5f65d82fb329f1c36b802a832c519353aaca531a1e5f6a249729f8",
       "selection": "tracked",
-      "source_bytes": 6034,
-      "source_sha256": "c2052a9c149ae9a1503bab7f7f5cdb58490717f8b90ca9f96de95049bf62bb4d"
+      "source_bytes": 6077,
+      "source_sha256": "9b925e5d0b5f65d82fb329f1c36b802a832c519353aaca531a1e5f6a249729f8"
     },
     {
       "changes": [],
@@ -88,20 +88,20 @@
     {
       "changes": [],
       "path": "docs/README.md",
-      "public_bytes": 3750,
-      "public_sha256": "2d4d9144c992a38a011f6b03020cc0d72d593925606dfe145cf53f577deef2b2",
+      "public_bytes": 4198,
+      "public_sha256": "bbd933d346d3936b228a5b4efce553bbaf8789f4c2f273163196567277a9d066",
       "selection": "tracked",
-      "source_bytes": 3750,
-      "source_sha256": "2d4d9144c992a38a011f6b03020cc0d72d593925606dfe145cf53f577deef2b2"
+      "source_bytes": 4198,
+      "source_sha256": "bbd933d346d3936b228a5b4efce553bbaf8789f4c2f273163196567277a9d066"
     },
     {
       "changes": [],
       "path": "docs/antigravity.md",
-      "public_bytes": 4732,
-      "public_sha256": "8d1d6ad52a9553b030861aa91a5722842e6ac02f0c9498b4abef44eeaca83c61",
+      "public_bytes": 4759,
+      "public_sha256": "dfcaaaa6491f617cb2d3e6c7c55bc246ded3f6254eaa37c5444c78cf1c4a5651",
       "selection": "tracked",
-      "source_bytes": 4732,
-      "source_sha256": "8d1d6ad52a9553b030861aa91a5722842e6ac02f0c9498b4abef44eeaca83c61"
+      "source_bytes": 4759,
+      "source_sha256": "dfcaaaa6491f617cb2d3e6c7c55bc246ded3f6254eaa37c5444c78cf1c4a5651"
     },
     {
       "changes": [],
@@ -1382,6 +1382,33 @@
     },
     {
       "changes": [],
+      "path": "docs/evidence/official-release/acceptance-before-checkpoint-5.3.json",
+      "public_bytes": 52299,
+      "public_sha256": "c2034561e3a6661e6675cc10b72000f26c42d9775639b24e8ac7b363c1a9a6e7",
+      "selection": "tracked",
+      "source_bytes": 52299,
+      "source_sha256": "c2034561e3a6661e6675cc10b72000f26c42d9775639b24e8ac7b363c1a9a6e7"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/antigravity-compatibility-5.3.json",
+      "public_bytes": 3920,
+      "public_sha256": "ee8a8eef989bc249ab84c321a3935e4dc25775325b6ed6e9d8b041d4ccfbbc27",
+      "selection": "tracked",
+      "source_bytes": 3920,
+      "source_sha256": "ee8a8eef989bc249ab84c321a3935e4dc25775325b6ed6e9d8b041d4ccfbbc27"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/checkpoint-methodology-5.3.md",
+      "public_bytes": 4092,
+      "public_sha256": "1e84e6552b261303105dd8cd29f353c5a9c75f3575d193c0608fdf8db3c92dd2",
+      "selection": "tracked",
+      "source_bytes": 4092,
+      "source_sha256": "1e84e6552b261303105dd8cd29f353c5a9c75f3575d193c0608fdf8db3c92dd2"
+    },
+    {
+      "changes": [],
       "path": "docs/evidence/official-release/dropbox-cloud.json",
       "public_bytes": 476,
       "public_sha256": "842c96c8482e1ea4786cbadb4e93fcafad0e62c4fd8836be46ed44a63f6170b8",
@@ -1397,6 +1424,96 @@
       "selection": "tracked",
       "source_bytes": 14811,
       "source_sha256": "2cb2ed3426ed168418e2febb98461eab8540097eea07d77b86fc50835193fa1d"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/independent-release-review-5.3.md",
+      "public_bytes": 7371,
+      "public_sha256": "780eb9d2c87485cd0cdfea728e1c7f2e8b519e60600ddd8aea9f0d9601373fe4",
+      "selection": "tracked",
+      "source_bytes": 7371,
+      "source_sha256": "780eb9d2c87485cd0cdfea728e1c7f2e8b519e60600ddd8aea9f0d9601373fe4"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/native-claude-5.3.json",
+      "public_bytes": 5721,
+      "public_sha256": "11da592a2ba73ecb467e2429126ae0fc1d89a0afe20cdaec36b1894d702f208e",
+      "selection": "tracked",
+      "source_bytes": 5721,
+      "source_sha256": "11da592a2ba73ecb467e2429126ae0fc1d89a0afe20cdaec36b1894d702f208e"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/native-cleanup-5.3.json",
+      "public_bytes": 577,
+      "public_sha256": "e1eeb5fcc547ab19a81d66912fcf53d4eae748a34edbbf7dd59b3343a6bf50d1",
+      "selection": "tracked",
+      "source_bytes": 577,
+      "source_sha256": "e1eeb5fcc547ab19a81d66912fcf53d4eae748a34edbbf7dd59b3343a6bf50d1"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/native-clients-5.3.md",
+      "public_bytes": 10678,
+      "public_sha256": "aa82f0263f21bdf607c7ccd40e62cbe9d9114e0003139a4a155fb41eb0e541bd",
+      "selection": "tracked",
+      "source_bytes": 10678,
+      "source_sha256": "aa82f0263f21bdf607c7ccd40e62cbe9d9114e0003139a4a155fb41eb0e541bd"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/native-codex-5.3.json",
+      "public_bytes": 244776,
+      "public_sha256": "63099610bd962523bf3fc5e9e5a198876dd8987087989189b9b15fea2f88cbda",
+      "selection": "tracked",
+      "source_bytes": 244776,
+      "source_sha256": "63099610bd962523bf3fc5e9e5a198876dd8987087989189b9b15fea2f88cbda"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/native-cross-client-5.3.json",
+      "public_bytes": 11462,
+      "public_sha256": "ccecc7cb45ae3c1c995e3f30eabead3cc20b5bc0c46e6e96fced19ea7f823b37",
+      "selection": "tracked",
+      "source_bytes": 11462,
+      "source_sha256": "ccecc7cb45ae3c1c995e3f30eabead3cc20b5bc0c46e6e96fced19ea7f823b37"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/native-gemini-5.3.json",
+      "public_bytes": 2180,
+      "public_sha256": "a83b34e912afbf76720b04fa9a102d3e06b3c334c93783860fe23f19f7910186",
+      "selection": "tracked",
+      "source_bytes": 2180,
+      "source_sha256": "a83b34e912afbf76720b04fa9a102d3e06b3c334c93783860fe23f19f7910186"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/native-tool-inventory-5.3.json",
+      "public_bytes": 15288,
+      "public_sha256": "b988cbad599206ce4ba0f7a7d988811061e24fc5fdeb0fe8a3c172242c761353",
+      "selection": "tracked",
+      "source_bytes": 15288,
+      "source_sha256": "b988cbad599206ce4ba0f7a7d988811061e24fc5fdeb0fe8a3c172242c761353"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/portable-platforms-5.3.json",
+      "public_bytes": 22382,
+      "public_sha256": "5d3dae38ed200adaa657882591e48639da5bfb94bff5b28dd06378f17b83b348",
+      "selection": "tracked",
+      "source_bytes": 22382,
+      "source_sha256": "5d3dae38ed200adaa657882591e48639da5bfb94bff5b28dd06378f17b83b348"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/portable-platforms-5.3.md",
+      "public_bytes": 2454,
+      "public_sha256": "57970fb69ca32c9b57378b43922702b3a326a77c3bd663c1a96442c350430d77",
+      "selection": "tracked",
+      "source_bytes": 2454,
+      "source_sha256": "57970fb69ca32c9b57378b43922702b3a326a77c3bd663c1a96442c350430d77"
     },
     {
       "changes": [],
@@ -1451,6 +1568,24 @@
       "selection": "tracked",
       "source_bytes": 9798,
       "source_sha256": "28b0ba99aac94d3cc7f091898c4efb45665d63cbdb4f1c74031a6b0391ec3810"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/web-staging-5.3.json",
+      "public_bytes": 7677,
+      "public_sha256": "7e2dfc378ed86fe08d99c6095cbf2bd2585e19e05645a52a877eb8546a8f892e",
+      "selection": "tracked",
+      "source_bytes": 7677,
+      "source_sha256": "7e2dfc378ed86fe08d99c6095cbf2bd2585e19e05645a52a877eb8546a8f892e"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/web-staging-review-5.3.json",
+      "public_bytes": 848,
+      "public_sha256": "075a23842200132a2a8aeef5720e87396290d6f9a6f0ab4bdadd145494995844",
+      "selection": "tracked",
+      "source_bytes": 848,
+      "source_sha256": "075a23842200132a2a8aeef5720e87396290d6f9a6f0ab4bdadd145494995844"
     },
     {
       "changes": [],
@@ -1615,13 +1750,15 @@
       "source_sha256": "616b85190ac0651d8d2696efa136e46a570bfa5a8cd3255c43865c2d6ab5b0e6"
     },
     {
-      "changes": [],
+      "changes": [
+        "Rebind checkpoint and current acceptance revisions to the sanitized public file bytes; preserve decisions, six deferred rows, quoted deferrals and historical GUI acceptance"
+      ],
       "path": "docs/evidence/source-manifest.json",
-      "public_bytes": 10236,
-      "public_sha256": "d63ef604efd8cb56e6c80664e73699ca505e5384eb1879119f8281de0e85c3c5",
+      "public_bytes": 40233,
+      "public_sha256": "10eeb38f02cd80a14b99855b7c8b0325c07a04dfd8880fb3d182b348d2f2c2b0",
       "selection": "tracked",
-      "source_bytes": 10236,
-      "source_sha256": "d63ef604efd8cb56e6c80664e73699ca505e5384eb1879119f8281de0e85c3c5"
+      "source_bytes": 40233,
+      "source_sha256": "7504c852dd0638c9cb476f3d2be82b176ba0d737e23f73a80bbbd1b4b490e510"
     },
     {
       "changes": [],
@@ -1662,11 +1799,11 @@
     {
       "changes": [],
       "path": "docs/instalacion.md",
-      "public_bytes": 28055,
-      "public_sha256": "0cb9d5f81b85abb858bf43bd92c3ad2f328d8aee5047059410f4b54d90fa652d",
+      "public_bytes": 28054,
+      "public_sha256": "021d633c9d801390904771e8177bff1b4d7c74f1517754c4f111ddc8ec87d621",
       "selection": "tracked",
-      "source_bytes": 28055,
-      "source_sha256": "0cb9d5f81b85abb858bf43bd92c3ad2f328d8aee5047059410f4b54d90fa652d"
+      "source_bytes": 28054,
+      "source_sha256": "021d633c9d801390904771e8177bff1b4d7c74f1517754c4f111ddc8ec87d621"
     },
     {
       "changes": [],
@@ -2175,11 +2312,11 @@
     {
       "changes": [],
       "path": "docs/mejoras-memoria.md",
-      "public_bytes": 5997,
-      "public_sha256": "69d36444fa927b74e3139116cc472412381ce26b87a03c7c87323e87bc574b52",
+      "public_bytes": 6036,
+      "public_sha256": "de40bde0cfd81c16c2784d6a072498282b968f69b1e70308586f011bed45c261",
       "selection": "tracked",
-      "source_bytes": 5997,
-      "source_sha256": "69d36444fa927b74e3139116cc472412381ce26b87a03c7c87323e87bc574b52"
+      "source_bytes": 6036,
+      "source_sha256": "de40bde0cfd81c16c2784d6a072498282b968f69b1e70308586f011bed45c261"
     },
     {
       "changes": [],
@@ -2267,29 +2404,31 @@
     {
       "changes": [],
       "path": "docs/requirements/release-5.3.md",
-      "public_bytes": 10369,
-      "public_sha256": "3367a13ee7abdfc15ec7df5c96422e9bee465fe611ac792c57bcfc8cf58f4403",
+      "public_bytes": 10396,
+      "public_sha256": "61efa890a99431e23ed66c52ead02ca98cd598250c6aaa6bca96aca6495b50ee",
       "selection": "tracked",
-      "source_bytes": 10369,
-      "source_sha256": "3367a13ee7abdfc15ec7df5c96422e9bee465fe611ac792c57bcfc8cf58f4403"
+      "source_bytes": 10396,
+      "source_sha256": "61efa890a99431e23ed66c52ead02ca98cd598250c6aaa6bca96aca6495b50ee"
     },
     {
-      "changes": [],
+      "changes": [
+        "Rebind checkpoint and current acceptance revisions to the sanitized public file bytes; preserve decisions, six deferred rows, quoted deferrals and historical GUI acceptance"
+      ],
       "path": "docs/requirements/status.json",
-      "public_bytes": 52299,
-      "public_sha256": "c2034561e3a6661e6675cc10b72000f26c42d9775639b24e8ac7b363c1a9a6e7",
+      "public_bytes": 58919,
+      "public_sha256": "1d8449a6c3ae56b85cda904f4c369cea51c6596a5a8c343a0880594873f1fb25",
       "selection": "tracked",
-      "source_bytes": 52299,
-      "source_sha256": "c2034561e3a6661e6675cc10b72000f26c42d9775639b24e8ac7b363c1a9a6e7"
+      "source_bytes": 58919,
+      "source_sha256": "53df4f2c934d7564e9f6daf04105fba7b9c9479c1d7dbfe66ace4b25faef5689"
     },
     {
       "changes": [],
       "path": "docs/windows.md",
-      "public_bytes": 5930,
-      "public_sha256": "e2695483e2a7f6173aed8c4156bd127c6fde21f2f4866b91fb7216d38d086096",
+      "public_bytes": 5968,
+      "public_sha256": "0d9fad19a7657253000c385bb8001710d2297a222ed86f0e422356d9e12c6913",
       "selection": "tracked",
-      "source_bytes": 5930,
-      "source_sha256": "e2695483e2a7f6173aed8c4156bd127c6fde21f2f4866b91fb7216d38d086096"
+      "source_bytes": 5968,
+      "source_sha256": "0d9fad19a7657253000c385bb8001710d2297a222ed86f0e422356d9e12c6913"
     },
     {
       "changes": [],
@@ -2668,6 +2807,15 @@
       "selection": "tracked",
       "source_bytes": 1826,
       "source_sha256": "38720c5200ecdebf7b03a75024b6b26da1b5abc43c6516a8953e934c9814b14d"
+    },
+    {
+      "changes": [],
+      "path": "scripts/refresh-release-checkpoint.py",
+      "public_bytes": 4484,
+      "public_sha256": "4504af3ec8c89880f4a2cf516bd6984e3e6d067bfdfdd1042c84683b05465211",
+      "selection": "tracked",
+      "source_bytes": 4484,
+      "source_sha256": "4504af3ec8c89880f4a2cf516bd6984e3e6d067bfdfdd1042c84683b05465211"
     },
     {
       "changes": [],

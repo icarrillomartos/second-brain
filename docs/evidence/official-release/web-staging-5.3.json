@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "kind": "pre_publication_web_staging",
+  "version": "5.3.0",
+  "prepared_at": "2026-12-13T02:52:47+00:00",
+  "state": "official_local_staging_reviewable",
+  "public_effects": false,
+  "public_url_verified": false,
+  "canonical_url": "https://hardment.com/second-brain/",
+  "repository_url": "https://github.com/icarrillomartos/second-brain-public",
+  "sources": {
+    "product_commit": "32fa4a7a0e662b3fc9d861a4d1a0b53d2ef63776",
+    "public_snapshot_commit": "807bb214bfcfbd5e7aa68a459dc54dd4ee21947b",
+    "inventory_commit": "807bb214bfcfbd5e7aa68a459dc54dd4ee21947b",
+    "corporate_base_commit": "81035bdccf14c6c6c69de8cefe37a849cc9c1a7e"
+  },
+  "selection": {
+    "files": 514,
+    "bytes": 299904523,
+    "guides": 62,
+    "html_files": 170,
+    "asset_manifest_sha256": "9a0d680978ef8cbcf284c598f2027b48bbd9234203460abbcc450b9a61a8cbe5",
+    "canonical_reimport_identical_bytes": true
+  },
+  "runtime": {
+    "sha256": "060ffe2dd19d8627d862ffa5eb1fc66ed7322216a01582f20a21049d521c7e7d",
+    "counts": {
+      "modules": 24,
+      "routines": 349,
+      "classes": 22,
+      "operations": 58,
+      "groups": 6,
+      "commands": 10,
+      "prompts": 4
+    },
+    "zip_runtime_matches_all_sources": true,
+    "files": {
+      "second_brain/__init__.py": "a7f30e053c1cc602eca22f066a7cf5b327583c46c8e93be61ccdc59ff438c199",
+      "second_brain/__main__.py": "cf7390a2508a0fcad4777a4a629fc5212ab655cb45845975995f835676a834e3",
+      "second_brain/antigravity.py": "0d639622e69315594267013e14907aa2616772935eccf444b203c3d3fad8f3b3",
+      "second_brain/api.py": "826e260f86f84eb18253067c7058355b9994e07f46d795aca8946105c5a071ae",
+      "second_brain/capabilities.py": "bf1dbfb95fdf8081411cd81752d33759f154e527052bed48ec45bd4310ca4920",
+      "second_brain/cli.py": "28baf805175ecc6fbf5fa170b9cabf238dbf7addc86b767fae8d6384a95e22b8",
+      "second_brain/contracts.py": "2d4d39d0c8f2831078f3353daf8e2276b081c13e8b83074534a171e589f22383",
+      "second_brain/evaluation.py": "9a9fa63fd6848fd03d9a5d5fbe6e91aa03e110429d8c3b4c7de317d4d2578d3f",
+      "second_brain/extract.py": "2a03ddaf041356cfdbced3154919624ac5fa6d9225aae43e7381f2243186ade3",
+      "second_brain/extraction_cache.py": "f578357d46cfe654963d3198b67a7f349ee57edfeda10c017d253479bcef0c2b",
+      "second_brain/mcp.py": "a67301af9627a56e5928ec50ade8f119f9eed61f693af95b8f4b8c16cfdd5766",
+      "second_brain/memory.py": "f15dd091607accfa7de26fc6b571b8670523710617c3c82c0ddf697f148144cb",
+      "second_brain/migrate.py": "39297bb3067cb39334eba7af060c8e59955701a5b837495d7e29fb9d35051944",
+      "second_brain/models.py": "93f0f434e969200121f6fedee2a44d773e14b511305c6ab997f9046e55083c1c",
+      "second_brain/native_models.py": "4b6a9c52987ca07205e1a1e06a992909dba5186e9f2c6c63a6a11c88c1574cf2",
+      "second_brain/portability.py": "a9a9a755816be8c2ee8bfe89b6b0250ffbeeece9ec142f70a7163b98c803f5b6",
+      "second_brain/quality.py": "f7ec2aa6302b407079111ac345ec83a0d9747090846e623ad21b4c0d79905abb",
+      "second_brain/retrieval.py": "80f9ddc998fb0195c220d1b4b3664c65524f1a894a2a8d6b38febfedebe2ec9a",
+      "second_brain/semantic.py": "7d98379be673f89e87abed74035b09606c827ed1059767bc7b484488af960a4e",
+      "second_brain/setup.py": "8782a323e8e23487013a05a437ecb2957ac5689a55b1c96d3b0d343db178d3fd",
+      "second_brain/store.py": "ce1e52397e740d20021da79d0d6e4f698961c416de99fb5e8cbee49072daa9d4",
+      "second_brain/sync.py": "8be4f42e7fd4e8c6d1a08d2a7ce82404e3e2a4ad84b0f73d3f48e08d01760161",
+      "second_brain/vector_scoring.py": "26af93068b81fcadbe8ed73d2cd2f58f0ce14d278f8f1a0bd1105e4e218266bd",
+      "second_brain/work.py": "2b540590a6d232f6b42802c4328a5209cb3cba6c1378f53d34f3ec8d424935e4"
+    }
+  },
+  "package": {
+    "provisional_until_final_source_commit": true,
+    "file": "documentacion/descargas/second-brain-5.3.0-fuente.zip",
+    "commit": "807bb214bfcfbd5e7aa68a459dc54dd4ee21947b",
+    "bytes": 274896,
+    "sha256": "4260ad320baf833c9bb93d7e4457b41dcbebec237411dbc4a57661e5525c246e",
+    "source_manifest_sha256": "56bbc5f2a8dfff356946eda95c59deb8f69926a43bb47957043780e3e58f4a24",
+    "entries": 88,
+    "channel": "stable",
+    "distribution": "ready_for_publication"
+  },
+  "checks": {
+    "all_asset_sizes_and_sha256": true,
+    "full_build": {
+      "passed": true,
+      "node": "24.22.1",
+      "log_sha256": "a2676ac92ec0ebcfc6bad1e74839fb745c039b498b8935d8ed803e394f2afb87",
+      "scope": "Full chained corporate build including parity, publication, language, discovery, maps and suites"
+    },
+    "web_tests": {
+      "passed": true,
+      "tests": 2,
+      "log_sha256": "797b02994c19394eb6f5db52e378c97ca7d5c17dd5ba51580e3365f865ffc74f",
+      "covers": [
+        "guided pieces and current source references",
+        "rejection of extra files, changed bytes, missing files and symlinks"
+      ]
+    },
+    "bootstrap_unit": {
+      "passed": true,
+      "tests": 9,
+      "log_sha256": "4f0378b7a036f47dfc108ae27ba0cc6d2db700c0bd0fcd81388ef618b38480d7",
+      "scope": "Mocked CLI/installation unit tests; supported Python 3.12 metadata simulated; not an installation or native-client proof"
+    },
+    "all_html_noindex_meta": true,
+    "http_noindex_config_present": true,
+    "public_noindex_headers_verified": false,
+    "external_initial_html_loads": [],
+    "corporate_inbound_links": {
+      "matches": [],
+      "html_files_scanned": 222,
+      "scope": "compiled corporate HTML outside subroute; root sitemap and llms; no assertion about links elsewhere on the internet"
+    },
+    "corporate_home_navigation_projects_sources_changed": false,
+    "gui_installer_active": false,
+    "connection_flow": "HTTP guide and verified bootstrap before configuring the local MCP; native identity checked after setup",
+    "copy_prompt": {
+      "url": "https://hardment.com/second-brain/instalar/",
+      "derived_from_page_location": true,
+      "forced_old_version": false,
+      "button_copied_observed": true
+    }
+  },
+  "browser_observation": {
+    "reviewer": "root",
+    "method": "reload and interact in local compiled preview",
+    "viewport": [
+      2560,
+      1300
+    ],
+    "steps": [
+      "24 Implementation",
+      "vector_scoring.py Python code",
+      "Frame architecture"
+    ],
+    "passed": true,
+    "visible_labels": 24,
+    "labels_outside_container": [],
+    "minimum_bottom_margin_px": 48.1,
+    "work_py_bottom": 1258.78,
+    "container_bottom": 1306.88,
+    "toolbar_clear_of_floating_bar": true,
+    "scope": "framing and toolbar; no public-host verification"
+  },
+  "book_integrity": {
+    "content_unchanged": true,
+    "image_sha256": "88c15109eedbac3eb6ad7147f1676f366282cf6f5408d53d275d75681b57a07a",
+    "image_dimensions": [
+      1254,
+      1254
+    ],
+    "links": [],
+    "css_selected": true,
+    "content_edited_by_this_task": false
+  },
+  "release_boundary": {
+    "pre_publication_criterion": "P53-05",
+    "post_publication_criterion": "SB-27",
+    "final_archive_sha_in_this_precommit_evidence": false,
+    "required_after_final_commit": [
+      "Build ZIP from frozen final public snapshot; SOURCE.commit identifies that commit",
+      "Replace ZIP and only affected package commit/bytes/SHA in both manifests and SHA256SUMS; preserve evidence of provisional payload",
+      "Reimport and validate affected bytes, all 24 runtime hashes and exact asset inventory",
+      "Final GO before repository visibility/tag/release/corporate push; then anonymous HTTPS/SHA/noindex checks and SB-27"
+    ],
+    "not_claimed": [
+      "public repository visibility",
+      "public URL availability",
+      "public HTTP headers",
+      "deployment",
+      "new-user or physical two-device acceptance"
+    ]
+  }
+}

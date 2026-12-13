@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkpoint": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+  "checkpoint": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
   "updated": "2026-12-13",
   "release_allowed": null,
   "states": {
@@ -23,7 +23,7 @@
       ],
       "observed": "Producto propio con historial, 5.0.0 en pyproject y __version__, pruebas automáticas (docs/evidence/tests-5-0.txt) y documentación rehecha; el primer uso corre sobre el transporte MCP real desde un espacio nuevo.",
       "remaining": "La migración desde 4.3.1 (docs/migracion.md) se ensayó en seco y con originales en espera sobre la bóveda real sin modificarla; la migración definitiva de Iván está pendiente.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -61,7 +61,7 @@
       ],
       "observed": "Instalación local sin credenciales (primer uso) y continuidad real en GitHub privado con datos ficticios: misma identidad de instancia, dispositivo distinto, original recuperado por bytes a través de la carpeta de originales compartida.",
       "remaining": "Dos Mac físicos: SB-25.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -83,7 +83,7 @@
       ],
       "observed": "Bienvenida por guion BIENVENIDA.md y comando /bienvenida; begin distingue perfil ausente, listo y en reconciliación; en el primer uso el perfil pasa de not_completed a ready y no se repite.",
       "remaining": "La conversación real de bienvenida en Claude Code y Codex la ensaya Iván.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -121,7 +121,7 @@
       ],
       "observed": "Captura literal por bytes con huella, extracción explícita (texto, HTML, extractor local para PDF, imagen y audio), original recuperable por revisión; fallo de extractor queda pendiente sin afirmar lectura.",
       "remaining": "Precisión del OCR o la transcripción no se mide.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -143,7 +143,7 @@
       ],
       "observed": "Notas con categoría, autoría y procedencia; protección de autoría por código (una postura del usuario solo con fuentes de rol usuario); elaborate cierra la fuente con motivo (C3).",
       "remaining": "La calidad semántica de la elaboración depende del agente.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -165,7 +165,7 @@
       ],
       "observed": "Vigencia e historial separados: revisiones por evento, historial consultable, dependencias con aviso de cambio (C22) y dos reflexiones incompatibles conservadas en tensión.",
       "remaining": "Nada pendiente en el alcance de la evidencia.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -187,7 +187,7 @@
       ],
       "observed": "Orientación por focos, búsqueda por ámbito y tipo con presupuesto y paginación, vecinos y procedencia entrante (C1-C6); corpus hasta 3000 distractores y 2000 entidades con apoyo decisivo en 330 caracteres; regresión 03c: precisión 12/12.",
       "remaining": "Caracteres no son tokens ni recall semántico.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -209,7 +209,7 @@
       ],
       "observed": "orient agrupa por ámbito y tema sin que el usuario los nombre; METHOD exige recuperar proyectos comparables y correcciones; regresión 03b ramificada.",
       "remaining": "Que el agente use los focos en una conversación real se ensaya en vivo.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -230,7 +230,7 @@
       ],
       "observed": "Autoría protegida por código; interpretación del agente atribuida a assistant; las fuentes son datos, no autoridad (METHOD).",
       "remaining": "Nada pendiente en el alcance de la evidencia.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -251,7 +251,7 @@
       ],
       "observed": "respond conserva texto, comprobaciones y recibo en una llamada sin efectos externos; una consulta rápida no autoriza efectos.",
       "remaining": "Nada pendiente en el alcance de la evidencia.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -273,7 +273,7 @@
       ],
       "observed": "Puerta «contexto antes de proponer» (C7): un encargo sin contexto queda proposed_without_context y approve lo rechaza; supuestos etiquetados; lagunas con decisión o fuentes externas.",
       "remaining": "Nada pendiente en el alcance de la evidencia.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -294,7 +294,7 @@
       ],
       "observed": "checkpoint con strategy, discovery y return anota cambios de medios sin tocar el contrato (C9); effect_allowed comprueba efectos declarados.",
       "remaining": "Nada pendiente en el alcance de la evidencia.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -315,7 +315,7 @@
       ],
       "observed": "Borrador sobrevive al reinicio; una fuente central ausente impide entregar; la decisión adicional permite continuar el mismo acuerdo (amend).",
       "remaining": "Nada pendiente en el alcance de la evidencia.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -337,7 +337,7 @@
       ],
       "observed": "audit y seal comprueban cada criterio sobre los bytes actuales; revisor identificado; el sello exige revisor distinto del productor cuando hay uno disponible (C12): la autorrevisión queda bloqueada en el primer uso.",
       "remaining": "Nada pendiente en el alcance de la evidencia.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -360,7 +360,7 @@
       ],
       "observed": "usage.plan y choose reparten dirección, ejecución y revisión por canal real (C18); Codex CLI real seleccionó gpt-6-luna para ejecutar y gpt-6-astra para revisar con datos ficticios y reintento deduplicado.",
       "remaining": "Sin otro modelo disponible se declara el mismo modelo, nunca independencia fingida.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -382,7 +382,7 @@
       ],
       "observed": "usage.record por fase y canal; audit distingue cobertura registrada y ausencia; el consumo de contextualizar se mide en la sesión (retrieval calls y chars).",
       "remaining": "Tokens solo cuando el proveedor los informa.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -404,7 +404,7 @@
       ],
       "observed": "Preferencias con evidencia (feedback o señales de aprobación/corrección, C10) y alcance; retiro o acotación con nueva evidencia; divergencia por ámbito (C19).",
       "remaining": "Nada pendiente en el alcance de la evidencia.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -424,7 +424,7 @@
       ],
       "observed": "Capacidades con adjuntos por huella, exportación como skill e importación de skills y de capacidades del producto anterior (C17), probadas con casos sintéticos; las 7 capacidades reales de 4.3.1 entran por la migración (docs/evidence/migration-real-skip-5-0.json).",
       "remaining": "Nada pendiente en el alcance de la evidencia.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -447,7 +447,7 @@
       ],
       "observed": "Sello atómico en una transacción; tidy no borra eventos ni originales (C16); proceso matado antes de publicar: los eventos pendientes se publican solos.",
       "remaining": "Nada pendiente en el alcance de la evidencia.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -469,7 +469,7 @@
       ],
       "observed": "deliver espera un tiempo acotado y comunica local_only, pending o verified tal cual se observa (C15); feedback tardío abre revisión sin perder la anterior.",
       "remaining": "Nada pendiente en el alcance de la evidencia.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -491,7 +491,7 @@
       ],
       "observed": "Frescura antes de leer en cada begin; avance local conservado sin red y marcado pendiente; remoto adelantado recuperado antes del contexto, también contra GitHub real.",
       "remaining": "Nada pendiente en el alcance de la evidencia.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -513,7 +513,7 @@
       ],
       "observed": "Cola durable, trabajador de sincronización en puntos seguros, dos servidores MCP reales en paralelo con remoto bloqueado, reservas ligeras y conflictos conservados (C13).",
       "remaining": "Nada pendiente en el alcance de la evidencia.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -560,10 +560,10 @@
         "scripts/check-release.py",
         "docs/requirements/acceptance.md"
       ],
-      "observed": "Publicación prevista en icarrillomartos/second-brain como rama 5.0, etiqueta 5.0.0 y release con el DMG; main permanece en 4.3.1.",
-      "remaining": "Se comprueba tras publicar: refs remotas y main sin cambios.",
-      "revision": "96c3a9b72ec1fa3e5c0225f1123ef935fc1e9f24c6abee024313a769dedefade",
-      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/"
+      "observed": "Destino actual de la publicación: repositorio nuevo icarrillomartos/second-brain-public, rama main e historial de snapshot saneado. El recorrido vigente es URL → agente → MCP con paquete de fuente por versión/commit/SHA-256; no una nueva distribución DMG.",
+      "remaining": "Pendiente del GO y de verificar después visibilidad, refs/tag/release acordados, entrada web y descarga pública por bytes/huellas. Preparación y staging no se declaran publicación efectiva.",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
+      "environment": "Preparación 5.3 local y repositorio nuevo todavía privado en la observación; distribución por URL. La comprobación remota pertenece al cierre posterior SB-27."
     },
     {
       "id": "DOC-01",
@@ -604,7 +604,7 @@
       ],
       "observed": "Seis tramos con tabla de puertas en código frente a conducta del agente, ejemplos y límites.",
       "remaining": "Nada pendiente en el alcance de la evidencia.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -627,7 +627,7 @@
       ],
       "observed": "Módulos, formato de eventos, esquemas, MCP, CLI, sincronización, conflictos, diagnóstico y pruebas descritos sobre el código final.",
       "remaining": "Nada pendiente en el alcance de la evidencia.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -648,7 +648,7 @@
       ],
       "observed": "Casos etiquetados como prueba de código, demostración guionizada o pendiente en host real.",
       "remaining": "Nada pendiente en el alcance de la evidencia.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -668,7 +668,7 @@
       ],
       "observed": "Comparación con LLM Wiki reescrita sobre 5.0: ventaja de diseño frente a superioridad no medida.",
       "remaining": "Nada pendiente en el alcance de la evidencia.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -690,7 +690,7 @@
       ],
       "observed": "Diagramas Mermaid versionados y enlazados a módulos y pruebas, con caminos de fallo.",
       "remaining": "Renderizado en GitHub se comprueba al publicar.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -711,7 +711,7 @@
       ],
       "observed": "Real local model: independent synthetic retrieval improves; exact-ID fixtures retained.",
       "remaining": "No claim about private corpus or LLM answer quality.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -731,7 +731,7 @@
       ],
       "observed": "Scope, history, snapshots, revisions, conflicts, CAS, dependency invalidation tested.",
       "remaining": "Deterministic test encoder proves contracts only.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -752,7 +752,7 @@
       ],
       "observed": "Local real-model smoke and bundled runtime exercised; fallback retained.",
       "remaining": "Clean Mac and native host trajectories remain deferred as before.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -772,7 +772,7 @@
       ],
       "observed": "Resumable bounded chunks, pending generation, atomic switch and rebuild.",
       "remaining": "Exact vector scan remains linear in indexed passages.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -792,7 +792,7 @@
       ],
       "observed": "Costs, evidence, limits, local operation and rollback documented.",
       "remaining": "No universal superiority claim.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
       "evidence_lineage": "inherited_5.1",
       "regression_review": {
@@ -814,7 +814,7 @@
       ],
       "observed": "La suite final corrió 196 pruebas con cero omitidas en el entorno fijado al baseline. La revisión comparó 12 combinaciones de selector con 5.1 y aprobó preservación, rollback y reintento.",
       "remaining": "Sin carencias observadas dentro del alcance de compatibilidad y reversión de AG-01.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS 27 arm64; Python 3.9.6; 5.2.0 final runtime SHA-256 fd421b4a6792187659bf82a62a09264163d969f2e0103c2e0c52cb9dcc205582; dependencies pinned to the 5.1 baseline for the final 196-test run; native Gemini for Antigravity; personal setup on the existing instance.",
       "evidence_lineage": "mixed_automated_native"
     },
@@ -829,7 +829,7 @@
       ],
       "observed": "El plugin de proyecto cargó seis herramientas MCP reales y se usó en Gemini con Antigravity. El retest declaró client=antigravity, canal subagent e identidad de revisor independiente; el límite de coste desconocido se conservó sin ranking de precio.",
       "remaining": "Sin carencias observadas dentro del alcance de carga y uso de herramientas Antigravity.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS 27 arm64; Python 3.9.6; 5.2.0 final runtime SHA-256 fd421b4a6792187659bf82a62a09264163d969f2e0103c2e0c52cb9dcc205582; dependencies pinned to the 5.1 baseline for the final 196-test run; native Gemini for Antigravity; personal setup on the existing instance.",
       "evidence_lineage": "native_5.2_observed"
     },
@@ -845,7 +845,7 @@
       ],
       "observed": "Con autorización explícita se completó el recorrido ficticio en Codex CLI, Claude Code de escritorio y Gemini con Antigravity activo. Los informes enlazan la misma instancia, revisión actual/anterior, recibo y contenido. El primer rechazo Codex queda como historial; no se cambió configuración global.",
       "remaining": "Claude CLI no se instaló porque la descarga oficial expiró; la aceptación de AG-03 se cubrió con Claude Code de escritorio y queda documentada como tal.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS 27 arm64; Python 3.9.6; 5.2.0 final runtime SHA-256 fd421b4a6792187659bf82a62a09264163d969f2e0103c2e0c52cb9dcc205582; dependencies pinned to the 5.1 baseline for the final 196-test run; native Gemini for Antigravity; personal setup on the existing instance.",
       "evidence_lineage": "mixed_automated_native"
     },
@@ -858,7 +858,7 @@
       ],
       "observed": "Gemini con Antigravity activo capturó un dato ficticio, lo recuperó en frío con cita, corrigió el valor, cerró la tarea y entregó local_only; API confirmó el historial anterior y tres checks válidos.",
       "remaining": "Sin carencias observadas dentro del escenario nativo de AG-04; no demuestra transferencia entre hosts.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
       "environment": "macOS 27 arm64; Python 3.9.6; 5.2.0 final runtime SHA-256 fd421b4a6792187659bf82a62a09264163d969f2e0103c2e0c52cb9dcc205582; dependencies pinned to the 5.1 baseline for the final 196-test run; native Gemini for Antigravity; personal setup on the existing instance.",
       "evidence_lineage": "native_5.2_observed"
     },
@@ -899,86 +899,127 @@
       },
       "current_acceptance": {
         "profile": "url_agent_mcp_5.3",
-        "status": "implemented_unverified",
+        "status": "verified",
         "evidence": [
           "docs/requirements/release-5.3.md",
           "docs/windows.md",
-          "tests/test_antigravity_registration.py"
+          "tests/test_antigravity_registration.py",
+          "docs/evidence/official-release/portable-platforms-5.3.json",
+          "docs/evidence/official-release/portable-platforms-5.3.md",
+          "docs/evidence/official-release/antigravity-compatibility-5.3.json",
+          "docs/evidence/official-release/upgrade-5.1-5.3.json",
+          "docs/evidence/official-release/native-clients-5.3.md",
+          "docs/evidence/official-release/native-codex-5.3.json",
+          "docs/evidence/official-release/native-gemini-5.3.json",
+          "docs/evidence/official-release/native-claude-5.3.json",
+          "docs/evidence/official-release/native-cross-client-5.3.json",
+          "docs/evidence/official-release/native-cleanup-5.3.json",
+          "docs/evidence/official-release/independent-release-review-5.3.md"
         ],
-        "observed": "Flujo URL y registro por UUID implementados; aceptación histórica GUI conservada aparte.",
-        "remaining": "Completar evidencia vigente de paquete e instalación, conexión nativa por identidad, bienvenida/continuación/reapertura y retirada/reversión en los clientes seleccionados. CI y archivos de configuración no sustituyen ese recorrido.",
-        "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
-        "environment": "Candidata 5.3; evidencia nativa vigente todavía en curso, no acreditada por esta fila."
+        "observed": "Aceptación URL vigente revisada: instalación aislada y configuración repetida, componentes preparados, identidad y lectura/escritura reales en Codex, Gemini/Antigravity y Claude sobre una instancia ficticia; perfil nuevo y continuación, sesiones frías y retirada gestionada con cinco archivos personales intactos. Registro/recarga anteriores corresponden a módulos idénticos y conservan su fecha e instancia propias.",
+        "remaining": "No acredita la GUI histórica, Windows de escritorio ni primer uso por persona nueva. El doctor final de Claude tenía un elemento semántico pendiente tras escrituras; la instalación portable terminó con cero. No se reinició el cliente después de retirar el registro. Paquete/web finales y verificación pública se cierran por separado.",
+        "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
+        "environment": "macOS 27 arm64, runtime Python 3.9.6, Codex CLI/Gemini 1.156.8.1774/Claude Code de escritorio observados; CI Mac/Windows Server con Python 3.12.10 sobre 807bb214; datos ficticios. Alcances diferenciados en las evidencias.",
+        "evidence_lineage": "current_5.3_mixed_native_portable_and_byte_compatible_history"
       }
     },
     {
       "id": "P53-01",
-      "status": "implemented_unverified",
+      "status": "verified",
       "evidence": [
         "docs/windows.md",
-        "docs/requirements/release-5.3.md"
+        "docs/requirements/release-5.3.md",
+        "docs/evidence/official-release/portable-platforms-5.3.json",
+        "docs/evidence/official-release/portable-platforms-5.3.md",
+        "docs/evidence/official-release/antigravity-compatibility-5.3.json",
+        "docs/evidence/official-release/upgrade-5.1-5.3.json",
+        "docs/evidence/official-release/native-clients-5.3.md",
+        "docs/evidence/official-release/native-codex-5.3.json",
+        "docs/evidence/official-release/native-gemini-5.3.json",
+        "docs/evidence/official-release/native-claude-5.3.json",
+        "docs/evidence/official-release/native-cross-client-5.3.json",
+        "docs/evidence/official-release/native-cleanup-5.3.json",
+        "docs/evidence/official-release/independent-release-review-5.3.md"
       ],
-      "observed": "Instalación portable por URL implementada; cierre integral/nativo pendiente.",
-      "remaining": "Completar y revisar la evidencia específica del contrato 5.3 antes de acreditar esta fila.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
-      "environment": "Candidata 5.3; conservar los entornos y límites de cada informe."
+      "observed": "Aceptación URL vigente revisada: instalación aislada y configuración repetida, componentes preparados, identidad y lectura/escritura reales en Codex, Gemini/Antigravity y Claude sobre una instancia ficticia; perfil nuevo y continuación, sesiones frías y retirada gestionada con cinco archivos personales intactos. Registro/recarga anteriores corresponden a módulos idénticos y conservan su fecha e instancia propias.",
+      "remaining": "No acredita la GUI histórica, Windows de escritorio ni primer uso por persona nueva. El doctor final de Claude tenía un elemento semántico pendiente tras escrituras; la instalación portable terminó con cero. No se reinició el cliente después de retirar el registro. Paquete/web finales y verificación pública se cierran por separado.",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
+      "environment": "macOS 27 arm64, runtime Python 3.9.6, Codex CLI/Gemini 1.156.8.1774/Claude Code de escritorio observados; CI Mac/Windows Server con Python 3.12.10 sobre 807bb214; datos ficticios. Alcances diferenciados en las evidencias."
     },
     {
       "id": "P53-02",
-      "status": "implemented_unverified",
+      "status": "verified",
       "evidence": [
+        "docs/evidence/official-release/portable-platforms-5.3.json",
+        "docs/evidence/official-release/portable-platforms-5.3.md",
         "scripts/check-portable-install.py",
-        "docs/requirements/release-5.3.md"
+        ".github/workflows/windows.yml",
+        "docs/evidence/official-release/independent-release-review-5.3.md"
       ],
-      "observed": "Portabilidad, modelo y medios cubiertos por CI externa; falta incorporar/revisar sus artefactos actuales.",
-      "remaining": "Completar y revisar la evidencia específica del contrato 5.3 antes de acreditar esta fila.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
-      "environment": "Candidata 5.3; conservar los entornos y límites de cada informe."
+      "observed": "CI portable 49056822157 sobre 807bb214: 272 pruebas por sistema, sin omisiones; runtime instalado por HTTP local, originales separados, SQLite/MCP, modelo local real, paráfrasis sin coincidencia léxica, OCR de imagen/PDF y audio/captura Windows. Los 101 hashes de código, pruebas y flujos coinciden con este checkout tras copiar el workflow público probado.",
+      "remaining": "Runners reales, no interfaz de aplicaciones Windows ni onboarding humano. El bootstrap devuelve incomplete; las fases posteriores explícitas del harness completan memoria/modelo/índice. El inventario de dependencias es propio de cada runner; no se afirma cobertura universal de Windows.",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
+      "environment": "macOS 26.7.3 arm64 y Windows 2025 Server x64, Python 3.12.10; FastEmbed 0.7.4 y dependencias observadas por plataforma en el informe. CI runtime separado: 272 pruebas y 7 omisiones opcionales, no confundidas con el portable completo.",
+      "evidence_lineage": "current_5.3_real_platform_ci"
     },
     {
       "id": "P53-03",
-      "status": "implemented_unverified",
+      "status": "verified",
       "evidence": [
         "docs/evidence/official-release/upgrade-5.1-5.3.json",
         "docs/evidence/official-release/semantic-5.3.json",
         "scripts/check-upgrade-parity.py",
         "docs/requirements/release-5.3.md",
-        "docs/evidence/official-release/semantic-5.3-attestation.json"
+        "docs/evidence/official-release/semantic-5.3-attestation.json",
+        "docs/evidence/official-release/portable-platforms-5.3.json",
+        "docs/evidence/official-release/independent-release-review-5.3.md"
       ],
       "observed": "Fixture creada con el código 5.1 real y actualizada en una copia: 13 eventos y 5 objetos por hash intactos, identidad, historial, recibo y capacidad preservados, índice preparado explícitamente, recuperación conceptual y puertas conservadas. Benchmark real de 460 entidades: híbrida independiente 0,75 frente a textual 0,40; MRR de exactos 1.",
-      "remaining": "Revisión independiente de la evidencia y matriz de regresión acumulativa final; no acredita todo corpus privado ni todas las instalaciones 5.1.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
-      "environment": "Candidata 5.3; conservar los entornos y límites de cada informe."
+      "remaining": "No evalúa todas las instalaciones 5.1, un corpus privado ni respuestas de un LLM. Baseline mínimo por hash y actualización sobre copia ficticia; misma dependencia local para ambos códigos. Las métricas de recuperación no son una medida de facturación.",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
+      "environment": "macOS 27 arm64, Python 3.9.6 con modelo MiniLM local verificado; fixture creada por fuente 5.1 e2d618e, runtime actual por hashes; regresión acumulativa Mac/Windows 272/0 omisiones revisada por separado.",
+      "evidence_lineage": "current_5.3_upgrade_real_model_and_independent_review"
     },
     {
       "id": "P53-04",
-      "status": "implemented_unverified",
+      "status": "verified",
       "evidence": [
         "docs/evidence/official-release/three-mcp-two-devices.json",
         "docs/requirements/release-5.3.md",
         "docs/evidence/official-release/github-roundtrip.json",
         "scripts/check-github-roundtrip.py",
         ".github/workflows/remote-continuity.yml",
-        "docs/evidence/official-release/dropbox-cloud.json"
+        "docs/evidence/official-release/dropbox-cloud.json",
+        "docs/evidence/official-release/native-clients-5.3.md",
+        "docs/evidence/official-release/native-codex-5.3.json",
+        "docs/evidence/official-release/native-gemini-5.3.json",
+        "docs/evidence/official-release/native-claude-5.3.json",
+        "docs/evidence/official-release/native-cross-client-5.3.json",
+        "docs/evidence/official-release/native-cleanup-5.3.json",
+        "docs/evidence/official-release/independent-release-review-5.3.md"
       ],
       "observed": "Harness de tres procesos MCP y dos dispositivos ficticios aprobado. Transporte GitHub privado real Mac CI → Windows CI → Mac CI aprobado: original exacto, 17 eventos y 2 recibos finales, corrección e historial compartidos, fallo HTTP pendiente y reintento verificado. Los originales viajan como artefacto privado explícito, no Dropbox. La dirección observó además un original ficticio de 132 bytes enviado desde el proveedor Dropbox del Mac y descargado por API de nube con SHA-256 idéntico; no prueba un segundo dispositivo físico.",
-      "remaining": "Completar y revisar la aceptación nativa actual de Codex, Claude Code y Antigravity sobre la misma instancia. Los runners y el almacén compartido no acreditan SB-25 físico/Dropbox.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
-      "environment": "Candidata 5.3; conservar los entornos y límites de cada informe."
+      "remaining": "Los tres clientes nativos prueban estado compartido; el harness prueba concurrencia mecánica de tres procesos, no toda conducta simultánea de tres agentes. GitHub entre runners y Dropbox Mac→cloud son ensayos separados, no dos escritorios físicos con Dropbox. Los chats nativos no tenían sincronización configurada.",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
+      "environment": "Mac nativo con Codex CLI, Gemini/Antigravity y Claude Code; tres MCP y dos dispositivos ficticios en un Mac; GitHub real Mac/Windows/Mac CI y proveedor Dropbox Mac con descarga cloud. Datos ficticios y límites separados.",
+      "evidence_lineage": "current_5.3_native_shared_state_and_separate_transport_acceptance"
     },
     {
       "id": "P53-05",
-      "status": "implemented_unverified",
+      "status": "verified",
       "evidence": [
         "docs/requirements/release-5.3.md",
+        "docs/evidence/official-release/web-staging-5.3.json",
         "docs/evidence/official-release/source-package-licenses.json",
+        "docs/evidence/official-release/independent-release-review-5.3.md",
+        "docs/evidence/official-release/web-staging-review-5.3.json",
         "scripts/build-source-package.py",
         "tests/test_source_package.py"
       ],
-      "observed": "Contrato vigente definido; guías y entrada pública canónica por cerrar y revisar.",
-      "remaining": "Completar y revisar la evidencia específica del contrato 5.3 antes de acreditar esta fila.",
-      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
-      "environment": "Candidata 5.3; conservar los entornos y límites de cada informe."
+      "observed": "Staging oficial local revisado: 5.3 estable y recomendada, 514 recursos y 62 guías; ZIP de referencia807bb214 y SOURCE/88 entradas coherentes, runtime24 módulos idéntico al auditado. Build corporativo completo, dos pruebas web, nueve pruebas de bootstrap y revisión independiente aprobados. Guías Mac/Windows y tres clientes, URL→agente→MCP, no GUI activa. No hay enlaces entrantes de portada/menús/proyectos/sitemap corporativos ni cargas externas iniciales. Mapa comprobado visualmente sin recortes; HTML noindex y CSP conservada.",
+      "remaining": "El ZIP final se reconstruye desde el commit público congelado y se coteja otra vez con SOURCE, runtime y manifiesto web antes de publicar; su hash no se incrusta en su propio commit. SB-27 verificará después repositorio, refs, URL, descarga y cabeceras públicas. No acredita persona nueva ni Windows GUI ni dos equipos físicos.",
+      "revision": "bb2f4c51132e751f0d1950c60b04117f647e63a74fe5aabd1051bccf5f6aea3d",
+      "environment": "Staging local del 13-12-2026; Node24.22.1, Chrome2560x1300; paquete de referencia807bb214; evidencia con huellas exactas y límites prepublicación."
     }
   ],
   "user_deferrals": [
@@ -1011,7 +1052,7 @@
       ]
     }
   ],
-  "checkpoint_scope": "SHA-256 de second_brain/, macos/, scripts/, tests/, pyproject.toml y docs/evidence/antigravity/; las filas heredadas conservan su evidencia 5.1 y registran por separado la regresión de compatibilidad 5.2.",
+  "checkpoint_scope": "SHA-256 of the current file bytes listed in docs/evidence/source-manifest.json; the checkpoint is SHA-256(json.dumps(files, sort_keys=True).encode(\"utf-8\")). Revision bindings do not redate historical observations or convert pending/deferred tests. See docs/evidence/official-release/checkpoint-methodology-5.3.md. Regenerate independently after publication-snapshot redaction; working and sanitized bytes can differ.",
   "release_candidate_version": "5.3.0",
   "current_contract": "docs/requirements/release-5.3.md"
 }

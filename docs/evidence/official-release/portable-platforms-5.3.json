@@ -1,0 +1,403 @@
+{
+  "candidate_version": "5.3.0",
+  "commit": "807bb214bfcfbd5e7aa68a459dc54dd4ee21947b",
+  "distribution_candidate": {
+    "bytes": 274896,
+    "commit": "807bb214bfcfbd5e7aa68a459dc54dd4ee21947b",
+    "deterministic_repeated_bytes": true,
+    "files": 88,
+    "license_files": 55,
+    "sha256": "4260ad320baf833c9bb93d7e4457b41dcbebec237411dbc4a57661e5525c246e",
+    "source_manifest_hashes_verified": true
+  },
+  "kind": "observed_candidate_portable_platform_ci",
+  "limits": [
+    "GitHub-hosted CI runners and fictional temporary instances, not novice-operated physical devices or installed native chat applications.",
+    "The portable harness builds a minimal test archive from the candidate checkout and serves its manifest on localhost. This does not attest a publicly deployed HTTPS installation page or the separate complete distribution archive.",
+    "Bootstrap returns installation_status=incomplete after runtime/extractor/dependencies; the harness then performs initialization, setup, model preparation and indexing explicitly. Onboarding and cloud continuity are not credited here.",
+    "setup.native_verified remains false; native Codex/Claude/Antigravity evidence is separate.",
+    "Separate original storage and availability are observed on fictional instances; this does not attest a personal vault migration or two physical devices with Dropbox.",
+    "Model generation, preparation, indexing and semantic retrieval are observed; per-model-file hashes are not separately emitted by this portable harness.",
+    "Mac portable fixtures cover image and scanned PDF extraction. Speech generation, Whisper transcription and capture of all three media fixtures are exercised on Windows.",
+    "271 previous tests plus the new private-folder-redaction regression give 272 tests per portability runner; all 272 ran without skips. The runtime-only workflow skips seven optional semantic tests.",
+    "A successful CI run is not approval for stable/public publication; no tag or release is created by this evidence."
+  ],
+  "observed_completion_at": "2026-12-13T02:37:08Z",
+  "passed": true,
+  "platforms": [
+    {
+      "artifact": {
+        "id": 16651554593,
+        "installed_dependencies_sha256": "0ef2d984616bd29d83a7ed6330d5bc91af0a4411c0412a485f8f6dc1124efdaf",
+        "name": "portability-macos-latest",
+        "portable_install_json_sha256": "20d831b599edbb9fe8b6b61306421c7a7865da2aabc155fca413f141de2804f1",
+        "url": "https://github.com/icarrillomartos/second-brain-public/actions/runs/49056822157/artifacts/16651554593"
+      },
+      "bootstrap": {
+        "commit": "807bb214bfcfbd5e7aa68a459dc54dd4ee21947b",
+        "installation_status_at_bootstrap_return": "incomplete",
+        "phases_at_bootstrap_return": {
+          "extractor": "done",
+          "instance": "manual_pending",
+          "onboarding": "manual_pending",
+          "runtime": "done",
+          "semantic_dependencies": "done",
+          "semantic_index": "manual_pending",
+          "semantic_model": "manual_pending",
+          "setup": "manual_pending",
+          "sync": "manual_pending"
+        },
+        "subsequent_harness_steps": [
+          "init",
+          "setup",
+          "setup_again",
+          "semantic_prepare",
+          "semantic_index",
+          "capture",
+          "search",
+          "doctor",
+          "mcp_verify",
+          "media_extraction"
+        ],
+        "version": "5.3.0"
+      },
+      "environment": "macOS-26.7.3-arm64-arm-64bit",
+      "job": {
+        "completed_at": "2026-12-13T02:33:34Z",
+        "conclusion": "success",
+        "name": "runtime (macos-latest)",
+        "url": "https://github.com/icarrillomartos/second-brain-public/actions/runs/49056822157/job/150898806568"
+      },
+      "mcp": {
+        "checks": [
+          "init",
+          "setup-both",
+          "initialize",
+          "tools-list",
+          "begin",
+          "capture",
+          "read",
+          "note",
+          "correction",
+          "search",
+          "quick-reply-receipt"
+        ],
+        "passed": true,
+        "scope": "Instancia ficticia temporal en el sistema actual; sin cliente gráfico, semántica, nube ni recorrido de usuario en equipo nuevo.",
+        "tools": 6,
+        "version": "5.3.0"
+      },
+      "media": {
+        "application/pdf": {
+          "capture_to_memory": "not_exercised_by_this_platform_harness",
+          "complete": true,
+          "expected_synthetic_fixture_term_found": true,
+          "method": "PDFium + RapidOCR local"
+        },
+        "image/png": {
+          "capture_to_memory": "not_exercised_by_this_platform_harness",
+          "complete": true,
+          "expected_synthetic_fixture_term_found": true,
+          "method": "RapidOCR local; solo texto, no interpretación visual"
+        }
+      },
+      "model": {
+        "building_model": null,
+        "eligible": 1,
+        "enabled": true,
+        "generation": "655e1c9304dda66740ab2c94f9e3a24b391492b5baf5e6b1f1a3b36a0635fe83",
+        "indexed": 1,
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "network_during_search": false,
+        "pending": 0,
+        "prepared": true
+      },
+      "originals": {
+        "fictional_fixture_only": true,
+        "vault_available": true,
+        "vault_configured_outside_instance": true
+      },
+      "platform": "macos",
+      "python": "3.12.10",
+      "retrieval_assertions": {
+        "basis": "Assertions in the hash-identified check-portable-install.py completed successfully",
+        "no_lexical_match_for_paraphrase": true,
+        "semantic_match_for_fictional_fruit": true
+      },
+      "selected_installed_package_versions": {
+        "fastembed": "0.7.4",
+        "numpy": "1.26.4",
+        "onnxruntime": "1.32.0",
+        "tokenizers": "0.23.3"
+      },
+      "setup": {
+        "native_client_verified": false,
+        "product_gates_unchanged": true,
+        "second_setup_completed": true
+      },
+      "sqlite_integrity": "ok",
+      "tests": {
+        "passed": true,
+        "ran": 272,
+        "skipped": 0
+      }
+    },
+    {
+      "artifact": {
+        "id": 16651234010,
+        "installed_dependencies_sha256": "06e38e515014a0a9851648d4a751a0aeaf422c95638aff86ff12c015c2b2485c",
+        "name": "portability-windows-latest",
+        "portable_install_json_sha256": "064d1fd77535d476aaecab83db6686a71c7fd73e6b94759c12a0ee2ecd6ad642",
+        "url": "https://github.com/icarrillomartos/second-brain-public/actions/runs/49056822157/artifacts/16651234010"
+      },
+      "bootstrap": {
+        "commit": "807bb214bfcfbd5e7aa68a459dc54dd4ee21947b",
+        "installation_status_at_bootstrap_return": "incomplete",
+        "phases_at_bootstrap_return": {
+          "extractor": "done",
+          "instance": "manual_pending",
+          "onboarding": "manual_pending",
+          "runtime": "done",
+          "semantic_dependencies": "done",
+          "semantic_index": "manual_pending",
+          "semantic_model": "manual_pending",
+          "setup": "manual_pending",
+          "sync": "manual_pending"
+        },
+        "subsequent_harness_steps": [
+          "init",
+          "setup",
+          "setup_again",
+          "semantic_prepare",
+          "semantic_index",
+          "capture",
+          "search",
+          "doctor",
+          "mcp_verify",
+          "media_extraction"
+        ],
+        "version": "5.3.0"
+      },
+      "environment": "Windows-2025Server-10.0.26100-SP0",
+      "job": {
+        "completed_at": "2026-12-13T02:37:08Z",
+        "conclusion": "success",
+        "name": "runtime (windows-latest)",
+        "url": "https://github.com/icarrillomartos/second-brain-public/actions/runs/49056822157/job/150898806950"
+      },
+      "mcp": {
+        "checks": [
+          "init",
+          "setup-both",
+          "initialize",
+          "tools-list",
+          "begin",
+          "capture",
+          "read",
+          "note",
+          "correction",
+          "search",
+          "quick-reply-receipt"
+        ],
+        "passed": true,
+        "scope": "Instancia ficticia temporal en el sistema actual; sin cliente gráfico, semántica, nube ni recorrido de usuario en equipo nuevo.",
+        "tools": 6,
+        "version": "5.3.0"
+      },
+      "media": {
+        "application/pdf": {
+          "capture_to_memory": "extracted",
+          "complete": true,
+          "expected_synthetic_fixture_term_found": true,
+          "method": "PDFium + RapidOCR local"
+        },
+        "audio/wav": {
+          "capture_to_memory": "extracted",
+          "complete": true,
+          "expected_synthetic_fixture_term_found": true,
+          "method": "Whisper small local CPU; transcripción automática revisable"
+        },
+        "image/png": {
+          "capture_to_memory": "extracted",
+          "complete": true,
+          "expected_synthetic_fixture_term_found": true,
+          "method": "RapidOCR local; solo texto, no interpretación visual"
+        }
+      },
+      "model": {
+        "building_model": null,
+        "eligible": 4,
+        "enabled": true,
+        "generation": "655e1c9304dda66740ab2c94f9e3a24b391492b5baf5e6b1f1a3b36a0635fe83",
+        "indexed": 4,
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "network_during_search": false,
+        "pending": 0,
+        "prepared": true
+      },
+      "originals": {
+        "fictional_fixture_only": true,
+        "vault_available": true,
+        "vault_configured_outside_instance": true
+      },
+      "platform": "windows",
+      "python": "3.12.10",
+      "retrieval_assertions": {
+        "basis": "Assertions in the hash-identified check-portable-install.py completed successfully",
+        "no_lexical_match_for_paraphrase": true,
+        "semantic_match_for_fictional_fruit": true
+      },
+      "selected_installed_package_versions": {
+        "av": "18.1.1",
+        "ctranslate2": "4.9.3",
+        "fastembed": "0.7.4",
+        "faster-whisper": "1.2.1",
+        "numpy": "1.26.4",
+        "onnxruntime": "1.32.0",
+        "opencv-python": "4.11.0.86",
+        "pypdfium2": "5.15.2",
+        "rapidocr-onnxruntime": "1.4.4",
+        "tokenizers": "0.23.3"
+      },
+      "setup": {
+        "native_client_verified": false,
+        "product_gates_unchanged": true,
+        "second_setup_completed": true
+      },
+      "sqlite_integrity": "ok",
+      "tests": {
+        "passed": true,
+        "ran": 272,
+        "skipped": 0
+      }
+    }
+  ],
+  "portable_ci": {
+    "conclusion": "success",
+    "run_id": 49056822157,
+    "url": "https://github.com/icarrillomartos/second-brain-public/actions/runs/49056822157"
+  },
+  "redaction": "Runner temporary roots, runtime/extractor paths, instance/device identifiers and fixture transcripts are omitted. Raw logs and artifacts are retained privately; linked Actions artifacts and committed source permit independent verification.",
+  "repository": "https://github.com/icarrillomartos/second-brain-public",
+  "runtime_ci": {
+    "acceptance_job": "skipped_on_push; requires workflow_dispatch",
+    "conclusion": "success",
+    "run_id": 49056822144,
+    "tests": {
+      "passed": true,
+      "ran": 272,
+      "skipped": 7
+    },
+    "url": "https://github.com/icarrillomartos/second-brain-public/actions/runs/49056822144"
+  },
+  "schema": 1,
+  "source": {
+    "basis": "Committed bytes of the exact candidate CI checkout; hashes cover selected product code, harnesses, tests, fixtures and workflows, without Git history",
+    "files_sha256": {
+      ".gitattributes": "5b87d6d3fbd829d425e9c9256bb897bdd668b42ff51368a0898319bd3e9bec2f",
+      ".github/workflows/ci.yml": "c419f187819989cde54a0466a3472254bf21ec2005c427d0ccafdb578ee1aafd",
+      ".github/workflows/windows.yml": "9bfe2f4476264c0097892289e5652c7e91e5c1650015a9c4a869150840d9de48",
+      "examples/run_case.py": "8409082d5a2e8d5a1c1d663887131099ece086ca68601aa5632ce4a116f85f7c",
+      "installer/bootstrap.py": "03aead40dda01f56733885da383251040c5e5f60411cc57c0073ad38cc7f02e5",
+      "installer/verify.py": "959efaf9fd60723cf7f400cbf4337534123d215e5b1a30b3a1b43e474585f186",
+      "macos/Launcher.swift": "458bac24a08dcc0c4e34f9ff1ba88ab1584078ad7a6f745834e34bdd63751db5",
+      "macos/Onboarding.swift": "fa773d2717c33b7f5508b930e21cc1fe8c7deace707aad98c82f23421fc74369",
+      "macos/RuntimeInstall.swift": "2aeacc2b01e3dcc90004a49549dbb1fd037c6423bda6858c406cd1d6d778508e",
+      "macos/extract.swift": "eff84c6e1cd1a48be421b7f66820e119ca77b2373553b2361fd1616e0f44da3e",
+      "pyproject.toml": "154acf982428030777a60697a0c16fe23ce9c4d0b67beb79952682d2d909a8fe",
+      "scripts/benchmark-memory-optimizations.py": "21833ea6fa5063ea11f977edb2ca6c0cba5a526e9f0ae205766de4ed99de510f",
+      "scripts/benchmark-retrieval.py": "e813d10e0fa76587310a56769e85144a97186f04d3aa0a24108c3c7da821692a",
+      "scripts/benchmark-semantic.py": "1cbe504657294a024ba4e8b928fc7c834c86b583a9877505650cceaede8cc55f",
+      "scripts/build-site.py": "abb3c775744310bead03deede0ed1a5b4858f274a10321544f81ae3f1cc5e1f9",
+      "scripts/build-source-package.py": "c61907e17185f59986f2eb81818d4fb5155be11be3d11f4ac3f7347e0e9a9d18",
+      "scripts/check-checkpoints.py": "3f74fee2a45fec3b7ee2cf0a052ac6781173ea5629264836f9172d832770665b",
+      "scripts/check-cloud-continuity.py": "a82201372185c49016c32829fdc9f3351e4343a3f21035056422e9c466f82fa0",
+      "scripts/check-continuity.py": "cdddd8e8b53d64712dcc9612b81b08ea8fd2480b8a2c4f3faaabc78726e6ab25",
+      "scripts/check-docs.py": "b71f4bb1487bd6ccce1c8819cc4ee5766239eb4069bb17b373ab34c2e4ccdf58",
+      "scripts/check-first-use.py": "8a24554a7c4c17b2e0bbfb4bff2ff71629c288a30ac52c3dac8eb12dcf554dbe",
+      "scripts/check-github-roundtrip.py": "c27034542bb029df379cd9e14cb056aee97281c8dd2a634f74c5636ab51e6bb8",
+      "scripts/check-macos-install.py": "286d98f5a5bfa610d74ab341ad6563cf8c1eab6d7085c1f85419e81e1d79235f",
+      "scripts/check-mcp-concurrency.py": "255f0cab5744a872f04cb793f930c3223f5d566844d45762782cfd4ff1c28a60",
+      "scripts/check-native-models.py": "1e62e3c648a65be94d29361d5bfdd4b0a1037646f6aee9026fd5c2ff54012377",
+      "scripts/check-portable-install.py": "5c8c65d66048eb8c57473380c0d0064193c49b546c03704fcd31fc326a618d05",
+      "scripts/check-progressive-retrieval.py": "03f17c637a9c2dff2c9086293683029c77ba992853ea5d5982ca2aeb01686347",
+      "scripts/check-release.py": "15b6e131eb202e435bd0eced32c046e6b551ccd8e0c501637a4485ade549c84c",
+      "scripts/check-three-client-continuity.py": "234fa7bb783ec3d6ec193d19ac252ae4cc3ae54972902f4949a57cecc4e31c87",
+      "scripts/check-upgrade-parity.py": "1a0505ac0fdb0096415a3e9844b65942445446bd7f1f84b1293bdfe61189d574",
+      "scripts/collect-claude-evidence.py": "4de8fc8c9de7b69628d175c484e3a70bf6f42756cdef8d9876190f68b1397e6a",
+      "scripts/collect-native-evidence.py": "001cfb7f3833fa07812660ce1182ecee547d6ac0c5a4679e97c07be2ca1e0d49",
+      "scripts/collect-notices.py": "3e5a2e67683a4490383813abb65e85efc3c16d7d17661b70afb893ff3452593b",
+      "scripts/entry.py": "3f5991df5e56158b3a50dc8971e4615d9c9af2f986e6c21e069e5f14f1f2dd3c",
+      "scripts/prepare-effort-case.py": "6f10e328970b482384c8061818d41c560bf4d8280878dc91b85c69390ccd1ae1",
+      "scripts/prepare-native-case.py": "4442b7f842c880b929ee207630aa6ed8dc2ef7f1e2645fea82a0a00160dfbf69",
+      "scripts/prepare-operations-case.py": "9135ead023e7cfc1dd2df876df9314ef14b6d86ab48d8e2d1dcdcada7c3ad2b7",
+      "scripts/prepare-transfer-case.py": "6542964e1f7732af59e393d51ad3592bd759c0349e2d59b9756acb17addddee5",
+      "scripts/redact-evidence.py": "38720c5200ecdebf7b03a75024b6b26da1b5abc43c6516a8953e934c9814b14d",
+      "scripts/run-native-turn.py": "ccbc8c4b1c2a410f81b113c25636470021de02d79f672f43b8a8f991efae7d4c",
+      "scripts/update-antigravity-release-status.py": "665ef15bb27e2a8816602527cdaf0b67dd19d14727e67ded2f004c97d1f4fd42",
+      "scripts/update-release-status.py": "5bf67f1a0dbdaed05d196308fb1b18e791f21cb50f3b347c636341bbc54cbf01",
+      "second_brain/__init__.py": "a7f30e053c1cc602eca22f066a7cf5b327583c46c8e93be61ccdc59ff438c199",
+      "second_brain/__main__.py": "cf7390a2508a0fcad4777a4a629fc5212ab655cb45845975995f835676a834e3",
+      "second_brain/antigravity.py": "0d639622e69315594267013e14907aa2616772935eccf444b203c3d3fad8f3b3",
+      "second_brain/api.py": "826e260f86f84eb18253067c7058355b9994e07f46d795aca8946105c5a071ae",
+      "second_brain/capabilities.py": "bf1dbfb95fdf8081411cd81752d33759f154e527052bed48ec45bd4310ca4920",
+      "second_brain/cli.py": "28baf805175ecc6fbf5fa170b9cabf238dbf7addc86b767fae8d6384a95e22b8",
+      "second_brain/contracts.py": "2d4d39d0c8f2831078f3353daf8e2276b081c13e8b83074534a171e589f22383",
+      "second_brain/evaluation.py": "9a9fa63fd6848fd03d9a5d5fbe6e91aa03e110429d8c3b4c7de317d4d2578d3f",
+      "second_brain/extract.py": "2a03ddaf041356cfdbced3154919624ac5fa6d9225aae43e7381f2243186ade3",
+      "second_brain/extraction_cache.py": "f578357d46cfe654963d3198b67a7f349ee57edfeda10c017d253479bcef0c2b",
+      "second_brain/mcp.py": "a67301af9627a56e5928ec50ade8f119f9eed61f693af95b8f4b8c16cfdd5766",
+      "second_brain/memory.py": "f15dd091607accfa7de26fc6b571b8670523710617c3c82c0ddf697f148144cb",
+      "second_brain/migrate.py": "39297bb3067cb39334eba7af060c8e59955701a5b837495d7e29fb9d35051944",
+      "second_brain/models.py": "93f0f434e969200121f6fedee2a44d773e14b511305c6ab997f9046e55083c1c",
+      "second_brain/native_models.py": "4b6a9c52987ca07205e1a1e06a992909dba5186e9f2c6c63a6a11c88c1574cf2",
+      "second_brain/portability.py": "a9a9a755816be8c2ee8bfe89b6b0250ffbeeece9ec142f70a7163b98c803f5b6",
+      "second_brain/quality.py": "f7ec2aa6302b407079111ac345ec83a0d9747090846e623ad21b4c0d79905abb",
+      "second_brain/retrieval.py": "80f9ddc998fb0195c220d1b4b3664c65524f1a894a2a8d6b38febfedebe2ec9a",
+      "second_brain/semantic.py": "7d98379be673f89e87abed74035b09606c827ed1059767bc7b484488af960a4e",
+      "second_brain/setup.py": "8782a323e8e23487013a05a437ecb2957ac5689a55b1c96d3b0d343db178d3fd",
+      "second_brain/store.py": "ce1e52397e740d20021da79d0d6e4f698961c416de99fb5e8cbee49072daa9d4",
+      "second_brain/sync.py": "8be4f42e7fd4e8c6d1a08d2a7ce82404e3e2a4ad84b0f73d3f48e08d01760161",
+      "second_brain/vector_scoring.py": "26af93068b81fcadbe8ed73d2cd2f58f0ce14d278f8f1a0bd1105e4e218266bd",
+      "second_brain/work.py": "2b540590a6d232f6b42802c4328a5209cb3cba6c1378f53d34f3ec8d424935e4",
+      "tests/fixtures/second-brain-5.1-runtime.tar.gz": "219589244279fdb7cf5ae062a6f6bc191f48c51aa910b622712a913f1dab56ba",
+      "tests/fixtures/semantic_cases.json": "b012696ef686a9715b908de7cf92209bb543cb4843fb46280f44ec2f1ccf5416",
+      "tests/fixtures/semantic_holdout.json": "15789f7c5c0b32a337f1aed935df352416284e7407a0e3becb77ef2bc0d1838e",
+      "tests/test_antigravity.py": "fe78c1f761d690b4f427629b5618030544f05bbafd7a788cd99003381f2948ad",
+      "tests/test_antigravity_registration.py": "ccc8a82a5d7e3b8fcc589427e4b2a51acd9f5c68f7a2b4c5a3c68f4a9a2766e7",
+      "tests/test_benchmark_metrics.py": "e78be912e7fe81b8356408584bcc866df8ca375632e02dfb7b6b0ef14103df8b",
+      "tests/test_boundaries.py": "1b57470df223a045b8ca9141d5ca94a943aa4186d569941eb23e77ec596cc7fb",
+      "tests/test_capabilities.py": "1264364c07985e9f10de726eead592dce6686137a7ae1e1872beb08e89702c36",
+      "tests/test_continuity.py": "85279f19dfa792bb588b740b013deccd278ef79f7c8b1578abfce318cc0ef7ff",
+      "tests/test_delivery_and_provenance.py": "fc220922a41865898862271df901972cdd1b9195ac01f3b7cb0976251b34a730",
+      "tests/test_diagnostics.py": "93453cae5a47fce4bf90b5d20f449dd41f79fee89ed16a2607596cd4c530302a",
+      "tests/test_elaboration_closure.py": "84706ed652b593675cb994976d03cfa7304c931437f8c54d9d77f20b827851bb",
+      "tests/test_evidence_redaction.py": "c27e32d31e23cc7de6a1f36b2df6bb2ec8e166be33ea7b8c2583f9bc07f10537",
+      "tests/test_freshness.py": "e4cb27906ce0711912c33ec6ca8756ad837a4791d0b90d809893dbcb201a465b",
+      "tests/test_interfaces.py": "2d5286e1bb268204406331deb02bc707b8e78fe1e8d56771fcb559b8c93e5731",
+      "tests/test_job_gates.py": "5d1a3d7a8c7dc6d1be44426411ffd100557ac391b4693f927ed005cef24a2480",
+      "tests/test_memory_improvements.py": "ded2014ea6141c5b11f944439a01f0156d84a4b825b2c8d79c5dd52468d26fcc",
+      "tests/test_method.py": "b34374463b8ebc38eff00ef38fa888943ea78915f04ddfff3a68c2b6352173ce",
+      "tests/test_migration.py": "2932582e84e0bd50ddca213b1b973712dc5be18bc1a1203f985f771e21f666d2",
+      "tests/test_models_plan.py": "dd817c6189143b78a26116214cfbaa7b543fcd2f45d6c7ecf1e9085b3304df3c",
+      "tests/test_native_models.py": "48f7730c1b9b71d606836efb9b7b862254601c5acd6e06e67e6594c06940b14c",
+      "tests/test_portability.py": "7523853a2197a5288430fe83db5fc092a530d34f3bcc2643ec4849387056f9e8",
+      "tests/test_portable_installer.py": "951d2c84cde6960ff13282c8cc4a05bae044570f5eb029029bf0f70db9ec21ff",
+      "tests/test_quality.py": "6ac155a7dfd2408b0579702e6e8deac56315d240eb19de47bece9df45aeb7f0f",
+      "tests/test_quick_reply.py": "9b8c59c56c007d8e5eca5e45c5ce3022e543829106648ee8a9b6d4ddf6864f78",
+      "tests/test_release_gate_antigravity.py": "be7758d0f6bbff29141f9bae95882ba1364fe61e2c592773f519f6778f84864c",
+      "tests/test_release_identity.py": "ee33538b010a6f7eb00fab2ec5ee7b8e31e48dad598114f441910c46c5be84a9",
+      "tests/test_retrieval_scale.py": "8db19df82b9e3afb485e69fa3d443e19170a5c4617643c6a8d3d064588ec7c17",
+      "tests/test_runtime.py": "9ad9c883a8adb5051c4bc43e715e859054a328812519c9307c9c5d007feb77c1",
+      "tests/test_semantic_local.py": "5fa6e181559865f04a7a7e27f6ebaa473b77d27044204dd9b628a6f9baf4b466",
+      "tests/test_semantic_optimizations.py": "f5370c15d9f9c92536989f1908025309cf09aace4ce7d73594fe148e84cf75dc",
+      "tests/test_semantic_review.py": "cc3b5db1efdf0518f3000ba7bd15259f4b0283baa74714a8bab7009c32cc38d1",
+      "tests/test_setup_profiles.py": "580331a819e65101e5dd105b101c84c91bf0ddcdcf2eb8e7797449d0c8eb3b5e",
+      "tests/test_source_package.py": "024b4aacd567e1e9df19800df640471ba0b8aad3b5243a30d66a2ac472022276",
+      "tests/test_tool_context.py": "bfe1e1b4b5dd07ea63a0b3b09c856be412cda90b439d4dc15a0f022eeb07515f"
+    },
+    "tree_hash_method": "SHA-256 of UTF-8 json.dumps(files_sha256,sort_keys=True,separators=(comma,colon))",
+    "tree_sha256": "1db165bb625702a0ca1e78d4e6cc24b4963f7bf5bedf0bf354238df1c57ee4f5"
+  },
+  "visibility_at_observation": "private"
+}

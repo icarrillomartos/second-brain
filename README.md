@@ -1,10 +1,10 @@
-# Second Brain 5.3 · candidato
+# Second Brain 5.3
 
 **Dile qué necesitas. Tu second brain hace el resto.**
 
 Second Brain es un segundo cerebro para trabajar con inteligencia artificial. Le hablas con normalidad desde Claude Code, Codex o Antigravity, y él recuerda lo que le has contado, entiende lo que pides aunque lo digas a medias, trabaja contigo y aprende de cada corrección.
 
-Versión candidata 5.3.0. Añade soporte nativo Windows al runtime y a la instalación por URL, manteniendo Mac y los adaptadores de Codex, Claude Code y Antigravity. Las pruebas automáticas de instalación, MCP y memoria se distinguen de la comprobación dentro de cada aplicación. [Alcance Windows y validación](docs/windows.md).
+Versión 5.3.0 preparada para publicación. Añade soporte nativo Windows al runtime y a la instalación por URL, manteniendo Mac y los adaptadores de Codex, Claude Code y Antigravity. Las pruebas automáticas de instalación, MCP y memoria se distinguen de la comprobación dentro de cada aplicación. [Alcance Windows y validación](docs/windows.md).
 
 **Nuevo: búsqueda por significado.** Encuentra ideas expresadas con otras palabras combinando embeddings locales, búsqueda textual y relaciones. El instalador incluye el modelo; la memoria no se envía a una API. Conserva lectura, fuentes, revisiones y controles. Añade consumo de disco y cálculo; no promete acertar siempre. [Funcionamiento y resultados](docs/busqueda-semantica.md).
 
@@ -43,7 +43,7 @@ Lo pequeño y reversible (una pregunta, un dato) se resuelve al momento, sin pla
 
 ## Qué necesitas
 
-- Un Mac con Apple Silicon o Windows x64. La candidata Windows usa Python 3.12 de 64 bits; el agente te ayuda a prepararlo. Windows ARM y Linux no están validados.
+- Un Mac con Apple Silicon o Windows x64. La versión Windows usa Python 3.12 de 64 bits; el agente te ayuda a prepararlo. Windows ARM y Linux no están validados.
 - Codex, Claude Code o Antigravity, con sesión iniciada y capacidad para conectar un servidor MCP local. La carga efectiva se comprueba en cada cliente.
 - Conexión para descargar el programa y sus modelos. Después la búsqueda y la extracción locales no necesitan una API de IA.
 - Opcional, para sincronizar entre ordenadores: GitHub privado y Dropbox.
@@ -52,7 +52,7 @@ Lo pequeño y reversible (una pregunta, un dato) se resuelve al momento, sin pla
 
 En la página de instalación, copia la petición y pégala en tu aplicación de IA. El agente comprueba si empiezas de cero o ya tienes una instancia, acuerda dónde guardarla y prepara el programa, la base de datos, el modelo de búsqueda y el índice. En Windows prepara también el lector local de PDF e imágenes y el modelo local de voz.
 
-El flujo vigente es **URL → agente → MCP**. No requiere una app instaladora ni un DMG. La candidata 5.3 se prepara en local para validación; no es una publicación estable. Una dirección `127.0.0.1` solo funciona en el ordenador que sirve esa página: para otro equipo debe publicarse la página y todos los recursos que enlaza.
+El flujo vigente es **URL → agente → MCP**. No requiere una app instaladora ni un DMG. La versión 5.3 está preparada para publicación. La disponibilidad de las URLs y las descargas se comprueba al publicarlas. Una dirección `127.0.0.1` solo funciona en el ordenador que sirve esa página: para otro equipo debe publicarse la página y todos los recursos que enlaza.
 
 El agente verifica los componentes antes de dar la instalación por terminada. Los permisos y el inicio de sesión se atienden en la aplicación correspondiente. Para actualizar, conserva tu instancia y prepara una copia comprobada antes de cambiar nada. [Detalle técnico y límites](docs/windows.md).
 

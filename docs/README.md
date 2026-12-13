@@ -1,14 +1,17 @@
-# Documentación de Second Brain 5.0
+# Documentación de Second Brain 5.3
 
-Esta es la documentación técnica y funcional de Second Brain 5.0 (versión 5.1.0). Si buscas una explicación de una página, empieza por el [README principal](../README.md). Aquí cada documento profundiza en una pieza, con referencias al código que la implementa y a las pruebas que la acreditan.
+Esta es la documentación técnica y funcional de Second Brain 5.3, preparada para publicación. Conserva los mecanismos y el historial de 5.0/5.1 y añade las guías vigentes de tres clientes, Windows y entrada desde el chat. Si buscas una explicación de una página, empieza por el [README principal](../README.md). Aquí cada documento profundiza en una pieza, con referencias al código que la implementa y a las pruebas que la acreditan.
 
-Una convención recorre todos los documentos: el producto tiene **puertas en el código**, que no se pueden saltar, y **conducta en las instrucciones**, que orienta al agente dentro de cada tramo. Cuando una afirmación depende de la conducta del agente o del cliente (Claude Code o Codex), se dice en su sección de garantías, no en cada párrafo.
+Una convención recorre todos los documentos: el producto tiene **puertas en el código**, que no se pueden saltar, y **conducta en las instrucciones**, que orienta al agente dentro de cada tramo. Cuando una afirmación depende de la conducta del agente o del cliente (Claude Code, Codex o Antigravity), se dice en su sección de garantías, no en cada párrafo.
 
 ## Usar e instalar
 
 | Documento | Qué contiene |
 |---|---|
-| [Instalación](instalacion.md) | El instalador Mac pantalla a pantalla, las cinco rutas (incluida la migración desde 4.3.1), perfiles de permisos y qué escribe cada uno, archivos del espacio, recuperación, diagnóstico, desinstalación y uso por línea de comandos. |
+| [Instalación](instalacion.md) | Entrada vigente URL → agente → MCP; conserva aparte el recorrido histórico del instalador Mac y sus resultados. |
+| [Mac y Windows](windows.md) | Instalación portable, componentes, diferencias y validación por plataforma, con sus límites de escritorio y primer uso. |
+| [Gemini/Antigravity](antigravity.md) | Descubrimiento, registro por UUID, selección de identidad, recarga y retirada. |
+| [Aceptación acumulativa 5.3](requirements/release-5.3.md) | Requisitos vigentes, evidencia, límites y cierre de publicación. |
 | [Migración desde 4.3.1](migracion.md) | Cómo pasar la memoria de Second Brain 4.3.1 a 5.0. |
 | [Operación](operacion.md) | Diagnóstico, fallos típicos y qué hacer, dónde vive cada cosa en disco y copia de seguridad. |
 

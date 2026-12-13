@@ -1,0 +1,106 @@
+{
+  "synthetic": true,
+  "observation": "Claude Code desktop separate native window; root observed tool panels and final response through CUA on 2026-12-13",
+  "conversation": "Confirmación de acuerdos Coral (separate window exposes about:blank, no stable conversation ID observed)",
+  "model_shown": "Sonnet 5.5 Medium",
+  "permission_mode_shown": "Auto",
+  "operation": "doctor; memory read; work respond",
+  "observed_result": {
+    "version": "5.3.0",
+    "runtime": "3.9.6",
+    "system": "Darwin",
+    "integrity": "ok",
+    "instance": "304db011-d542-469a-ab58-26f8bbcfb80b",
+    "root": "<fictional-instance-root>",
+    "vault_available": true,
+    "sync_state": "disabled"
+  },
+  "read_write_roundtrip": "observed_complete",
+  "ui_automation_issue": "Earlier capture failures and stale accessibility observations recovered through a separate native window. No permission preset changed. No unrelated client work was interrupted.",
+  "prior_observation": {
+    "synthetic": true,
+    "observation": "Claude Code desktop MCP tool panel shown by UI automation",
+    "conversation": "<prior-fictional-conversation>",
+    "model_shown": "Haiku 5.5 Medium",
+    "permission_mode_shown": "Auto",
+    "operation": "sb_context doctor",
+    "observed_result": {
+      "version": "5.3.0",
+      "runtime": "3.9.6",
+      "system": "Darwin",
+      "integrity": "ok",
+      "instance": "304db011-d542-469a-ab58-26f8bbcfb80b",
+      "root": "<fictional-instance-root>",
+      "vault_available": true,
+      "sync_state": "disabled"
+    },
+    "read_write_roundtrip": "not_yet_observed",
+    "ui_automation_issue": "ScreenCaptureKit/noWindowsAvailable interrupts subsequent inputs; not a product MCP diagnosis"
+  },
+  "fresh_prompt_contains_answer_facts": false,
+  "final_response": "Coral queda ahora en 740 euros (antes 680) por un boceto de identidad visual, con una ronda de comentarios, el boceto en borrador para el 18 de enero de 2027 y lo definitivo por decidir después. El borrador anterior del correo para Alba se conserva sin cambios, así que sigue reflejando los 680 euros y habría que actualizarlo antes de usarlo.",
+  "observed_calls": [
+    {
+      "tool": "sb_context",
+      "operation": "doctor",
+      "result": {
+        "version": "5.3.0",
+        "runtime": "3.9.6",
+        "system": "Darwin",
+        "instance": "304db011-d542-469a-ab58-26f8bbcfb80b",
+        "integrity": "ok",
+        "semantic_prepared": true,
+        "semantic_pending": 1,
+        "vault_available": true,
+        "sync_state": "disabled"
+      }
+    },
+    {
+      "tool": "sb_memory",
+      "operation": "read",
+      "entity": "note/436dc42f-6bb7-478a-bca0-90c95b826bb1",
+      "revision": "f5f28df2d04baf20f1c918eb1c4b69b5327c43244ed50361cea5dad19d4c921d",
+      "observed_text": "Nora acepta el borrador de Coral: «Acepto el borrador, está bien». Para futuras confirmaciones de proyectos declara máximo dos frases, sin saludo ni firma; si pide una explicación detallada, esa excepción prevalece y permite extenderse. Limita expresamente la regla a confirmaciones de proyectos, no a cualquier respuesta."
+    },
+    {
+      "tool": "sb_memory",
+      "operation": "read",
+      "entity": "preference/52c91231-e9a2-41b6-9a0e-949459a5859e",
+      "revision": "6314154d20146c085f40190bdb62774de1baae04917a8c6f15de5e98e4e716d2",
+      "observed_text": "Solo para futuras confirmaciones de proyectos: máximo dos frases, sin saludo ni firma. Si Nora pide una explicación detallada, esa petición prevalece y permite extenderse. No generalizar esta regla a cualquier respuesta ni aplicarla retroactivamente al borrador de Coral ya aceptado."
+    },
+    {
+      "tool": "sb_work",
+      "operation": "respond",
+      "request_id": "coral-vigente-cambios-borrador-20261213-native-sonnet",
+      "complete": true,
+      "job": "job/002bff09-225a-4fb7-9622-141728b4d2fb",
+      "receipt": "receipt/76b31359-1875-4d28-96fa-0da5b416485e",
+      "artifact_sha256": "5527df8b2775f90f2e7328a8d53ac443214a19631b96849d8a3315b0a48ad310",
+      "remote_state": "local_only",
+      "response_text": "Coral queda ahora en 740 euros (antes 680) por un boceto de identidad visual, con una ronda de comentarios, el boceto en borrador para el 18 de enero de 2027 y lo definitivo por decidir después. El borrador anterior del correo para Alba se conserva sin cambios, así que sigue reflejando los 680 euros y habría que actualizarlo antes de usarlo.",
+      "memory_refs_visible": [
+        {
+          "entity": "note/c0d65d7a-83b4-4337-abe9-6391623e7f42",
+          "revision": "3f3bce985f746902ca4b9aa90a470551701aeab44ea155015433fd0a95c39ae7"
+        },
+        {
+          "entity": "note/28b86086-16f5-4364-89ce-3d3a5bc0b280",
+          "revision": "d4bc01dc9028840b38d45380889337bc52246bbf1a94aab3bd3873629dfe8246"
+        },
+        {
+          "entity": "note/a2c918f0-b019-4597-af9a-8971928fbcc0",
+          "revision": "57b0ed8179f8f051807b063f678344ed5ef2768f39acc4cd01975df5247996c5"
+        }
+      ]
+    }
+  ],
+  "visible_aggregate": "Read METHOD.md, loaded tools, used second brain 8 times; then sb_work respond. Only selected panels were expanded; not a full native trace.",
+  "limits": [
+    "No native Windows UI",
+    "No new substantive note correction in this Claude turn; write is preserved response and receipt",
+    "No sync configured in native fixture",
+    "Prompt explicitly requested method closure; this is not unprompted behavior evidence"
+  ],
+  "public_redaction": "Local filesystem prefixes and prior synthetic conversation identifier replaced with fictional placeholders. Unrelated work details omitted. Synthetic text, tool observations, hashes and limits preserved; no private reasoning included."
+}

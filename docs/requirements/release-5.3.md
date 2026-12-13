@@ -1,6 +1,6 @@
 # Contrato acumulativo 5.3: Mac, Windows y entrada desde el chat
 
-La candidata 5.3 mantiene los requisitos SB-01–SB-27, DOC-01–DOC-07, C1–C22, SEM-01–SEM-05 y AG-01–AG-05. Las ampliaciones siguientes son acumulativas. Una comprobación de código, una conversación nativa y una prueba física/humana tienen alcances distintos. No se convierten unas en otras ni se dan por superados los aplazamientos anteriores.
+La versión 5.3 preparada para publicación mantiene los requisitos SB-01–SB-27, DOC-01–DOC-07, C1–C22, SEM-01–SEM-05 y AG-01–AG-05. Las ampliaciones siguientes son acumulativas. Una comprobación de código, una conversación nativa y una prueba física/humana tienen alcances distintos. No se convierten unas en otras ni se dan por superados los aplazamientos anteriores.
 
 ## Cambio de recorrido autorizado
 

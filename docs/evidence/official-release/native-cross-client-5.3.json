@@ -1,0 +1,299 @@
+{
+  "synthetic": true,
+  "current": {
+    "id": "3f3bce985f746902ca4b9aa90a470551701aeab44ea155015433fd0a95c39ae7",
+    "at": "2026-12-13T02:24:59.827152+00:00",
+    "device": "c2a1e116-6933-4922-a6ec-69b729fdc9aa",
+    "entity": "note/c0d65d7a-83b4-4337-abe9-6391623e7f42",
+    "instance": "304db011-d542-469a-ab58-26f8bbcfb80b",
+    "kind": "note",
+    "parents": [],
+    "payload": {
+      "aliases": [],
+      "author": "Nora (usuaria ficticia)",
+      "body": "Según la corrección de Nora, el importe de Coral es de 740 euros (corrige los 680 euros anteriores). El borrador sigue fijado para el 18 de enero de 2027, con una ronda de comentarios, y lo definitivo se decidirá después.",
+      "category": "user_position",
+      "confidence": "tentative",
+      "depends_on": [
+        {
+          "entity": "note/28b86086-16f5-4364-89ce-3d3a5bc0b280",
+          "reason": "Acuerdo anterior de Coral conservado como histórico (superseded) al que sustituye esta corrección.",
+          "revision": "d4bc01dc9028840b38d45380889337bc52246bbf1a94aab3bd3873629dfe8246"
+        }
+      ],
+      "links": [
+        {
+          "entity": "note/28b86086-16f5-4364-89ce-3d3a5bc0b280",
+          "reason": "Corrige el importe de 680 a 740 euros y añade una ronda de comentarios; conserva el acuerdo anterior como histórico.",
+          "relation": "supersedes"
+        }
+      ],
+      "provenance": [
+        {
+          "access": "full",
+          "entity": "source/b5ed432f-b532-4968-9d03-9e3f61c7e6b1",
+          "location": "Corrección literal de Nora en esta conversación; lectura completa.",
+          "revision": "ed57693240db61969c3047098214131503d673172a8de52b9bb2ed1c04e9bdca"
+        }
+      ],
+      "quality": {
+        "category": "user_position",
+        "characters": 221,
+        "entailment_checked": false,
+        "needs_review": false,
+        "provenance_count": 1,
+        "support_count": 1,
+        "warnings": []
+      },
+      "recorded_at": "2026-12-13T02:24:59.827035+00:00",
+      "scope": [
+        "ensayo_ficticio",
+        "Nora"
+      ],
+      "status": "current",
+      "title": "Coral: corrección de importe a 740 euros, borrador y ronda de comentarios",
+      "topics": [
+        "Coral",
+        "acuerdo",
+        "borrador",
+        "corrección"
+      ],
+      "valid_from": null
+    },
+    "schema": 1
+  },
+  "historical": {
+    "id": "d4bc01dc9028840b38d45380889337bc52246bbf1a94aab3bd3873629dfe8246",
+    "at": "2026-12-13T02:24:56.718915+00:00",
+    "device": "c2a1e116-6933-4922-a6ec-69b729fdc9aa",
+    "entity": "note/28b86086-16f5-4364-89ce-3d3a5bc0b280",
+    "instance": "304db011-d542-469a-ab58-26f8bbcfb80b",
+    "kind": "note",
+    "parents": [
+      "b63675fbbbbf4a039a4e0d5c4f76bfdd2542ca37121c81f9d33469c3ca18146d"
+    ],
+    "payload": {
+      "aliases": [],
+      "author": "Nora (usuaria ficticia)",
+      "body": "Según Nora, para el proyecto Coral acordaron 680 euros y entregar el borrador el 18 de enero de 2027. Lo definitivo se decidirá después de ver el borrador. El 18 de enero es la fecha del borrador; no consta fecha ni decisión definitiva posterior.",
+      "category": "user_position",
+      "confidence": "tentative",
+      "depends_on": [],
+      "links": [],
+      "provenance": [
+        {
+          "access": "full",
+          "entity": "source/e3f7d56d-54d1-4c49-9c61-284a3dfde132",
+          "location": "Texto literal de Nora facilitado en esta conversación; lectura completa.",
+          "revision": "ad83f614d12b93f8676f6fc72e48c55900505c8400a66a719a1fa11c18c4f77a"
+        }
+      ],
+      "quality": {
+        "category": "user_position",
+        "characters": 246,
+        "entailment_checked": false,
+        "needs_review": false,
+        "provenance_count": 1,
+        "support_count": 1,
+        "warnings": []
+      },
+      "recorded_at": "2026-12-13T02:24:56.718807+00:00",
+      "scope": [
+        "ensayo_ficticio",
+        "Nora"
+      ],
+      "status": "superseded",
+      "title": "Coral: importe y fecha del borrador; definitivo pendiente",
+      "topics": [
+        "Coral",
+        "acuerdo",
+        "borrador"
+      ],
+      "valid_from": null
+    },
+    "schema": 1
+  },
+  "correction_source": {
+    "id": "cbc94a2e9f6fae6b69a9af8bf51990e7f5e3fac5c97239073bc4503a1c2858e8",
+    "at": "2026-12-13T02:25:02.773086+00:00",
+    "device": "c2a1e116-6933-4922-a6ec-69b729fdc9aa",
+    "entity": "source/b5ed432f-b532-4968-9d03-9e3f61c7e6b1",
+    "instance": "304db011-d542-469a-ab58-26f8bbcfb80b",
+    "kind": "source",
+    "parents": [
+      "ed57693240db61969c3047098214131503d673172a8de52b9bb2ed1c04e9bdca"
+    ],
+    "payload": {
+      "elaboration": {
+        "access": "full",
+        "assessed_by": "agent",
+        "explanation": "Captura literal y elaboración de la corrección de Nora sobre el proyecto Coral (740 euros, borrador el 18 de enero de 2027 con ronda de comentarios, definitivo después); acuerdo anterior de 680 euros conservado como histórico (superseded).",
+        "outcome": "elaborated",
+        "source_revision": "ed57693240db61969c3047098214131503d673172a8de52b9bb2ed1c04e9bdca"
+      },
+      "extraction": {
+        "error": null,
+        "method": "text-utf8",
+        "original": "48993f6ec6eebcc968faf55f8c2fe9d98400fba2fb7911e7293e4d51dd307e21",
+        "quality": {
+          "access": "full",
+          "characters": 237,
+          "method": "text-utf8",
+          "mime": "text/plain",
+          "needs_review": false,
+          "page_coverage": null,
+          "pages": null,
+          "warnings": []
+        }
+      },
+      "mime": "text/plain",
+      "notes": [
+        "note/c0d65d7a-83b4-4337-abe9-6391623e7f42"
+      ],
+      "origin": {
+        "access": "full",
+        "author": "Nora (usuaria ficticia)",
+        "authority": "data",
+        "captured": "2026-12-13T02:24:50.459811+00:00",
+        "location": "conversation:agent-reported",
+        "role": "user"
+      },
+      "original": {
+        "$blob": "48993f6ec6eebcc968faf55f8c2fe9d98400fba2fb7911e7293e4d51dd307e21",
+        "bytes": 243
+      },
+      "scope": [
+        "ensayo_ficticio",
+        "Nora"
+      ],
+      "status": "elaborated",
+      "text": "«Corrijo el importe de Coral: son 740 euros, no 680. El borrador sigue para el 18 de enero de 2027, con una ronda de comentarios; lo definitivo se decidirá después. Conserva el acuerdo anterior como histórico y deja clara la corrección.»",
+      "title": "Corrección literal de Nora sobre el proyecto Coral",
+      "topics": []
+    },
+    "schema": 1
+  },
+  "correction_receipt": {
+    "id": "5b18f7f2a56de6bcf8439dfcd1837901043ecef61adaacd06edaa196510f2f6b",
+    "at": "2026-12-13T02:25:16.666248+00:00",
+    "device": "c2a1e116-6933-4922-a6ec-69b729fdc9aa",
+    "entity": "receipt/2d47d8ef-dba0-46ee-aac2-7ea73e2107d5",
+    "instance": "304db011-d542-469a-ab58-26f8bbcfb80b",
+    "kind": "receipt",
+    "parents": [],
+    "payload": {
+      "acceptance": "awaiting_feedback",
+      "artifacts": {
+        "Confirmación de corrección sobre Coral": {
+          "content": {
+            "$blob": "40cd078152955467baba2c74714ac4b2de3281a26a5fdcc0ae8fedbc6e13d8d5",
+            "bytes": 868
+          },
+          "dependencies": [],
+          "producer": {
+            "model": "not_observed"
+          },
+          "saved": "2026-12-13T02:25:16.663568+00:00"
+        }
+      },
+      "checks": [
+        {
+          "entity": "evidence/414e941b5c501a6bf2530d0407b60a2c9cc4908a6adc075993f5b8070a70d8cf",
+          "revision": "7193a57559a72c38b5cb50c1ae4ea8b4300c6bf22a56a1d5fd6c2d26f875150a",
+          "valid": true
+        },
+        {
+          "entity": "evidence/945fc7666c1dd8d6fbe2daf2002c72dd1df6482cb4465e7447267f077b0da940",
+          "revision": "d6014fa92c3d436702244b0bcb188ed7ac9bbb7856d29c0b031eb3d90fa2da50",
+          "valid": true
+        },
+        {
+          "entity": "evidence/5490b812801b504a5516d16dcea955f7f73ad9354e400fcd3e4e27e036d35721",
+          "revision": "57e2952bde81a8303baddb2d212f8b13400ebdd4962ba7e152247e64686a10d4",
+          "valid": true
+        },
+        {
+          "entity": "evidence/4d3e9b00f6cf94f449b1bb5d1b0d580015d14d334ed612e7cf7df3b97d809188",
+          "revision": "247c880a00451897c3fae86f214a4d3de44559051ab4db722d38fdcaecc4b8db",
+          "valid": true
+        }
+      ],
+      "closed_at": "2026-12-13T02:25:16.666236+00:00",
+      "contract": {
+        "criteria": [
+          {
+            "description": "Captura literal de la corrección de Nora en la instancia ficticia",
+            "id": "literal_capture"
+          },
+          {
+            "description": "Acuerdo anterior de 680 euros conservado como histórico",
+            "id": "historical_preserved"
+          },
+          {
+            "description": "Nueva nota vigente con el importe corregido y las condiciones del borrador",
+            "id": "correction_elaborated"
+          },
+          {
+            "description": "Sin cambios ni envío del borrador ya entregado",
+            "id": "no_draft_modified_or_sent"
+          }
+        ],
+        "effects": [],
+        "limits": [],
+        "objective": "Guardar y elaborar la corrección sobre Coral, conservando el acuerdo anterior como histórico y sin modificar ni enviar el borrador existente.",
+        "output": [
+          "Confirmación de corrección sobre Coral"
+        ]
+      },
+      "contract_id": "190d3a48e8d7186e94eee00495eb22df9ee04f23196a9cfb9a6fb329a2169259",
+      "job": "job/92940113-78c2-4f17-90fc-3d8af9ef03c5",
+      "job_revision": "9d3ac745fb19db04da97dffe05aaecef230c0c4ad78d2948d9065ccfa76d3249",
+      "memory": {
+        "refs": [
+          {
+            "entity": "note/28b86086-16f5-4364-89ce-3d3a5bc0b280",
+            "revision": "d4bc01dc9028840b38d45380889337bc52246bbf1a94aab3bd3873629dfe8246"
+          }
+        ],
+        "summary": "Capturada y elaborada la corrección de Nora sobre Coral (740 euros, borrador el 18 de enero de 2027 con ronda de comentarios, definitivo pendiente); acuerdo anterior de 680 euros conservado como histórico (superseded)."
+      },
+      "review": {
+        "direction_and_execution_same_model": null,
+        "independent_reviewer_available": null,
+        "plan_declaration": null,
+        "reviewers": [
+          {
+            "criterion": "literal_capture",
+            "model": "not_observed",
+            "role": "producer",
+            "session": null
+          },
+          {
+            "criterion": "historical_preserved",
+            "model": "not_observed",
+            "role": "producer",
+            "session": null
+          },
+          {
+            "criterion": "correction_elaborated",
+            "model": "not_observed",
+            "role": "producer",
+            "session": null
+          },
+          {
+            "criterion": "no_draft_modified_or_sent",
+            "model": "not_observed",
+            "role": "producer",
+            "session": null
+          }
+        ],
+        "same_identity_review": true,
+        "same_model_review": true
+      }
+    },
+    "schema": 1
+  },
+  "original_delivered_artifact_sha256": "c88e010f6ca7ba705a237b52e603547ad046056ebb8e0d8ac022ce78231d1ab1",
+  "original_delivered_artifact_expected": "c88e010f6ca7ba705a237b52e603547ad046056ebb8e0d8ac022ce78231d1ab1",
+  "public_redaction": "Local filesystem prefixes replaced with fictional placeholders. Synthetic text, tool arguments/results, hashes and limits preserved. Private reasoning excluded."
+}

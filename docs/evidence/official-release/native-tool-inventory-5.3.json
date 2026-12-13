@@ -1,0 +1,583 @@
+{
+  "kind": "allowlisted_native_tool_inventory",
+  "turns": [
+    {
+      "label": "codex-identity",
+      "visible_completed_item_types": {
+        "agent_message": 2
+      },
+      "commands": [],
+      "mcp_tools": [],
+      "collaboration": [],
+      "file_changes": [],
+      "web_searches": []
+    },
+    {
+      "label": "codex-capture",
+      "visible_completed_item_types": {
+        "agent_message": 3,
+        "mcp_tool_call": 12
+      },
+      "commands": [],
+      "mcp_tools": [
+        {
+          "server": "second_brain",
+          "tool": "sb_context",
+          "operation": "doctor",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_context",
+          "operation": "begin",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "list_mcp_resources",
+          "operation": null,
+          "status": "failed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_context",
+          "operation": "onboard",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "capture",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "read",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_usage",
+          "operation": "choose",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "note",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "note",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "note",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "elaborate",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_work",
+          "operation": "respond",
+          "status": "completed"
+        }
+      ],
+      "collaboration": [],
+      "file_changes": [],
+      "web_searches": []
+    },
+    {
+      "label": "codex-proposal",
+      "visible_completed_item_types": {
+        "agent_message": 3,
+        "command_execution": 1,
+        "mcp_tool_call": 11
+      },
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat AGENTS.md METHOD.md .agents/skills/second-brain/SKILL.md'",
+          "exit_code": 0,
+          "status": "completed"
+        }
+      ],
+      "mcp_tools": [
+        {
+          "server": "second_brain",
+          "tool": "sb_context",
+          "operation": "identity",
+          "status": "failed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_context",
+          "operation": "doctor",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_context",
+          "operation": "begin",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "read",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "preferences",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "read",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "search",
+          "status": "failed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "search",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_work",
+          "operation": "create",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_usage",
+          "operation": "choose",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_work",
+          "operation": "respond",
+          "status": "completed"
+        }
+      ],
+      "collaboration": [],
+      "file_changes": [],
+      "web_searches": []
+    },
+    {
+      "label": "codex-approved",
+      "visible_completed_item_types": {
+        "agent_message": 4,
+        "command_execution": 4,
+        "mcp_tool_call": 26,
+        "collab_tool_call": 1,
+        "file_change": 1
+      },
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat AGENTS.md METHOD.md .agents/skills/second-brain/SKILL.md'",
+          "exit_code": 0,
+          "status": "completed"
+        },
+        {
+          "command": "/bin/zsh -lc \"rg -n 'def (artifact|deliver)|operation == \\\"artifact\\\"|def sb_work|def original' src\"",
+          "exit_code": 2,
+          "status": "failed"
+        },
+        {
+          "command": "/bin/zsh -lc \"rg --files -g '*.py' -g '*README*' -g '\"'!data/**'\"' -g '\"'!.second-brain/**'\"'\"",
+          "exit_code": 1,
+          "status": "failed"
+        },
+        {
+          "command": "/bin/zsh -lc \"python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib, json, re\np=Path('confirmacion-coral.md')\nb=p.read_bytes(); t=b.decode('utf-8')\nprint(json.dumps({'path':str(p.resolve()),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'words':len(t.split()),'titles_or_lists':bool(re.search(r'\"'^'\"\\\\s*(#{1,6}\\\\s|[-*+]\\\\s|\\\\d+[.)]\\\\s)',t,re.M)),'text':t},ensure_ascii=False))\nPY\"",
+          "exit_code": 0,
+          "status": "completed"
+        }
+      ],
+      "mcp_tools": [
+        {
+          "server": "second_brain",
+          "tool": "sb_context",
+          "operation": "doctor",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_context",
+          "operation": "begin",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "read",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_context",
+          "operation": "get",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "read",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "capture",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_work",
+          "operation": "amend",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_work",
+          "operation": "approve",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_usage",
+          "operation": "plan",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_work",
+          "operation": "artifact",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "note",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "elaborate",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_work",
+          "operation": "audit",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_work",
+          "operation": "artifact",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "read",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "read",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_usage",
+          "operation": "record",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_work",
+          "operation": "review",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_work",
+          "operation": "review",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_work",
+          "operation": "review",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_work",
+          "operation": "review",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_work",
+          "operation": "review",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_work",
+          "operation": "audit",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_work",
+          "operation": "seal",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_work",
+          "operation": "tidy",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_work",
+          "operation": "deliver",
+          "status": "completed"
+        }
+      ],
+      "collaboration": [
+        {
+          "tool": "spawn_agent",
+          "receiver_thread_ids": [
+            "01a26d31-33b5-7922-bb40-d6655c6b7a76"
+          ],
+          "status": "completed"
+        }
+      ],
+      "file_changes": [
+        {
+          "changes": [
+            {
+              "path": "<fictional-instance-root>/confirmacion-coral.md",
+              "kind": "add"
+            }
+          ],
+          "status": "completed"
+        }
+      ],
+      "web_searches": []
+    },
+    {
+      "label": "codex-feedback",
+      "visible_completed_item_types": {
+        "agent_message": 3,
+        "command_execution": 1,
+        "mcp_tool_call": 13
+      },
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat METHOD.md .agents/skills/second-brain/SKILL.md'",
+          "exit_code": 0,
+          "status": "completed"
+        }
+      ],
+      "mcp_tools": [
+        {
+          "server": "second_brain",
+          "tool": "sb_context",
+          "operation": "begin",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_context",
+          "operation": "get",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "preferences",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "capture",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_work",
+          "operation": "feedback",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "read",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_usage",
+          "operation": "choose",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_learning",
+          "operation": "preference",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "elaborate",
+          "status": "failed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_context",
+          "operation": "get",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "note",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "elaborate",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_work",
+          "operation": "respond",
+          "status": "completed"
+        }
+      ],
+      "collaboration": [],
+      "file_changes": [],
+      "web_searches": []
+    },
+    {
+      "label": "codex-cold-correction",
+      "visible_completed_item_types": {
+        "agent_message": 3,
+        "mcp_tool_call": 11,
+        "command_execution": 1
+      },
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat AGENTS.md METHOD.md .agents/skills/second-brain/SKILL.md'",
+          "exit_code": 0,
+          "status": "completed"
+        }
+      ],
+      "mcp_tools": [
+        {
+          "server": "second_brain",
+          "tool": "sb_context",
+          "operation": "doctor",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_context",
+          "operation": "begin",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "read",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "read",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "read",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "read",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_usage",
+          "operation": "plan",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "read",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_memory",
+          "operation": "read",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_usage",
+          "operation": "choose",
+          "status": "completed"
+        },
+        {
+          "server": "second_brain",
+          "tool": "sb_work",
+          "operation": "respond",
+          "status": "completed"
+        }
+      ],
+      "collaboration": [],
+      "file_changes": [],
+      "web_searches": []
+    }
+  ],
+  "public_redaction": "Local filesystem prefixes replaced with fictional placeholders. Commands are visible tool calls, not private reasoning. No child-agent transcript or backend execution is inferred."
+}

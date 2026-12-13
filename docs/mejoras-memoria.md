@@ -1,6 +1,6 @@
 # Mejoras de memoria y recuperación
 
-Implementación candidata de diciembre de 2026, coordinada con la adaptación Windows. No cambia originales, eventos ni identidades. La búsqueda y las cachés funcionan localmente; no envían memoria a una API de embeddings.
+Implementación de la versión 5.3, preparada para publicación en diciembre de 2026 y coordinada con la adaptación Windows. No cambia originales, eventos ni identidades. La búsqueda y las cachés funcionan localmente; no envían memoria a una API de embeddings.
 
 ## Cálculo y reutilización
 

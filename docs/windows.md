@@ -1,6 +1,6 @@
-# Windows nativo: candidata 5.3
+# Windows nativo: versión 5.3
 
-El recorrido es el mismo que en Mac: copiar la petición de la web, pegarla en un cliente con herramientas locales y seguir la conversación. La implementación Windows usa procesos nativos; no necesita WSL. Esta candidata no equivale a una release estable ni a haber probado todas las aplicaciones de chat.
+El recorrido es el mismo que en Mac: copiar la petición de la web, pegarla en un cliente con herramientas locales y seguir la conversación. La implementación Windows usa procesos nativos; no necesita WSL. La versión 5.3 está preparada para publicación; la validación de aplicaciones y equipos tiene el alcance que se detalla en esta guía.
 
 ## Qué prepara el agente
 

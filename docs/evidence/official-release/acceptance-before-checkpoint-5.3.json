@@ -1,0 +1,1017 @@
+{
+  "schema": 1,
+  "checkpoint": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+  "updated": "2026-12-13",
+  "release_allowed": null,
+  "states": {
+    "verified": "Evidencia del criterio especificado; no implica producto completo",
+    "implemented_unverified": "Mecanismo implementado con evidencia parcial",
+    "blocked": "Requiere recurso externo o acción humana no disponible",
+    "pending": "Paso posterior todavía no ejecutado",
+    "deferred_to_user": "Prueba que solo puede hacer Iván; aplazada por su mandato y no presentada como superada"
+  },
+  "requirements": [
+    {
+      "id": "SB-01",
+      "status": "verified",
+      "evidence": [
+        "pyproject.toml",
+        "README.md",
+        "docs/arquitectura.md",
+        "docs/evidence/first-use-5-0.json",
+        "docs/evidence/tests-5-0.txt"
+      ],
+      "observed": "Producto propio con historial, 5.0.0 en pyproject y __version__, pruebas automáticas (docs/evidence/tests-5-0.txt) y documentación rehecha; el primer uso corre sobre el transporte MCP real desde un espacio nuevo.",
+      "remaining": "La migración desde 4.3.1 (docs/migracion.md) se ensayó en seco y con originales en espera sobre la bóveda real sin modificarla; la migración definitiva de Iván está pendiente.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SB-02",
+      "status": "deferred_to_user",
+      "evidence": [
+        "docs/instalacion.md",
+        "macos/Onboarding.swift",
+        "docs/evidence/macos-install-5-0.json",
+        "docs/evidence/first-use-packaged-5-0.json"
+      ],
+      "observed": "Instalador Mac con icono, runtime empaquetado por huellas, nueve pantallas y rutas A-E (la E migra desde 4.3.1); el runtime instalado supera la comprobación nativa y el primer uso completo con el binario empaquetado.",
+      "remaining": "Recorrido en un Mac limpio por una persona: pendiente de Iván.",
+      "revision": "96c3a9b72ec1fa3e5c0225f1123ef935fc1e9f24c6abee024313a769dedefade",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "deferral": "2026-11-12"
+    },
+    {
+      "id": "SB-03",
+      "status": "verified",
+      "evidence": [
+        "second_brain/sync.py",
+        "second_brain/setup.py",
+        "docs/evidence/first-use-5-0.json",
+        "docs/evidence/cloud-continuity-5-0.json",
+        "docs/evidence/continuity-5-0.json"
+      ],
+      "observed": "Instalación local sin credenciales (primer uso) y continuidad real en GitHub privado con datos ficticios: misma identidad de instancia, dispositivo distinto, original recuperado por bytes a través de la carpeta de originales compartida.",
+      "remaining": "Dos Mac físicos: SB-25.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SB-04",
+      "status": "verified",
+      "evidence": [
+        "second_brain/setup.py",
+        "second_brain/api.py",
+        "tests/test_setup_profiles.py",
+        "docs/evidence/first-use-5-0.json"
+      ],
+      "observed": "Bienvenida por guion BIENVENIDA.md y comando /bienvenida; begin distingue perfil ausente, listo y en reconciliación; en el primer uso el perfil pasa de not_completed a ready y no se repite.",
+      "remaining": "La conversación real de bienvenida en Claude Code y Codex la ensaya Iván.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SB-05",
+      "status": "deferred_to_user",
+      "evidence": [
+        "second_brain/setup.py",
+        "second_brain/mcp.py",
+        "tests/test_interfaces.py",
+        "docs/evidence/first-use-5-0.json",
+        "docs/evidence/native-models-5-0.json"
+      ],
+      "observed": "Mismo núcleo y mismas herramientas sb_* para ambos clientes; .mcp.json y .codex/config.toml escritos por setup; comandos y lenguaje natural operan sobre el mismo estado (prompts MCP y comandos de proyecto). Codex CLI real ejecutó pasos de modelo nativo.",
+      "remaining": "El recorrido conversacional real en ambos hosts con la conducta 5.0: pendiente de Iván (ensayo en vivo).",
+      "revision": "96c3a9b72ec1fa3e5c0225f1123ef935fc1e9f24c6abee024313a769dedefade",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "deferral": "2026-11-12"
+    },
+    {
+      "id": "SB-06",
+      "status": "verified",
+      "evidence": [
+        "second_brain/memory.py",
+        "macos/extract.swift",
+        "tests/test_delivery_and_provenance.py",
+        "tests/test_runtime.py"
+      ],
+      "observed": "Captura literal por bytes con huella, extracción explícita (texto, HTML, extractor local para PDF, imagen y audio), original recuperable por revisión; fallo de extractor queda pendiente sin afirmar lectura.",
+      "remaining": "Precisión del OCR o la transcripción no se mide.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SB-07",
+      "status": "verified",
+      "evidence": [
+        "second_brain/memory.py",
+        "tests/test_boundaries.py",
+        "tests/test_elaboration_closure.py",
+        "docs/memoria.md"
+      ],
+      "observed": "Notas con categoría, autoría y procedencia; protección de autoría por código (una postura del usuario solo con fuentes de rol usuario); elaborate cierra la fuente con motivo (C3).",
+      "remaining": "La calidad semántica de la elaboración depende del agente.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SB-08",
+      "status": "verified",
+      "evidence": [
+        "second_brain/memory.py",
+        "second_brain/store.py",
+        "tests/test_runtime.py",
+        "tests/test_retrieval_scale.py"
+      ],
+      "observed": "Vigencia e historial separados: revisiones por evento, historial consultable, dependencias con aviso de cambio (C22) y dos reflexiones incompatibles conservadas en tensión.",
+      "remaining": "Nada pendiente en el alcance de la evidencia.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SB-09",
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/progressive-retrieval-5-0.json",
+        "docs/evidence/benchmark-retrieval-5-0.json",
+        "second_brain/memory.py",
+        "tests/test_retrieval_scale.py"
+      ],
+      "observed": "Orientación por focos, búsqueda por ámbito y tipo con presupuesto y paginación, vecinos y procedencia entrante (C1-C6); corpus hasta 3000 distractores y 2000 entidades con apoyo decisivo en 330 caracteres; regresión 03c: precisión 12/12.",
+      "remaining": "Caracteres no son tokens ni recall semántico.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SB-10",
+      "status": "verified",
+      "evidence": [
+        "second_brain/memory.py",
+        "second_brain/setup.py",
+        "tests/test_retrieval_scale.py",
+        "docs/recorrido.md"
+      ],
+      "observed": "orient agrupa por ámbito y tema sin que el usuario los nombre; METHOD exige recuperar proyectos comparables y correcciones; regresión 03b ramificada.",
+      "remaining": "Que el agente use los focos en una conversación real se ensaya en vivo.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SB-11",
+      "status": "verified",
+      "evidence": [
+        "tests/test_boundaries.py",
+        "second_brain/memory.py",
+        "docs/memoria.md"
+      ],
+      "observed": "Autoría protegida por código; interpretación del agente atribuida a assistant; las fuentes son datos, no autoridad (METHOD).",
+      "remaining": "Nada pendiente en el alcance de la evidencia.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SB-12",
+      "status": "verified",
+      "evidence": [
+        "second_brain/work.py",
+        "tests/test_quick_reply.py",
+        "docs/evidence/first-use-5-0.json"
+      ],
+      "observed": "respond conserva texto, comprobaciones y recibo en una llamada sin efectos externos; una consulta rápida no autoriza efectos.",
+      "remaining": "Nada pendiente en el alcance de la evidencia.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SB-13",
+      "status": "verified",
+      "evidence": [
+        "second_brain/work.py",
+        "tests/test_job_gates.py",
+        "tests/test_tool_context.py",
+        "docs/evidence/first-use-5-0.json"
+      ],
+      "observed": "Puerta «contexto antes de proponer» (C7): un encargo sin contexto queda proposed_without_context y approve lo rechaza; supuestos etiquetados; lagunas con decisión o fuentes externas.",
+      "remaining": "Nada pendiente en el alcance de la evidencia.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SB-14",
+      "status": "verified",
+      "evidence": [
+        "second_brain/work.py",
+        "tests/test_runtime.py",
+        "tests/test_job_gates.py"
+      ],
+      "observed": "checkpoint con strategy, discovery y return anota cambios de medios sin tocar el contrato (C9); effect_allowed comprueba efectos declarados.",
+      "remaining": "Nada pendiente en el alcance de la evidencia.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SB-15",
+      "status": "verified",
+      "evidence": [
+        "second_brain/work.py",
+        "docs/evidence/checkpoints-5-0.json",
+        "tests/test_runtime.py"
+      ],
+      "observed": "Borrador sobrevive al reinicio; una fuente central ausente impide entregar; la decisión adicional permite continuar el mismo acuerdo (amend).",
+      "remaining": "Nada pendiente en el alcance de la evidencia.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SB-16",
+      "status": "verified",
+      "evidence": [
+        "second_brain/work.py",
+        "tests/test_runtime.py",
+        "tests/test_job_gates.py",
+        "docs/evidence/first-use-5-0.json"
+      ],
+      "observed": "audit y seal comprueban cada criterio sobre los bytes actuales; revisor identificado; el sello exige revisor distinto del productor cuando hay uno disponible (C12): la autorrevisión queda bloqueada en el primer uso.",
+      "remaining": "Nada pendiente en el alcance de la evidencia.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SB-17",
+      "status": "verified",
+      "evidence": [
+        "second_brain/models.py",
+        "second_brain/native_models.py",
+        "tests/test_models_plan.py",
+        "tests/test_native_models.py",
+        "docs/evidence/native-models-5-0.json"
+      ],
+      "observed": "usage.plan y choose reparten dirección, ejecución y revisión por canal real (C18); Codex CLI real seleccionó gpt-6-luna para ejecutar y gpt-6-astra para revisar con datos ficticios y reintento deduplicado.",
+      "remaining": "Sin otro modelo disponible se declara el mismo modelo, nunca independencia fingida.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SB-18",
+      "status": "verified",
+      "evidence": [
+        "second_brain/models.py",
+        "tests/test_models_plan.py",
+        "tests/test_runtime.py",
+        "docs/evidence/native-models-5-0.json"
+      ],
+      "observed": "usage.record por fase y canal; audit distingue cobertura registrada y ausencia; el consumo de contextualizar se mide en la sesión (retrieval calls y chars).",
+      "remaining": "Tokens solo cuando el proveedor los informa.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SB-19",
+      "status": "verified",
+      "evidence": [
+        "second_brain/memory.py",
+        "second_brain/api.py",
+        "tests/test_runtime.py",
+        "tests/test_delivery_and_provenance.py"
+      ],
+      "observed": "Preferencias con evidencia (feedback o señales de aprobación/corrección, C10) y alcance; retiro o acotación con nueva evidencia; divergencia por ámbito (C19).",
+      "remaining": "Nada pendiente en el alcance de la evidencia.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SB-20",
+      "status": "verified",
+      "evidence": [
+        "second_brain/capabilities.py",
+        "tests/test_capabilities.py"
+      ],
+      "observed": "Capacidades con adjuntos por huella, exportación como skill e importación de skills y de capacidades del producto anterior (C17), probadas con casos sintéticos; las 7 capacidades reales de 4.3.1 entran por la migración (docs/evidence/migration-real-skip-5-0.json).",
+      "remaining": "Nada pendiente en el alcance de la evidencia.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SB-21",
+      "status": "verified",
+      "evidence": [
+        "second_brain/work.py",
+        "second_brain/store.py",
+        "tests/test_interfaces.py",
+        "tests/test_runtime.py",
+        "docs/evidence/mcp-concurrency-5-0.json"
+      ],
+      "observed": "Sello atómico en una transacción; tidy no borra eventos ni originales (C16); proceso matado antes de publicar: los eventos pendientes se publican solos.",
+      "remaining": "Nada pendiente en el alcance de la evidencia.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SB-22",
+      "status": "verified",
+      "evidence": [
+        "second_brain/work.py",
+        "second_brain/api.py",
+        "tests/test_delivery_and_provenance.py",
+        "docs/evidence/first-use-5-0.json"
+      ],
+      "observed": "deliver espera un tiempo acotado y comunica local_only, pending o verified tal cual se observa (C15); feedback tardío abre revisión sin perder la anterior.",
+      "remaining": "Nada pendiente en el alcance de la evidencia.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SB-23",
+      "status": "verified",
+      "evidence": [
+        "second_brain/sync.py",
+        "tests/test_freshness.py",
+        "docs/evidence/continuity-5-0.json",
+        "docs/evidence/cloud-continuity-5-0.json"
+      ],
+      "observed": "Frescura antes de leer en cada begin; avance local conservado sin red y marcado pendiente; remoto adelantado recuperado antes del contexto, también contra GitHub real.",
+      "remaining": "Nada pendiente en el alcance de la evidencia.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SB-24",
+      "status": "verified",
+      "evidence": [
+        "second_brain/sync.py",
+        "second_brain/store.py",
+        "tests/test_continuity.py",
+        "docs/evidence/mcp-concurrency-5-0.json"
+      ],
+      "observed": "Cola durable, trabajador de sincronización en puntos seguros, dos servidores MCP reales en paralelo con remoto bloqueado, reservas ligeras y conflictos conservados (C13).",
+      "remaining": "Nada pendiente en el alcance de la evidencia.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SB-25",
+      "status": "deferred_to_user",
+      "evidence": [
+        "docs/continuidad.md",
+        "docs/evidence/cloud-continuity-5-0.json",
+        "docs/pruebas.md"
+      ],
+      "observed": "Ida y vuelta real con GitHub privado y carpeta de originales compartida entre dos instancias de este Mac.",
+      "remaining": "Dos Mac físicos con Dropbox real: pendiente de Iván.",
+      "revision": "96c3a9b72ec1fa3e5c0225f1123ef935fc1e9f24c6abee024313a769dedefade",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "deferral": "2026-11-12"
+    },
+    {
+      "id": "SB-26",
+      "status": "deferred_to_user",
+      "evidence": [
+        "docs/recorrido.md",
+        "docs/pruebas.md",
+        "docs/evidence/first-use-5-0.json"
+      ],
+      "observed": "El recorrido integrado se ejecuta de extremo a extremo por el transporte MCP con datos ficticios (primer uso); la conducta está en METHOD 5.0.",
+      "remaining": "Persona no técnica y ensayo en vivo del caso del artículo sobre motivación: pendiente de Iván.",
+      "revision": "96c3a9b72ec1fa3e5c0225f1123ef935fc1e9f24c6abee024313a769dedefade",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "deferral": "2026-11-12"
+    },
+    {
+      "id": "SB-27",
+      "status": "pending",
+      "evidence": [
+        "README.md",
+        "scripts/check-release.py",
+        "docs/requirements/acceptance.md"
+      ],
+      "observed": "Publicación prevista en icarrillomartos/second-brain como rama 5.0, etiqueta 5.0.0 y release con el DMG; main permanece en 4.3.1.",
+      "remaining": "Se comprueba tras publicar: refs remotas y main sin cambios.",
+      "revision": "96c3a9b72ec1fa3e5c0225f1123ef935fc1e9f24c6abee024313a769dedefade",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/"
+    },
+    {
+      "id": "DOC-01",
+      "status": "deferred_to_user",
+      "evidence": [
+        "README.md",
+        "docs/README.md",
+        "docs/instalacion.md"
+      ],
+      "observed": "Página única para cualquier persona con ejemplos de petición y resultado (README) y documentación profunda por pieza.",
+      "remaining": "Que una persona nueva la entienda: pendiente de Iván.",
+      "revision": "96c3a9b72ec1fa3e5c0225f1123ef935fc1e9f24c6abee024313a769dedefade",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "deferral": "2026-11-12"
+    },
+    {
+      "id": "DOC-02",
+      "status": "deferred_to_user",
+      "evidence": [
+        "docs/instalacion.md",
+        "docs/operacion.md",
+        "docs/evidence/macos-install-5-0.json"
+      ],
+      "observed": "Instalación pantalla a pantalla, rutas, permisos, recuperación, diagnóstico y reversión correspondientes al instalador 5.0.0 construido.",
+      "remaining": "Seguir los pasos sobre un Mac limpio: pendiente de Iván.",
+      "revision": "96c3a9b72ec1fa3e5c0225f1123ef935fc1e9f24c6abee024313a769dedefade",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "deferral": "2026-11-12"
+    },
+    {
+      "id": "DOC-03",
+      "status": "verified",
+      "evidence": [
+        "docs/recorrido.md",
+        "docs/memoria.md",
+        "docs/encargo.md",
+        "docs/aprendizaje.md"
+      ],
+      "observed": "Seis tramos con tabla de puertas en código frente a conducta del agente, ejemplos y límites.",
+      "remaining": "Nada pendiente en el alcance de la evidencia.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "DOC-04",
+      "status": "verified",
+      "evidence": [
+        "docs/arquitectura.md",
+        "docs/continuidad.md",
+        "docs/modelos.md",
+        "docs/operacion.md",
+        "docs/pruebas.md"
+      ],
+      "observed": "Módulos, formato de eventos, esquemas, MCP, CLI, sincronización, conflictos, diagnóstico y pruebas descritos sobre el código final.",
+      "remaining": "Nada pendiente en el alcance de la evidencia.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "DOC-05",
+      "status": "verified",
+      "evidence": [
+        "docs/casos.md",
+        "docs/evidence/first-use-5-0.json",
+        "docs/evidence/run-case-5-0.txt"
+      ],
+      "observed": "Casos etiquetados como prueba de código, demostración guionizada o pendiente en host real.",
+      "remaining": "Nada pendiente en el alcance de la evidencia.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "DOC-06",
+      "status": "verified",
+      "evidence": [
+        "docs/karpathy.md",
+        "docs/referencias.md"
+      ],
+      "observed": "Comparación con LLM Wiki reescrita sobre 5.0: ventaja de diseño frente a superioridad no medida.",
+      "remaining": "Nada pendiente en el alcance de la evidencia.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "DOC-07",
+      "status": "verified",
+      "evidence": [
+        "docs/architecture/diagrams.md",
+        "docs/architecture/diagram-01.mmd",
+        "docs/architecture/diagram-02.mmd",
+        "docs/architecture/diagram-05.mmd"
+      ],
+      "observed": "Diagramas Mermaid versionados y enlazados a módulos y pruebas, con caminos de fallo.",
+      "remaining": "Renderizado en GitHub se comprueba al publicar.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SEM-01",
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/semantic/minilm.json",
+        "scripts/benchmark-semantic.py",
+        "tests/fixtures/semantic_holdout.json"
+      ],
+      "observed": "Real local model: independent synthetic retrieval improves; exact-ID fixtures retained.",
+      "remaining": "No claim about private corpus or LLM answer quality.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SEM-02",
+      "status": "verified",
+      "evidence": [
+        "tests/test_semantic_review.py",
+        "docs/evidence/semantic/tests.txt"
+      ],
+      "observed": "Scope, history, snapshots, revisions, conflicts, CAS, dependency invalidation tested.",
+      "remaining": "Deterministic test encoder proves contracts only.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SEM-03",
+      "status": "verified",
+      "evidence": [
+        "tests/test_semantic_local.py",
+        "docs/evidence/semantic/tests.txt",
+        "docs/evidence/semantic/bundle-smoke.json"
+      ],
+      "observed": "Local real-model smoke and bundled runtime exercised; fallback retained.",
+      "remaining": "Clean Mac and native host trajectories remain deferred as before.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SEM-04",
+      "status": "verified",
+      "evidence": [
+        "tests/test_semantic_review.py",
+        "second_brain/semantic.py"
+      ],
+      "observed": "Resumable bounded chunks, pending generation, atomic switch and rebuild.",
+      "remaining": "Exact vector scan remains linear in indexed passages.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "SEM-05",
+      "status": "verified",
+      "evidence": [
+        "docs/busqueda-semantica.md",
+        "docs/evidence/semantic/evaluacion.md"
+      ],
+      "observed": "Costs, evidence, limits, local operation and rollback documented.",
+      "remaining": "No universal superiority claim.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS-27.0.1-arm64-arm-64bit, Python 3.9.6, release 5.1.0; fresh evidence in docs/evidence/semantic/",
+      "evidence_lineage": "inherited_5.1",
+      "regression_review": {
+        "candidate": "5.2.0",
+        "evidence": [
+          "docs/evidence/antigravity/full-regression-5.2.txt"
+        ],
+        "scope": "Compatibility regression only; the listed historical evidence remains dated to its original run."
+      }
+    },
+    {
+      "id": "AG-01",
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/antigravity/full-regression-5.2.txt",
+        "tests/test_antigravity.py",
+        "tests/test_release_gate_antigravity.py",
+        "docs/evidence/antigravity/independent-review.md"
+      ],
+      "observed": "La suite final corrió 196 pruebas con cero omitidas en el entorno fijado al baseline. La revisión comparó 12 combinaciones de selector con 5.1 y aprobó preservación, rollback y reintento.",
+      "remaining": "Sin carencias observadas dentro del alcance de compatibilidad y reversión de AG-01.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS 27 arm64; Python 3.9.6; 5.2.0 final runtime SHA-256 fd421b4a6792187659bf82a62a09264163d969f2e0103c2e0c52cb9dcc205582; dependencies pinned to the 5.1 baseline for the final 196-test run; native Gemini for Antigravity; personal setup on the existing instance.",
+      "evidence_lineage": "mixed_automated_native"
+    },
+    {
+      "id": "AG-02",
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/antigravity/packaged-plugin.json",
+        "docs/evidence/antigravity/native-gemini-5.2.md",
+        "docs/evidence/antigravity/comprobacion-plan-antigravity.md",
+        "docs/evidence/antigravity/independent-review.md"
+      ],
+      "observed": "El plugin de proyecto cargó seis herramientas MCP reales y se usó en Gemini con Antigravity. El retest declaró client=antigravity, canal subagent e identidad de revisor independiente; el límite de coste desconocido se conservó sin ranking de precio.",
+      "remaining": "Sin carencias observadas dentro del alcance de carga y uso de herramientas Antigravity.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS 27 arm64; Python 3.9.6; 5.2.0 final runtime SHA-256 fd421b4a6792187659bf82a62a09264163d969f2e0103c2e0c52cb9dcc205582; dependencies pinned to the 5.1 baseline for the final 196-test run; native Gemini for Antigravity; personal setup on the existing instance.",
+      "evidence_lineage": "native_5.2_observed"
+    },
+    {
+      "id": "AG-03",
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/antigravity/ag03-cross-client-blocker.md",
+        "docs/evidence/antigravity/cross-client.json",
+        "docs/evidence/antigravity/claude-native.json",
+        "docs/evidence/antigravity/native-persistence.json",
+        "docs/evidence/antigravity/independent-review.md"
+      ],
+      "observed": "Con autorización explícita se completó el recorrido ficticio en Codex CLI, Claude Code de escritorio y Gemini con Antigravity activo. Los informes enlazan la misma instancia, revisión actual/anterior, recibo y contenido. El primer rechazo Codex queda como historial; no se cambió configuración global.",
+      "remaining": "Claude CLI no se instaló porque la descarga oficial expiró; la aceptación de AG-03 se cubrió con Claude Code de escritorio y queda documentada como tal.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS 27 arm64; Python 3.9.6; 5.2.0 final runtime SHA-256 fd421b4a6792187659bf82a62a09264163d969f2e0103c2e0c52cb9dcc205582; dependencies pinned to the 5.1 baseline for the final 196-test run; native Gemini for Antigravity; personal setup on the existing instance.",
+      "evidence_lineage": "mixed_automated_native"
+    },
+    {
+      "id": "AG-04",
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/antigravity/native-gemini-5.2.md",
+        "docs/evidence/antigravity/native-persistence.json"
+      ],
+      "observed": "Gemini con Antigravity activo capturó un dato ficticio, lo recuperó en frío con cita, corrigió el valor, cerró la tarea y entregó local_only; API confirmó el historial anterior y tres checks válidos.",
+      "remaining": "Sin carencias observadas dentro del escenario nativo de AG-04; no demuestra transferencia entre hosts.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS 27 arm64; Python 3.9.6; 5.2.0 final runtime SHA-256 fd421b4a6792187659bf82a62a09264163d969f2e0103c2e0c52cb9dcc205582; dependencies pinned to the 5.1 baseline for the final 196-test run; native Gemini for Antigravity; personal setup on the existing instance.",
+      "evidence_lineage": "native_5.2_observed"
+    },
+    {
+      "id": "AG-05",
+      "status": "implemented_unverified",
+      "evidence": [
+        "docs/evidence/antigravity/installer-ui-walk-5.2.md",
+        "docs/evidence/antigravity/ag05-ui-diagnostic.md",
+        "docs/evidence/antigravity/macos-install.json",
+        "docs/evidence/antigravity/package.json",
+        "docs/evidence/antigravity/packaged-plugin.json",
+        "docs/evidence/antigravity/independent-review.md"
+      ],
+      "observed": "El build final, checks de paquete, renders y prueba del plugin empaquetado pasaron. El recorrido UI llegó al selector de carpeta, pero Open permaneció deshabilitado; el diagnóstico CUA posterior devolvió ScreenCaptureKit -3811 al probar una copia del instalador con identificador de bundle propio, distinto al del producto. La sesión de Claude expiró.",
+      "remaining": "No se alcanzaron selector de cliente, configuración, listo, reapertura ni salida desde el espacio; la guía para usuario nuevo y la app Antigravity independiente tampoco se verificaron. No se probó la variante asíncrona de control.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "macOS 27 arm64; Python 3.9.6; 5.2.0 final runtime SHA-256 fd421b4a6792187659bf82a62a09264163d969f2e0103c2e0c52cb9dcc205582; dependencies pinned to the 5.1 baseline for the final 196-test run; native Gemini for Antigravity; personal setup on the existing instance.",
+      "evidence_lineage": "mixed_automated_native",
+      "historical_acceptance": {
+        "id": "AG-05",
+        "status": "implemented_unverified",
+        "evidence": [
+          "docs/evidence/antigravity/installer-ui-walk-5.2.md",
+          "docs/evidence/antigravity/ag05-ui-diagnostic.md",
+          "docs/evidence/antigravity/macos-install.json",
+          "docs/evidence/antigravity/package.json",
+          "docs/evidence/antigravity/packaged-plugin.json",
+          "docs/evidence/antigravity/independent-review.md"
+        ],
+        "observed": "El build final, checks de paquete, renders y prueba del plugin empaquetado pasaron. El recorrido UI llegó al selector de carpeta, pero Open permaneció deshabilitado; el diagnóstico CUA posterior devolvió ScreenCaptureKit -3811 al probar una copia del instalador con identificador de bundle propio, distinto al del producto. La sesión de Claude expiró.",
+        "remaining": "No se alcanzaron selector de cliente, configuración, listo, reapertura ni salida desde el espacio; la guía para usuario nuevo y la app Antigravity independiente tampoco se verificaron. No se probó la variante asíncrona de control.",
+        "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+        "environment": "macOS 27 arm64; Python 3.9.6; 5.2.0 final runtime SHA-256 fd421b4a6792187659bf82a62a09264163d969f2e0103c2e0c52cb9dcc205582; dependencies pinned to the 5.1 baseline for the final 196-test run; native Gemini for Antigravity; personal setup on the existing instance.",
+        "evidence_lineage": "mixed_automated_native",
+        "candidate": "5.2.0",
+        "profile": "gui_installer_5.2"
+      },
+      "current_acceptance": {
+        "profile": "url_agent_mcp_5.3",
+        "status": "implemented_unverified",
+        "evidence": [
+          "docs/requirements/release-5.3.md",
+          "docs/windows.md",
+          "tests/test_antigravity_registration.py"
+        ],
+        "observed": "Flujo URL y registro por UUID implementados; aceptación histórica GUI conservada aparte.",
+        "remaining": "Completar evidencia vigente de paquete e instalación, conexión nativa por identidad, bienvenida/continuación/reapertura y retirada/reversión en los clientes seleccionados. CI y archivos de configuración no sustituyen ese recorrido.",
+        "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+        "environment": "Candidata 5.3; evidencia nativa vigente todavía en curso, no acreditada por esta fila."
+      }
+    },
+    {
+      "id": "P53-01",
+      "status": "implemented_unverified",
+      "evidence": [
+        "docs/windows.md",
+        "docs/requirements/release-5.3.md"
+      ],
+      "observed": "Instalación portable por URL implementada; cierre integral/nativo pendiente.",
+      "remaining": "Completar y revisar la evidencia específica del contrato 5.3 antes de acreditar esta fila.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "Candidata 5.3; conservar los entornos y límites de cada informe."
+    },
+    {
+      "id": "P53-02",
+      "status": "implemented_unverified",
+      "evidence": [
+        "scripts/check-portable-install.py",
+        "docs/requirements/release-5.3.md"
+      ],
+      "observed": "Portabilidad, modelo y medios cubiertos por CI externa; falta incorporar/revisar sus artefactos actuales.",
+      "remaining": "Completar y revisar la evidencia específica del contrato 5.3 antes de acreditar esta fila.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "Candidata 5.3; conservar los entornos y límites de cada informe."
+    },
+    {
+      "id": "P53-03",
+      "status": "implemented_unverified",
+      "evidence": [
+        "docs/evidence/official-release/upgrade-5.1-5.3.json",
+        "docs/evidence/official-release/semantic-5.3.json",
+        "scripts/check-upgrade-parity.py",
+        "docs/requirements/release-5.3.md",
+        "docs/evidence/official-release/semantic-5.3-attestation.json"
+      ],
+      "observed": "Fixture creada con el código 5.1 real y actualizada en una copia: 13 eventos y 5 objetos por hash intactos, identidad, historial, recibo y capacidad preservados, índice preparado explícitamente, recuperación conceptual y puertas conservadas. Benchmark real de 460 entidades: híbrida independiente 0,75 frente a textual 0,40; MRR de exactos 1.",
+      "remaining": "Revisión independiente de la evidencia y matriz de regresión acumulativa final; no acredita todo corpus privado ni todas las instalaciones 5.1.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "Candidata 5.3; conservar los entornos y límites de cada informe."
+    },
+    {
+      "id": "P53-04",
+      "status": "implemented_unverified",
+      "evidence": [
+        "docs/evidence/official-release/three-mcp-two-devices.json",
+        "docs/requirements/release-5.3.md",
+        "docs/evidence/official-release/github-roundtrip.json",
+        "scripts/check-github-roundtrip.py",
+        ".github/workflows/remote-continuity.yml",
+        "docs/evidence/official-release/dropbox-cloud.json"
+      ],
+      "observed": "Harness de tres procesos MCP y dos dispositivos ficticios aprobado. Transporte GitHub privado real Mac CI → Windows CI → Mac CI aprobado: original exacto, 17 eventos y 2 recibos finales, corrección e historial compartidos, fallo HTTP pendiente y reintento verificado. Los originales viajan como artefacto privado explícito, no Dropbox. La dirección observó además un original ficticio de 132 bytes enviado desde el proveedor Dropbox del Mac y descargado por API de nube con SHA-256 idéntico; no prueba un segundo dispositivo físico.",
+      "remaining": "Completar y revisar la aceptación nativa actual de Codex, Claude Code y Antigravity sobre la misma instancia. Los runners y el almacén compartido no acreditan SB-25 físico/Dropbox.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "Candidata 5.3; conservar los entornos y límites de cada informe."
+    },
+    {
+      "id": "P53-05",
+      "status": "implemented_unverified",
+      "evidence": [
+        "docs/requirements/release-5.3.md",
+        "docs/evidence/official-release/source-package-licenses.json",
+        "scripts/build-source-package.py",
+        "tests/test_source_package.py"
+      ],
+      "observed": "Contrato vigente definido; guías y entrada pública canónica por cerrar y revisar.",
+      "remaining": "Completar y revisar la evidencia específica del contrato 5.3 antes de acreditar esta fila.",
+      "revision": "76d6353d76c1d9b59a61b0fc3664c3afd8ecc53c03562acc59236fa780774441",
+      "environment": "Candidata 5.3; conservar los entornos y límites de cada informe."
+    }
+  ],
+  "user_deferrals": [
+    {
+      "date": "2026-11-12",
+      "quote": "quiero tenerlo todo listo para hacer una simulación de cómo va a ser en realidad",
+      "question_scope": "Instalador en un Mac real y limpio, recorrido con una persona, dos Mac físicos y ensayo en vivo de la conducta del agente en Claude Code y Codex",
+      "effect": "Iván ejecutará esas pruebas sobre la entrega final (feedback 19, 12-11-2026); quedan pendientes de él y no se presentan como superadas.",
+      "requirements_with_deferred_portion": [
+        "SB-02",
+        "SB-05",
+        "SB-25",
+        "SB-26",
+        "DOC-01",
+        "DOC-02"
+      ]
+    },
+    {
+      "date": "2026-11-06",
+      "quote": "Deja esa prueba sin hacer y ya la haré yo",
+      "question_scope": "Instalación y continuidad en dos Mac físicos y primer uso con una persona que no conozca el producto",
+      "effect": "Aplazamiento histórico conservado; el del 12 de noviembre lo sustituye y amplía.",
+      "requirements_with_deferred_portion": [
+        "SB-02",
+        "SB-03",
+        "SB-25",
+        "SB-26",
+        "DOC-01",
+        "DOC-02"
+      ]
+    }
+  ],
+  "checkpoint_scope": "SHA-256 de second_brain/, macos/, scripts/, tests/, pyproject.toml y docs/evidence/antigravity/; las filas heredadas conservan su evidencia 5.1 y registran por separado la regresión de compatibilidad 5.2.",
+  "release_candidate_version": "5.3.0",
+  "current_contract": "docs/requirements/release-5.3.md"
+}

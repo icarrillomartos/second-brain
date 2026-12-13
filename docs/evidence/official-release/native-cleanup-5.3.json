@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-13",
+  "synthetic": true,
+  "operation": "product antigravity-unregister with expected-instance guard",
+  "managed_fixture_alias_removed": true,
+  "personal_plugin_files_checked": 5,
+  "personal_plugin_hashes_unchanged": true,
+  "fixture_delivered_artifact_preserved": true,
+  "artifact_sha256": "5527df8b2775f90f2e7328a8d53ac443214a19631b96849d8a3315b0a48ad310",
+  "limits": "Only the managed fictitious registration was removed; personal plugin bytes checked against pre-audit baseline. Native client restart after removal not exercised in this step."
+}

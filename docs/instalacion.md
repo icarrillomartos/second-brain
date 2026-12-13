@@ -2,7 +2,7 @@
 
 ## Flujo vigente: URL, agente y MCP
 
-Desde la candidata 5.3 el recorrido del producto es pegar la petición de la página de instalación en el chat. El agente prepara runtime, memoria SQLite, dependencias semánticas, modelo e índice, y verifica la conexión de cada cliente. La instalación nativa Windows x64 y sus límites se describen en [Windows](windows.md). No se distribuye una nueva app instaladora ni un DMG para este recorrido.
+Desde la versión 5.3 el recorrido del producto es pegar la petición de la página de instalación en el chat. El agente prepara runtime, memoria SQLite, dependencias semánticas, modelo e índice, y verifica la conexión de cada cliente. La instalación nativa Windows x64 y sus límites se describen en [Windows](windows.md). No se distribuye una nueva app instaladora ni un DMG para este recorrido.
 
 **Archivo histórico:** las secciones siguientes documentan el asistente Mac de 5.0–5.2 y sus pruebas originales; no son las instrucciones de entrada actuales.
 

@@ -2,7 +2,7 @@
 
 Guía para el agente cuando la persona entrega la URL de documentación y pide instalar o conectar Second Brain. La persona no ejecuta comandos ni abre un instalador gráfico. El código del producto y la memoria son carpetas distintas.
 
-1. Lee `AGENTS.md` y [la explicación de Antigravity](docs/antigravity.md). Localiza la instancia elegida y el runtime candidato 5.3 verificado. Si ya existe memoria, conserva su identidad; no crees otro cerebro ni repitas la bienvenida. Si hay varias candidatas indistinguibles, pregunta únicamente cuál usar.
+1. Lee `AGENTS.md` y [la explicación de Antigravity](docs/antigravity.md). Localiza la instancia elegida y el runtime 5.3 verificado. Si ya existe memoria, conserva su identidad; no crees otro cerebro ni repitas la bienvenida. Si hay varias candidatas indistinguibles, pregunta únicamente cuál usar.
 2. Comprueba con el runtime la raíz y el UUID. Conserva los archivos de configuración que vayas a modificar y sus permisos. Nunca copies SQLite abierto ni cambies identidad, originales o sincronización para superar una guarda.
 3. Configura el adaptador de proyecto con el runtime preparado: `python -m second_brain --root "INSTANCIA" setup --client antigravity`. El agente sustituye las rutas y el ejecutable reales; no pide que la persona escriba esto. Se conservan las conexiones de Claude/Codex y las personalizaciones comunes.
 4. Abre esa misma carpeta como proyecto local de Antigravity. En Gemini para Mac, entra en Antigravity y selecciona el proyecto. Crea una conversación nueva para cargar las herramientas. Si el cliente precisa recarga, recarga; no supongas que guardar JSON equivale a conectar.
