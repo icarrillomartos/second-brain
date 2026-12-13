@@ -1,6 +1,6 @@
 # Contrato acumulativo 5.3: Mac, Windows y entrada desde el chat
 
-La versión 5.3 preparada para publicación mantiene los requisitos SB-01–SB-27, DOC-01–DOC-07, C1–C22, SEM-01–SEM-05 y AG-01–AG-05. Las ampliaciones siguientes son acumulativas. Una comprobación de código, una conversación nativa y una prueba física/humana tienen alcances distintos. No se convierten unas en otras ni se dan por superados los aplazamientos anteriores.
+La versión 5.3 publicada mantiene los requisitos SB-01–SB-27, DOC-01–DOC-07, C1–C22, SEM-01–SEM-05 y AG-01–AG-05. Las ampliaciones siguientes son acumulativas. Una comprobación de código, una conversación nativa y una prueba física/humana tienen alcances distintos. No se convierten unas en otras ni se dan por superados los aplazamientos anteriores.
 
 ## Cambio de recorrido autorizado
 
@@ -53,3 +53,7 @@ SB-25 conserva el ensayo pendiente de dos dispositivos físicos y Dropbox real. 
 ## Cierre
 
 La barrera de publicación no se pasa regenerando hashes. Primero se conservan pruebas y resultados sobre los bytes finales, con revisión y límites; después se actualizan estado/manifiesto y se ejecuta el gate. SB-27 se completa verificando las refs, la web y las descargas efectivamente publicadas. Una release oficial no acredita escenarios que figuren pendientes.
+
+## Publicación observada
+
+SB-27 está verificado mediante la [evidencia pública posterior a la publicación](../evidence/official-release/publication-5.3.md): repositorio público, tag y release 5.3.0, descargas anónimas con hash exacto, web completa e instalación nueva desde HTTPS. El tag y el paquete permanecen en `bb61383f17172dac9a358a84280e4e183ca0d796`; el cierre documental posterior no los reconstruye ni desplaza. Los aplazamientos humanos y físicos conservan su estado.

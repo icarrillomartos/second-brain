@@ -6,7 +6,7 @@ El checkpoint identifica los bytes del producto y de la evidencia conservada; no
 
 Se acreditan AG-05 vigente y P53-01–P53-04 con la revisión de instalación/registro, los tres clientes nativos, retirada, continuidad, portabilidad, actualización y benchmark que enumera cada fila. Sus límites permanecen visibles. El resultado GUI original de AG-05 sigue implementado sin verificar. SB-02, SB-05, SB-25, SB-26, DOC-01 y DOC-02 se conservan sin modificar como aplazamientos con sus citas; ninguno se convierte en `verified`.
 
-Las filas previamente acreditadas conservan sus observaciones, entornos, fuentes y linaje históricos. Cambiar su campo `revision` las vincula al snapshot actual y a la regresión acumulativa revisada, sin afirmar que un ensayo de 5.0/5.1/5.2 se repitió hoy. SB-27 describe el destino actual y permanece pendiente de comprobación posterior a publicar. P53-05 no se acredita hasta revisar el staging y los recursos de distribución finales.
+Las filas previamente acreditadas conservan sus observaciones, entornos, fuentes y linaje históricos. Cambiar su campo `revision` las vincula al snapshot actual y a la regresión acumulativa revisada, sin afirmar que un ensayo de 5.0/5.1/5.2 se repitió hoy. En el checkpoint previo a publicar, SB-27 describía el destino y permanecía pendiente. El [cierre posterior de publicación](publication-5.3.md) acredita sus comprobaciones efectivamente públicas. P53-05 no se acredita hasta revisar el staging y los recursos de distribución finales.
 
 ## Selección y cálculo reproducibles
 

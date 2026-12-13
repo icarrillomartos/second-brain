@@ -1,6 +1,6 @@
 # Documentación de Second Brain 5.3
 
-Esta es la documentación técnica y funcional de Second Brain 5.3, preparada para publicación. Conserva los mecanismos y el historial de 5.0/5.1 y añade las guías vigentes de tres clientes, Windows y entrada desde el chat. Si buscas una explicación de una página, empieza por el [README principal](../README.md). Aquí cada documento profundiza en una pieza, con referencias al código que la implementa y a las pruebas que la acreditan.
+Esta es la documentación técnica y funcional de Second Brain 5.3, publicada. La [verificación pública](evidence/official-release/publication-5.3.md) conserva las refs, las URLs y las huellas comprobadas. Conserva los mecanismos y el historial de 5.0/5.1 y añade las guías vigentes de tres clientes, Windows y entrada desde el chat. Si buscas una explicación de una página, empieza por el [README principal](../README.md). Aquí cada documento profundiza en una pieza, con referencias al código que la implementa y a las pruebas que la acreditan.
 
 Una convención recorre todos los documentos: el producto tiene **puertas en el código**, que no se pueden saltar, y **conducta en las instrucciones**, que orienta al agente dentro de cada tramo. Cuando una afirmación depende de la conducta del agente o del cliente (Claude Code, Codex o Antigravity), se dice en su sección de garantías, no en cada párrafo.
 

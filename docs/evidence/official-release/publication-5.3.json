@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "kind": "official_publication_closure_5.3",
+  "recorded_at": "2026-12-13T03:20:47.471573+00:00",
+  "sb27_complete": true,
+  "github": {
+    "repository": {
+      "url": "https://github.com/icarrillomartos/second-brain-public",
+      "public": true,
+      "anonymous_api_http_status": 200,
+      "anonymous_page_http_status": 200
+    },
+    "tag": {
+      "name": "5.3.0",
+      "url": "https://github.com/icarrillomartos/second-brain-public/tree/5.3.0",
+      "anonymous_api_http_status": 200,
+      "resolved_commit": "bb61383f17172dac9a358a84280e4e183ca0d796",
+      "expected_commit": "bb61383f17172dac9a358a84280e4e183ca0d796",
+      "exact": true
+    },
+    "release": {
+      "url": "https://github.com/icarrillomartos/second-brain-public/releases/tag/5.3.0",
+      "title": "Second Brain 5.3.0",
+      "tag": "5.3.0",
+      "published_at": "2026-12-13T03:09:02Z",
+      "draft": false,
+      "prerelease": false,
+      "anonymous_api_http_status": 200,
+      "assets": [
+        {
+          "name": "second-brain-5.3.0-fuente.zip",
+          "url": "https://github.com/icarrillomartos/second-brain-public/releases/download/5.3.0/second-brain-5.3.0-fuente.zip",
+          "anonymous_http_status": 200,
+          "bytes": 274918,
+          "sha256": "05589ed9e61d7002b80bcfaa408f9a18beec187122712409f69ffc643e055813"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/icarrillomartos/second-brain-public/releases/download/5.3.0/SHA256SUMS.txt",
+          "anonymous_http_status": 200,
+          "bytes": 96,
+          "sha256": "10d7ebc1c93ae74a7f2a5ea13f56976d349c43e720284d96d0e3c60e020b77ca"
+        }
+      ]
+    },
+    "package": {
+      "sha256": "05589ed9e61d7002b80bcfaa408f9a18beec187122712409f69ffc643e055813",
+      "bytes": 274918,
+      "source_commit": "bb61383f17172dac9a358a84280e4e183ca0d796",
+      "entries": 88,
+      "source_file_hashes_verified": 87,
+      "checksum_file_matches": true
+    },
+    "original_repository_remained_private": true,
+    "ci": {
+      "commit": "bb61383f17172dac9a358a84280e4e183ca0d796",
+      "runtime_run": 49058908170,
+      "portability_run": 49058908214,
+      "conclusion": "success",
+      "macos_tests": 272,
+      "windows_tests": 272,
+      "portable_skips_each": 0,
+      "runtime_optional_skips": 7
+    }
+  },
+  "web": {
+    "schema": 1,
+    "kind": "anonymous_public_web_release_verified",
+    "checked_at": "2026-12-13T03:15:34.035Z",
+    "url": "https://hardment.com/second-brain/",
+    "corporate_commit": "8758c00446cb0dbe82429bc0b16ba8b2239b73a5",
+    "product_snapshot": "bb61383f17172dac9a358a84280e4e183ca0d796",
+    "asset_manifest_sha256": "431568c4c3cc62df719b56b1c6f10736bc9cc0f7256a28cca5d83de312c17865",
+    "public_proof_file": "web-published-verification-5.3.json",
+    "public_proof_sha256": "c1911ffde3fe4beb08424cec29b01b45e106c9373c00cf8ac9aaf5553def0ad6",
+    "checks": 524,
+    "selected_resources": 514,
+    "hashed_public_files": 513,
+    "inaccessible_server_configurations": 1,
+    "all_public_body_hashes_match": true,
+    "http_to_https_redirect": {
+      "status": 301,
+      "location": "https://hardment.com/second-brain/"
+    },
+    "https_certificate_verification_enabled": true,
+    "all_public_resources_noindex": true,
+    "corporate_baseline_unchanged": true,
+    "internal_routes": {
+      "/second-brain/.htaccess": 403,
+      "/second-brain/.copias-seguridad/": 404,
+      "/second-brain/tools/build-inventory.py": 404,
+      "/second-brain/documentacion/diagramas/imagegen/prompts.json": 404
+    },
+    "image_integrity_fix": {
+      "commit": "8758c00446cb0dbe82429bc0b16ba8b2239b73a5",
+      "scope": "image extensions in second-brain/.htaccess only",
+      "cache_control": "public, max-age=604800, no-transform",
+      "original_sha256_preserved": "ec652b995d000903a2b4fbe34bb4ab7a181f2ad3daf19877f7435bc0243153ba",
+      "code_and_zip_untouched": true
+    },
+    "package": {
+      "bytes": 274918,
+      "sha256": "05589ed9e61d7002b80bcfaa408f9a18beec187122712409f69ffc643e055813",
+      "anonymous_http_status": 200
+    }
+  },
+  "anonymous_installation": {
+    "date": "2026-12-13",
+    "anonymous_https": true,
+    "credentials_sent": false,
+    "manifest_url": "https://hardment.com/second-brain/instalar/manifest.json",
+    "commit": "bb61383f17172dac9a358a84280e4e183ca0d796",
+    "package_sha256": "05589ed9e61d7002b80bcfaa408f9a18beec187122712409f69ffc643e055813",
+    "manifest_sha256": "c68f8cd97fbf20589a9df759f67d5beaaf4a616b5b13f850a3004bcd819eab52",
+    "downloaded_script_hashes_match_independently_reviewed_bytes": true,
+    "fresh_runtime_installed": true,
+    "mcp_smoke_passed": true,
+    "semantic_and_local_git_continuity_passed": true,
+    "python": "3.9.6",
+    "platform": "darwin",
+    "limits": [
+      "Mac execution; Windows installation separately verified in CI",
+      "Synthetic memory and local Git remote; no user memory or personal client setup modified",
+      "Semantic model reused from a previously verified public-model cache",
+      "This is not a first-use test by a new human or a second physical computer"
+    ]
+  },
+  "independent_review": {
+    "full_public_web_proof_accepted": true,
+    "public_proof_sha256": "c1911ffde3fe4beb08424cec29b01b45e106c9373c00cf8ac9aaf5553def0ad6",
+    "scope": "524 public/internal/redirect checks; 513 exact public body hashes and inaccessible server configuration; tag, package and code unchanged"
+  },
+  "immutable_release": {
+    "tag": "5.3.0",
+    "commit": "bb61383f17172dac9a358a84280e4e183ca0d796",
+    "zip_sha256": "05589ed9e61d7002b80bcfaa408f9a18beec187122712409f69ffc643e055813",
+    "package_rebuilt_after_publication": false,
+    "tag_moved": false
+  },
+  "historical_deferrals_preserved": [
+    "SB-02",
+    "SB-05",
+    "SB-25",
+    "SB-26",
+    "DOC-01",
+    "DOC-02"
+  ],
+  "scope": "Public repository, tag, stable release, assets, public web and anonymous installation are observed. Mac installation used Python 3.9.6 and a verified public-model cache; Windows Python 3.12.10 is covered separately by CI. Human/physical deferrals and historical GUI status remain unchanged.",
+  "redaction": "Public URLs, hashes and bounded results only. Local paths, credentials, private instance data and signed redirect URLs are omitted."
+}

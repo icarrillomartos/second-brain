@@ -52,11 +52,11 @@
     {
       "changes": [],
       "path": "AGENTS.md",
-      "public_bytes": 1434,
-      "public_sha256": "1e519625c59e8b4a68f8fcc4fb6c95ea78aadd04473772834daa2e55ae58a70b",
+      "public_bytes": 1416,
+      "public_sha256": "e67a1c8d506f2bbee391ad2c57eeb2f51361e29f64bcda60380c28d0a972872d",
       "selection": "tracked",
-      "source_bytes": 1434,
-      "source_sha256": "1e519625c59e8b4a68f8fcc4fb6c95ea78aadd04473772834daa2e55ae58a70b"
+      "source_bytes": 1416,
+      "source_sha256": "e67a1c8d506f2bbee391ad2c57eeb2f51361e29f64bcda60380c28d0a972872d"
     },
     {
       "changes": [],
@@ -70,11 +70,11 @@
     {
       "changes": [],
       "path": "README.md",
-      "public_bytes": 6077,
-      "public_sha256": "9b925e5d0b5f65d82fb329f1c36b802a832c519353aaca531a1e5f6a249729f8",
+      "public_bytes": 6278,
+      "public_sha256": "3af20d0f1f2ab77d3c2c70a5ae570a9eb89dfc64a291f5177d431f9422f7a344",
       "selection": "tracked",
-      "source_bytes": 6077,
-      "source_sha256": "9b925e5d0b5f65d82fb329f1c36b802a832c519353aaca531a1e5f6a249729f8"
+      "source_bytes": 6278,
+      "source_sha256": "3af20d0f1f2ab77d3c2c70a5ae570a9eb89dfc64a291f5177d431f9422f7a344"
     },
     {
       "changes": [],
@@ -88,11 +88,11 @@
     {
       "changes": [],
       "path": "docs/README.md",
-      "public_bytes": 4198,
-      "public_sha256": "bbd933d346d3936b228a5b4efce553bbaf8789f4c2f273163196567277a9d066",
+      "public_bytes": 4309,
+      "public_sha256": "f34bbdba9a62aa38325bdd4eb6b75c09a7f7947f101cad7c2a28738d30e16b1c",
       "selection": "tracked",
-      "source_bytes": 4198,
-      "source_sha256": "bbd933d346d3936b228a5b4efce553bbaf8789f4c2f273163196567277a9d066"
+      "source_bytes": 4309,
+      "source_sha256": "f34bbdba9a62aa38325bdd4eb6b75c09a7f7947f101cad7c2a28738d30e16b1c"
     },
     {
       "changes": [],
@@ -1401,11 +1401,11 @@
     {
       "changes": [],
       "path": "docs/evidence/official-release/checkpoint-methodology-5.3.md",
-      "public_bytes": 4092,
-      "public_sha256": "1e84e6552b261303105dd8cd29f353c5a9c75f3575d193c0608fdf8db3c92dd2",
+      "public_bytes": 4198,
+      "public_sha256": "a745853aa87825700a4da59dd63629baf6913d7f4e3e6c9ac515ae8bba499d7f",
       "selection": "tracked",
-      "source_bytes": 4092,
-      "source_sha256": "1e84e6552b261303105dd8cd29f353c5a9c75f3575d193c0608fdf8db3c92dd2"
+      "source_bytes": 4198,
+      "source_sha256": "a745853aa87825700a4da59dd63629baf6913d7f4e3e6c9ac515ae8bba499d7f"
     },
     {
       "changes": [],
@@ -1514,6 +1514,24 @@
       "selection": "tracked",
       "source_bytes": 2454,
       "source_sha256": "57970fb69ca32c9b57378b43922702b3a326a77c3bd663c1a96442c350430d77"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/publication-5.3.json",
+      "public_bytes": 6302,
+      "public_sha256": "92770e5051e1a140c8695d21ce7eeceeb9a741237468f1fcd8156e3b2effc539",
+      "selection": "tracked",
+      "source_bytes": 6302,
+      "source_sha256": "92770e5051e1a140c8695d21ce7eeceeb9a741237468f1fcd8156e3b2effc539"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/publication-5.3.md",
+      "public_bytes": 1962,
+      "public_sha256": "a3b201224e719be0a531965bf761ba2f5ce405f386de022fef300051391f3a77",
+      "selection": "tracked",
+      "source_bytes": 1962,
+      "source_sha256": "a3b201224e719be0a531965bf761ba2f5ce405f386de022fef300051391f3a77"
     },
     {
       "changes": [],
@@ -1754,11 +1772,11 @@
         "Rebind checkpoint and current acceptance revisions to the sanitized public file bytes; preserve decisions, six deferred rows, quoted deferrals and historical GUI acceptance"
       ],
       "path": "docs/evidence/source-manifest.json",
-      "public_bytes": 40233,
-      "public_sha256": "10eeb38f02cd80a14b99855b7c8b0325c07a04dfd8880fb3d182b348d2f2c2b0",
+      "public_bytes": 40485,
+      "public_sha256": "098c562fe2babecd7d0315f5b7d62bff21c9bd596f644e01552b8046efd602f7",
       "selection": "tracked",
-      "source_bytes": 40233,
-      "source_sha256": "7504c852dd0638c9cb476f3d2be82b176ba0d737e23f73a80bbbd1b4b490e510"
+      "source_bytes": 40485,
+      "source_sha256": "fc0fd95a8b213dd9361e800de07e1fae1e0c841d9a1a973cd8ca065a1cd159ce"
     },
     {
       "changes": [],
@@ -2404,22 +2422,22 @@
     {
       "changes": [],
       "path": "docs/requirements/release-5.3.md",
-      "public_bytes": 10396,
-      "public_sha256": "61efa890a99431e23ed66c52ead02ca98cd598250c6aaa6bca96aca6495b50ee",
+      "public_bytes": 10866,
+      "public_sha256": "d5ee9da499871f58f901f49413d3711f059165f64f02e48d798b5965861795cf",
       "selection": "tracked",
-      "source_bytes": 10396,
-      "source_sha256": "61efa890a99431e23ed66c52ead02ca98cd598250c6aaa6bca96aca6495b50ee"
+      "source_bytes": 10866,
+      "source_sha256": "d5ee9da499871f58f901f49413d3711f059165f64f02e48d798b5965861795cf"
     },
     {
       "changes": [
         "Rebind checkpoint and current acceptance revisions to the sanitized public file bytes; preserve decisions, six deferred rows, quoted deferrals and historical GUI acceptance"
       ],
       "path": "docs/requirements/status.json",
-      "public_bytes": 58919,
-      "public_sha256": "1d8449a6c3ae56b85cda904f4c369cea51c6596a5a8c343a0880594873f1fb25",
+      "public_bytes": 59058,
+      "public_sha256": "81e734d6a6ced78277183b808aadd1f7d64f94a9917554014626728daae64a4b",
       "selection": "tracked",
-      "source_bytes": 58919,
-      "source_sha256": "53df4f2c934d7564e9f6daf04105fba7b9c9479c1d7dbfe66ace4b25faef5689"
+      "source_bytes": 59058,
+      "source_sha256": "acd0bc8272bb3e60836b774e6a166948a57e307f9f6033e9bb641d05726c1797"
     },
     {
       "changes": [],
@@ -3387,7 +3405,13 @@
   ],
   "licensing": "No project license was present in the selected source. No project license is added. Third-party notices and licenses are preserved.",
   "privacy": "Personal home prefixes replaced; synthetic fixture identities retained. Private migration folder lists replaced by exact aggregate counts. Originals and their hashes remain private.",
+  "published_release": {
+    "immutable_commit": "bb61383f17172dac9a358a84280e4e183ca0d796",
+    "post_publication_documentation_only": true,
+    "tag": "5.3.0",
+    "zip_sha256": "05589ed9e61d7002b80bcfaa408f9a18beec187122712409f69ffc643e055813"
+  },
   "schema": 1,
   "selection": "Allowlisted regular tracked product files and explicitly selected release additions; no Git history, private instance, site, build output or environment",
-  "state": "candidate_not_public"
+  "state": "published_release_documentation"
 }
