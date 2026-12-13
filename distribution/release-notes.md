@@ -14,4 +14,3 @@ Comprobaciones de esta versión:
 Las pruebas nativas de los clientes corresponden a Mac. Los runners no sustituyen un ensayo con dos ordenadores físicos ni el primer uso por una persona nueva. La auditoría distingue estos límites y los aplazamientos históricos en [el contrato de aceptación](https://github.com/icarrillomartos/second-brain/blob/main/docs/requirements/release-5.3.md).
 
 El ZIP contiene el runtime, la documentación incluida en el paquete y los avisos/licencias de sus dependencias. El archivo SHA-256 permite verificar la descarga. El instalador gráfico histórico queda retirado del recorrido actual.
-
