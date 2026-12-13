@@ -1,0 +1,29 @@
+stateDiagram-v2
+    state "Ruta rápida" as Rapida
+    state "Borrador sin entregar" as BorradorRapido
+    state "proposed_without_context" as SinContexto
+    state "proposed" as Propuesto
+    state "working" as Trabajando
+    state "waiting_input" as Esperando
+    state "cancelled" as Cancelado
+    state "delivered" as Entregado
+    [*] --> Situar: begin con huella de sesión
+    Situar --> Rapida: pequeña y reversible
+    Rapida --> Entregado: respond con comprobaciones superadas
+    Rapida --> BorradorRapido: alguna comprobación falla
+    Situar --> SinContexto: create sin contexto válido
+    Situar --> Propuesto: create con contexto válido
+    SinContexto --> Propuesto: contextualize
+    SinContexto --> SinContexto: approve rechazado
+    Propuesto --> Trabajando: approve con cita
+    Propuesto --> Propuesto: amend
+    Trabajando --> Propuesto: amend (cambio material, retira aprobación)
+    Trabajando --> Trabajando: checkpoint progress, strategy, discovery o return
+    Trabajando --> Esperando: checkpoint waiting_input
+    Esperando --> Trabajando: dato o decisión resuelta
+    Trabajando --> Cancelado: checkpoint cancelled
+    Trabajando --> Trabajando: artifact y review, criterio fallido u obsoleto
+    Trabajando --> Entregado: seal (portero superado, atómico)
+    Entregado --> Trabajando: feedback revise o reject
+    Entregado --> Entregado: silencio o accept
+    Entregado --> [*]: tidy y deliver con estado remoto observado

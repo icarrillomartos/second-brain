@@ -1,0 +1,26 @@
+{
+  "kind": "scripted_mechanism_demonstration",
+  "model_calls": 0,
+  "original_preserved": true,
+  "failed_criterion_prevented_delivery": true,
+  "receipt": "receipt/eec3afbc-0467-482c-81fb-7144d7994ec5",
+  "resumed_without_feedback": true,
+  "delivery": {
+    "receipt": "receipt/eec3afbc-0467-482c-81fb-7144d7994ec5",
+    "artifacts": [
+      {
+        "name": "articulo.md",
+        "path": "/private/var/folders/m7/j10pzgjs1zx4c03217f5j7h40000gn/T/sb-example-vyvr8mro/instance/deliveries/de2c3616f8e8222f1e91e11485363b06db306cdff0041f764dcd04a2ed3d984b/articulo.md",
+        "sha256": "6f5d97d9349862ee4af77de2143e7dc935aff0d47f47ae070b5a02a3518875a1"
+      }
+    ],
+    "acceptance": "no_inference_from_silence",
+    "remote": {
+      "state": "local_only",
+      "last_sync": null,
+      "events_acknowledged": false,
+      "objects_pending": [],
+      "statement": "Entrega guardada en este equipo; sin continuidad configurada."
+    }
+  }
+}

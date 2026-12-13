@@ -1,0 +1,33 @@
+{
+  "observed_at": "2026-12-08",
+  "kind": "native_claude_desktop_code_observed_via_ui",
+  "app_version": "18.35363.2",
+  "model_observed": "Fable 5.2 Medium",
+  "session_title": "Presupuesto y entrega del proyecto Faro",
+  "root": "/private/tmp/second-brain-antigravity-native-20261208",
+  "worktree": false,
+  "permissions": "Auto for this synthetic workspace; no personal config changed",
+  "server_version_observed": "5.1.0",
+  "instance": "c77abc07-1bf7-4f2f-b2da-a4f76cefc763",
+  "current_note_revision": "fba5821a51709c1cc9a3edfe1656f78e12ecabe930b8c5c3292aba86df1ca6d0",
+  "old_note_revision": "0730610ebbe26fdb0ac0a3962c4948d0d9b54f977e7a0e043997ba8fbaabef81",
+  "job_revision": "73b0ec9d0c285bc64ba102dc138117b5782058f428ac9a9b9bcd731b3e5fe7c2",
+  "receipt_revision": "7ca2aad509cc385a0a218d8073a043990d5bb39d17827c77784345ebb388dc97",
+  "values_observed": {
+    "current_euros": 1400,
+    "previous_euros": 1250,
+    "delivery": "18 de diciembre",
+    "fictional": true,
+    "acceptance": "awaiting_feedback",
+    "remote": "local_only"
+  },
+  "tools_observed": [
+    "sb_context",
+    "sb_memory",
+    "sb_work"
+  ],
+  "mcp_calls_observed": 8,
+  "answer_preserved_as": "consulta-faro.md",
+  "personal_draft_preserved": "new session in separate window; original draft not edited",
+  "native_cli": "official CLI download timed out; this evidence uses the already installed desktop Code client"
+}

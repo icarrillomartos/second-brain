@@ -1,0 +1,110 @@
+{
+  "kind": "live_native_model_steps_synthetic_inputs",
+  "selection": {
+    "execution": {
+      "requested": "gpt-6-luna",
+      "role": "execution",
+      "basis": "declared_comparable_cost",
+      "observed": null,
+      "next": "El adaptador debe seleccionar y observar el modelo; esta recomendación no lo cambia.",
+      "independent_reviewer_available": true,
+      "catalog_provenance": "https://learn.chatgpt.com/docs/pricing ; standard input credits per million, observed 2026-11-06"
+    },
+    "review": {
+      "requested": "gpt-6-astra",
+      "role": "review",
+      "basis": "declared_capability_rank",
+      "observed": null,
+      "next": "El adaptador debe seleccionar y observar el modelo; esta recomendación no lo cambia.",
+      "independent_reviewer_available": true,
+      "catalog_provenance": "https://learn.chatgpt.com/docs/models ; capability for this small test, not a general benchmark"
+    }
+  },
+  "runs": [
+    {
+      "call_id": "native-152f5cf08befa5457f1afbfd070ef6bdfcead788c01116843522ffc7f4e43344",
+      "job": "job/4cd31624-6db7-44ff-9905-bb26348d1941",
+      "job_revision_at_start": "5559c33ef1cd2065180a74d4247e045a63814ff4bf30b657fcfbe995f4667cdc",
+      "phase": "execution",
+      "model_requested": "gpt-6-luna",
+      "effort_requested": "medium",
+      "model_basis": "native_cli_invocation",
+      "backend_identity_certified": false,
+      "prompt_sha256": "88c78c04796bf4a723173c8b5dc391aa19b3dab739f25300c73cc5b7647c3515",
+      "at": "2026-11-12T02:56:54.710702+00:00",
+      "exit_code": 0,
+      "status": "completed",
+      "result": {
+        "$blob": "ff9fa5a96cacf2673b8cd91f19a9b6283486be5b03c725f718f244eb298dea0f",
+        "bytes": 31
+      },
+      "usage_reports": 1,
+      "job_revision_at_end": "5559c33ef1cd2065180a74d4247e045a63814ff4bf30b657fcfbe995f4667cdc",
+      "parent_changed": false
+    },
+    {
+      "call_id": "native-d8dca5b601f7e47ddf70eea558ae9d23ea6d47ba72f89331f0e1dfbfc311100b",
+      "job": "job/4cd31624-6db7-44ff-9905-bb26348d1941",
+      "job_revision_at_start": "5559c33ef1cd2065180a74d4247e045a63814ff4bf30b657fcfbe995f4667cdc",
+      "phase": "review",
+      "model_requested": "gpt-6-astra",
+      "effort_requested": "max",
+      "model_basis": "native_cli_invocation",
+      "backend_identity_certified": false,
+      "prompt_sha256": "65ad10fcbe2b6d20644b3f1b8116e932990ed95004e22cb9cdfb778e471bc35e",
+      "at": "2026-11-12T02:56:57.416305+00:00",
+      "exit_code": 0,
+      "status": "completed",
+      "result": {
+        "$blob": "479b5b32d44ccfe5d11eea4aac5e9ec4c74626259f72d8a33293c622bc761312",
+        "bytes": 61
+      },
+      "usage_reports": 1,
+      "job_revision_at_end": "5559c33ef1cd2065180a74d4247e045a63814ff4bf30b657fcfbe995f4667cdc",
+      "parent_changed": false
+    }
+  ],
+  "execution_result": "{\"norte\":6,\"sur\":10,\"total\":16}",
+  "review_result": "{\"passed\":true,\"reason\":\"Los datos coinciden y 6 + 10 = 16.\"}",
+  "retry_replayed": true,
+  "usage": {
+    "job": "job/4cd31624-6db7-44ff-9905-bb26348d1941",
+    "groups": [
+      {
+        "phase": "execution",
+        "model": "gpt-6-luna",
+        "basis": "reported",
+        "calls": 1,
+        "known_input": 17528,
+        "known_output": 18,
+        "unknown_calls": 0
+      },
+      {
+        "phase": "review",
+        "model": "gpt-6-astra",
+        "basis": "reported",
+        "calls": 1,
+        "known_input": 18166,
+        "known_output": 103,
+        "unknown_calls": 0
+      }
+    ],
+    "coverage": "registered_calls_only",
+    "models": {
+      "direction_and_execution_same_model": null,
+      "same_model_review": null,
+      "channels": [
+        "native_cli"
+      ]
+    },
+    "last_retrieval": null,
+    "note": "Caché y razonamiento son subconjuntos; no se suman. Caracteres de lectura no equivalen a tokens. No es la factura de la suscripción."
+  },
+  "receipt": "1312c46a1faf88605e0c500620842a56115ade57eecca014a174736a62384f9f",
+  "limits": [
+    "Two text steps, not autonomous provider onboarding",
+    "Catalog availability is not live quota",
+    "No quota exhaustion induced",
+    "No claim of independent backend certification or total subscription bill"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "kind": "actual_5.1_tag_creates_fixture_current_runtime_upgrades_offline_copy",
+  "passed": true,
+  "baseline_commit": "e2d618ed4fb7be58bd2b144156c07ce24985d92b",
+  "baseline_source": {
+    "kind": "bundled_verified_source_archive",
+    "sha256": "219589244279fdb7cf5ae062a6f6bc191f48c51aa910b622712a913f1dab56ba"
+  },
+  "baseline_version": "5.1.0",
+  "candidate_version": "5.3.0",
+  "python": "3.9.6",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "source_sha256": {
+    "scripts/check-upgrade-parity.py": "1a0505ac0fdb0096415a3e9844b65942445446bd7f1f84b1293bdfe61189d574",
+    "second_brain/__init__.py": "a7f30e053c1cc602eca22f066a7cf5b327583c46c8e93be61ccdc59ff438c199",
+    "second_brain/__main__.py": "cf7390a2508a0fcad4777a4a629fc5212ab655cb45845975995f835676a834e3",
+    "second_brain/antigravity.py": "0d639622e69315594267013e14907aa2616772935eccf444b203c3d3fad8f3b3",
+    "second_brain/api.py": "826e260f86f84eb18253067c7058355b9994e07f46d795aca8946105c5a071ae",
+    "second_brain/capabilities.py": "bf1dbfb95fdf8081411cd81752d33759f154e527052bed48ec45bd4310ca4920",
+    "second_brain/cli.py": "28baf805175ecc6fbf5fa170b9cabf238dbf7addc86b767fae8d6384a95e22b8",
+    "second_brain/contracts.py": "2d4d39d0c8f2831078f3353daf8e2276b081c13e8b83074534a171e589f22383",
+    "second_brain/evaluation.py": "9a9fa63fd6848fd03d9a5d5fbe6e91aa03e110429d8c3b4c7de317d4d2578d3f",
+    "second_brain/extract.py": "2a03ddaf041356cfdbced3154919624ac5fa6d9225aae43e7381f2243186ade3",
+    "second_brain/extraction_cache.py": "f578357d46cfe654963d3198b67a7f349ee57edfeda10c017d253479bcef0c2b",
+    "second_brain/mcp.py": "a67301af9627a56e5928ec50ade8f119f9eed61f693af95b8f4b8c16cfdd5766",
+    "second_brain/memory.py": "f15dd091607accfa7de26fc6b571b8670523710617c3c82c0ddf697f148144cb",
+    "second_brain/migrate.py": "39297bb3067cb39334eba7af060c8e59955701a5b837495d7e29fb9d35051944",
+    "second_brain/models.py": "93f0f434e969200121f6fedee2a44d773e14b511305c6ab997f9046e55083c1c",
+    "second_brain/native_models.py": "4b6a9c52987ca07205e1a1e06a992909dba5186e9f2c6c63a6a11c88c1574cf2",
+    "second_brain/portability.py": "a9a9a755816be8c2ee8bfe89b6b0250ffbeeece9ec142f70a7163b98c803f5b6",
+    "second_brain/quality.py": "f7ec2aa6302b407079111ac345ec83a0d9747090846e623ad21b4c0d79905abb",
+    "second_brain/retrieval.py": "80f9ddc998fb0195c220d1b4b3664c65524f1a894a2a8d6b38febfedebe2ec9a",
+    "second_brain/semantic.py": "7d98379be673f89e87abed74035b09606c827ed1059767bc7b484488af960a4e",
+    "second_brain/setup.py": "8782a323e8e23487013a05a437ecb2957ac5689a55b1c96d3b0d343db178d3fd",
+    "second_brain/store.py": "ce1e52397e740d20021da79d0d6e4f698961c416de99fb5e8cbee49072daa9d4",
+    "second_brain/sync.py": "8be4f42e7fd4e8c6d1a08d2a7ce82404e3e2a4ad84b0f73d3f48e08d01760161",
+    "second_brain/vector_scoring.py": "26af93068b81fcadbe8ed73d2cd2f58f0ce14d278f8f1a0bd1105e4e218266bd",
+    "second_brain/work.py": "2b540590a6d232f6b42802c4328a5209cb3cba6c1378f53d34f3ec8d424935e4"
+  },
+  "checks": {
+    "same_instance_and_device": true,
+    "immutable_events_unchanged_after_upgrade_and_index": 13,
+    "all_original_and_artifact_hashes_preserved": 5,
+    "note_history_and_current_version_preserved": true,
+    "receipt_and_delivered_job_preserved": true,
+    "capability_attachment_exact": true,
+    "legacy_index_requires_explicit_prepare": true,
+    "lexical_fallback_available": true,
+    "local_model_reprepare_and_reindex_complete": true,
+    "real_concept_query_recovered_same_source": true,
+    "context_before_approval_gate": true,
+    "failed_check_does_not_create_receipt": true,
+    "sqlite_integrity": "ok"
+  },
+  "limits": [
+    "One fictional fixture, not every possible 5.1 installation",
+    "Same local Python dependencies for both code versions",
+    "No personal memory, credentials, physical transfer or native chat application",
+    "This does not assess LLM answers or UI installation"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "real_stdio_MCP_processes_synthetic_requests",
+  "clients_active_at_seal": 2,
+  "remote": "local_bare_git_not_cloud",
+  "reply_seconds": [
+    0.004,
+    0.002
+  ],
+  "pending_events_while_remote_locked": 12,
+  "first_process_killed_before_remote_flush": true,
+  "automatic_flush_without_further_client_request": true,
+  "automatic_flush_seconds": 20.41,
+  "pending_after_flush": 0,
+  "receipt_count_after_restart": 2,
+  "sqlite_integrity": "fts5: checksum mismatch for table \"search\"",
+  "limits": [
+    "One Mac, not physical handoff",
+    "Synthetic protocol clients, not LLM sessions",
+    "No remote credentials or network outage exercised"
+  ]
+}

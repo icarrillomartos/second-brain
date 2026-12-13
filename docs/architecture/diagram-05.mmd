@@ -1,0 +1,33 @@
+flowchart TB
+    subgraph L[Escritura local en cada equipo]
+        direction TB
+        A[Sesión A] --> TX[Transacción con revisión esperada]
+        B[Sesión B] --> TX
+        LE[lease: aviso, nunca candado] -.-> A
+        TX -->|Revisión cambiada| RE[Conflicto local: recuperar y reintentar]
+        TX -->|COMMIT| OUT[Cola durable outbox]
+    end
+    subgraph S[Trabajador de sincronización]
+        direction TB
+        WK[Un sincronizador por instancia, .sync.lock] --> F[Traer y verificar el remoto en la caché]
+        F --> IM[Importar eventos nuevos]
+        IM --> PUB[Publicar eventos inmutables, sin force push]
+        PUB --> V{Volver a traer y verificar la unión}
+        V -->|Fallo u offline| Q[Conservar cola y error, reintentar en 20 s]
+        Q --> WK
+        V -->|Eventos confirmados| ACK[Marcar outbox confirmado]
+        ACK --> OBJ{Originales citados presentes en la carpeta de originales}
+        OBJ -->|No| PO[pending_objects declarados]
+        OBJ -->|Sí| VER[verified]
+    end
+    subgraph R[Otro equipo]
+        direction TB
+        RS[restore en carpeta nueva: misma instancia, dispositivo nuevo] --> BG[begin: sincronizar antes de leer]
+        BG --> HD{Dos cabezas}
+        HD -->|Sí| CF[Conflicto conservado, fuera de la búsqueda normal]
+        CF --> RV[resolve con ambas cabezas y explicación]
+        HD -->|No| OK[Contexto actual]
+        DBX[(Dropbox copia la carpeta de originales)] --> OK
+    end
+    OUT --> WK
+    PUB -->|Git: solo texto| R

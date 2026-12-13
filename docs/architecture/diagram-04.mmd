@@ -1,0 +1,29 @@
+sequenceDiagram
+    participant D as Director (ventana)
+    participant E as Ejecutor o subagente
+    participant R as Revisor
+    participant W as Runtime (work.py)
+    participant S as SQLite y originales
+    participant P as Persona
+    D->>W: usage.plan o usage.choose(role=review)
+    W-->>D: declaración: revisor independiente disponible o no
+    E->>W: artifact(borrador): productor tomado de la sesión
+    W->>S: objeto por huella y revisión del encargo
+    D->>W: usage.record(call_id, canal subagent o native_cli)
+    R->>W: review(criterio, entregables, resultado, reviewer con delegation)
+    W->>S: evidencia ligada a contrato, huellas y apoyos
+    D->>W: seal(job, expected, memory_summary)
+    W->>S: BEGIN IMMEDIATE y auditoría dentro de la transacción
+    alt Falta un entregable, criterio fallido u obsoleto, original pendiente
+        W-->>D: rechazo con incidencias, corregir y revisar solo lo afectado
+    else Autorrevisión con revisor independiente disponible
+        W-->>D: el portero exige un revisor distinto del productor
+    else Error de escritura
+        S-->>W: ROLLBACK: ni recibo ni estado entregado
+    else Todo vigente
+        W->>S: recibo + encargo delivered + cola de salida (COMMIT)
+        D->>W: tidy(job)
+        D->>W: deliver(recibo, espera acotada)
+        W-->>D: copias en deliveries y estado local_only, pending o verified
+        D->>P: resultado, ubicación y estado remoto tal cual
+    end

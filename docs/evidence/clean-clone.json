@@ -1,0 +1,49 @@
+{
+  "kind": "clean_clone_from_private_GitHub",
+  "observed_at": "2026-11-06T14:56:13.817538+00:00",
+  "repository": "https://github.com/icarrillomartos/second-brain-next",
+  "commit": "8fbcade45c9d0ce8731d38579646de4731e0e8e8",
+  "pythonpath_unset": true,
+  "runtime_module_directory": "/private/tmp/sb-clean-source-20261106/second_brain",
+  "setup": {
+    "root": "/private/tmp/sb-clean-source-instance-20261106",
+    "instance": "a71737b5-fbb7-4f54-b897-b33e914c8378",
+    "configured_clients": [
+      "codex",
+      "claude"
+    ],
+    "native_verified": false,
+    "next": "Abrir la carpeta en el cliente y revisar su permiso de proyecto/MCP. Di hola o plantea tu encargo."
+  },
+  "doctor": {
+    "version": "0.1.0-alpha.1",
+    "runtime": "3.9.6",
+    "system": "Darwin",
+    "integrity": "ok",
+    "instance": "a71737b5-fbb7-4f54-b897-b33e914c8378",
+    "vault_available": true,
+    "sync": {
+      "config": {
+        "enabled": false
+      },
+      "pending_events": 0,
+      "last_attempt": null,
+      "conflicts": {}
+    },
+    "model_observed": null,
+    "client_validation": "Configuration and MCP handshake do not certify a native agent trajectory.",
+    "authority": "Host permissions remain authoritative; MCP cannot intercept arbitrary host tools."
+  },
+  "tests": [
+    "",
+    "----------------------------------------------------------------------",
+    "Ran 64 tests in 1.555s",
+    "",
+    "OK"
+  ],
+  "independent_history_root": "df3fba791466e5e275cc5a753904a97bb0455ebe",
+  "limits": [
+    "Same Mac, existing Python; not a nontechnical installer test",
+    "No native Desktop conversation asserted from configuration alone"
+  ]
+}

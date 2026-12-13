@@ -1,0 +1,20 @@
+flowchart TB
+    T[Tareas del plan aprobado] --> PL[usage.plan con catálogo observado y cliente]
+    PL -->|mechanical| DET[deterministic: sin modelo]
+    PL -->|direction| HW[host_window: modelo observado de la ventana]
+    PL -->|execution o review con canal| DEL{Canal del cliente}
+    PL -->|sin canal| SAME[Misma ventana, el plan declara mismo modelo]
+    DEL -->|Claude Code o Codex| SUB[subagent]
+    DEL -->|Codex con autorización local| NAT{native_run}
+    NAT -->|request_id ya usado| REP[Recuperar resultado guardado, sin volver a facturar]
+    NAT -->|En curso o interrumpido| NO[No relanzar ni duplicar gasto]
+    NAT -->|Nuevo| EX[codex exec efímero, sandbox de solo lectura]
+    EX -->|Éxito| OK[Resultado por huella y uso reportado]
+    EX -->|Permiso rechazado| STOP[Detener esa rama, no otro ejecutor]
+    EX -->|Modelo no disponible| ALT[Valorar alternativa autorizada]
+    EX -->|Tiempo agotado| KILL[Detener grupo de procesos, uso desconocido]
+    SUB --> REC[usage.record con modelo y canal]
+    OK --> REC
+    REC --> AUD[usage.audit: consumo por fase y modelo, mismo modelo sí o no]
+    REC --> REV[review con delegation: revisor independiente acreditado]
+    REV --> SEAL[seal: el recibo declara quién revisó]

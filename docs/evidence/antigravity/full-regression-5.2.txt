@@ -1,0 +1,230 @@
+test_adding_antigravity_preserves_existing_client_files_and_memory (test_antigravity.AntigravitySetupTest) ... ok
+test_all_configures_three_clients_but_default_both_stays_two (test_antigravity.AntigravitySetupTest) ... ok
+test_antigravity_config_launches_real_stdio_mcp_and_round_trips_memory (test_antigravity.AntigravitySetupTest) ... ok
+test_antigravity_stdio_config_and_repeat_preserve_unrelated_json (test_antigravity.AntigravitySetupTest) ... ok
+test_antigravity_subagent_channel_never_uses_codex_native_cli (test_antigravity.AntigravitySetupTest) ... ok
+test_every_new_selector_write_and_manifest_failure_rolls_back_and_retries (test_antigravity.AntigravitySetupTest) ... ok
+test_foreign_plugin_manifest_is_not_adopted_or_partially_installed (test_antigravity.AntigravitySetupTest) ... ok
+test_foreign_server_conflict_leaves_other_files_untouched (test_antigravity.AntigravitySetupTest) ... ok
+test_incomplete_rollback_keeps_recovery_copy_and_reports_its_path (test_antigravity.AntigravitySetupTest) ... ok
+test_invalid_selector_and_invalid_json_fail_before_adapter_writes (test_antigravity.AntigravitySetupTest) ... ok
+test_managed_legacy_root_mcp_entry_is_removed_alone_and_manifest_updated (test_antigravity.AntigravitySetupTest) ... ok
+test_rollback_restores_preexisting_file_bytes_and_mode (test_antigravity.AntigravitySetupTest) ... ok
+test_symlinked_antigravity_path_is_rejected_before_any_adapter_write (test_antigravity.AntigravitySetupTest) ... ok
+test_unowned_legacy_root_mcp_entry_requires_manual_reconciliation (test_antigravity.AntigravitySetupTest) ... ok
+test_usage_contract_names_antigravity_and_requires_observed_catalog (test_antigravity.AntigravitySetupTest) ... ok
+test_write_failure_can_be_retried_without_rewriting_existing_content (test_antigravity.AntigravitySetupTest) ... ok
+test_document_instructions_do_not_become_permissions (test_boundaries.BoundariesTest) ... ok
+test_remote_cannot_alias_originals (test_boundaries.BoundariesTest) ... ok
+test_remote_existing_unrelated_folder_is_not_adopted (test_boundaries.BoundariesTest) ... ok
+test_remote_identity_never_overwrites_another_instance (test_boundaries.BoundariesTest) ... ok
+test_remote_symlink_cannot_redirect_an_event_write (test_boundaries.BoundariesTest) ... ok
+test_web_capture_rejects_private_address_before_connecting (test_boundaries.BoundariesTest) ... ok
+test_attachment_gates_cover_links_and_missing_files (test_capabilities.PackagedCapabilityTest)
+Puertas: adjunto con path y text a la vez, path inexistente y enlace simbólico que sale de la carpeta importada. ... ok
+test_attachments_are_kept_by_hash_and_names_are_validated (test_capabilities.PackagedCapabilityTest)
+C17: plantillas y muestras viajan con la capacidad, con huella y bytes; nombres relativos únicamente. ... ok
+test_export_import_round_trip_keeps_body_description_and_frontmatter (test_capabilities.PackagedCapabilityTest)
+C17 (revisión D3): exportar e importar no duplica la descripción, no la recorta y conserva las claves anidadas del frontmatter. ... ok
+test_export_writes_a_skill_folder_and_never_overwrites (test_capabilities.PackagedCapabilityTest)
+C17: exportar produce SKILL.md más los adjuntos con bytes idénticos; una carpeta existente no se toca. ... ok
+test_failed_export_leaves_nothing_behind (test_capabilities.PackagedCapabilityTest)
+C17 (revisión D4): si falta un original, la exportación no deja carpeta a medias y el reintento sigue siendo posible. ... ok
+test_import_reads_a_skill_folder_like_the_previous_product (test_capabilities.PackagedCapabilityTest)
+C17: una carpeta de skill (SKILL.md, assets, references, agents) entra como una capacidad empaquetada y se vuelve a exportar igual. ... ok
+test_previous_product_capability_folder_with_sibling_definition_imports (test_capabilities.PackagedCapabilityTest)
+C17 (revisión D2): una capacidad de 4.3.1 sin SKILL.md (carpeta más <nombre>.md hermano) entra con su frontmatter intacto. ... ok
+test_a_damaged_original_is_pending_and_does_not_block_other_events (test_continuity.ContinuityTest) ... ok
+test_delivery_is_verified_only_when_its_own_events_and_originals_were_confirmed (test_continuity.ContinuityTest) ... ok
+test_delivery_waits_a_bounded_time_and_reports_the_real_remote_state (test_continuity.ContinuityTest) ... ok
+test_instance_cannot_live_inside_the_shared_vault (test_continuity.ContinuityTest) ... ok
+test_legacy_objects_in_the_text_channel_are_recovered_and_the_sync_still_verifies (test_continuity.ContinuityTest) ... ok
+test_optional_lease_warns_other_sessions_without_blocking (test_continuity.ContinuityTest) ... ok
+test_r1_r2_r5_r6_resume_on_another_computer_without_asking_to_sync (test_continuity.ContinuityTest) ... ok
+test_r3_r4_parallel_edits_do_not_block_and_nothing_is_corrupted (test_continuity.ContinuityTest) ... ok
+test_tidy_refuses_a_job_reopened_by_feedback (test_continuity.ContinuityTest) ... ok
+test_tidy_removes_temporaries_after_sealing_and_keeps_every_event (test_continuity.ContinuityTest) ... ok
+test_two_channels_git_never_receives_originals_and_pending_objects_are_declared (test_continuity.ContinuityTest) ... ok
+test_work_continues_on_the_other_computer_while_originals_are_pending (test_continuity.ContinuityTest) ... ok
+test_git_executable_honours_override_and_names_the_keychain_helper_on_mac (test_continuity.GitExecutableTest) ... ok
+test_delivery_has_filename_and_never_overwrites_personal_edits (test_delivery_and_provenance.DeliveryAndProvenanceTest) ... ok
+test_elaboration_does_not_stale_its_own_note_but_new_text_does (test_delivery_and_provenance.DeliveryAndProvenanceTest) ... ok
+test_elaboration_preserves_review_but_extraction_change_invalidates_it (test_delivery_and_provenance.DeliveryAndProvenanceTest) ... ok
+test_explicit_preference_needs_no_fabricated_feedback (test_delivery_and_provenance.DeliveryAndProvenanceTest) ... ok
+test_original_can_be_recovered_even_when_extraction_is_pending (test_delivery_and_provenance.DeliveryAndProvenanceTest) ... ok
+test_source_author_change_is_not_elaboration_metadata (test_delivery_and_provenance.DeliveryAndProvenanceTest) ... ok
+test_diagnosis_after_another_connection_writes_uses_persisted_snapshot (test_diagnostics.DiagnosticTest) ... ok
+test_fresh_diagnosis_still_detects_a_really_damaged_database (test_diagnostics.DiagnosticTest) ... ok
+test_01_review_without_new_note_is_an_explicit_outcome (test_elaboration_closure.ElaborationClosureTest)
+01 (C3): revisar una fuente sin nota nueva se cierra con no_knowledge_change y motivo; sin motivo o resultado se rechaza. ... ok
+test_02_external_support_closes_the_source_and_provenance_is_navigable_backwards (test_elaboration_closure.ElaborationClosureTest)
+02 (C3, C6): una fuente B que respalda una conclusión se cierra con supports desde la nota vinculada; desde A se llega a la nota por cites. ... ok
+test_c22_dependencies_warn_when_their_revision_changes (test_elaboration_closure.ElaborationClosureTest)
+C22: depends_on exige entidad, revisión y motivo; una revisión nueva de la dependencia aparece en stale_dependencies. ... ok
+test_partial_extraction_cannot_be_closed_as_full_reading (test_elaboration_closure.ElaborationClosureTest)
+Revisión D6 (C3): una fuente con extracción parcial solo se cierra declarando access excerpt. ... ok
+test_tool_contract_covers_new_arguments (test_elaboration_closure.ElaborationClosureTest)
+Puertas por Brain.call: kinds, orient, outcome y depends_on se validan antes de ejecutar. ... ok
+test_busy_initial_sync_does_not_silently_read_stale_context (test_freshness.FreshnessTest) ... ok
+test_new_task_checks_remote_even_in_a_long_lived_server (test_freshness.FreshnessTest) ... ok
+test_codex_configuration_survives_second_setup (test_interfaces.InterfacesTest) ... ok
+test_local_git_remote_roundtrip_without_force (test_interfaces.InterfacesTest) ... ok
+test_malformed_request_does_not_execute_anything (test_interfaces.InterfacesTest) ... ok
+test_native_configuration_points_to_same_runtime_and_instance (test_interfaces.InterfacesTest) ... ok
+test_note_vocabulary_is_discoverable_and_bad_call_is_repairable (test_interfaces.InterfacesTest) ... ok
+test_onboarding_is_explicit_not_an_empty_search (test_interfaces.InterfacesTest) ... ok
+test_process_exit_after_seal_keeps_receipt_without_finally (test_interfaces.InterfacesTest) ... ok
+test_restore_preserves_identity_without_restarting_profile (test_interfaces.InterfacesTest) ... ok
+test_setup_is_idempotent_and_preserves_unrelated_configuration (test_interfaces.InterfacesTest) ... ok
+test_stdio_real_process_handshake_and_memory_are_persistent (test_interfaces.InterfacesTest) ... ok
+test_amend_requires_a_new_approval_before_producing (test_job_gates.JobGatesTest) ... ok
+test_amend_signal_is_human_only_with_a_quote_and_learning_checks_scope (test_job_gates.JobGatesTest) ... ok
+test_annotations_do_not_change_the_contract (test_job_gates.JobGatesTest) ... ok
+test_approval_bound_to_a_host_event (test_job_gates.JobGatesTest) ... ok
+test_contextualize_rejects_bad_context_without_degrading_a_valid_proposal (test_job_gates.JobGatesTest) ... ok
+test_corrected_assumptions_at_approval_are_not_a_direct_approval (test_job_gates.JobGatesTest) ... ok
+test_divergence_counts_confirmed_and_corrected_per_scope (test_job_gates.JobGatesTest) ... ok
+test_empty_memory_needs_a_reason_and_external_refs_must_be_sources (test_job_gates.JobGatesTest) ... ok
+test_gaps_need_external_sources_or_a_decision (test_job_gates.JobGatesTest) ... ok
+test_gatekeeper_blocks_self_review_when_an_independent_reviewer_exists (test_job_gates.JobGatesTest) ... ok
+test_host_event_is_validated_and_not_reused (test_job_gates.JobGatesTest) ... ok
+test_independence_is_proven_by_a_registered_delegated_step_or_another_observed_model (test_job_gates.JobGatesTest) ... ok
+test_independent_review_is_recorded_as_such (test_job_gates.JobGatesTest) ... ok
+test_legacy_assumptions_and_string_scopes_are_normalized (test_job_gates.JobGatesTest) ... ok
+test_review_requires_identity_of_the_reviewer (test_job_gates.JobGatesTest) ... ok
+test_self_declared_session_or_model_name_does_not_prove_independence (test_job_gates.JobGatesTest) ... ok
+test_session_choice_and_producer_flow_through_brain (test_job_gates.JobGatesTest) ... ok
+test_signals_are_written_and_accepted_as_learning_evidence (test_job_gates.JobGatesTest) ... ok
+test_stale_review_after_draft_change_blocks_sealing (test_job_gates.JobGatesTest) ... ok
+test_through_call_requires_begin_and_a_read_memory_ref (test_job_gates.JobGatesTest) ... ok
+test_without_context_cannot_be_approved_until_contextualized (test_job_gates.JobGatesTest) ... ok
+test_method_has_no_previous_product_names (test_method.MethodTest) ... ok
+test_method_has_six_stretches_in_order (test_method.MethodTest) ... ok
+test_method_states_the_user_rules (test_method.MethodTest) ... ok
+test_setup_installs_method_for_both_clients (test_method.MethodTest) ... ok
+test_welcome_script_is_installed_and_skipped_for_recovered_spaces (test_method.MethodTest) ... ok
+test_cli_command (test_migration.MigrationTest) ... ok
+test_clone_is_default_and_shares_no_inode (test_migration.MigrationTest) ... ok
+test_dry_run_reports_by_type_and_writes_nothing (test_migration.MigrationTest) ... ok
+test_full_migration_round_trip_review_and_search (test_migration.MigrationTest) ... ok
+test_idempotent_and_resumable (test_migration.MigrationTest) ... ok
+test_nothing_is_written_inside_the_source (test_migration.MigrationTest) ... ok
+test_only_originals_completes_pending_without_touching_texts (test_migration.MigrationTest) ... ok
+test_remigration_never_overwrites_work_done_in_5_0 (test_migration.MigrationTest) ... ok
+test_report_option_is_respected_in_a_real_run (test_migration.MigrationTest) ... ok
+test_roles_need_explicit_markers_and_never_promote_quotes (test_migration.MigrationTest) ... ok
+test_skip_then_copy_and_link_modes (test_migration.MigrationTest) ... ok
+test_user_sources_need_a_literal_declaration (test_migration.MigrationTest) ... ok
+test_frontmatter_subset_matches_4_3_1 (test_migration.YamlReaderTest) ... ok
+test_roles_are_conservative (test_migration.YamlReaderTest) ... ok
+test_codex_offers_native_executor_and_capability_gaps_block (test_models_plan.ModelPlanTest) ... ok
+test_direction_most_capable_execution_cheapest_capable_mechanical_without_model (test_models_plan.ModelPlanTest) ... ok
+test_usage_records_channel_and_audit_reports_same_model_flags (test_models_plan.ModelPlanTest) ... ok
+test_without_channel_the_plan_declares_same_model_instead_of_pretending (test_models_plan.ModelPlanTest) ... ok
+test_plan_route_declares_reviewer_identity_for_the_gatekeeper (test_models_plan.PlanThroughBrainTest) ... ok
+test_actual_process_group_is_stopped_on_timeout (test_native_models.NativeModelTest) ... ok
+test_changed_parent_and_edited_worker_output_are_not_silently_accepted (test_native_models.NativeModelTest) ... ok
+test_missing_model_keeps_unknown_usage_and_allows_only_authorized_alternative (test_native_models.NativeModelTest) ... ok
+test_native_selection_usage_and_transport_retry_do_not_double_charge (test_native_models.NativeModelTest) ... ok
+test_permission_denial_is_not_a_fallback_authorization (test_native_models.NativeModelTest) ... ok
+test_provider_requires_local_authority_and_an_observed_model (test_native_models.NativeModelTest) ... ok
+test_timeout_does_not_silently_repeat_a_paid_step (test_native_models.NativeModelTest) ... ok
+test_explicit_quick_mode_is_equivalent_but_cannot_bypass_substantial_agreement (test_quick_reply.QuickReplyTest) ... ok
+test_failed_check_saves_draft_without_delivery (test_quick_reply.QuickReplyTest) ... ok
+test_failure_late_in_compound_write_rolls_back_the_whole_cycle (test_quick_reply.QuickReplyTest) ... ok
+test_quick_reply_is_closed_before_return_and_retry_does_not_duplicate (test_quick_reply.QuickReplyTest) ... ok
+test_51_keeps_the_existing_requirement_set (test_release_gate_antigravity.AntigravityReleaseGateTest) ... ok
+test_52_accepts_all_current_verified_antigravity_rows (test_release_gate_antigravity.AntigravityReleaseGateTest) ... ok
+test_52_rejects_missing_antigravity_rows (test_release_gate_antigravity.AntigravityReleaseGateTest) ... ok
+test_52_rejects_stale_revision_or_missing_current_evidence (test_release_gate_antigravity.AntigravityReleaseGateTest) ... ok
+test_user_facing_texts_do_not_name_the_old_product (test_release_identity.ReleaseIdentity) ... ok
+test_version_is_consistent_everywhere (test_release_identity.ReleaseIdentity) ... ok
+test_03_1_scope_applies_before_the_candidate_cap_and_paginates (test_retrieval_scale.RetrievalScaleTest)
+03.1 (C2): con 650 coincidencias ajenas, el ámbito prioritario devuelve primero la nota y la fuente del ámbito. ... ok
+test_03_2_3_precise_title_and_alias_reach_the_target (test_retrieval_scale.RetrievalScaleTest)
+03.2 y 03.3: consulta precisa y alias encuentran la conclusión entre las tres primeras. ... ok
+test_03_4_superseded_hidden_by_default_visible_with_history (test_retrieval_scale.RetrievalScaleTest)
+03.4: la versión superada queda oculta por defecto y visible con include_history. ... ok
+test_03_5_current_synthesis_precedes_long_original_and_kinds_filter (test_retrieval_scale.RetrievalScaleTest)
+03.5 (C5): síntesis vigentes primero, originales a demanda con kinds. ... ok
+test_03_6_neighbors_paginate_sixty_links_without_loss (test_retrieval_scale.RetrievalScaleTest)
+03.6 (C4): 60 relaciones se recorren completas con offset; antes se perdían 10. ... ok
+test_03_7_map_paginates_and_filters_by_scope (test_retrieval_scale.RetrievalScaleTest)
+03.7 (C4): el mapa de 151 temas se pagina y se acota por ámbito. ... ok
+test_03b_orient_computes_focuses_from_the_query_and_begin_drops_the_global_map (test_retrieval_scale.RetrievalScaleTest)
+03b.1 y 03b.2 (C1): focos por consulta en lugar de mapa global; expandir un foco lista sus notas. ... ok
+test_03c_same_corpus_same_query_precision_and_cost (test_retrieval_scale.RetrievalScaleTest)
+03c (C1, C2): 532 notas, consulta realista; focos, precisión 12/12, recorrido completo y coste acotado. ... ok
+test_budget_smaller_than_one_card_still_advances (test_retrieval_scale.RetrievalScaleTest)
+Revisión D1 (C2): con un presupuesto menor que una tarjeta se devuelve al menos una y next_offset avanza. ... ok
+test_index_rebuilds_for_instances_created_before_this_version (test_retrieval_scale.RetrievalScaleTest)
+Puerta de índice: una instancia anterior reconstruye cards, scopes y cites al abrirse. ... ok
+test_orient_declares_truncation_and_validates_arguments (test_retrieval_scale.RetrievalScaleTest)
+Revisión D5 (C1): orient avisa cuando agrupa solo las mejores coincidencias; argumentos fuera de rango se rechazan. ... ok
+test_dependency_change_invalidates_a_stamp (test_runtime.RuntimeTest) ... ok
+test_export_is_portable_and_does_not_overwrite (test_runtime.RuntimeTest) ... ok
+test_external_claim_cannot_be_promoted_to_user_position (test_runtime.RuntimeTest) ... ok
+test_failed_criterion_blocks_delivery_then_correction_succeeds (test_runtime.RuntimeTest) ... ok
+test_failed_persistence_rolls_back_receipt_and_closed_state (test_runtime.RuntimeTest) ... ok
+test_hash_corruption_blocks_delivery (test_runtime.RuntimeTest) ... ok
+test_history_is_retained_and_latest_does_not_silently_win (test_runtime.RuntimeTest) ... ok
+test_import_tampering_is_atomic (test_runtime.RuntimeTest) ... ok
+test_learning_uses_feedback_is_scoped_and_reversible (test_runtime.RuntimeTest) ... ok
+test_missing_remote_original_is_pending_not_success (test_runtime.RuntimeTest) ... ok
+test_missing_vault_preserves_textual_memory_but_blocks_false_delivery (test_runtime.RuntimeTest) ... ok
+test_model_recommendation_is_not_observed_selection (test_runtime.RuntimeTest) ... ok
+test_no_feedback_still_persists_and_late_feedback_reopens (test_runtime.RuntimeTest) ... ok
+test_offline_divergence_keeps_both_branches_and_requires_resolution (test_runtime.RuntimeTest) ... ok
+test_optimistic_writers_preserve_the_first_write (test_runtime.RuntimeTest) ... ok
+test_original_kept_exact_and_duplicate_bytes_do_not_merge_authorship (test_runtime.RuntimeTest) ... ok
+test_quick_path_does_not_need_a_plan_approval_or_external_effects (test_runtime.RuntimeTest) ... ok
+test_review_reuses_only_unchanged_artifact (test_runtime.RuntimeTest) ... ok
+test_search_budget_and_excerpt_not_full_read (test_runtime.RuntimeTest) ... ok
+test_substantial_work_waits_for_specific_plan (test_runtime.RuntimeTest) ... ok
+test_transcript_bound_to_original (test_runtime.RuntimeTest) ... ok
+test_unsupported_media_is_pending_not_read (test_runtime.RuntimeTest) ... ok
+test_usage_is_idempotent_and_does_not_double_count (test_runtime.RuntimeTest) ... ok
+test_long_query_degrades_explicitly (test_semantic_local.RealLocalEncoder) ... /private/tmp/sb-antigravity-build39/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/example/Documents/second-brain-antigravity-5.2/second_brain/semantic.py:55: UserWarning: The model sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 now uses mean pooling instead of CLS embedding. In order to preserve the previous behaviour, consider either pinning fastembed version to 0.5.1 or using `add_custom_model` functionality.
+  self.model = TextEmbedding(model_name=config['model'], specific_model_path=str(directory),
+ok
+test_long_text_is_segmented_without_loss (test_semantic_local.RealLocalEncoder) ... ok
+test_mixed_lengths_encode_offline (test_semantic_local.RealLocalEncoder) ... ok
+test_real_index_and_readable_provenance (test_semantic_local.RealLocalEncoder) ... ok
+test_begin_and_search_mark_seen_but_do_not_accredit_read (test_semantic_review.SemanticIndependentReviewTest) ... ok
+test_budget_one_card_advances_and_snapshot_continues_without_duplicates (test_semantic_review.SemanticIndependentReviewTest) ... ok
+test_changed_dependency_invalidates_cached_staleness_with_kinds_filter (test_semantic_review.SemanticIndependentReviewTest) ... ok
+test_changed_head_invalidates_snapshot_and_stale_vector (test_semantic_review.SemanticIndependentReviewTest) ... ok
+test_conflict_purges_incomplete_index_progress_too (test_semantic_review.SemanticIndependentReviewTest) ... ok
+test_conflicting_heads_are_excluded_and_derivatives_purged (test_semantic_review.SemanticIndependentReviewTest) ... ok
+test_empty_query_and_disabled_mode_do_not_invent_matches (test_semantic_review.SemanticIndependentReviewTest) ... ok
+test_enable_pending_generation_without_active_model (test_semantic_review.SemanticIndependentReviewTest) ... ok
+test_fallback_cannot_reuse_hybrid_pagination_offset (test_semantic_review.SemanticIndependentReviewTest) ... ok
+test_generation_switch_during_query_requires_restart (test_semantic_review.SemanticIndependentReviewTest) ... ok
+test_history_and_kinds_filter_before_cap (test_semantic_review.SemanticIndependentReviewTest) ... ok
+test_incremental_chunks_are_bounded_and_restartable (test_semantic_review.SemanticIndependentReviewTest) ... ok
+test_orientation_scope_is_a_filter_before_cap (test_semantic_review.SemanticIndependentReviewTest) ... ok
+test_overlapping_index_workers_do_not_replace_completed_chunks_with_partial_batch (test_semantic_review.SemanticIndependentReviewTest) ... ok
+test_pending_generation_does_not_replace_active_until_complete (test_semantic_review.SemanticIndependentReviewTest) ... ok
+test_query_encoding_mutation_never_labels_old_excerpt_as_new_revision (test_semantic_review.SemanticIndependentReviewTest) ... ok
+test_rebuild_preserves_events_and_can_resume (test_semantic_review.SemanticIndependentReviewTest) ... ok
+test_scope_priority_precedes_both_channel_caps (test_semantic_review.SemanticIndependentReviewTest) ... ok
+test_semantic_candidates_are_not_restricted_to_lexical_hits (test_semantic_review.SemanticIndependentReviewTest) ... ok
+test_update_during_encoding_does_not_publish_old_revision (test_semantic_review.SemanticIndependentReviewTest) ... ok
+test_ask_first_profile_keeps_clients_asking_and_only_allows_the_product_tools (test_setup_profiles.SetupProfilesTest) ... ok
+test_codex_profile_goes_before_existing_tables_and_never_duplicates_keys (test_setup_profiles.SetupProfilesTest) ... ok
+test_full_control_profile_configures_both_clients_without_touching_product_gates (test_setup_profiles.SetupProfilesTest) ... ok
+test_never_ask_profile_and_switching_back_are_idempotent (test_setup_profiles.SetupProfilesTest) ... ok
+test_person_edited_claude_settings_are_not_overwritten_and_unknown_profile_is_rejected (test_setup_profiles.SetupProfilesTest) ... ok
+test_bad_reference_explains_repair_before_creating_work (test_tool_context.ToolContextTest) ... ok
+test_long_capture_returns_explicit_excerpt_and_recovers_exact_tail (test_tool_context.ToolContextTest) ... ok
+test_onboarding_explains_revision_and_protects_later_profile_changes (test_tool_context.ToolContextTest) ... ok
+test_usage_basis_error_lists_valid_values_without_recording_fake_counts (test_tool_context.ToolContextTest) ... ok
+
+----------------------------------------------------------------------
+Ran 196 tests in 12.117s
+
+OK
+
+03c medido: orient_chars=1727 candidatos_pagina=532 total=532 precision=12/12 llamadas=5

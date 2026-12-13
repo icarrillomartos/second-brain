@@ -1,0 +1,13 @@
+{
+  "Second-Brain-5.2.0.dmg": {
+    "bytes": 276359874,
+    "sha256": "35cd502111166151dc2dc518ffdaba7a30091ee095560dffb2ce4f7c3ebf477e"
+  },
+  "Second-Brain-5.2.0-macos-arm64.zip": {
+    "bytes": 266494282,
+    "sha256": "cec45d4f6a29f8eacdf5f1d5a5fa2efc96779e7f9b9a0170352ead76e71db7e7"
+  },
+  "runtime_manifest_sha256": "0975e5d0f231e142980666cccd016ad0e830cd7c857c071f1f1ff65dafe8d522",
+  "signing": "ad-hoc; not notarized",
+  "publication": "candidate local; release gate pending"
+}

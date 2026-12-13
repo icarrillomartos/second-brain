@@ -1,0 +1,12 @@
+{
+  "base_tag": "5.1.0",
+  "base_commit": "e2d618ed4fb7be58bd2b144156c07ce24985d92b",
+  "suite_tests": 176,
+  "skipped": 0,
+  "result": "passed",
+  "python": "3.9.6",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "model_generation": "16fb289ae6236ecd92a3c12d8cc7365e66d5b7c4740dd305cecdac980c9a6bd1",
+  "personal_memory_read_by_tests": false
+}

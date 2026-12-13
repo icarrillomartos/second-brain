@@ -1,0 +1,22 @@
+{
+  "kind": "scripted_mechanism_demonstration",
+  "model_calls": 0,
+  "original_preserved": true,
+  "failed_criterion_prevented_delivery": true,
+  "receipt": "receipt/96effe46-c906-41f7-b9d6-e137c8535333",
+  "resumed_without_feedback": true,
+  "delivery": {
+    "receipt": "receipt/96effe46-c906-41f7-b9d6-e137c8535333",
+    "artifacts": [
+      {
+        "name": "articulo.md",
+        "path": "/private/var/folders/m7/j10pzgjs1zx4c03217f5j7h40000gn/T/sb-example-uad79jrv/instance/deliveries/d1fdad4fd7fe85997e024c57c3507b5d64972b72a7ae71aa922454ba2fdf3e36/articulo.md",
+        "sha256": "6f5d97d9349862ee4af77de2143e7dc935aff0d47f47ae070b5a02a3518875a1"
+      }
+    ],
+    "acceptance": "no_inference_from_silence",
+    "remote": {
+      "verified": false
+    }
+  }
+}

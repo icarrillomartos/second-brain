@@ -1,0 +1,41 @@
+# Documentación de Second Brain 5.0
+
+Esta es la documentación técnica y funcional de Second Brain 5.0 (versión 5.1.0). Si buscas una explicación de una página, empieza por el [README principal](../README.md). Aquí cada documento profundiza en una pieza, con referencias al código que la implementa y a las pruebas que la acreditan.
+
+Una convención recorre todos los documentos: el producto tiene **puertas en el código**, que no se pueden saltar, y **conducta en las instrucciones**, que orienta al agente dentro de cada tramo. Cuando una afirmación depende de la conducta del agente o del cliente (Claude Code o Codex), se dice en su sección de garantías, no en cada párrafo.
+
+## Usar e instalar
+
+| Documento | Qué contiene |
+|---|---|
+| [Instalación](instalacion.md) | El instalador Mac pantalla a pantalla, las cinco rutas (incluida la migración desde 4.3.1), perfiles de permisos y qué escribe cada uno, archivos del espacio, recuperación, diagnóstico, desinstalación y uso por línea de comandos. |
+| [Migración desde 4.3.1](migracion.md) | Cómo pasar la memoria de Second Brain 4.3.1 a 5.0. |
+| [Operación](operacion.md) | Diagnóstico, fallos típicos y qué hacer, dónde vive cada cosa en disco y copia de seguridad. |
+
+## Cómo funciona
+
+[Búsqueda semántica local](busqueda-semantica.md): novedades 5.1, preparación, índice incremental, costes, evaluación y reversión.
+
+
+| Documento | Qué contiene |
+|---|---|
+| [Recorrido](recorrido.md) | Los seis tramos del método, la ruta rápida frente a la sustancial, la bienvenida y la tabla de puertas en código frente a conducta del agente. |
+| [Memoria](memoria.md) | Captura de originales, extracción, notas con autoría y procedencia, elaboración, orientación por focos, búsqueda con presupuesto, vecinos, mapa y preferencias. |
+| [Encargo](encargo.md) | El ciclo de un encargo operación a operación: proponer con contexto, aprobar, anotar, producir, revisar, sellar con portero, entregar y recibir feedback. |
+| [Continuidad](continuidad.md) | Almacén de eventos, sincronización en dos canales (GitHub y Dropbox), frescura, conflictos, reservas y recuperación en otro equipo. |
+| [Modelos](modelos.md) | Reparto de modelos por tarea, canales reales de cada cliente, registro y auditoría de consumo y ejecutor nativo de Codex. |
+| [Aprendizaje](aprendizaje.md) | Señales de aprobación y corrección, divergencia por ámbito, preferencias y capacidades reutilizables. |
+
+## Para mantenedores
+
+| Documento | Qué contiene |
+|---|---|
+| [Arquitectura](arquitectura.md) | Módulos, formato de eventos y revisiones, esquemas, servidor MCP y sus operaciones, CLI, límites de seguridad y decisiones de diseño. |
+| [Diagramas](architecture/diagrams.md) | Siete diagramas Mermaid versionados con su explicación y enlaces al código. |
+| [Pruebas](pruebas.md) | Qué demuestra cada prueba y cada guion, cómo ejecutarlos, las regresiones de la auditoría y las pruebas que solo puede hacer Iván. |
+| [Casos](casos.md) | Casos reproducibles, etiquetados como prueba de código, demostración guionizada o pendiente en un cliente real. |
+| [Frente a LLM Wiki de Karpathy](karpathy.md) | Qué comparte y qué añade Second Brain 5.0, a qué coste y cuándo basta la wiki. |
+| [Matriz de aceptación](requirements/acceptance.md) | Requisitos SB-01 a SB-27, controles DOC-01 a DOC-07 y correcciones C1 a C22 con su estado. |
+| [Decisiones del producto](requirements/decisions.md) | Las decisiones D01 a D21 de la entrevista de producto y las condiciones de construcción. |
+| [Referencias](referencias.md) | Procedencia de las ideas y fuentes de integración. |
+| [Evidencias](evidence/status.md) | Registros de pruebas ejecutadas, conservados con su fecha. |

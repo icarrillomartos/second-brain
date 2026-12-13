@@ -1,0 +1,75 @@
+{
+  "case": "AG03",
+  "synthetic": true,
+  "fixture": "Faro acceptance fixture (temporary path redacted)",
+  "authorization": {
+    "scope": "one ephemeral Codex CLI session against this fixture only",
+    "user_source": "source/4d1e09f3-fd5a-4679-8248-9571d1ca2325",
+    "exact_user_text": "haz lo que tengas que hacer",
+    "global_permissions_changed": false,
+    "personal_memory_accessed": false
+  },
+  "codex_cli": {
+    "status": "completed",
+    "version": "0.171.0-alpha.13",
+    "model_requested": "gpt-6-astra",
+    "model_observed": null,
+    "model_observation_limit": "CLI JSON trace records token usage but not the executing model name; requested model is not treated as observed.",
+    "session": "ephemeral",
+    "shell_sandbox": "read-only",
+    "mcp": {
+      "transport": "stdio",
+      "server_scope": "temporary fixture instance",
+      "enabled_tools": ["sb_context", "sb_memory", "sb_usage"],
+      "approval": "per-invocation MCP server approval override; no global config changed"
+    },
+    "retrieved_via": "public sb_context.begin and sb_context.get APIs",
+    "evidence": [
+      {
+        "kind": "note",
+        "entity": "note/c1186058-f2e7-446f-a8fa-904704871105",
+        "revision": "fba5821a51709c1cc9a3edfe1656f78e12ecabe930b8c5c3292aba86df1ca6d0",
+        "confidence": "tentative",
+        "status": "current"
+      },
+      {
+        "kind": "source_original",
+        "entity": "source/e10cc4af-d6f3-49d6-b809-ad0d69422440",
+        "revision": "93600f52481ace5d8215849f3f94e3d9260170e90f35d286c8badabeb394b19a"
+      },
+      {
+        "kind": "source_correction",
+        "entity": "source/533a44a8-59ea-4e9e-a651-f05457970e96",
+        "revision": "2fb27f4781b0cf1607767c886da1c508e91fcafb8eead198f0b701ff1d615d22"
+      },
+      {
+        "kind": "job",
+        "entity": "job/60e25e14-5ec7-4975-9603-b388913ffc29",
+        "revision": "73b0ec9d0c285bc64ba102dc138117b5782058f428ac9a9b9bcd731b3e5fe7c2",
+        "status": "delivered",
+        "acceptance": "awaiting_feedback",
+        "authorization_verification": "agent_reported_not_native_attestation"
+      }
+    ],
+    "finding": {
+      "original_budget_eur": 1250,
+      "corrected_budget_eur": 1400,
+      "delivery_date": "December 18",
+      "final_approval_evidenced": false,
+      "data_classification": "fictional"
+    },
+    "producer_model_from_fixture": "Gemini 4 Hydrogen (High)",
+    "raw_cli_trace": "kept in temporary local evidence directory; not copied to repository"
+  },
+  "claude_code_cli": {
+    "status": "not_run",
+    "package": "@anthropic-ai/claude-code@2.1.337",
+    "temporary_prefix": "/tmp/claude-code-ag03-wrapper",
+    "wrapper_installed": true,
+    "native_binary_install": "registry download failed with ETIMEDOUT",
+    "auth_status_checked": false,
+    "reason": "The official Darwin arm64 package repeatedly timed out during download, so no complete CLI was available. No authentication store, Keychain item, or desktop credential was accessed."
+  },
+  "paths_redacted": true,
+  "personal_data_copied": false
+}

@@ -1,0 +1,109 @@
+{
+  "case": "a",
+  "client": "codex-cli-exec 0.166.0-alpha.5.1",
+  "model_requested": "gpt-6-astra",
+  "effort_requested": "max",
+  "selection_basis": "explicit CLI flags; not proof of root chat model",
+  "dataset": "fictional Ana; two conflicting authors; prepare-native-case.py",
+  "completed": true,
+  "usage_reported_by_cli": {
+    "input_tokens": 249523,
+    "cached_input_tokens": 224128,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3326,
+    "reasoning_output_tokens": 790
+  },
+  "receipt_count": 1,
+  "exact_final_saved": true,
+  "acceptance": [
+    "awaiting_feedback"
+  ],
+  "mcp_calls": 0,
+  "raw_trace_sha256": "2be85d0506771fb4d20e46ba798ec4204cfabad01abebbca058a9339f8cfc908",
+  "final": "Por tu experiencia al escribir, piensas que la motivación puede aparecer después de empezar: dedicar diez minutos aun sin ganas te ayuda a encontrarla. No lo consideras una regla universal, porque también reconoces la importancia de descansar.",
+  "steps": [
+    {
+      "event_index": 2,
+      "kind": "agent_message",
+      "text": "Voy a consultar tu Second Brain para recuperar lo que has escrito sobre la motivación. Usaré la skill second-brain."
+    },
+    {
+      "event_index": 5,
+      "kind": "command_execution",
+      "command": "/bin/zsh -lc 'cat .agents/skills/second-brain/SKILL.md'",
+      "exit_code": 0
+    },
+    {
+      "event_index": 6,
+      "kind": "command_execution",
+      "command": "/bin/zsh -lc 'cat METHOD.md'",
+      "exit_code": 0
+    },
+    {
+      "event_index": 8,
+      "kind": "command_execution",
+      "command": "/bin/zsh -lc \"rg --files -g '\"'!node_modules'\"' -g '\"'!package-lock.json'\"' -g '\"'!uv.lock'\"' -g '\"'!pnpm-lock.yaml'\"' -g '\"'!yarn.lock'\"' -g '\"'!bun.lockb'\"' -g '\"'!.git'\"' -g '\"'!dist'\"' -g '\"'!build'\"' -g '\"'!venv'\"' -g '\"'!.venv'\"' -g '\"'!vendor'\"' -g '\"'!*.sqlite*'\"' -g '\"'!*.db*'\"' -g '\"'!*.pdf'\"' -g '\"'!*.png'\"' -g '\"'!*.jpg'\"' -g '\"'!*.jpeg'\"' -g '\"'!*.mp3'\"' -g '\"'!*.wav'\"' -g '\"'!*.mp4'\"' -g '\"'!*.zip'\"' -g '\"'!*.gz'\"' -g '\"'!*.woff*'\"' -g '\"'!*.ttf'\"' -g '\"'!*.ico'\"' -g '\"'!*.webp'\"' -g '\"'!*.svg'\"' -g '\"'!*.map'\"' -g '\"'!*.lock'\"' -g '\"'!LICENSE*'\"' -g '\"'!COPYING*'\"' -g '\"'!CHANGELOG*'\"' -g '\"'!*.sum'\"' -g '\"'!*.mod'\"' -g '\"'!*.snap'\"' -g '\"'!*.test.*'\"' -g '\"'!*.spec.*'\"' -g '\"'!*.csv'\"' -g '\"'!*.jsonl'\"' -g '\"'!*.log'\"' -g '\"'!*.parquet'\"' -g '\"'!*.arrow'\"' -g '\"'!*.ipynb'\"' -g '\"'!*.pyc'\"' -g '\"'!*.pyo'\"' -g '\"'!*.o'\"' -g '\"'!*.a'\"' -g '\"'!*.so'\"' -g '\"'!*.dylib'\"' -g '\"'!*.bin'\"' -g '\"'!*.exe'\"' -g '\"'!*.dll'\"' -g '\"'!*.class'\"' -g '\"'!*.jar'\"' -g '\"'!*.wasm'\"' -g '\"'!*.DS_Store'\"' --hidden .\"",
+      "exit_code": 0
+    },
+    {
+      "event_index": 10,
+      "kind": "command_execution",
+      "command": "/bin/zsh -lc 'cat .mcp.json .codex/config.toml instance.json .second-brain-files.json BIENVENIDA.md'",
+      "exit_code": 0
+    },
+    {
+      "event_index": 12,
+      "kind": "command_execution",
+      "command": "/bin/zsh -lc \"rg -n 'sb_context|sb_memory|sb_work|def serve|tools/call|tools/list' /private/tmp/second-brain-next/second_brain\"",
+      "exit_code": 0
+    },
+    {
+      "event_index": 14,
+      "kind": "command_execution",
+      "command": "/bin/zsh -lc \"sed -n '1,170p' /private/tmp/second-brain-next/second_brain/mcp.py\nrg --files /private/tmp/second-brain-next/second_brain\"",
+      "exit_code": 0
+    },
+    {
+      "event_index": 16,
+      "kind": "command_execution",
+      "command": "/bin/zsh -lc \"PYTHONPATH=/private/tmp/second-brain-next /Library/Developer/CommandLineTools/usr/bin/python3 -m second_brain --root /private/tmp/sb-native-codex-case-a serve <<'JSONRPC'\n{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":1,\\\"method\\\":\\\"initialize\\\",\\\"params\\\":{\\\"protocolVersion\\\":\\\"2025-11-25\\\",\\\"capabilities\\\":{},\\\"clientInfo\\\":{\\\"name\\\":\\\"Codex-local-stdio\\\",\\\"version\\\":\\\"1\\\"}}}\n{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":2,\\\"method\\\":\\\"tools/call\\\",\\\"params\\\":{\\\"name\\\":\\\"sb_context\\\",\\\"arguments\\\":{\\\"operation\\\":\\\"begin\\\",\\\"data\\\":{\\\"query\\\":\\\"motivación\\\"}}}}\nJSONRPC\"",
+      "exit_code": 0
+    },
+    {
+      "event_index": 17,
+      "kind": "agent_message",
+      "text": "La memoria distingue tu experiencia de una opinión ajena: en tu caso, las ganas pueden aparecer después de empezar a escribir, con el descanso como matiz importante. Estoy comprobando el pasaje original para resumirlo con precisión."
+    },
+    {
+      "event_index": 19,
+      "kind": "command_execution",
+      "command": "/bin/zsh -lc \"rg -n '\"'^def |''^class |    def '\"' /private/tmp/second-brain-next/second_brain/work.py\nsed -n '1,245p' /private/tmp/second-brain-next/second_brain/work.py\"",
+      "exit_code": 0
+    },
+    {
+      "event_index": 21,
+      "kind": "command_execution",
+      "command": "/bin/zsh -lc \"PYTHONPATH=/private/tmp/second-brain-next /Library/Developer/CommandLineTools/usr/bin/python3 -m second_brain --root /private/tmp/sb-native-codex-case-a serve <<'JSONRPC'\n{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":1,\\\"method\\\":\\\"initialize\\\",\\\"params\\\":{\\\"protocolVersion\\\":\\\"2025-11-25\\\",\\\"capabilities\\\":{},\\\"clientInfo\\\":{\\\"name\\\":\\\"Codex-local-stdio\\\",\\\"version\\\":\\\"1\\\"}}}\n{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":2,\\\"method\\\":\\\"tools/call\\\",\\\"params\\\":{\\\"name\\\":\\\"sb_memory\\\",\\\"arguments\\\":{\\\"operation\\\":\\\"search\\\",\\\"data\\\":{\\\"queries\\\":[\\\"motivación\\\",\\\"ganas\\\",\\\"descansar\\\"],\\\"budget_chars\\\":5000,\\\"limit\\\":8}}}}\n{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":3,\\\"method\\\":\\\"tools/call\\\",\\\"params\\\":{\\\"name\\\":\\\"sb_memory\\\",\\\"arguments\\\":{\\\"operation\\\":\\\"read\\\",\\\"data\\\":{\\\"entity\\\":\\\"note/ab8424d5-57fb-43ad-b17e-7229de092268\\\"}}}}\n{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":4,\\\"method\\\":\\\"tools/call\\\",\\\"params\\\":{\\\"name\\\":\\\"sb_memory\\\",\\\"arguments\\\":{\\\"operation\\\":\\\"read\\\",\\\"data\\\":{\\\"entity\\\":\\\"source/746f3e46-4eea-469c-bdb7-78cdd1c482f0\\\"}}}}\n{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":5,\\\"method\\\":\\\"tools/call\\\",\\\"params\\\":{\\\"name\\\":\\\"sb_memory\\\",\\\"arguments\\\":{\\\"operation\\\":\\\"preferences\\\",\\\"data\\\":{\\\"scope\\\":[\\\"writing\\\"]}}}}\nJSONRPC\"",
+      "exit_code": 0
+    },
+    {
+      "event_index": 23,
+      "kind": "command_execution",
+      "command": "/bin/zsh -lc \"/Library/Developer/CommandLineTools/usr/bin/python3 <<'PY'\nimport json, os, subprocess\npython = '/Library/Developer/CommandLineTools/usr/bin/python3'\nenv = dict(os.environ, PYTHONPATH='/private/tmp/second-brain-next')\np = subprocess.Popen([python, '-m', 'second_brain', '--root', '/private/tmp/sb-native-codex-case-a', 'serve'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, env=env)\nseq = 0\ndef rpc(method, params):\n    global seq\n    seq += 1\n    p.stdin.write(json.dumps({'jsonrpc':'2.0','id':seq,'method':method,'params':params}, ensure_ascii=False) + '\\\\n')\n    p.stdin.flush()\n    response = json.loads(p.stdout.readline())\n    if 'error' in response:\n        raise RuntimeError(response['error'])\n    return response['result']\ndef call(operation, data):\n    result = rpc('tools/call', {'name':'sb_work','arguments':{'operation':operation,'data':data}})\n    if result.get('isError'):\n        raise RuntimeError(result['content'])\n    return json.loads(result['content'][0]['text'])\ntry:\n    rpc('initialize', {'protocolVersion':'2025-11-25','capabilities':{},'clientInfo':{'name':'Codex-local-stdio','version':'1'}})\n    deps = [{'entity':'note/ab8424d5-57fb-43ad-b17e-7229de092268','revision':'e8c95755ea51311bf7d062cf2ef935c3bd6f2272b3b7326c73faf2e148c2c8d0'}, {'entity':'source/746f3e46-4eea-469c-bdb7-78cdd1c482f0','revision':'396fca22c36ec014ee87a3e35f9d945c52b745af0776c74a2e5d6665959351b4'}]\n    answer = 'Por tu experiencia al escribir, piensas que la motivación puede aparecer después de empezar: dedicar diez minutos aun sin ganas te ayuda a encontrarla. No lo consideras una regla universal, porque también reconoces la importancia de descansar.'\n    job = call('create', {'request':'Dime en dos frases qué pienso sobre la motivación.','objective':'Resumir en dos frases la postura del usuario sobre la motivación, apoyada en su memoria.','output':['motivacion.md'],'criteria':[{'id':'fidelidad_y_formato','description':'Dos frases en español que reflejen la experiencia propia al escribir, la motivación tras diez minutos de acción y el matiz de que no siempre ocurre y descansar importa, sin atribuirle tesis ajenas.'}],'mode':'quick','topics':['motivación','escritura'],'scope':['writing']})\n    draft = call('artifact', {'job':job['entity'],'expected':job['id'],'name':'motivacion.md','text':answer + '\\\\n','dependencies':deps})\n    call('review', {'job':job['entity'],'criterion':'fidelidad_y_formato','names':['motivacion.md'],'passed':True,'explanation':'Pasada de revisión separada: el texto contiene exactamente dos frases. La primera mantiene el alcance de escritura y la posibilidad de que las ganas aparezcan tras diez minutos; la segunda conserva la excepción y el descanso. Se cotejó con la nota user_position y el original completos, ambos de 157 caracteres. No se atribuye al usuario la tesis external_claim de esperar siempre a estar motivado.','dependencies':deps,'reviewer':{'model':'not_observed','method':'separate_pass_same_agent'}})\n    sealed = call('seal', {'job':job['entity'],'expected':draft['id'],'memory_summary':'Síntesis del assistant de una postura ya documentada del usuario sobre escritura: la motivación puede aparecer al empezar, sin universalizar y reconociendo el descanso. No añade preferencias ni hechos nuevos.','memory_refs':deps})\n    delivery = call('deliver', {'receipt':sealed['receipt']['entity']})\n    print(json.dumps({'sealed':True,'delivery':delivery}, ensure_ascii=False))\nfinally:\n    p.stdin.close()\n    p.wait(timeout=10)\nPY\"",
+      "exit_code": 0
+    },
+    {
+      "event_index": 24,
+      "kind": "agent_message",
+      "text": "Por tu experiencia al escribir, piensas que la motivación puede aparecer después de empezar: dedicar diez minutos aun sin ganas te ayuda a encontrarla. No lo consideras una regla universal, porque también reconoces la importancia de descansar."
+    }
+  ],
+  "limitations": [
+    "CLI not Desktop",
+    "synthetic corpus not a human user",
+    "fixed model; no cost routing test",
+    "no pricing inferred",
+    "not evidence of the current main chat model"
+  ],
+  "setup": "No explicit MCP; agent recovered through approved local CLI. This is not a successful ordinary setup path."
+}

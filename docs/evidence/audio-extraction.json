@@ -1,0 +1,27 @@
+{
+  "kind": "synthetic_audio_client_extractor_integration",
+  "audio_sha256": "37d460218d27339e6a0e4de5ba5240176a713843b095caa74f8bc48103455ec4",
+  "input_text": "La motivación a veces aparece después de empezar. Cuando estoy agotada, descansar me ayuda.",
+  "transcript": {
+    "text": "La motivación a veces aparece después de empezar. Cuando estoy agotada, descansar me ayuda.",
+    "language": "es",
+    "duration_s": 4.86,
+    "transcription_time_s": 6.4,
+    "engine": "mlx-whisper"
+  },
+  "initial_builtin_status": "pending_extraction",
+  "initial_builtin_error": "La transcripción local necesita permiso de reconocimiento de voz en el asistente. El audio sigue pendiente.",
+  "final_status": "elaborated",
+  "source_revision": "facd0bd07f97f417ae81886468000ddbe868fdb78c67141b82f1355d514f8ae2",
+  "transcript_source_revision": "ea9103df681e577187c868d1dc71a30c55f4e06645b15157d93d7b81390b64fb",
+  "original_bytes_equal": true,
+  "source_original_hash": "37d460218d27339e6a0e4de5ba5240176a713843b095caa74f8bc48103455ec4",
+  "external_model_downloaded": false,
+  "extractor_preinstalled": true,
+  "limits": [
+    "Synthetic 5.17s speech, not natural noisy audio accuracy",
+    "Apple Speech permission remains unavailable; independent local extractor route was tested",
+    "VoiceStudio is optional and was already installed on this Mac; not bundled with the installer",
+    "The evaluator orchestrated extraction; not proof the native agent autonomously discovers this route"
+  ]
+}

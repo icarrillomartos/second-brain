@@ -1,0 +1,253 @@
+{
+  "kind": "observed_real_private_GitHub_transport_Mac_Windows_Mac_CI",
+  "recorded_at": "2026-12-13T02:19:38.460928+00:00",
+  "passed": true,
+  "repository": {
+    "isPrivate": true,
+    "designation": "dedicated fictional audit repository; identifier retained only in private provenance"
+  },
+  "run": {
+    "conclusion": "success",
+    "createdAt": "2026-12-13T02:17:45Z",
+    "databaseId": 49055585733,
+    "headSha": "9ebe8e163208eabe3e349affd9206f14b9fbb8a3",
+    "status": "completed",
+    "updatedAt": "2026-12-13T02:18:59Z"
+  },
+  "jobs": [
+    {
+      "name": "seed",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-13T02:17:49Z",
+      "completedAt": "2026-12-13T02:18:06Z"
+    },
+    {
+      "name": "windows",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-13T02:18:08Z",
+      "completedAt": "2026-12-13T02:18:38Z"
+    },
+    {
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-13T02:18:40Z",
+      "completedAt": "2026-12-13T02:18:58Z"
+    }
+  ],
+  "workflow_sha256": "af4192a6b5699e2afd08723e08a3d4ea5fe0348d87b7a4a2dcf4bebf35904196",
+  "original_sha256": "d4b4f619e9e353426c07260f2f982c3242accf2a38603b8c7cc95eae51d15306",
+  "phases": [
+    {
+      "kind": "private_github_mac_windows_mac_CI_roundtrip",
+      "phase": "seed",
+      "passed": true,
+      "version": "5.3.0",
+      "platform": "macOS-26.7.3-arm64-arm-64bit",
+      "python": "3.12.10",
+      "repository": "private-dedicated-fictional-audit-repository",
+      "branch": "audit-release-20261213-b",
+      "private_checked_before_write": true,
+      "transport": "real_GitHub_HTTPS",
+      "originals_transport": "private_Actions_artifact_not_Dropbox",
+      "remote_commit": "337ab6ce95c6d26da3a2bb55232402a3968f0250",
+      "events": 9,
+      "receipts": 1,
+      "checks": {
+        "new_private_data_branch": true,
+        "seed_source_and_receipt": true,
+        "remote_verified_after_retry": true,
+        "remote_only_identity_and_events": true,
+        "sqlite_integrity": "ok"
+      },
+      "source_sha256": {
+        "scripts/check-github-roundtrip.py": "c27034542bb029df379cd9e14cb056aee97281c8dd2a634f74c5636ab51e6bb8",
+        "second_brain/__init__.py": "a7f30e053c1cc602eca22f066a7cf5b327583c46c8e93be61ccdc59ff438c199",
+        "second_brain/__main__.py": "cf7390a2508a0fcad4777a4a629fc5212ab655cb45845975995f835676a834e3",
+        "second_brain/antigravity.py": "0d639622e69315594267013e14907aa2616772935eccf444b203c3d3fad8f3b3",
+        "second_brain/api.py": "826e260f86f84eb18253067c7058355b9994e07f46d795aca8946105c5a071ae",
+        "second_brain/capabilities.py": "bf1dbfb95fdf8081411cd81752d33759f154e527052bed48ec45bd4310ca4920",
+        "second_brain/cli.py": "28baf805175ecc6fbf5fa170b9cabf238dbf7addc86b767fae8d6384a95e22b8",
+        "second_brain/contracts.py": "2d4d39d0c8f2831078f3353daf8e2276b081c13e8b83074534a171e589f22383",
+        "second_brain/evaluation.py": "9a9fa63fd6848fd03d9a5d5fbe6e91aa03e110429d8c3b4c7de317d4d2578d3f",
+        "second_brain/extract.py": "2a03ddaf041356cfdbced3154919624ac5fa6d9225aae43e7381f2243186ade3",
+        "second_brain/extraction_cache.py": "f578357d46cfe654963d3198b67a7f349ee57edfeda10c017d253479bcef0c2b",
+        "second_brain/mcp.py": "a67301af9627a56e5928ec50ade8f119f9eed61f693af95b8f4b8c16cfdd5766",
+        "second_brain/memory.py": "f15dd091607accfa7de26fc6b571b8670523710617c3c82c0ddf697f148144cb",
+        "second_brain/migrate.py": "39297bb3067cb39334eba7af060c8e59955701a5b837495d7e29fb9d35051944",
+        "second_brain/models.py": "93f0f434e969200121f6fedee2a44d773e14b511305c6ab997f9046e55083c1c",
+        "second_brain/native_models.py": "4b6a9c52987ca07205e1a1e06a992909dba5186e9f2c6c63a6a11c88c1574cf2",
+        "second_brain/portability.py": "a9a9a755816be8c2ee8bfe89b6b0250ffbeeece9ec142f70a7163b98c803f5b6",
+        "second_brain/quality.py": "f7ec2aa6302b407079111ac345ec83a0d9747090846e623ad21b4c0d79905abb",
+        "second_brain/retrieval.py": "80f9ddc998fb0195c220d1b4b3664c65524f1a894a2a8d6b38febfedebe2ec9a",
+        "second_brain/semantic.py": "7d98379be673f89e87abed74035b09606c827ed1059767bc7b484488af960a4e",
+        "second_brain/setup.py": "8782a323e8e23487013a05a437ecb2957ac5689a55b1c96d3b0d343db178d3fd",
+        "second_brain/store.py": "ce1e52397e740d20021da79d0d6e4f698961c416de99fb5e8cbee49072daa9d4",
+        "second_brain/sync.py": "8be4f42e7fd4e8c6d1a08d2a7ce82404e3e2a4ad84b0f73d3f48e08d01760161",
+        "second_brain/vector_scoring.py": "26af93068b81fcadbe8ed73d2cd2f58f0ce14d278f8f1a0bd1105e4e218266bd",
+        "second_brain/work.py": "2b540590a6d232f6b42802c4328a5209cb3cba6c1378f53d34f3ec8d424935e4"
+      },
+      "limits": [
+        "Fictional data, dedicated private fixture repository, isolated data branch",
+        "Hosted CI runners, not two user physical devices",
+        "Originals transferred explicitly as private workflow artifacts, not Dropbox",
+        "No native chat, human onboarding, LLM answers, credential onboarding or subscription billing assessed"
+      ]
+    },
+    {
+      "kind": "private_github_mac_windows_mac_CI_roundtrip",
+      "phase": "windows",
+      "passed": true,
+      "version": "5.3.0",
+      "platform": "Windows-2025Server-10.0.26100-SP0",
+      "python": "3.12.10",
+      "repository": "private-dedicated-fictional-audit-repository",
+      "branch": "audit-release-20261213-b",
+      "private_checked_before_write": true,
+      "transport": "real_GitHub_HTTPS",
+      "originals_transport": "private_Actions_artifact_not_Dropbox",
+      "remote_commit": "eca069bd6d8ab1106a12d7a9bd239cd7d0bc809f",
+      "events": 17,
+      "receipts": 2,
+      "checks": {
+        "same_instance_distinct_device": true,
+        "original_hash_and_bytes": true,
+        "seed_receipt_preserved": true,
+        "network_failure_is_pending_local_progress_kept": true,
+        "remote_verified_after_retry": true,
+        "remote_only_identity_and_events": true,
+        "sqlite_integrity": "ok"
+      },
+      "source_sha256": {
+        "scripts/check-github-roundtrip.py": "7f7ebeb5b6cf02a41749a9613783585383545855e045ed01d2fed5cbe05b296a",
+        "second_brain/__init__.py": "9997a2056553a4eeecbf849bf4b588de387a76ad2160abd9cacddbd098f3ed1b",
+        "second_brain/__main__.py": "96863fad19ea91611f5ad966fc4d4e6af09e55c4e1e1171d6d277d22e312e21c",
+        "second_brain/antigravity.py": "2fedcd90e61ec3e28ff7a10e14794694daeb28d34bbdb74945a5a69e43198ce6",
+        "second_brain/api.py": "902aa95021238bec3d9dd4c2dc9313748a493024680ad0ddbf186722a99d55c4",
+        "second_brain/capabilities.py": "2f7e81ec28981b8316c6a4ab8fc0c822ec2d9376bcb0da849357f5b0937cdfc0",
+        "second_brain/cli.py": "0c198452d1528c65e10eb30d23fb149b7bcc3fe4ea980666d6e73c84fd57539f",
+        "second_brain/contracts.py": "8d0a7a3e47c54c18bc5f18f7e208613067cd0ad63484d64f25e296039da782b7",
+        "second_brain/evaluation.py": "ed296db1465ed173878ffebc5060826c88bdadfc50c5ec72167ee7d5ce38428c",
+        "second_brain/extract.py": "86be2b4b41272907f46fe9889ac192082a50ffc9a6f7eb5de94380cfdfb7be8b",
+        "second_brain/extraction_cache.py": "6db491a561b738530c95b94b5263bfb1e2b9c17ff8257d634f51143a22810231",
+        "second_brain/mcp.py": "84fb4950296f800e608d01883e53e61e7563430915081e4393bd4883bd815a7b",
+        "second_brain/memory.py": "8fc8e882b0b42d7dd7c8777beeec02e50ee77a08b72b7935d05951b40187eb32",
+        "second_brain/migrate.py": "6a45f70e739a14ec88cd6a2f40be07a7d629febe81fabfb2c155f100dabb77fa",
+        "second_brain/models.py": "699124f231b93226a712090f5a5b6de4a27dd26fb9ae9e129ac951d333825720",
+        "second_brain/native_models.py": "a00205efe693449ce225b6b9591f499514193d6703cb3a9015754cb753504824",
+        "second_brain/portability.py": "ebbf9365c68b580a1987cae45586fbebaac73d1dd082287ab3c13590e3050e71",
+        "second_brain/quality.py": "ad167372bebd09bcac7c6b295425d7454e91e400254cee8d605cc06149a2aaa5",
+        "second_brain/retrieval.py": "2f8f8cc325938cb756f38fa185bd06c04213614c5cd36d9351e60bae78c84f4f",
+        "second_brain/semantic.py": "4977d38090f92a8fe7d3218cc6ea96d202aff5a2d76d196b9cebc003ff910f26",
+        "second_brain/setup.py": "45e9f77f3556d5d1109311105716ce282e0f4f7477be7ac2d23e03376df6ed55",
+        "second_brain/store.py": "89346a61b5825bcfdf1d2f6c4b08c56d5722ef97a301781e2fde1d745a469b5d",
+        "second_brain/sync.py": "cbdc7b339b6b7736497d0069d609f45d975cb33aca1c8180e7c30b075fb85c9f",
+        "second_brain/vector_scoring.py": "87cedf368cd306a5a7877b9fb36ccf948f10168ffad2c2d64e47fbf25fa74eeb",
+        "second_brain/work.py": "90097a354647fb5751588254f6d6ab98d32be2dd5684444bd5e40823b3ccb058"
+      },
+      "limits": [
+        "Fictional data, dedicated private fixture repository, isolated data branch",
+        "Hosted CI runners, not two user physical devices",
+        "Originals transferred explicitly as private workflow artifacts, not Dropbox",
+        "No native chat, human onboarding, LLM answers, credential onboarding or subscription billing assessed"
+      ]
+    },
+    {
+      "kind": "private_github_mac_windows_mac_CI_roundtrip",
+      "phase": "verify",
+      "passed": true,
+      "version": "5.3.0",
+      "platform": "macOS-26.7.3-arm64-arm-64bit",
+      "python": "3.12.10",
+      "repository": "private-dedicated-fictional-audit-repository",
+      "branch": "audit-release-20261213-b",
+      "private_checked_before_write": true,
+      "transport": "real_GitHub_HTTPS",
+      "originals_transport": "private_Actions_artifact_not_Dropbox",
+      "remote_commit": "eca069bd6d8ab1106a12d7a9bd239cd7d0bc809f",
+      "events": 17,
+      "receipts": 2,
+      "checks": {
+        "same_instance_distinct_device": true,
+        "original_hash_and_bytes": true,
+        "seed_receipt_preserved": true,
+        "windows_correction_seen_in_new_mac_instance": true,
+        "both_note_revisions_preserved": true,
+        "exact_event_set_roundtrip": true,
+        "remote_verified_after_retry": true,
+        "remote_only_identity_and_events": true,
+        "sqlite_integrity": "ok"
+      },
+      "source_sha256": {
+        "scripts/check-github-roundtrip.py": "c27034542bb029df379cd9e14cb056aee97281c8dd2a634f74c5636ab51e6bb8",
+        "second_brain/__init__.py": "a7f30e053c1cc602eca22f066a7cf5b327583c46c8e93be61ccdc59ff438c199",
+        "second_brain/__main__.py": "cf7390a2508a0fcad4777a4a629fc5212ab655cb45845975995f835676a834e3",
+        "second_brain/antigravity.py": "0d639622e69315594267013e14907aa2616772935eccf444b203c3d3fad8f3b3",
+        "second_brain/api.py": "826e260f86f84eb18253067c7058355b9994e07f46d795aca8946105c5a071ae",
+        "second_brain/capabilities.py": "bf1dbfb95fdf8081411cd81752d33759f154e527052bed48ec45bd4310ca4920",
+        "second_brain/cli.py": "28baf805175ecc6fbf5fa170b9cabf238dbf7addc86b767fae8d6384a95e22b8",
+        "second_brain/contracts.py": "2d4d39d0c8f2831078f3353daf8e2276b081c13e8b83074534a171e589f22383",
+        "second_brain/evaluation.py": "9a9fa63fd6848fd03d9a5d5fbe6e91aa03e110429d8c3b4c7de317d4d2578d3f",
+        "second_brain/extract.py": "2a03ddaf041356cfdbced3154919624ac5fa6d9225aae43e7381f2243186ade3",
+        "second_brain/extraction_cache.py": "f578357d46cfe654963d3198b67a7f349ee57edfeda10c017d253479bcef0c2b",
+        "second_brain/mcp.py": "a67301af9627a56e5928ec50ade8f119f9eed61f693af95b8f4b8c16cfdd5766",
+        "second_brain/memory.py": "f15dd091607accfa7de26fc6b571b8670523710617c3c82c0ddf697f148144cb",
+        "second_brain/migrate.py": "39297bb3067cb39334eba7af060c8e59955701a5b837495d7e29fb9d35051944",
+        "second_brain/models.py": "93f0f434e969200121f6fedee2a44d773e14b511305c6ab997f9046e55083c1c",
+        "second_brain/native_models.py": "4b6a9c52987ca07205e1a1e06a992909dba5186e9f2c6c63a6a11c88c1574cf2",
+        "second_brain/portability.py": "a9a9a755816be8c2ee8bfe89b6b0250ffbeeece9ec142f70a7163b98c803f5b6",
+        "second_brain/quality.py": "f7ec2aa6302b407079111ac345ec83a0d9747090846e623ad21b4c0d79905abb",
+        "second_brain/retrieval.py": "80f9ddc998fb0195c220d1b4b3664c65524f1a894a2a8d6b38febfedebe2ec9a",
+        "second_brain/semantic.py": "7d98379be673f89e87abed74035b09606c827ed1059767bc7b484488af960a4e",
+        "second_brain/setup.py": "8782a323e8e23487013a05a437ecb2957ac5689a55b1c96d3b0d343db178d3fd",
+        "second_brain/store.py": "ce1e52397e740d20021da79d0d6e4f698961c416de99fb5e8cbee49072daa9d4",
+        "second_brain/sync.py": "8be4f42e7fd4e8c6d1a08d2a7ce82404e3e2a4ad84b0f73d3f48e08d01760161",
+        "second_brain/vector_scoring.py": "26af93068b81fcadbe8ed73d2cd2f58f0ce14d278f8f1a0bd1105e4e218266bd",
+        "second_brain/work.py": "2b540590a6d232f6b42802c4328a5209cb3cba6c1378f53d34f3ec8d424935e4"
+      },
+      "limits": [
+        "Fictional data, dedicated private fixture repository, isolated data branch",
+        "Hosted CI runners, not two user physical devices",
+        "Originals transferred explicitly as private workflow artifacts, not Dropbox",
+        "No native chat, human onboarding, LLM answers, credential onboarding or subscription billing assessed"
+      ]
+    }
+  ],
+  "source_comparison_with_current_tree": {
+    "seed": {
+      "raw_bytes_identical": 25,
+      "exact_LF_to_CRLF_checkout": 0
+    },
+    "windows": {
+      "raw_bytes_identical": 0,
+      "exact_LF_to_CRLF_checkout": 25
+    },
+    "verify": {
+      "raw_bytes_identical": 25,
+      "exact_LF_to_CRLF_checkout": 0
+    }
+  },
+  "checks": {
+    "all_phase_source_content_matches_after_exact_checkout_line_endings": true,
+    "workflow_matches_current_committed_fixture_workflow": true,
+    "workflow_input_passed_as_data_not_shell_interpolation": true,
+    "same_instance_cross_platform": true,
+    "windows_update_visible_on_fresh_mac": true,
+    "original_exact_by_SHA256": true,
+    "network_failure_pending_then_real_remote_retry_verified": true
+  },
+  "limits": [
+    "Private dedicated fixture repository created for this audit; no product repository refs changed",
+    "Mac and Windows hosted runners, not two user physical devices",
+    "Windows Git checkout uses CRLF for source files; every raw hash was verified against the exact LF-to-CRLF transform of current source, not claimed byte-identical to Mac",
+    "Originals explicitly transferred through private Actions artifacts, not Dropbox",
+    "No native chat, human onboarding, credential onboarding or LLM answer quality assessed"
+  ],
+  "redaction": {
+    "private_repository_name_and_urls": "removed; original evidence retained privately",
+    "private_provenance_sha256": "f15556d61e125af6f6e655d096115f54824f96da4180a523b3130fde659f7361",
+    "scope": "Only private repository identifiers removed and source path separators normalized; no metrics, code hashes, run ID, results or limits changed"
+  }
+}

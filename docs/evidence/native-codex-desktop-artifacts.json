@@ -1,0 +1,19 @@
+{
+  "kind": "independent_artifact_check",
+  "observed": "2026-11-07",
+  "root": "/Users/example/Documents/SB ensayo Codex 20261107",
+  "versions": [
+    {
+      "relative_path": "deliveries/63ae962fad572dda7c9ec0a1e809d9f7e17fff0b4e2acaeed5a1ac142dcd4c0e/diez-minutos-sin-ganas.md",
+      "sha256": "d7f9e410a4a0442fa2a6b1ea234d6354a8ca3153aaf7d34b88b77ec0a06c2d48",
+      "body_words": 450,
+      "present": true
+    },
+    {
+      "relative_path": "deliveries/f0fe43a02d212d99cc73cbaaafa3181cf74d8497af9e50ed6e4a29a3f27a6d93/diez-minutos-sin-ganas.md",
+      "sha256": "4a59f075c3e36eeee0304333a181c027c5f3878220a1086130a95761e3d4eeca",
+      "body_words": 226,
+      "present": true
+    }
+  ]
+}

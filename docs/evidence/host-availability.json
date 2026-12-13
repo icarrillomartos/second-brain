@@ -1,0 +1,20 @@
+{
+  "codex_cli_version": "0.166.0-alpha.5.1",
+  "claude_cli_version": "2.1.318",
+  "claude_auth": {
+    "loggedIn": false,
+    "authMethod": "none",
+    "apiProvider": "firstParty"
+  },
+  "mac_ui": "unlocked: installer and Claude UI observed; subsequent installer AX timeout / ScreenCaptureKit -3811",
+  "claude_desktop": "Authenticated; native 2.1.317 Fable 5.1 High ingestion observed with human UI assistance; exact-response regression pending",
+  "desktop_validation": "Partial: GUI create/recover/open and native Claude ingestion observed; not clean Mac, both-host parity, or unassisted UX",
+  "second_physical_mac": "not_available",
+  "signing_notarization": "security find-identity reports 0 valid codesigning identities; notarization unavailable",
+  "main_turn_model": "user_declared_astra; independent turn-level verification unavailable",
+  "evaluation_selection": {
+    "model": "gpt-6-astra",
+    "effort": "max",
+    "basis": "explicit native CLI selection"
+  }
+}

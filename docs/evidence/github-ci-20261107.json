@@ -1,0 +1,11 @@
+{
+  "kind": "remote_ci",
+  "repository": "icarrillomartos/second-brain-next",
+  "head_sha": "4bad635c9bb442c03661bd3e7af3f6e2af7366cd",
+  "run_id": 42342109062,
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/icarrillomartos/second-brain-next/actions/runs/42342109062",
+  "observed_at": "2026-11-07T05:19:14.207095+00:00",
+  "scope": "Runtime checks workflow: unit tests, documentation links, scripted case and lexical benchmark. Acceptance gate not executed by push."
+}

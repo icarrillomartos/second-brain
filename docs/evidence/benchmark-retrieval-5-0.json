@@ -1,0 +1,12 @@
+{
+  "kind": "synthetic_local_benchmark",
+  "entities": 2000,
+  "corpus_chars": 2205874,
+  "returned_card_chars": 330,
+  "decisive_support_found": true,
+  "topics": 2,
+  "setup_seconds": 0.7983,
+  "search_and_map_seconds": 0.0009,
+  "model_tokens_measured": false,
+  "quality_comparison": "not_performed"
+}

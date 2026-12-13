@@ -1,0 +1,14 @@
+{
+  "kind": "github_actions_infrastructure_result",
+  "run": "https://github.com/icarrillomartos/second-brain/actions/runs/48120877258",
+  "commit": "484a0907aae8cba37ee3285290a7e1f161199a1e",
+  "workflow_conclusion": "failure",
+  "runtime_job_conclusion": "cancelled",
+  "runtime_steps": [],
+  "annotations": [
+    "The job was not acquired by Runner of type hosted even after multiple attempts",
+    "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+  ],
+  "code_tests_executed_remotely": false,
+  "local_validation": "196 tests with public semantic model, documentation links, scripted example and retrieval benchmark passed"
+}

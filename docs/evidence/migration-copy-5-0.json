@@ -1,0 +1,212 @@
+{
+  "complete": true,
+  "destination": "<espacio 5.0 de ensayo (ruta omitida)>",
+  "dry_run": false,
+  "finished": "2026-11-12T03:39:52.853026+00:00",
+  "from": "<bóveda Second Brain 4.3.1 (ruta privada omitida)>",
+  "issues_total": 742,
+  "migrator": "second-brain-4.3.1-to-5.0.0/3",
+  "onboarding_profile_created": false,
+  "originals_mode": "clone",
+  "product": "Second Brain 5.0.0",
+  "public_redaction": "Private folder names omitted from source_counts.not_migrated; aggregate file and byte counts retained. Original bytes and their SHA-256 are retained only in private audit evidence.",
+  "redaction": "Listas de archivos, incidencias y nombres de notas omitidos: la bóveda es privada. Recuentos íntegros.",
+  "review": {
+    "categories": {
+      "experience": 71,
+      "external_claim": 305,
+      "hypothesis": 42,
+      "question": 10,
+      "synthesis": 443,
+      "user_position": 5
+    },
+    "keyword_mapped": 59,
+    "needs_review": 183,
+    "roles_to_confirm_count": 153,
+    "source_roles": {
+      "assistant (archivo-4.3.1-escrito-por-el-agente)": 27,
+      "assistant (marker:generator_or_agent)": 17,
+      "external (default:external)": 345,
+      "external (mixed:user_and_other_origins)": 14,
+      "external (url)": 599,
+      "user (marker:human_message)": 237
+    },
+    "user_positions_downgraded": 109
+  },
+  "source_counts": {
+    "adjuntos": {
+      "bytes": 0,
+      "files": 0,
+      "groups": 0,
+      "groups_without_note": 0
+    },
+    "archives": {
+      "capacidades-indice": 1,
+      "memoria-historial": 1014,
+      "memoria-indice": 1,
+      "memoria-operaciones": 636
+    },
+    "capabilities": 7,
+    "edges": {
+      "depends_on": 2804,
+      "links": 4244,
+      "provenance": 2524
+    },
+    "edges_resolved": {
+      "depends_on": 2787,
+      "links": 4156
+    },
+    "encargos": 133,
+    "encargos_with_structured_plan": 13,
+    "experiences": 5,
+    "external_references": 756,
+    "index_issues": {
+      "destinos_ausentes": 23,
+      "notas_sin_indexar": 168,
+      "otras": 44,
+      "relaciones_sin_destino": 170
+    },
+    "index_rows": 1249,
+    "issues_by_type": {
+      "index_identity_mismatch": 4,
+      "index_target_missing": 23,
+      "job_without_state": 19,
+      "kind_missing": 12,
+      "metadata_list_invalid": 2,
+      "metadata_missing": 4,
+      "note_unreadable": 1,
+      "note_without_provenance": 27,
+      "original_missing_in_4.3.1": 273,
+      "reference_invalid": 22,
+      "review_requested": 11,
+      "symlink_skipped": 2,
+      "unindexed_note": 168,
+      "unresolved_relation": 170
+    },
+    "maps": 12,
+    "not_migrated_redaction": {
+      "groups_omitted": 61,
+      "totals_preserved": true
+    },
+    "not_migrated_total": {
+      "bytes": 1073655889,
+      "files": 40438
+    },
+    "notes": 1374,
+    "notes_by_kind": {
+      "artifact": 174,
+      "experience": 5,
+      "knowledge": 646,
+      "note": 1,
+      "profile": 9,
+      "project": 71,
+      "source": 456,
+      "untyped": 12
+    },
+    "originals_governed_by_mode": {
+      "bytes": 245703566,
+      "deliverables": {
+        "bytes": 229954611,
+        "files": 10298
+      },
+      "files": 10466
+    },
+    "plans": 159,
+    "profile_files": 10,
+    "profiles": 9,
+    "projects": 37,
+    "receipt_json_files": 319,
+    "receipts": 360,
+    "sources_with_originals_in_adjuntos": 0,
+    "text_records": {
+      "bytes": 282202953,
+      "files": 8188
+    }
+  },
+  "source_untouched": true,
+  "started": "2026-11-12T03:39:26.640464+00:00",
+  "summary": {
+    "capabilities": 7,
+    "issues": 742,
+    "jobs": 133,
+    "links": 4153,
+    "notes": 1374,
+    "originals": 10466,
+    "originals_pending": 209,
+    "preferences": 6,
+    "receipts": 360,
+    "sources": 1239
+  },
+  "verification": {
+    "counts": {
+      "destination": {
+        "artifact": 174,
+        "experience": 5,
+        "knowledge": 646,
+        "note": 1,
+        "profile": 9,
+        "project": 71,
+        "source": 456,
+        "untyped": 12
+      },
+      "equal": true,
+      "jobs_from_state_notes": 36,
+      "source": {
+        "artifact": 174,
+        "experience": 5,
+        "knowledge": 646,
+        "note": 1,
+        "profile": 9,
+        "project": 71,
+        "source": 456,
+        "untyped": 12
+      }
+    },
+    "edges": {
+      "depends_on": {
+        "destination": 2804,
+        "source": 2804
+      },
+      "links": {
+        "destination": 4244,
+        "source": 4244
+      },
+      "provenance": {
+        "destination": 2524,
+        "source": 2524
+      }
+    },
+    "edges_equal": true,
+    "links_migrated": 4153,
+    "missing_count": 0,
+    "ok": true,
+    "originals": {
+      "damaged": 0,
+      "pending": 209,
+      "present": 13321,
+      "referenced": 13530,
+      "verified": 13321
+    },
+    "sqlite_integrity": "ok",
+    "texts": {
+      "checked": 6719,
+      "mismatched_count": 0
+    }
+  },
+  "writes": {
+    "bytes_copied": 0,
+    "changed_in_5_0": 0,
+    "clone_fallback_copies": 0,
+    "link_failures": 0,
+    "originals_cloned": 6026,
+    "originals_copied": 0,
+    "originals_linked": 0,
+    "originals_pending": 0,
+    "originals_reused": 4514,
+    "pending_after": 209,
+    "pending_before": 6233,
+    "unchanged": 0,
+    "updated": 0,
+    "written": 0
+  }
+}

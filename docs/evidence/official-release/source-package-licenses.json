@@ -1,0 +1,26 @@
+{
+  "kind": "source_package_license_payload_regression",
+  "recorded_at": "2026-12-13T02:18:45.914168+00:00",
+  "passed": true,
+  "package_source_commit": "e60177b347f1502e1e097031a22f35733c3c7e15",
+  "version": "5.3.0",
+  "archive_bytes": 274900,
+  "archive_sha256": "76d993ba011821b118e06603d13db705a0e212d950a1d0422f2cbbec2a72bfca",
+  "builder_sha256": "c61907e17185f59986f2eb81818d4fb5155be11be3d11f4ac3f7347e0e9a9d18",
+  "tests_sha256": "024b4aacd567e1e9df19800df640471ba0b8aad3b5243a30d66a2ac472022276",
+  "manifest_files": 87,
+  "license_tree_files": 55,
+  "inventory_entries": 45,
+  "checks": {
+    "all_committed_notice_files_present": true,
+    "all_inventory_notice_references_resolve_inside_zip": true,
+    "every_source_manifest_sha256_verified": true,
+    "two_builds_identical_by_bytes_and_hash": true,
+    "two_targeted_unit_tests_passed": true
+  },
+  "limits": [
+    "Regression of the corrected builder against the recorded committed product source, not a final release distribution",
+    "Final installation artifact must be rebuilt from the final reviewed commit and verified separately",
+    "Historical third-party inventory is bundled as documented; this does not assert it represents every Windows dependency"
+  ]
+}

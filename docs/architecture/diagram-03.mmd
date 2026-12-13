@@ -1,0 +1,30 @@
+flowchart TB
+    subgraph C[Captura]
+        direction LR
+        IN[Texto literal, archivo o enlace HTTPS público] --> B[Original por SHA-256 en la carpeta de originales]
+        B --> X{Extracción completa}
+        X -->|Texto, HTML, PDF, OCR, voz en el dispositivo| T[Fuente extracted con origen y authority data]
+        X -->|Formato o extractor no disponible| P[Fuente pending_extraction]
+        P -->|extracted ligado a la huella| T
+    end
+    subgraph M[Elaboración]
+        direction LR
+        A[Agente interpreta] --> N[Nota: categoría, autor, ámbito, vigencia]
+        N --> PR[provenance: fuente, revisión, pasaje, alcance]
+        N --> DEP[depends_on: revisión leída y motivo]
+        N --> L[links con relación y motivo]
+        T --> EL[elaborate: elaborated, supports o no_knowledge_change]
+        EL --> N
+        G1{Postura del usuario} -->|Solo con fuentes de rol user| N
+    end
+    subgraph R[Recuperación]
+        direction LR
+        O[orient: focos por ámbito y tema] --> S[search: tarjetas con presupuesto]
+        S --> NB[neighbors: vínculos y cites en ambos sentidos]
+        S --> RD[read: pasaje con next_offset]
+        RD --> OR[original: bytes verificados]
+        S -.-> ST[stale_dependencies si cambió un apoyo]
+    end
+    T --> A
+    N --> O
+    B -.-> OR

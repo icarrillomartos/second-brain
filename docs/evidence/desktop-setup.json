@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-06",
+  "kind": "observed_UI_with_human_assistance",
+  "instance": "770c8045-07ba-42c8-a1c9-5d932e723232",
+  "fixture_root": "/private/tmp/SB ensayo visual 20261106",
+  "observations": [
+    "User confirmed Mac unlocked and installer window responsive",
+    "Create my space button produced Espacio preparado for the temporary instance",
+    "GUI diagnosis reported memory and local original store responding",
+    "Generic folder-open incorrectly entered Claude Chat; source was corrected to documented claude://code/new route",
+    "Recover existing space retained its identity; user manually confirmed the folder dialog because the control tool could not",
+    "Corrected button visibly opened Claude Code with the exact fixture folder and the unsent greeting",
+    "User assisted sending the synthetic Ana prompt; actual Claude Code conversation completed with 13 runtime calls and 3 recovered errors",
+    "A second isolated instance was created through GUI at Documents/SB ensayo regresion 20261106 with the corrected build; user opened it and sent the welcome greeting",
+    "Second native Claude ingestion completed with 10 calls and zero errors, plus one earlier welcome call. Preserved body equals displayed body before the verified file link."
+  ],
+  "issues": [
+    "Intermittent AX timeouts, ScreenCaptureKit -3811/-3812 and noWindowsAvailable",
+    "No clean-Mac or download/notarization test",
+    "Second run preserved response but changed initial capitalization in a source fragment and overstated two user-attributed interpretations; semantic regression remains pending."
+  ],
+  "signing_identity_check": "security find-identity -v -p codesigning: 0 valid identities found",
+  "clean_mac": false,
+  "fully_automated": false,
+  "native_conversation_complete": true,
+  "native_conversation_evidence": "docs/evidence/native-claude-desktop-02.json",
+  "builds": [
+    {
+      "label": "first Claude ingestion",
+      "runtime_build": "2b625b7f3ab93267c9be56a70cb05bff4783eb987d66e88db84a8bf59118602e",
+      "launcher_sha256": "e29e1745e57529d33ee9def7eb1eff997f4a337768bcb113ce7d5901bef45746"
+    },
+    {
+      "label": "Claude regression instance",
+      "runtime_build": "2765d4ad8bdfbcf5069d3df9b0df113e632dde84f72b94e6c10a2fcbf8f90dce",
+      "launcher_sha256": "72abc48549d6aa17a7c2a83a05cbcb66b72b7caf10bfbc04c306f0de3fa1de0e"
+    },
+    {
+      "label": "latest local package; no full GUI journey certified",
+      "runtime_build": "5e2de0c7b661e6849a184216e58cdc350cceb5b1fde5427ec72aa9ec57229197",
+      "launcher_sha256": "2da9ea36d178e43a72947dab69d838aeeef9a22054a7780ec19fa39851f7cb36"
+    }
+  ]
+}

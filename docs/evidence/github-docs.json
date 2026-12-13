@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-06",
+  "commit": "7b8fd3d596fbcacf027f9a97f5ec508e668b58d6",
+  "url": "https://github.com/icarrillomartos/second-brain-next/blob/7b8fd3d596fbcacf027f9a97f5ec508e668b58d6/docs/architecture/diagrams.md",
+  "surface": "Chrome conectado, vista Preview del repositorio privado en GitHub",
+  "method": "Inspección del DOM de imágenes cargadas y capturas de cada sección; desplazamiento adicional para los diagramas 3 y 6.",
+  "images": [
+    {"file": "diagram-01.svg", "loaded": true, "display_width": 757, "display_height": 879},
+    {"file": "diagram-02.svg", "loaded": true, "display_width": 1000, "display_height": 860},
+    {"file": "diagram-03.svg", "loaded": true, "display_width": 654, "display_height": 1545},
+    {"file": "diagram-04.svg", "loaded": true, "display_width": 1000, "display_height": 724},
+    {"file": "diagram-05.svg", "loaded": true, "display_width": 1000, "display_height": 492},
+    {"file": "diagram-06.svg", "loaded": true, "display_width": 860, "display_height": 1530}
+  ],
+  "observations": [
+    "Las seis imágenes SVG se muestran completas, sin texto cortado ni elementos superpuestos observados.",
+    "Los diagramas 3 y 6 requieren desplazamiento vertical en esta ventana; conservan texto legible.",
+    "El diagrama 5 agrupa escritura local, replicación y recuperación en tres columnas.",
+    "Cada sección enlaza su fuente Mermaid editable, mecanismos y comprobaciones correspondientes.",
+    "Los caminos de fallo y las dependencias de cliente se distinguen del control del runtime."
+  ],
+  "limits": "Revisión en la ventana de escritorio disponible; no constituye prueba de accesibilidad, lectura por una persona nueva ni evaluación de todos los tamaños de pantalla. Capturas observadas mediante la herramienta, sin declarar archivos de captura guardados."
+}

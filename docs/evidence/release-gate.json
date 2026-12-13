@@ -1,0 +1,13 @@
+{
+  "release_allowed": false,
+  "deferred_to_user_not_passed": [
+    "DOC-01",
+    "SB-02",
+    "SB-25"
+  ],
+  "problems": [
+    "DOC-02: blocked",
+    "SB-05: implemented_unverified",
+    "SB-26: blocked"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "native_control_limitation",
+  "observed_at": "2026-11-07T05:19:14.207317+00:00",
+  "reported_error": "The Mac is locked and automatic unlock could not unlock it.",
+  "last_completed_claude_trace": "native-claude-desktop-09b-feedback-complete.json",
+  "remaining": [
+    "Claude native command",
+    "Claude preference transfer to new topic",
+    "Final client regression with latest METHOD instructions"
+  ],
+  "user_direction": "Perfecto, pero me voy a dormir. Necesito que no dependas tanto de mi para aprobar cosaas y hacer cosas. Hazlo tu por tu cuenta",
+  "decision": "Do not ask for another unlock while user sleeps; complete code, checks, preservation, documentation and authorized independent GitHub publication. Do not mark remaining native tests passed.",
+  "not_a_product_data_loss": true
+}

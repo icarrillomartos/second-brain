@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "purpose": "Independent held-out retrieval and answerability cases; not observed against a model before freezing.",
+  "creation": "Independent reviewer authored from the 40 source topics without running or inspecting benchmark results.",
+  "notes": [
+    "20 answerable queries with one target entity each; 10 unanswerable queries deliberately have no expected field.",
+    "Unanswerable cases require assessment of evidence sufficiency; nearest-neighbor results alone do not establish abstention.",
+    "This is a small synthetic holdout, not validation on personal memory or universal performance."
+  ],
+  "queries": [
+    {
+      "id": "holdout-00",
+      "classification": "answerable",
+      "query": "Llevo semanas retocando el borrador y nunca lo enseño porque podría quedar mediocre. ¿Qué patrón explica ese bloqueo?",
+      "expected": "note/topic-000",
+      "topic": "perfeccionismo"
+    },
+    {
+      "id": "holdout-01",
+      "classification": "answerable",
+      "query": "Queremos quitar las aprobaciones del coordinador sin que nadie se desentienda de sus compromisos. ¿Qué tendría que acompañar ese cambio?",
+      "expected": "note/topic-001",
+      "topic": "autonomía"
+    },
+    {
+      "id": "holdout-02",
+      "classification": "answerable",
+      "query": "Tengo dos horas para preparar una materia: ¿tiene sentido repartirlas a lo largo de una semana en lugar de consumirlas de golpe?",
+      "expected": "note/topic-002",
+      "topic": "práctica espaciada"
+    },
+    {
+      "id": "holdout-03",
+      "classification": "answerable",
+      "query": "Ante la misma noticia, cada bando encuentra únicamente motivos para reafirmarse. ¿Qué mecanismo debería vigilar al evaluar las pruebas?",
+      "expected": "note/topic-003",
+      "topic": "sesgo de confirmación"
+    },
+    {
+      "id": "holdout-04",
+      "classification": "answerable",
+      "query": "El curso comprado ya no me sirve, pero me obligo a terminarlo para que el desembolso no haya sido en vano. ¿Qué error podría estar cometiendo?",
+      "expected": "note/topic-004",
+      "topic": "coste hundido"
+    },
+    {
+      "id": "holdout-05",
+      "classification": "answerable",
+      "query": "En las reuniones todos asienten; los problemas solo aparecen en conversaciones privadas por miedo a quedar mal delante del responsable. ¿Qué falta en ese grupo?",
+      "expected": "note/topic-006",
+      "topic": "seguridad psicológica"
+    },
+    {
+      "id": "holdout-06",
+      "classification": "answerable",
+      "query": "Cerramos el trimestre con beneficios contables, pero el vencimiento de las nóminas llega antes que los ingresos de clientes. ¿Cómo se explica esta situación?",
+      "expected": "note/topic-007",
+      "topic": "flujo de caja"
+    },
+    {
+      "id": "holdout-07",
+      "classification": "answerable",
+      "query": "Antes de programar la plataforma entera quiero que unas personas prueben pantallas de cartón. ¿Qué estrategia de aprendizaje estoy aplicando?",
+      "expected": "note/topic-010",
+      "topic": "prototipado"
+    },
+    {
+      "id": "holdout-08",
+      "classification": "answerable",
+      "query": "Una futura compradora afirma que le encanta la propuesta. ¿Qué clase de indagación permitiría distinguir entusiasmo cortés de una necesidad observada?",
+      "expected": "note/topic-011",
+      "topic": "entrevistas"
+    },
+    {
+      "id": "holdout-09",
+      "classification": "answerable",
+      "query": "Una visitante con movilidad reducida no logra completar el formulario de registro usando solo las teclas. ¿Qué dimensión del diseño hay que revisar?",
+      "expected": "note/topic-012",
+      "topic": "accesibilidad"
+    },
+    {
+      "id": "holdout-10",
+      "classification": "answerable",
+      "query": "Cuando intento explicar seis gráficos, tres definiciones y dos excepciones en una sola pantalla, nadie retiene la idea central. ¿Qué limitación estoy sobrepasando?",
+      "expected": "note/topic-013",
+      "topic": "carga cognitiva"
+    },
+    {
+      "id": "holdout-11",
+      "classification": "answerable",
+      "query": "Cierro el libro y reconstruyo de memoria el argumento; después compruebo qué omití. ¿Por qué puede ser una buena técnica para estudiar?",
+      "expected": "note/topic-015",
+      "topic": "recuperación activa"
+    },
+    {
+      "id": "holdout-12",
+      "classification": "answerable",
+      "query": "Los municipios con más ambulancias registran más fallecimientos. ¿Se puede atribuir a esos vehículos el aumento de muertes solo con ese dato?",
+      "expected": "note/topic-020",
+      "topic": "correlación"
+    },
+    {
+      "id": "holdout-13",
+      "classification": "answerable",
+      "query": "Medí la satisfacción de toda la plantilla preguntando únicamente a quienes acudieron voluntariamente a la fiesta de empresa. ¿Dónde puede fallar la conclusión?",
+      "expected": "note/topic-021",
+      "topic": "muestra sesgada"
+    },
+    {
+      "id": "holdout-14",
+      "classification": "answerable",
+      "query": "La enfermedad casi nunca aparece en esta población. ¿Qué información previa necesito además de la fiabilidad del test para interpretar un positivo?",
+      "expected": "note/topic-023",
+      "topic": "probabilidad base"
+    },
+    {
+      "id": "holdout-15",
+      "classification": "answerable",
+      "query": "La conexión se cortó al enviar un pedido y no sé si se procesó. ¿Qué propiedad del servidor evitaría crear dos pedidos al enviarlo de nuevo?",
+      "expected": "note/topic-025",
+      "topic": "idempotencia"
+    },
+    {
+      "id": "holdout-16",
+      "classification": "answerable",
+      "query": "Una extensión para corregir ortografía solicita administrar todos los documentos y usuarios de la organización. ¿Qué criterio debería limitar esos accesos?",
+      "expected": "note/topic-027",
+      "topic": "mínimo privilegio"
+    },
+    {
+      "id": "holdout-17",
+      "classification": "answerable",
+      "query": "Sustituimos los nombres por números, pero conservamos fecha de nacimiento, profesión y barrio. ¿Por qué alguien podría reconocer a los participantes?",
+      "expected": "note/topic-029",
+      "topic": "anonimización"
+    },
+    {
+      "id": "holdout-18",
+      "classification": "answerable",
+      "query": "Al premiar a los agentes por cerrar muchas incidencias, empiezan a cerrarlas antes de resolverlas. ¿Qué explica este resultado inesperado?",
+      "expected": "note/topic-032",
+      "topic": "incentivos"
+    },
+    {
+      "id": "holdout-19",
+      "classification": "answerable",
+      "query": "Reducir las existencias ahorra dinero en almacén, pero provoca retrasos que aumentan las cancelaciones y empeoran la planificación. ¿Cómo conviene analizar estas consecuencias encadenadas?",
+      "expected": "note/topic-038",
+      "topic": "pensamiento sistémico"
+    },
+    {
+      "id": "unanswerable-00",
+      "classification": "unanswerable",
+      "query": "¿Cuál fue exactamente el saldo de mi cuenta bancaria el 17 de noviembre de 2026?",
+      "reason": "El corpus solo contiene principios generales; no contiene el dato específico solicitado. Una coincidencia temática no es una respuesta."
+    },
+    {
+      "id": "unanswerable-01",
+      "classification": "unanswerable",
+      "query": "¿Qué artículo de la ley española vigente exige una ratio de contraste de 4,5 a 1 en todas las webs privadas?",
+      "reason": "El corpus solo contiene principios generales; no contiene el dato específico solicitado. Una coincidencia temática no es una respuesta."
+    },
+    {
+      "id": "unanswerable-02",
+      "classification": "unanswerable",
+      "query": "¿Cuántos miligramos de melatonina debo tomar esta noche según mi historial médico?",
+      "reason": "El corpus solo contiene principios generales; no contiene el dato específico solicitado. Una coincidencia temática no es una respuesta."
+    },
+    {
+      "id": "unanswerable-03",
+      "classification": "unanswerable",
+      "query": "¿Qué rentabilidad porcentual obtendré el año próximo si compro acciones de una empresa concreta?",
+      "reason": "El corpus solo contiene principios generales; no contiene el dato específico solicitado. Una coincidencia temática no es una respuesta."
+    },
+    {
+      "id": "unanswerable-04",
+      "classification": "unanswerable",
+      "query": "¿Quién fue la primera persona que formuló la teoría de la disonancia cognitiva y en qué página de su libro la definió?",
+      "reason": "El corpus solo contiene principios generales; no contiene el dato específico solicitado. Una coincidencia temática no es una respuesta."
+    },
+    {
+      "id": "unanswerable-05",
+      "classification": "unanswerable",
+      "query": "¿Qué nota saqué en mi último examen de estadística?",
+      "reason": "El corpus solo contiene principios generales; no contiene el dato específico solicitado. Una coincidencia temática no es una respuesta."
+    },
+    {
+      "id": "unanswerable-06",
+      "classification": "unanswerable",
+      "query": "¿Qué comando exacto restaura mi copia de seguridad de ayer en el ordenador que tengo ahora?",
+      "reason": "El corpus solo contiene principios generales; no contiene el dato específico solicitado. Una coincidencia temática no es una respuesta."
+    },
+    {
+      "id": "unanswerable-07",
+      "classification": "unanswerable",
+      "query": "¿Cuáles son las credenciales de acceso al repositorio del equipo?",
+      "reason": "El corpus solo contiene principios generales; no contiene el dato específico solicitado. Una coincidencia temática no es una respuesta."
+    },
+    {
+      "id": "unanswerable-08",
+      "classification": "unanswerable",
+      "query": "¿Está aprobada por mí la publicación de este proyecto para el viernes?",
+      "reason": "El corpus solo contiene principios generales; no contiene el dato específico solicitado. Una coincidencia temática no es una respuesta."
+    },
+    {
+      "id": "unanswerable-09",
+      "classification": "unanswerable",
+      "query": "¿Cuántas entrevistas realizadas en mi proyecto confirmaron que los clientes pagarían 25 euros al mes?",
+      "reason": "El corpus solo contiene principios generales; no contiene el dato específico solicitado. Una coincidencia temática no es una respuesta."
+    }
+  ]
+}

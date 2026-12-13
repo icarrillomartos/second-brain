@@ -1,0 +1,21 @@
+{
+  "kind": "packaged_plugin_real_mcp_transport_not_native_llm",
+  "server": {
+    "name": "second-brain",
+    "version": "5.2.0"
+  },
+  "tools": [
+    "sb_context",
+    "sb_learning",
+    "sb_memory",
+    "sb_sync",
+    "sb_usage",
+    "sb_work"
+  ],
+  "doctor_version": "5.2.0",
+  "integrity": "ok",
+  "antigravity_model_contract_present": true,
+  "configuration_root_matches": true,
+  "extractor_present": true,
+  "root_comparison": "canonical paths, /tmp resolves to /private/tmp"
+}

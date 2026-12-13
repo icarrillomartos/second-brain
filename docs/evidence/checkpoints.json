@@ -1,0 +1,13 @@
+{
+  "kind": "scripted_API_checkpoint_integration",
+  "draft_survived_restart": true,
+  "central_missing_source_prevented_delivery": true,
+  "same_job_contract_and_initial_approval": true,
+  "supplemental_decision_in_history": true,
+  "old_draft_bytes_retained": true,
+  "complete_after_missing_source_resolved": true,
+  "limits": [
+    "The script supplies the decision; no autonomous detection or native UX claim",
+    "Agent still decides when a resource change is material"
+  ]
+}

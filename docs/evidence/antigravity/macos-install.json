@@ -1,0 +1,17 @@
+{
+  "kind": "native_runtime_installer_not_gui",
+  "checks": {
+    "stable_path": true,
+    "idempotent": true,
+    "works_after_download_removed": true,
+    "both_adapters_use_stable_runtime": true,
+    "tampered_runtime_rejected": true
+  },
+  "app_manifest_sha256": "0975e5d0f231e142980666cccd016ad0e830cd7c857c071f1f1ff65dafe8d522",
+  "not_proven": [
+    "notarization",
+    "clean_mac",
+    "nontechnical_user",
+    "native_client_conversation"
+  ]
+}

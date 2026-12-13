@@ -1,0 +1,68 @@
+{
+  "candidate": "5.2.0",
+  "date": "2026-12-08",
+  "environment": "macOS 27 arm64; Python 3.9.6; 5.2.0 final runtime SHA-256 fd421b4a6792187659bf82a62a09264163d969f2e0103c2e0c52cb9dcc205582; dependencies pinned to the 5.1 baseline for the final 196-test run; native Gemini for Antigravity; personal setup on the existing instance.",
+  "requirements": {
+    "AG-01": {
+      "status": "verified",
+      "evidence_lineage": "mixed_automated_native",
+      "evidence": [
+        "docs/evidence/antigravity/full-regression-5.2.txt",
+        "tests/test_antigravity.py",
+        "tests/test_release_gate_antigravity.py",
+        "docs/evidence/antigravity/independent-review.md"
+      ],
+      "observed": "La suite final corrió 196 pruebas con cero omitidas en el entorno fijado al baseline. La revisión comparó 12 combinaciones de selector con 5.1 y aprobó preservación, rollback y reintento.",
+      "remaining": "Sin carencias observadas dentro del alcance de compatibilidad y reversión de AG-01."
+    },
+    "AG-02": {
+      "status": "verified",
+      "evidence_lineage": "native_5.2_observed",
+      "evidence": [
+        "docs/evidence/antigravity/packaged-plugin.json",
+        "docs/evidence/antigravity/native-gemini-5.2.md",
+        "docs/evidence/antigravity/comprobacion-plan-antigravity.md",
+        "docs/evidence/antigravity/independent-review.md"
+      ],
+      "observed": "El plugin de proyecto cargó seis herramientas MCP reales y se usó en Gemini con Antigravity. El retest declaró client=antigravity, canal subagent e identidad de revisor independiente; el límite de coste desconocido se conservó sin ranking de precio.",
+      "remaining": "Sin carencias observadas dentro del alcance de carga y uso de herramientas Antigravity."
+    },
+    "AG-03": {
+      "status": "verified",
+      "evidence_lineage": "mixed_automated_native",
+      "evidence": [
+        "docs/evidence/antigravity/ag03-cross-client-blocker.md",
+        "docs/evidence/antigravity/cross-client.json",
+        "docs/evidence/antigravity/claude-native.json",
+        "docs/evidence/antigravity/native-persistence.json",
+        "docs/evidence/antigravity/independent-review.md"
+      ],
+      "observed": "Con autorización explícita se completó el recorrido ficticio en Codex CLI, Claude Code de escritorio y Gemini con Antigravity activo. Los informes enlazan la misma instancia, revisión actual/anterior, recibo y contenido. El primer rechazo Codex queda como historial; no se cambió configuración global.",
+      "remaining": "Claude CLI no se instaló porque la descarga oficial expiró; la aceptación de AG-03 se cubrió con Claude Code de escritorio y queda documentada como tal."
+    },
+    "AG-04": {
+      "status": "verified",
+      "evidence_lineage": "native_5.2_observed",
+      "evidence": [
+        "docs/evidence/antigravity/native-gemini-5.2.md",
+        "docs/evidence/antigravity/native-persistence.json"
+      ],
+      "observed": "Gemini con Antigravity activo capturó un dato ficticio, lo recuperó en frío con cita, corrigió el valor, cerró la tarea y entregó local_only; API confirmó el historial anterior y tres checks válidos.",
+      "remaining": "Sin carencias observadas dentro del escenario nativo de AG-04; no demuestra transferencia entre hosts."
+    },
+    "AG-05": {
+      "status": "implemented_unverified",
+      "evidence_lineage": "mixed_automated_native",
+      "evidence": [
+        "docs/evidence/antigravity/installer-ui-walk-5.2.md",
+        "docs/evidence/antigravity/ag05-ui-diagnostic.md",
+        "docs/evidence/antigravity/macos-install.json",
+        "docs/evidence/antigravity/package.json",
+        "docs/evidence/antigravity/packaged-plugin.json",
+        "docs/evidence/antigravity/independent-review.md"
+      ],
+      "observed": "El build final, checks de paquete, renders y prueba del plugin empaquetado pasaron. El recorrido UI llegó al selector de carpeta, pero Open permaneció deshabilitado; el diagnóstico CUA posterior devolvió ScreenCaptureKit -3811 al probar una copia del instalador con identificador de bundle propio, distinto al del producto. La sesión de Claude expiró.",
+      "remaining": "No se alcanzaron selector de cliente, configuración, listo, reapertura ni salida desde el espacio; la guía para usuario nuevo y la app Antigravity independiente tampoco se verificaron. No se probó la variante asíncrona de control."
+    }
+  }
+}

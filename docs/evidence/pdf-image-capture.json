@@ -1,0 +1,37 @@
+{
+  "kind": "synthetic_native_helper_with_runtime_memory",
+  "samples": [
+    {
+      "name": "motivation.pdf",
+      "source": "source/c934cd9d-fcc9-4160-8355-8b439bfc149f",
+      "source_revision": "807c320bea99df6f091f30d37a48b57744224947f60c9c1f4698ff45507c3d8f",
+      "original_sha256": "2270d49c799ed47de23dc5b63b81a7bb1129c6c87824f874bcdedcb7e07da4ee",
+      "original_bytes_equal": true,
+      "status": "extracted",
+      "text": "[Página 1]\nLa motivación aparece al actuar.",
+      "extraction": {
+        "method": "Apple PDFKit + Vision OCR",
+        "error": null,
+        "original": "2270d49c799ed47de23dc5b63b81a7bb1129c6c87824f874bcdedcb7e07da4ee"
+      }
+    },
+    {
+      "name": "motivation.png",
+      "source": "source/6f51e48b-d366-48e1-afe3-3ebb3d350aad",
+      "source_revision": "4dce0e47c1476c94dd5bf6ea4b7b785626fddf9347f0b1797c2f9d4403332d79",
+      "original_sha256": "0bbf0775a46ff75f7db1b6be1802d8134fb75c5bf50809512a7ef8b0e860fa75",
+      "original_bytes_equal": true,
+      "status": "extracted",
+      "text": "La motivación aparece al actuar.",
+      "extraction": {
+        "method": "Apple Vision OCR; solo texto, no interpretación visual",
+        "error": null,
+        "original": "0bbf0775a46ff75f7db1b6be1802d8134fb75c5bf50809512a7ef8b0e860fa75"
+      }
+    }
+  ],
+  "limits": [
+    "One page and one image only",
+    "OCR text, not general visual interpretation"
+  ]
+}

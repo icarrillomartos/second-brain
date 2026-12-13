@@ -1,0 +1,11 @@
+{
+  "runtime_version": "5.1.0",
+  "bundled_model_prepared": true,
+  "synthetic_capture_retrieved_without_exact_phrase": true,
+  "revision_matches": true,
+  "disable_preserved_memory": true,
+  "cold_begin_seconds": 1.7061009999999999,
+  "new_process_search_seconds": 1.1333299159999997,
+  "network": "No download operation requested; bundled weights",
+  "scope": "Packaged CLI on build Mac, not clean-Mac GUI acceptance or native host trajectory"
+}

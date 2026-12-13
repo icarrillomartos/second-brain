@@ -1,0 +1,112 @@
+{
+  "kind": "three_real_stdio_processes_two_synthetic_devices_local_git_real_embeddings",
+  "version": "5.3.0",
+  "commit": "e60177b347f1502e1e097031a22f35733c3c7e15",
+  "tree": "57f3622d6dc62f586d174d282010e9eb741ebb04",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "python": "3.9.6",
+  "limits": [
+    "One physical computer; two fixture directories, not two physical devices",
+    "Three synthetic protocol drivers, not Codex/Claude/Antigravity conversations",
+    "Dedicated disposable local Git remote, no GitHub credentials or real network",
+    "Shared local vault, not Dropbox transfer or cloud availability",
+    "Real local embedding retrieval, not LLM answer quality, billing or model allocation"
+  ],
+  "model": {
+    "dimensions": 384,
+    "files": {
+      "config.json": "c8ec081fdad2df991bf5abbf18418fec7a5cdaa421f60ffb060a30040b8c376f",
+      "model_optimized.onnx": "634d0f66c29dc934c8fa72b8a4fe91dd4d420a22f1d82a241058d4316e659a99",
+      "special_tokens_map.json": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+      "tokenizer.json": "fa685fc160bbdbab64058d4fc91b60e62d207e8dc60b9af5c002c5ab946ded00",
+      "tokenizer_config.json": "0666eebf692422757e1dddf3c9fb1ded73ba3dc726c5828671fc89e45bf3609f"
+    },
+    "generation": "a7a2a2566473b2656d0185fd997a2bce27e330d3ff7e401915c6162023a3e09f",
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "pipeline": {
+      "normalization": "python-l2-encoder-and-storage-float32-le-v1",
+      "packages": {
+        "fastembed": "0.7.4",
+        "onnxruntime": "1.19.2",
+        "tokenizers": "0.22.2"
+      },
+      "pooling": "fastembed-model-defined",
+      "segmentation": 1,
+      "version": 1
+    },
+    "repository": "qdrant/paraphrase-multilingual-MiniLM-L12-v2-onnx-Q",
+    "revision": "local-verified-by-sha256",
+    "segment_version": 1
+  },
+  "source_sha256": {
+    "scripts/check-three-client-continuity.py": "234fa7bb783ec3d6ec193d19ac252ae4cc3ae54972902f4949a57cecc4e31c87",
+    "second_brain/__init__.py": "a7f30e053c1cc602eca22f066a7cf5b327583c46c8e93be61ccdc59ff438c199",
+    "second_brain/__main__.py": "cf7390a2508a0fcad4777a4a629fc5212ab655cb45845975995f835676a834e3",
+    "second_brain/antigravity.py": "0d639622e69315594267013e14907aa2616772935eccf444b203c3d3fad8f3b3",
+    "second_brain/api.py": "826e260f86f84eb18253067c7058355b9994e07f46d795aca8946105c5a071ae",
+    "second_brain/capabilities.py": "bf1dbfb95fdf8081411cd81752d33759f154e527052bed48ec45bd4310ca4920",
+    "second_brain/cli.py": "28baf805175ecc6fbf5fa170b9cabf238dbf7addc86b767fae8d6384a95e22b8",
+    "second_brain/contracts.py": "2d4d39d0c8f2831078f3353daf8e2276b081c13e8b83074534a171e589f22383",
+    "second_brain/evaluation.py": "9a9fa63fd6848fd03d9a5d5fbe6e91aa03e110429d8c3b4c7de317d4d2578d3f",
+    "second_brain/extract.py": "2a03ddaf041356cfdbced3154919624ac5fa6d9225aae43e7381f2243186ade3",
+    "second_brain/extraction_cache.py": "f578357d46cfe654963d3198b67a7f349ee57edfeda10c017d253479bcef0c2b",
+    "second_brain/mcp.py": "a67301af9627a56e5928ec50ade8f119f9eed61f693af95b8f4b8c16cfdd5766",
+    "second_brain/memory.py": "f15dd091607accfa7de26fc6b571b8670523710617c3c82c0ddf697f148144cb",
+    "second_brain/migrate.py": "39297bb3067cb39334eba7af060c8e59955701a5b837495d7e29fb9d35051944",
+    "second_brain/models.py": "93f0f434e969200121f6fedee2a44d773e14b511305c6ab997f9046e55083c1c",
+    "second_brain/native_models.py": "4b6a9c52987ca07205e1a1e06a992909dba5186e9f2c6c63a6a11c88c1574cf2",
+    "second_brain/portability.py": "a9a9a755816be8c2ee8bfe89b6b0250ffbeeece9ec142f70a7163b98c803f5b6",
+    "second_brain/quality.py": "f7ec2aa6302b407079111ac345ec83a0d9747090846e623ad21b4c0d79905abb",
+    "second_brain/retrieval.py": "80f9ddc998fb0195c220d1b4b3664c65524f1a894a2a8d6b38febfedebe2ec9a",
+    "second_brain/semantic.py": "7d98379be673f89e87abed74035b09606c827ed1059767bc7b484488af960a4e",
+    "second_brain/setup.py": "8782a323e8e23487013a05a437ecb2957ac5689a55b1c96d3b0d343db178d3fd",
+    "second_brain/store.py": "ce1e52397e740d20021da79d0d6e4f698961c416de99fb5e8cbee49072daa9d4",
+    "second_brain/sync.py": "8be4f42e7fd4e8c6d1a08d2a7ce82404e3e2a4ad84b0f73d3f48e08d01760161",
+    "second_brain/vector_scoring.py": "26af93068b81fcadbe8ed73d2cd2f58f0ce14d278f8f1a0bd1105e4e218266bd",
+    "second_brain/work.py": "2b540590a6d232f6b42802c4328a5209cb3cba6c1378f53d34f3ec8d424935e4"
+  },
+  "checks": {
+    "same_instance_distinct_device_ids": true,
+    "real_concept_search_on_both_devices_without_lexical_match": [
+      {
+        "prepared": true,
+        "pending": 0
+      },
+      {
+        "prepared": true,
+        "pending": 0
+      }
+    ],
+    "simultaneous_three_process_conservation_and_passive_automatic_retry": {
+      "clients_active_at_seal": 3,
+      "reply_seconds": [
+        0.021,
+        0.012,
+        0.016
+      ],
+      "producer_killed_before_flush": true,
+      "passive_flush_seconds": 20.574,
+      "no_client_requests_while_waiting": true
+    },
+    "offline_restart_divergence_and_explicit_reconciliation": {
+      "offline_marked_pending": true,
+      "offline_edits_survived_restart": true,
+      "both_heads_preserved_and_readable": true,
+      "history_revisions": 4,
+      "same_merged_revision": true
+    },
+    "original_hash_missing_object_retry_and_final_convergence": {
+      "original_sha256": "07521af32fe414cfd8affabb6f8eb68ae36985e2e950810bf3235a6859918a79",
+      "original_bytes_equal": true,
+      "missing_object_marked_pending": true,
+      "retry_verified": true,
+      "remote_contains_only_events_and_identity": true,
+      "three_reopened_clients_observe_three_receipts_and_same_revision": true,
+      "event_sets_equal": true,
+      "events_per_device": 23,
+      "sqlite_integrity": "ok"
+    }
+  },
+  "passed": true,
+  "elapsed_seconds": 38.824
+}

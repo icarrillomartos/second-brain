@@ -1,0 +1,78 @@
+{
+  "kind": "first_use_over_real_mcp_transport",
+  "packaged_runtime": false,
+  "setup": {
+    "root": "<carpeta temporal>/pruebas/primer-uso",
+    "instance": "f0939f0e-1471-43a2-b70c-21d0d8998a2a",
+    "configured_clients": [
+      "codex",
+      "claude"
+    ],
+    "profile": "never_ask",
+    "product_gates_unchanged": true,
+    "native_verified": false,
+    "next": "Abrir la carpeta en el cliente y revisar su permiso de proyecto/MCP. Di hola o plantea tu encargo."
+  },
+  "files_left_in_space": {
+    "METHOD.md": true,
+    "AGENTS.md": true,
+    "CLAUDE.md": true,
+    "BIENVENIDA.md": true,
+    "PERMISOS.md": true,
+    ".mcp.json": true,
+    ".codex/config.toml": true,
+    ".claude/settings.json": true,
+    ".claude/commands/bienvenida.md": true
+  },
+  "server": {
+    "name": "second-brain",
+    "version": "5.0.0"
+  },
+  "tools": [
+    "sb_context",
+    "sb_learning",
+    "sb_memory",
+    "sb_sync",
+    "sb_usage",
+    "sb_work"
+  ],
+  "onboarding_before": "not_completed",
+  "onboarding_after": "ready",
+  "quick_reply": {
+    "job": "job/d320b7ed-aa80-4da7-9e8d-d778d9cf3544",
+    "response_text": "Dijiste que las ganas suelen llegar después de empezar, aunque no siempre.",
+    "receipt": "receipt/a0ca10e5-ebcc-42a4-83ad-1187d1c97e99"
+  },
+  "retrieval": {
+    "orient_groups": 1,
+    "search_hits": 1,
+    "read_revision": "8b455b235e40c188efddc886c855ac79123c2f0d13383651de9b7611155b2e8f"
+  },
+  "gate_context_before_proposal": "proposed_without_context",
+  "approval_refused_without_context": "El encargo no tiene contexto recuperado: aporta contexto con contextualize antes de pedir la aprobación. No se ha recuperado contexto (memoria, lagunas y fuente",
+  "independent_reviewer_available": true,
+  "self_review_blocked": true,
+  "delivery": {
+    "remote": {
+      "state": "local_only",
+      "last_sync": null,
+      "events_acknowledged": false,
+      "objects_pending": [],
+      "statement": "Entrega guardada en este equipo; sin continuidad configurada."
+    }
+  },
+  "remote_state_reported": {
+    "state": "local_only",
+    "last_sync": null,
+    "events_acknowledged": false,
+    "objects_pending": [],
+    "statement": "Entrega guardada en este equipo; sin continuidad configurada."
+  },
+  "doctor": {
+    "version": "5.0.0",
+    "integrity": "ok",
+    "sync": null
+  },
+  "resume_sees_delivered_job": true,
+  "ok": true
+}

@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "transport": "Dropbox local file provider -> Dropbox cloud API download",
+  "bytes": 132,
+  "sha256": "89dfc2c446d1adae4ede713abdaca67c27675b02a069d84948e270f45b6cdd7b",
+  "expected_sha256": "89dfc2c446d1adae4ede713abdaca67c27675b02a069d84948e270f45b6cdd7b",
+  "match": true,
+  "server_content_hash": "6b40e16fd2fb4f0c460f0cedbcec932acc88a808d6959c32d47493fa01c2f9b2",
+  "not_proven": [
+    "second physical desktop",
+    "new user installation"
+  ]
+}

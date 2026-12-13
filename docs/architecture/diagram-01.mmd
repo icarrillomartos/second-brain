@@ -1,0 +1,22 @@
+flowchart TB
+    U[Persona: petición, aprobación y feedback] --> C[Claude Code o Codex]
+    MOD[Modelo de la ventana: director] <--> C
+    I[METHOD.md, AGENTS.md, CLAUDE.md: conducta] --> C
+    C -->|MCP stdio: sb_context, sb_memory, sb_work, sb_sync, sb_learning, sb_usage| API[Brain · api.py: sesión, lecturas, productor y revisor]
+    C -->|Permisos del cliente y de macOS: la barrera real| H[Shell, archivos, web, navegador]
+    API --> W[work.py: contrato y puertas]
+    API --> MEM[memory.py: captura, notas y recuperación]
+    API --> MO[models.py y native_models.py]
+    API --> CAP[capabilities.py]
+    W --> DB[(store.py · SQLite: eventos, cabezas, cola, índices)]
+    MEM --> DB
+    MO --> DB
+    CAP --> DB
+    MEM --> V[(Carpeta de originales por huella)]
+    W --> V
+    DB --> SY[sync.py: trabajador y cola]
+    SY <-->|Texto: eventos| GIT[(Repositorio Git privado)]
+    V <-->|Pesado: objetos| DBX[(Dropbox de la persona)]
+    S[Fuentes externas: datos sin autoridad] --> MEM
+    DB -.->|El contexto no es permiso| C
+    MO -.->|codex exec, solo lectura, con autorización local| CX[Codex CLI]

@@ -1,0 +1,42 @@
+{
+  "kind": "live_private_GitHub_synthetic_continuity",
+  "at": "2026-11-06T14:39:22.096389+00:00",
+  "repository": "https://github.com/icarrillomartos/second-brain-next-sync-test",
+  "private_checked_before_write": true,
+  "first_sync": {
+    "status": "synced",
+    "verified": true,
+    "at": "2026-11-06T14:39:05.206032+00:00",
+    "events": 2,
+    "conflicts": {},
+    "scope": "configured_remote_at_observation",
+    "provider": "git",
+    "commit_pushed": "9fcfdaaa3e34f7356e0616b4b5e52eaab711fab9",
+    "commit_observed": "9fcfdaaa3e34f7356e0616b4b5e52eaab711fab9"
+  },
+  "restore_complete": true,
+  "same_instance_distinct_devices": true,
+  "source_entity": "source/bb974c28-30a0-4151-b9de-ca37f8884b2a",
+  "original_sha256": "d30ef3d30c8e19bbf17dc21066bce1e84afb1311501ad68b1b6abb7357c3ecdb",
+  "original_bytes_equal": true,
+  "receiver_update": "7dceb2a93d5bea113ffa080324ceb59da33847488aeac2e910cefb252b145c18",
+  "freshness_before_context": {
+    "status": "synced",
+    "verified": true,
+    "at": "2026-11-06T14:39:22.095405+00:00",
+    "events": 3,
+    "conflicts": {},
+    "scope": "configured_remote_at_observation",
+    "provider": "git",
+    "commit_pushed": "36797f2e23b18d064aae5354ca7188d72680bb3c",
+    "commit_observed": "36797f2e23b18d064aae5354ca7188d72680bb3c"
+  },
+  "sender_integrity": "ok",
+  "receiver_integrity": "ok",
+  "limits": [
+    "Two instances on one physical Mac, not two Mac acceptance",
+    "Existing host GitHub authentication, not first-time OAuth onboarding",
+    "Only fictional data; no private vault or credentials exported",
+    "Remote availability verified at the recorded observation"
+  ]
+}

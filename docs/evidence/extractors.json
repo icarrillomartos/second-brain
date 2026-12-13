@@ -1,0 +1,30 @@
+{
+  "kind": "native_extractor_and_packaged_runtime",
+  "samples_synthetic": true,
+  "files": [
+    {
+      "file": "motivation.pdf",
+      "fixture_sha256": "2270d49c799ed47de23dc5b63b81a7bb1129c6c87824f874bcdedcb7e07da4ee",
+      "mime": "application/pdf",
+      "exit_code": 0,
+      "complete": true,
+      "method": "Apple PDFKit + Vision OCR",
+      "text": "[Página 1]\nLa motivación aparece al actuar."
+    },
+    {
+      "file": "motivation.png",
+      "fixture_sha256": "0bbf0775a46ff75f7db1b6be1802d8134fb75c5bf50809512a7ef8b0e860fa75",
+      "mime": "image/png",
+      "exit_code": 0,
+      "complete": true,
+      "method": "Apple Vision OCR; solo texto, no interpretación visual",
+      "text": "La motivación aparece al actuar."
+    }
+  ],
+  "public_web": {
+    "url": "https://example.com/",
+    "complete": false,
+    "error": "{\"error\": \"[Errno 8] nodename nor servname provided, or not known\", \"complete\": false}\n"
+  },
+  "audio": "not_verified_requires_authorized_sample_and_local_permission"
+}

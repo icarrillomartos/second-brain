@@ -1,0 +1,63 @@
+{
+  "kind": "live_private_GitHub_synthetic_continuity",
+  "at": "2026-11-12T02:54:50.625249+00:00",
+  "repository": "https://github.com/icarrillomartos/second-brain-next-sync-test",
+  "branch": "ensayo-5-0-20261112-b",
+  "private_checked_before_write": true,
+  "first_sync": {
+    "status": "synced",
+    "verified": true,
+    "events_verified": true,
+    "at": "2026-11-12T02:54:34.487241+00:00",
+    "events": 2,
+    "conflicts": {},
+    "objects": {
+      "pending": 0,
+      "missing": [],
+      "channel": "vault_folder"
+    },
+    "scope": "configured_remote_at_observation",
+    "provider": "git",
+    "commit_pushed": "26dc16209f09806f818043a1037176d6f1272197",
+    "commit_observed": "26dc16209f09806f818043a1037176d6f1272197",
+    "channels": {
+      "events": "git",
+      "objects": "vault_folder"
+    }
+  },
+  "restore_complete": true,
+  "same_instance_distinct_devices": true,
+  "source_entity": "source/621c2a46-bc74-4212-a653-64bd2ca0bbb4",
+  "original_sha256": "d30ef3d30c8e19bbf17dc21066bce1e84afb1311501ad68b1b6abb7357c3ecdb",
+  "original_bytes_equal": true,
+  "receiver_update": "fe7135f8868b1335823abfb43a421f2b9631ef413036885b3c0f38b425abfcfa",
+  "freshness_before_context": {
+    "status": "synced",
+    "verified": true,
+    "events_verified": true,
+    "at": "2026-11-12T02:54:50.624081+00:00",
+    "events": 3,
+    "conflicts": {},
+    "objects": {
+      "pending": 0,
+      "missing": [],
+      "channel": "vault_folder"
+    },
+    "scope": "configured_remote_at_observation",
+    "provider": "git",
+    "commit_pushed": "47012ae73aaf45384eabf93b1efc2d7032ab180d",
+    "commit_observed": "47012ae73aaf45384eabf93b1efc2d7032ab180d",
+    "channels": {
+      "events": "git",
+      "objects": "vault_folder"
+    }
+  },
+  "sender_integrity": "ok",
+  "receiver_integrity": "ok",
+  "limits": [
+    "Two instances on one physical Mac sharing one originals folder (as Dropbox would), not two Mac acceptance",
+    "Existing host GitHub authentication, not first-time OAuth onboarding",
+    "Only fictional data; no private vault or credentials exported",
+    "Remote availability verified at the recorded observation"
+  ]
+}

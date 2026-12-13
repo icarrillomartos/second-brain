@@ -1,0 +1,30 @@
+{
+  "kind": "native_installer_gui_and_independent_data_verification",
+  "observed": "2026-11-07",
+  "runtime": "bec9c9d41c598143a60abedaf56747a2ebfaf73c69c4113e65642f2c910f1e09",
+  "sender": "/Users/example/Documents/SB ensayo Claude 20261107",
+  "receiver": "/Users/example/Documents/SB ensayo recuperado 20261107",
+  "provider": "folder",
+  "destination": "/private/tmp/sb-ui-continuidad-20261107",
+  "instance": "ded0deb6-0ecf-4310-bcb7-f11ee84c1856",
+  "different_device_ids": true,
+  "originals": [
+    {
+      "entity": "source/15e02f62-d145-452c-a12d-07a0088b7d8d",
+      "sha256": "abbd310d022f2f759631ace6e39971e6ac84eb2287e69c3ba5c7b949df70580e",
+      "bytes": 361,
+      "same_original": true
+    }
+  ],
+  "ui_observations": [
+    "Conectar continuidad mostró destino, advertencia sobre originales, Git y credenciales; se eligió carpeta dedicada.",
+    "Conectar y comprobar devolvió: Datos verificados en el destino configurado; la subida por un proveedor externo requiere comprobación aparte.",
+    "Recuperar desde otro equipo creó otra carpeta sin reiniciar la identidad.",
+    "Verificar instalación respondió: La memoria y el almacén local responden."
+  ],
+  "limits": [
+    "Dos carpetas en un solo Mac; la prueba física en dos Mac está aplazada por el usuario.",
+    "Este ensayo no prueba nube de Dropbox; el roundtrip GitHub privado se registró por separado.",
+    "No se probó un alta OAuth desde cero ni la instalación por una persona nueva."
+  ]
+}

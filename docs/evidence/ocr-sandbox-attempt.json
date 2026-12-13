@@ -1,0 +1,35 @@
+{
+  "kind": "sandboxed_native_ocr_attempt",
+  "sources": [
+    {
+      "extraction": {
+        "error": "Falló OCR en página 1: The operation couldn’t be completed. (Foundation._GenericObjCError error 0.)",
+        "method": null,
+        "original": "2270d49c799ed47de23dc5b63b81a7bb1129c6c87824f874bcdedcb7e07da4ee"
+      },
+      "mime": "application/pdf",
+      "notes": [],
+      "origin": {
+        "access": "full",
+        "author": "Generated test fixture",
+        "authority": "data",
+        "captured": "2026-11-06T13:04:26.306270+00:00",
+        "filename": "motivation.pdf",
+        "location": "motivation.pdf",
+        "role": "external"
+      },
+      "original": {
+        "$blob": "2270d49c799ed47de23dc5b63b81a7bb1129c6c87824f874bcdedcb7e07da4ee",
+        "bytes": 21150
+      },
+      "scope": [
+        "acceptance-media"
+      ],
+      "status": "pending_extraction",
+      "text": "",
+      "title": "motivation.pdf",
+      "topics": []
+    }
+  ],
+  "outcome": "pending_extraction; original preserved"
+}

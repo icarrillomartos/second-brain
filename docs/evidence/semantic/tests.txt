@@ -1,0 +1,10 @@
+/private/tmp/sb-semantic-venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/private/tmp/sb-embeddings-review-20261123/second_brain/semantic.py:55: UserWarning: The model sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 now uses mean pooling instead of CLS embedding. In order to preserve the previous behaviour, consider either pinning fastembed version to 0.5.1 or using `add_custom_model` functionality.
+  self.model = TextEmbedding(model_name=config['model'], specific_model_path=str(directory),
+----------------------------------------------------------------------
+Ran 176 tests in 10.277s
+
+OK
+
+03c medido: orient_chars=1727 candidatos_pagina=532 total=532 precision=12/12 llamadas=5

@@ -1,0 +1,3236 @@
+{
+  "candidate_date": "2026-12-13",
+  "evidence_scope": "Historical evidence is preserved with limited privacy redactions. Embedded historical hashes identify historical artifacts; they do not attest the modified public evidence or current runtime. Public SHA-256 values below identify this snapshot.",
+  "files": [
+    {
+      "changes": [],
+      "path": ".gitattributes",
+      "public_bytes": 109,
+      "public_sha256": "5b87d6d3fbd829d425e9c9256bb897bdd668b42ff51368a0898319bd3e9bec2f",
+      "selection": "tracked",
+      "source_bytes": 109,
+      "source_sha256": "5b87d6d3fbd829d425e9c9256bb897bdd668b42ff51368a0898319bd3e9bec2f"
+    },
+    {
+      "changes": [],
+      "path": ".github/workflows/ci.yml",
+      "public_bytes": 606,
+      "public_sha256": "c419f187819989cde54a0466a3472254bf21ec2005c427d0ccafdb578ee1aafd",
+      "selection": "tracked",
+      "source_bytes": 606,
+      "source_sha256": "c419f187819989cde54a0466a3472254bf21ec2005c427d0ccafdb578ee1aafd"
+    },
+    {
+      "changes": [],
+      "path": ".github/workflows/remote-continuity.yml",
+      "public_bytes": 3058,
+      "public_sha256": "af4192a6b5699e2afd08723e08a3d4ea5fe0348d87b7a4a2dcf4bebf35904196",
+      "selection": "explicit_release_addition",
+      "source_bytes": 3058,
+      "source_sha256": "af4192a6b5699e2afd08723e08a3d4ea5fe0348d87b7a4a2dcf4bebf35904196"
+    },
+    {
+      "changes": [
+        "Run portability CI on main pushes and pull requests in the public repository"
+      ],
+      "path": ".github/workflows/windows.yml",
+      "public_bytes": 814,
+      "public_sha256": "9bfe2f4476264c0097892289e5652c7e91e5c1650015a9c4a869150840d9de48",
+      "selection": "tracked",
+      "source_bytes": 815,
+      "source_sha256": "bdf3484a0fddcdd0b62d981472a09684eef7db8228b47c696e48c7e142833ee9"
+    },
+    {
+      "changes": [],
+      "path": ".gitignore",
+      "public_bytes": 117,
+      "public_sha256": "1a85aac8d907d07f198d6ba19e7bdf8cbc9567a3536f22fbc0809d8e3d168327",
+      "selection": "tracked",
+      "source_bytes": 117,
+      "source_sha256": "1a85aac8d907d07f198d6ba19e7bdf8cbc9567a3536f22fbc0809d8e3d168327"
+    },
+    {
+      "changes": [],
+      "path": "AGENTS.md",
+      "public_bytes": 1379,
+      "public_sha256": "e6b7df8f49438ae9943538bf0503366dcb20fa566bad3cf48061a8e55e6b79db",
+      "selection": "tracked",
+      "source_bytes": 1379,
+      "source_sha256": "e6b7df8f49438ae9943538bf0503366dcb20fa566bad3cf48061a8e55e6b79db"
+    },
+    {
+      "changes": [],
+      "path": "INSTALAR-ANTIGRAVITY.md",
+      "public_bytes": 4266,
+      "public_sha256": "12a1be2892dbf8f3874011da068adf8b36d7ca4f8d2b2b1cfb725676cc12b56c",
+      "selection": "tracked",
+      "source_bytes": 4266,
+      "source_sha256": "12a1be2892dbf8f3874011da068adf8b36d7ca4f8d2b2b1cfb725676cc12b56c"
+    },
+    {
+      "changes": [],
+      "path": "README.md",
+      "public_bytes": 6034,
+      "public_sha256": "c2052a9c149ae9a1503bab7f7f5cdb58490717f8b90ca9f96de95049bf62bb4d",
+      "selection": "tracked",
+      "source_bytes": 6034,
+      "source_sha256": "c2052a9c149ae9a1503bab7f7f5cdb58490717f8b90ca9f96de95049bf62bb4d"
+    },
+    {
+      "changes": [],
+      "path": "THIRD_PARTY_NOTICES.md",
+      "public_bytes": 3429,
+      "public_sha256": "b7a5ac008c9fd15cb7579ad423ceb3e5ce492709b0cbb2d02b79c40571896202",
+      "selection": "tracked",
+      "source_bytes": 3429,
+      "source_sha256": "b7a5ac008c9fd15cb7579ad423ceb3e5ce492709b0cbb2d02b79c40571896202"
+    },
+    {
+      "changes": [],
+      "path": "docs/README.md",
+      "public_bytes": 3750,
+      "public_sha256": "2d4d9144c992a38a011f6b03020cc0d72d593925606dfe145cf53f577deef2b2",
+      "selection": "tracked",
+      "source_bytes": 3750,
+      "source_sha256": "2d4d9144c992a38a011f6b03020cc0d72d593925606dfe145cf53f577deef2b2"
+    },
+    {
+      "changes": [],
+      "path": "docs/antigravity.md",
+      "public_bytes": 4732,
+      "public_sha256": "8d1d6ad52a9553b030861aa91a5722842e6ac02f0c9498b4abef44eeaca83c61",
+      "selection": "tracked",
+      "source_bytes": 4732,
+      "source_sha256": "8d1d6ad52a9553b030861aa91a5722842e6ac02f0c9498b4abef44eeaca83c61"
+    },
+    {
+      "changes": [],
+      "path": "docs/aprendizaje.md",
+      "public_bytes": 6235,
+      "public_sha256": "67b90ff5717ec5c52e1abe609402ccfaaf24248487af2ca1afd182ef72d9b1ba",
+      "selection": "tracked",
+      "source_bytes": 6235,
+      "source_sha256": "67b90ff5717ec5c52e1abe609402ccfaaf24248487af2ca1afd182ef72d9b1ba"
+    },
+    {
+      "changes": [],
+      "path": "docs/architecture/diagram-01.mmd",
+      "public_bytes": 1117,
+      "public_sha256": "87ea38c3632dba570935f02565d925d7bcd1e472f0b6d1445e811897c68bc193",
+      "selection": "tracked",
+      "source_bytes": 1117,
+      "source_sha256": "87ea38c3632dba570935f02565d925d7bcd1e472f0b6d1445e811897c68bc193"
+    },
+    {
+      "changes": [],
+      "path": "docs/architecture/diagram-01.svg",
+      "public_bytes": 222555,
+      "public_sha256": "fba7a78f03b0af6957406ee2c2bd5c3857f3510c461465272e9a120e1c9c852e",
+      "selection": "tracked",
+      "source_bytes": 222555,
+      "source_sha256": "fba7a78f03b0af6957406ee2c2bd5c3857f3510c461465272e9a120e1c9c852e"
+    },
+    {
+      "changes": [],
+      "path": "docs/architecture/diagram-02.mmd",
+      "public_bytes": 1461,
+      "public_sha256": "ba5d1ff32f7c784d3670c8648e50578d0a21d6688dc92b2ba1b05db237cd62a5",
+      "selection": "tracked",
+      "source_bytes": 1461,
+      "source_sha256": "ba5d1ff32f7c784d3670c8648e50578d0a21d6688dc92b2ba1b05db237cd62a5"
+    },
+    {
+      "changes": [],
+      "path": "docs/architecture/diagram-02.svg",
+      "public_bytes": 230200,
+      "public_sha256": "85cd8c9d795d500d617f081f800fae7416ade3e026fa7ccedc918f050a99e382",
+      "selection": "tracked",
+      "source_bytes": 230200,
+      "source_sha256": "85cd8c9d795d500d617f081f800fae7416ade3e026fa7ccedc918f050a99e382"
+    },
+    {
+      "changes": [],
+      "path": "docs/architecture/diagram-03.mmd",
+      "public_bytes": 1311,
+      "public_sha256": "4bb6979363c7ff030e89c9523c170cde933331ccdc5d3985f8c50e16c56e6e74",
+      "selection": "tracked",
+      "source_bytes": 1311,
+      "source_sha256": "4bb6979363c7ff030e89c9523c170cde933331ccdc5d3985f8c50e16c56e6e74"
+    },
+    {
+      "changes": [],
+      "path": "docs/architecture/diagram-03.svg",
+      "public_bytes": 225425,
+      "public_sha256": "66041fdc8a4d9befb10750fe810df65ac51163073925e0c6347b693d69b1346d",
+      "selection": "tracked",
+      "source_bytes": 225425,
+      "source_sha256": "66041fdc8a4d9befb10750fe810df65ac51163073925e0c6347b693d69b1346d"
+    },
+    {
+      "changes": [],
+      "path": "docs/architecture/diagram-04.mmd",
+      "public_bytes": 1449,
+      "public_sha256": "464dd3e78d28775638718f0e05dd83cd32f9547c7b537ca014aba0ebedc95679",
+      "selection": "tracked",
+      "source_bytes": 1449,
+      "source_sha256": "464dd3e78d28775638718f0e05dd83cd32f9547c7b537ca014aba0ebedc95679"
+    },
+    {
+      "changes": [],
+      "path": "docs/architecture/diagram-04.svg",
+      "public_bytes": 202812,
+      "public_sha256": "b5bc7b1ae0c5919df1ec9ef649595b4a641eb710d5e8bb86a0e94a4d91687147",
+      "selection": "tracked",
+      "source_bytes": 202812,
+      "source_sha256": "b5bc7b1ae0c5919df1ec9ef649595b4a641eb710d5e8bb86a0e94a4d91687147"
+    },
+    {
+      "changes": [],
+      "path": "docs/architecture/diagram-05.mmd",
+      "public_bytes": 1502,
+      "public_sha256": "b6b1261bd0aaf427dc300e1351185987985953df5cf39033561e5276c0f150b2",
+      "selection": "tracked",
+      "source_bytes": 1502,
+      "source_sha256": "b6b1261bd0aaf427dc300e1351185987985953df5cf39033561e5276c0f150b2"
+    },
+    {
+      "changes": [],
+      "path": "docs/architecture/diagram-05.svg",
+      "public_bytes": 229629,
+      "public_sha256": "88f2cbe5153560d70352f3e7590a447d311a553da248b6b8042fd4c12f67f0c5",
+      "selection": "tracked",
+      "source_bytes": 229629,
+      "source_sha256": "88f2cbe5153560d70352f3e7590a447d311a553da248b6b8042fd4c12f67f0c5"
+    },
+    {
+      "changes": [],
+      "path": "docs/architecture/diagram-06.mmd",
+      "public_bytes": 2041,
+      "public_sha256": "bb8b82476a0c17fcb985b0586c05dd4e07f24c6089201a9a7d8c752c02eb3601",
+      "selection": "tracked",
+      "source_bytes": 2041,
+      "source_sha256": "bb8b82476a0c17fcb985b0586c05dd4e07f24c6089201a9a7d8c752c02eb3601"
+    },
+    {
+      "changes": [],
+      "path": "docs/architecture/diagram-06.svg",
+      "public_bytes": 243534,
+      "public_sha256": "1f0343f1d798192076a9cd83ccea09968e4ee280f8d332f6d77deadd55f592b4",
+      "selection": "tracked",
+      "source_bytes": 243534,
+      "source_sha256": "1f0343f1d798192076a9cd83ccea09968e4ee280f8d332f6d77deadd55f592b4"
+    },
+    {
+      "changes": [],
+      "path": "docs/architecture/diagram-07.mmd",
+      "public_bytes": 1242,
+      "public_sha256": "87afab9e23b3d599cfdf5cb3f3efeda153a3876261088cd569bca18fef873e29",
+      "selection": "tracked",
+      "source_bytes": 1242,
+      "source_sha256": "87afab9e23b3d599cfdf5cb3f3efeda153a3876261088cd569bca18fef873e29"
+    },
+    {
+      "changes": [],
+      "path": "docs/architecture/diagram-07.svg",
+      "public_bytes": 223766,
+      "public_sha256": "bd0ffd0914d6a44786b65804a45e91b5c2ab7b6313fcba72bbf31e9ca7cf4ec2",
+      "selection": "tracked",
+      "source_bytes": 223766,
+      "source_sha256": "bd0ffd0914d6a44786b65804a45e91b5c2ab7b6313fcba72bbf31e9ca7cf4ec2"
+    },
+    {
+      "changes": [],
+      "path": "docs/architecture/diagrams.md",
+      "public_bytes": 5462,
+      "public_sha256": "4b7eac6d6bd87edcb0f468c83724ab09ac5a5ad22804eddd1c4d893b4ed918f4",
+      "selection": "tracked",
+      "source_bytes": 5462,
+      "source_sha256": "4b7eac6d6bd87edcb0f468c83724ab09ac5a5ad22804eddd1c4d893b4ed918f4"
+    },
+    {
+      "changes": [],
+      "path": "docs/arquitectura.md",
+      "public_bytes": 11955,
+      "public_sha256": "f163586d8e0e601b5bc9e51a09ed3fd37d0f51b367bfbb9998c529021651f3fb",
+      "selection": "tracked",
+      "source_bytes": 11955,
+      "source_sha256": "f163586d8e0e601b5bc9e51a09ed3fd37d0f51b367bfbb9998c529021651f3fb"
+    },
+    {
+      "changes": [],
+      "path": "docs/busqueda-semantica.md",
+      "public_bytes": 7563,
+      "public_sha256": "220a492867f2866eef2bf49fb3936c7f965f1f17886f2792124ce95519d8ba7f",
+      "selection": "tracked",
+      "source_bytes": 7563,
+      "source_sha256": "220a492867f2866eef2bf49fb3936c7f965f1f17886f2792124ce95519d8ba7f"
+    },
+    {
+      "changes": [],
+      "path": "docs/casos.md",
+      "public_bytes": 8499,
+      "public_sha256": "4e9149011e99fdab19cacdc847b48a462cb54690ebfa2614c906f213419fefbc",
+      "selection": "tracked",
+      "source_bytes": 8499,
+      "source_sha256": "4e9149011e99fdab19cacdc847b48a462cb54690ebfa2614c906f213419fefbc"
+    },
+    {
+      "changes": [],
+      "path": "docs/continuidad.md",
+      "public_bytes": 9594,
+      "public_sha256": "0bdc8e38514db649576b72e0de96b47ff4b4cc525c2557f86e7dfda60531bb0d",
+      "selection": "tracked",
+      "source_bytes": 9594,
+      "source_sha256": "0bdc8e38514db649576b72e0de96b47ff4b4cc525c2557f86e7dfda60531bb0d"
+    },
+    {
+      "changes": [],
+      "path": "docs/encargo.md",
+      "public_bytes": 12131,
+      "public_sha256": "16248a9a99ca7d9992a957de289a862330b7c314a2de2e2cc5fe9e068cff6a56",
+      "selection": "tracked",
+      "source_bytes": 12131,
+      "source_sha256": "16248a9a99ca7d9992a957de289a862330b7c314a2de2e2cc5fe9e068cff6a56"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/antigravity/ag03-cross-client-blocker.md",
+      "public_bytes": 1603,
+      "public_sha256": "4380b3a6f97d8aa73f80753f9c12a6bcf56ac0a62bcc3fd9ed020324b3fb7d79",
+      "selection": "tracked",
+      "source_bytes": 1603,
+      "source_sha256": "4380b3a6f97d8aa73f80753f9c12a6bcf56ac0a62bcc3fd9ed020324b3fb7d79"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/antigravity/ag05-ui-diagnostic.md",
+      "public_bytes": 1440,
+      "public_sha256": "be0b979106e19d0c44457ef97417fa4a4df31a5386391383ed14b648c0e82554",
+      "selection": "tracked",
+      "source_bytes": 1440,
+      "source_sha256": "be0b979106e19d0c44457ef97417fa4a4df31a5386391383ed14b648c0e82554"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/antigravity/baseline-5.1-tests.txt",
+      "public_bytes": 20964,
+      "public_sha256": "fd6c28c721073e5856de887149b9ad4e4e06c9ad5f086b04247aec265c4b3d85",
+      "selection": "tracked",
+      "source_bytes": 20964,
+      "source_sha256": "fd6c28c721073e5856de887149b9ad4e4e06c9ad5f086b04247aec265c4b3d85"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/antigravity/baseline.json",
+      "public_bytes": 427,
+      "public_sha256": "ea94bee7e2ae37d1d5e08ae872d04d1e9aeddac475dc688dfc8d56e7091bf965",
+      "selection": "tracked",
+      "source_bytes": 427,
+      "source_sha256": "ea94bee7e2ae37d1d5e08ae872d04d1e9aeddac475dc688dfc8d56e7091bf965"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/antigravity/claude-native.json",
+      "public_bytes": 1406,
+      "public_sha256": "d4b9756ff6de2587fa78fa27b648cb56c4c424959e788a32412e870901713612",
+      "selection": "tracked",
+      "source_bytes": 1406,
+      "source_sha256": "d4b9756ff6de2587fa78fa27b648cb56c4c424959e788a32412e870901713612"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/antigravity/comprobacion-plan-antigravity.md",
+      "public_bytes": 978,
+      "public_sha256": "c22f7f8d6054412da2dc9adb6946d99d6ec8bbc684966a22aaf7ae5612a07ab3",
+      "selection": "tracked",
+      "source_bytes": 978,
+      "source_sha256": "c22f7f8d6054412da2dc9adb6946d99d6ec8bbc684966a22aaf7ae5612a07ab3"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/antigravity/cross-client.json",
+      "public_bytes": 3049,
+      "public_sha256": "e49ff684e27980e8d149099a4f708acb04914c61683e550229c0898833bf868d",
+      "selection": "tracked",
+      "source_bytes": 3049,
+      "source_sha256": "e49ff684e27980e8d149099a4f708acb04914c61683e550229c0898833bf868d"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/antigravity/first-use-packaged.json",
+      "public_bytes": 2377,
+      "public_sha256": "bf29a55b1f9acd3d4698e7bfb2b78f4d0ebcefc8d2095535a87bb81c3e57311e",
+      "selection": "tracked",
+      "source_bytes": 2377,
+      "source_sha256": "bf29a55b1f9acd3d4698e7bfb2b78f4d0ebcefc8d2095535a87bb81c3e57311e"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/antigravity/full-regression-5.2.txt",
+      "public_bytes": 23252,
+      "public_sha256": "b997be9088a82cd0a37d65e3abf317f3f0387e8578dd3b501d97523c8042f878",
+      "selection": "tracked",
+      "source_bytes": 23257,
+      "source_sha256": "15f8d14f90f4710ca4456ead7292e21df0511e3e4643bf0665430c12ae6ad00b"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/antigravity/github-ci.json",
+      "public_bytes": 682,
+      "public_sha256": "fc561abb054aa1136a8896fcbf31cc58b08013a8bb173de1f6902b84b5f4f619",
+      "selection": "tracked",
+      "source_bytes": 682,
+      "source_sha256": "fc561abb054aa1136a8896fcbf31cc58b08013a8bb173de1f6902b84b5f4f619"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/antigravity/independent-review.md",
+      "public_bytes": 1725,
+      "public_sha256": "2845d74b3b9498ef652d08fdbe9bdde22ce65cbcf72a3aba82242b44ff4591df",
+      "selection": "tracked",
+      "source_bytes": 1725,
+      "source_sha256": "2845d74b3b9498ef652d08fdbe9bdde22ce65cbcf72a3aba82242b44ff4591df"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/antigravity/installer-ui-walk-5.2.md",
+      "public_bytes": 761,
+      "public_sha256": "6244d998075c03a861d7dfbc9aa5238d848fee180de7a5c84e57ee15e38afcb8",
+      "selection": "tracked",
+      "source_bytes": 761,
+      "source_sha256": "6244d998075c03a861d7dfbc9aa5238d848fee180de7a5c84e57ee15e38afcb8"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/antigravity/macos-install.json",
+      "public_bytes": 454,
+      "public_sha256": "bf5512d9b61ac6becf43f4545e20b2ab2f07eba67fa594f9c442e668f7e8d104",
+      "selection": "tracked",
+      "source_bytes": 454,
+      "source_sha256": "bf5512d9b61ac6becf43f4545e20b2ab2f07eba67fa594f9c442e668f7e8d104"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/antigravity/native-gemini-5.2.md",
+      "public_bytes": 1842,
+      "public_sha256": "253e63bbbfc46ac2113fb480dcf45fc5ede1218e13f6e273d0fb40a3f898a80f",
+      "selection": "tracked",
+      "source_bytes": 1842,
+      "source_sha256": "253e63bbbfc46ac2113fb480dcf45fc5ede1218e13f6e273d0fb40a3f898a80f"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/antigravity/native-persistence.json",
+      "public_bytes": 16824,
+      "public_sha256": "5e6ceaf4e77cb7a12d09eabe333c8741a87d115afd40701ce8fee720150f72c9",
+      "selection": "tracked",
+      "source_bytes": 16824,
+      "source_sha256": "5e6ceaf4e77cb7a12d09eabe333c8741a87d115afd40701ce8fee720150f72c9"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/antigravity/package.json",
+      "public_bytes": 488,
+      "public_sha256": "53a04ccffa44332773d67f5d145c444f36290ef77a2be287de8da76f2301518d",
+      "selection": "tracked",
+      "source_bytes": 488,
+      "source_sha256": "53a04ccffa44332773d67f5d145c444f36290ef77a2be287de8da76f2301518d"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/antigravity/packaged-plugin.json",
+      "public_bytes": 487,
+      "public_sha256": "e72fd4ca94f560057f610a29d89a789e7b02d00f0760026d790fb53b4c47a0f9",
+      "selection": "tracked",
+      "source_bytes": 487,
+      "source_sha256": "e72fd4ca94f560057f610a29d89a789e7b02d00f0760026d790fb53b4c47a0f9"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/antigravity/personal-installation.json",
+      "public_bytes": 507,
+      "public_sha256": "5e1ca87b5211f8d10e2b7584d611276aba2518d4215cda622aeba8486a16e7e3",
+      "selection": "tracked",
+      "source_bytes": 507,
+      "source_sha256": "5e1ca87b5211f8d10e2b7584d611276aba2518d4215cda622aeba8486a16e7e3"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/antigravity/release-outcomes.json",
+      "public_bytes": 4429,
+      "public_sha256": "3477668481d1229130a0a6321acf5bdfb2d8e02758b62c8dc8375a3c8cc724d5",
+      "selection": "tracked",
+      "source_bytes": 4429,
+      "source_sha256": "3477668481d1229130a0a6321acf5bdfb2d8e02758b62c8dc8375a3c8cc724d5"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/antigravity/semantic-tests.txt",
+      "public_bytes": 1158,
+      "public_sha256": "ab3812f58740b668f44bf5d0ff2cd0679b07d5f43c52c96e3d68f2a7dd093eba",
+      "selection": "tracked",
+      "source_bytes": 1163,
+      "source_sha256": "3773d40ee7a744c9c5c4fc3dc65115d3678dcf6afcb9acb6e946cca8fcea2d69"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/antigravity/validation.md",
+      "public_bytes": 7395,
+      "public_sha256": "e5a350cfc9045e9de884e54dd5607428e3441c34bb733199504b129a31767b67",
+      "selection": "tracked",
+      "source_bytes": 7395,
+      "source_sha256": "e5a350cfc9045e9de884e54dd5607428e3441c34bb733199504b129a31767b67"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/audio-extraction.json",
+      "public_bytes": 1494,
+      "public_sha256": "cd516597942f4d6bdfc8fad120c9f726412a9dcc0016b43f2e8f6280d6e5a4e7",
+      "selection": "tracked",
+      "source_bytes": 1494,
+      "source_sha256": "cd516597942f4d6bdfc8fad120c9f726412a9dcc0016b43f2e8f6280d6e5a4e7"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/benchmark-retrieval-5-0.json",
+      "public_bytes": 306,
+      "public_sha256": "8f32d86580488ef18ddb507f79b22f103567b645a8298725e1ceeabe6e724949",
+      "selection": "tracked",
+      "source_bytes": 306,
+      "source_sha256": "8f32d86580488ef18ddb507f79b22f103567b645a8298725e1ceeabe6e724949"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/checkpoints-5-0.json",
+      "public_bytes": 483,
+      "public_sha256": "b256a85a30cb82ee71919f160cc5d4ee0fd0d1fa8a8b2c8e86922c08a9ae96ea",
+      "selection": "tracked",
+      "source_bytes": 483,
+      "source_sha256": "b256a85a30cb82ee71919f160cc5d4ee0fd0d1fa8a8b2c8e86922c08a9ae96ea"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/checkpoints.json",
+      "public_bytes": 483,
+      "public_sha256": "b256a85a30cb82ee71919f160cc5d4ee0fd0d1fa8a8b2c8e86922c08a9ae96ea",
+      "selection": "tracked",
+      "source_bytes": 483,
+      "source_sha256": "b256a85a30cb82ee71919f160cc5d4ee0fd0d1fa8a8b2c8e86922c08a9ae96ea"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/clean-clone.json",
+      "public_bytes": 1656,
+      "public_sha256": "d2b5c05387ee074d532a0f7e08df9d0d9fd596349aed92c1f410dfcb392a1ccc",
+      "selection": "tracked",
+      "source_bytes": 1656,
+      "source_sha256": "d2b5c05387ee074d532a0f7e08df9d0d9fd596349aed92c1f410dfcb392a1ccc"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/cloud-continuity-5-0.json",
+      "public_bytes": 2142,
+      "public_sha256": "880678b0b6beaaa6092bbf6420145feb530676e208e7d850cfcd690ce7e81398",
+      "selection": "tracked",
+      "source_bytes": 2142,
+      "source_sha256": "880678b0b6beaaa6092bbf6420145feb530676e208e7d850cfcd690ce7e81398"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/cloud-continuity.json",
+      "public_bytes": 1645,
+      "public_sha256": "276384ad0ec01bf92131411d0a9a163839c435ce16e3c5f87b70360ec7471667",
+      "selection": "tracked",
+      "source_bytes": 1645,
+      "source_sha256": "276384ad0ec01bf92131411d0a9a163839c435ce16e3c5f87b70360ec7471667"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/codex-native-a.json",
+      "public_bytes": 10827,
+      "public_sha256": "d71175e859820d02bd91dcc9e8842309314b14ff17c894ff51f4cf74df48b1c8",
+      "selection": "tracked",
+      "source_bytes": 10827,
+      "source_sha256": "d71175e859820d02bd91dcc9e8842309314b14ff17c894ff51f4cf74df48b1c8"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/codex-native-b.json",
+      "public_bytes": 5058,
+      "public_sha256": "55725444535a05a3b56c8d60e17ddc19d1df8815664800c2f9fde7ca84561470",
+      "selection": "tracked",
+      "source_bytes": 5058,
+      "source_sha256": "55725444535a05a3b56c8d60e17ddc19d1df8815664800c2f9fde7ca84561470"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/codex-native-c.json",
+      "public_bytes": 28671,
+      "public_sha256": "b7266391ad091fdac8f405996b717c1d19151322b14d415b4c3e34de4e1eb079",
+      "selection": "tracked",
+      "source_bytes": 28671,
+      "source_sha256": "b7266391ad091fdac8f405996b717c1d19151322b14d415b4c3e34de4e1eb079"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/codex-native-d.json",
+      "public_bytes": 17569,
+      "public_sha256": "2767d49a5aa9425a596be13c68e1c04c32601e5b728c430157580162b1212ef6",
+      "selection": "tracked",
+      "source_bytes": 17569,
+      "source_sha256": "2767d49a5aa9425a596be13c68e1c04c32601e5b728c430157580162b1212ef6"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/concurrency.md",
+      "public_bytes": 1909,
+      "public_sha256": "73a55991c75cceff34b8fe0a4bc0936fb99369c7a462191300b5c759e540c920",
+      "selection": "tracked",
+      "source_bytes": 1909,
+      "source_sha256": "73a55991c75cceff34b8fe0a4bc0936fb99369c7a462191300b5c759e540c920"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/continuity-5-0.json",
+      "public_bytes": 536,
+      "public_sha256": "492e7d4a9db39360e554ab00bbca61ee50e1e1c4cc1e7781c0840d1b1256b026",
+      "selection": "tracked",
+      "source_bytes": 536,
+      "source_sha256": "492e7d4a9db39360e554ab00bbca61ee50e1e1c4cc1e7781c0840d1b1256b026"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/continuity.json",
+      "public_bytes": 536,
+      "public_sha256": "492e7d4a9db39360e554ab00bbca61ee50e1e1c4cc1e7781c0840d1b1256b026",
+      "selection": "tracked",
+      "source_bytes": 536,
+      "source_sha256": "492e7d4a9db39360e554ab00bbca61ee50e1e1c4cc1e7781c0840d1b1256b026"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/desktop-continuation-20261107.json",
+      "public_bytes": 815,
+      "public_sha256": "e30ae4b95915760b50e135e5aa8e5f4f7ce996571de1258f57da3762f7faa15c",
+      "selection": "tracked",
+      "source_bytes": 815,
+      "source_sha256": "e30ae4b95915760b50e135e5aa8e5f4f7ce996571de1258f57da3762f7faa15c"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/desktop-continuation.json",
+      "public_bytes": 1277,
+      "public_sha256": "9b479bd9f6d177fd1b131556629bc5b3dd34fd3da7b1befaa29edaa0df2e804e",
+      "selection": "tracked",
+      "source_bytes": 1277,
+      "source_sha256": "9b479bd9f6d177fd1b131556629bc5b3dd34fd3da7b1befaa29edaa0df2e804e"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/desktop-setup.json",
+      "public_bytes": 2647,
+      "public_sha256": "c82e751e0522d908801d23edc7bb04550da203d4316e1932ed0129c8e922c4be",
+      "selection": "tracked",
+      "source_bytes": 2647,
+      "source_sha256": "c82e751e0522d908801d23edc7bb04550da203d4316e1932ed0129c8e922c4be"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/documentation-links-20261107.json",
+      "public_bytes": 51,
+      "public_sha256": "da8bc11ef61eb88a20068e7d5c9bf17c75897b908f2abfd9787c93da500b00ff",
+      "selection": "tracked",
+      "source_bytes": 51,
+      "source_sha256": "da8bc11ef61eb88a20068e7d5c9bf17c75897b908f2abfd9787c93da500b00ff"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/documentation-links.json",
+      "public_bytes": 50,
+      "public_sha256": "e071f25adfaac260126c52611c38ea52a69120304daa6ad3c90724ff214ec688",
+      "selection": "tracked",
+      "source_bytes": 50,
+      "source_sha256": "e071f25adfaac260126c52611c38ea52a69120304daa6ad3c90724ff214ec688"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/extractors.json",
+      "public_bytes": 1025,
+      "public_sha256": "1737f4a058ef5fbe550425346b1d1e406f572a3a022bfd7e228dc45af955b8b7",
+      "selection": "tracked",
+      "source_bytes": 1025,
+      "source_sha256": "1737f4a058ef5fbe550425346b1d1e406f572a3a022bfd7e228dc45af955b8b7"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/first-use-5-0.json",
+      "public_bytes": 2363,
+      "public_sha256": "cb80ced4345912b4c016c6f8fc1005f64db806a77e6676da7115e42dcd13b597",
+      "selection": "tracked",
+      "source_bytes": 2363,
+      "source_sha256": "cb80ced4345912b4c016c6f8fc1005f64db806a77e6676da7115e42dcd13b597"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/first-use-packaged-5-0.json",
+      "public_bytes": 2366,
+      "public_sha256": "0c7c96865f0e30153ae14019cacfe71b6a14ef7a7c3b8a2b2d9422ede1ac91eb",
+      "selection": "tracked",
+      "source_bytes": 2366,
+      "source_sha256": "0c7c96865f0e30153ae14019cacfe71b6a14ef7a7c3b8a2b2d9422ede1ac91eb"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/github-ci-20261107.json",
+      "public_bytes": 504,
+      "public_sha256": "7fdb9ad3aeaf8e451c640748ca2e96695e447829d5df90e28d10d229ee754d29",
+      "selection": "tracked",
+      "source_bytes": 504,
+      "source_sha256": "7fdb9ad3aeaf8e451c640748ca2e96695e447829d5df90e28d10d229ee754d29"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/github-ci.json",
+      "public_bytes": 2418,
+      "public_sha256": "5ea381aa16afc9daa56d521222938d521eb78ad9cac2a62d5b108833d5b00a2d",
+      "selection": "tracked",
+      "source_bytes": 2418,
+      "source_sha256": "5ea381aa16afc9daa56d521222938d521eb78ad9cac2a62d5b108833d5b00a2d"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/github-docs.json",
+      "public_bytes": 1824,
+      "public_sha256": "fb79d178e378494b2940aef92f08de00e01b3506677105a51bd65734f3d6bf59",
+      "selection": "tracked",
+      "source_bytes": 1824,
+      "source_sha256": "fb79d178e378494b2940aef92f08de00e01b3506677105a51bd65734f3d6bf59"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/host-availability.json",
+      "public_bytes": 977,
+      "public_sha256": "178223463e64ea8011c345d88b12b1a40983122eb7a2cd8f3a430f000f2a3796",
+      "selection": "tracked",
+      "source_bytes": 977,
+      "source_sha256": "178223463e64ea8011c345d88b12b1a40983122eb7a2cd8f3a430f000f2a3796"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/iana-web-capture.json",
+      "public_bytes": 8053,
+      "public_sha256": "71b69bd13da6b65eb15d8a39b7da3d5450a208bcfca23329efe16b52698aa7f1",
+      "selection": "tracked",
+      "source_bytes": 8053,
+      "source_sha256": "71b69bd13da6b65eb15d8a39b7da3d5450a208bcfca23329efe16b52698aa7f1"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/macos-install-5-0.json",
+      "public_bytes": 454,
+      "public_sha256": "0bd57ec3a4bb464aa9b6fd4d1167b60fe32652f5b17b131b4cab064c1455c5f7",
+      "selection": "tracked",
+      "source_bytes": 454,
+      "source_sha256": "0bd57ec3a4bb464aa9b6fd4d1167b60fe32652f5b17b131b4cab064c1455c5f7"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/macos-installer-20261107.json",
+      "public_bytes": 454,
+      "public_sha256": "8d38d351ffa7dbd814ae2e796170cd345bf8113734a00552534ea69146baf48d",
+      "selection": "tracked",
+      "source_bytes": 454,
+      "source_sha256": "8d38d351ffa7dbd814ae2e796170cd345bf8113734a00552534ea69146baf48d"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/macos-installer.json",
+      "public_bytes": 454,
+      "public_sha256": "d20419dadaf81886b26804cd1d52895579bb72d03fa3faaa2b5d77a9aeb11893",
+      "selection": "tracked",
+      "source_bytes": 454,
+      "source_sha256": "d20419dadaf81886b26804cd1d52895579bb72d03fa3faaa2b5d77a9aeb11893"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/mcp-concurrency-01.json",
+      "public_bytes": 666,
+      "public_sha256": "3ea7c1087ce6f8a4ba7b9cbeb1606616da306a705f3bea3ae7d34791c0ef4747",
+      "selection": "tracked",
+      "source_bytes": 666,
+      "source_sha256": "3ea7c1087ce6f8a4ba7b9cbeb1606616da306a705f3bea3ae7d34791c0ef4747"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/mcp-concurrency-02.json",
+      "public_bytes": 624,
+      "public_sha256": "c4a5391c5c113b75670eec0bcd29c4772b5c7f70e60167f03e03616201dcf6fd",
+      "selection": "tracked",
+      "source_bytes": 624,
+      "source_sha256": "c4a5391c5c113b75670eec0bcd29c4772b5c7f70e60167f03e03616201dcf6fd"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/mcp-concurrency-5-0.json",
+      "public_bytes": 624,
+      "public_sha256": "97345253668341073966f237524552a1c6e0c65df8ac833476823d8ce08bde51",
+      "selection": "tracked",
+      "source_bytes": 624,
+      "source_sha256": "97345253668341073966f237524552a1c6e0c65df8ac833476823d8ce08bde51"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/media-integration.md",
+      "public_bytes": 2636,
+      "public_sha256": "2b7080ae0540b5617cabbf63fd4c85caad19c01cdb095114318aea83aa84d00c",
+      "selection": "tracked",
+      "source_bytes": 2636,
+      "source_sha256": "2b7080ae0540b5617cabbf63fd4c85caad19c01cdb095114318aea83aa84d00c"
+    },
+    {
+      "changes": [
+        "Omit private folder-name list; retain exact aggregate counts; original and original SHA-256 private only"
+      ],
+      "path": "docs/evidence/migration-copy-5-0.json",
+      "private_source_provenance": "retained outside public snapshot",
+      "public_bytes": 5248,
+      "public_sha256": "ebfb1a0f4b45e308f60fd2f6e992dc487f8de4118eab9873abb66200c1289726",
+      "selection": "tracked"
+    },
+    {
+      "changes": [
+        "Omit private folder-name list; retain exact aggregate counts; original and original SHA-256 private only"
+      ],
+      "path": "docs/evidence/migration-dry-run-5-0.json",
+      "private_source_provenance": "retained outside public snapshot",
+      "public_bytes": 3913,
+      "public_sha256": "93f308dad8113be1acd0ba272cad74acab9d1a638ca39ef73284eef01e5c08d0",
+      "selection": "tracked"
+    },
+    {
+      "changes": [
+        "Omit private folder-name list; retain exact aggregate counts; original and original SHA-256 private only"
+      ],
+      "path": "docs/evidence/migration-real-skip-5-0.json",
+      "private_source_provenance": "retained outside public snapshot",
+      "public_bytes": 5293,
+      "public_sha256": "c833a279e8d256eb04113ff0b2bfaec2814cca4bb754992220534f5cd03b83d2",
+      "selection": "tracked"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-agreement.md",
+      "public_bytes": 2432,
+      "public_sha256": "155c25a27b3ed455b6978a9c388eb1da6af08017850120f678287f4c88e65a92",
+      "selection": "tracked",
+      "source_bytes": 2432,
+      "source_sha256": "155c25a27b3ed455b6978a9c388eb1da6af08017850120f678287f4c88e65a92"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-capabilities.md",
+      "public_bytes": 3912,
+      "public_sha256": "e8e7f7d944bfae4263ddc2410c53f9a1037c8f6783e562802189a41902511eb9",
+      "selection": "tracked",
+      "source_bytes": 3912,
+      "source_sha256": "e8e7f7d944bfae4263ddc2410c53f9a1037c8f6783e562802189a41902511eb9"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-claude-desktop-01.json",
+      "public_bytes": 43734,
+      "public_sha256": "8183f6d68d98cb7c487eb8033cce9bd627f162d1a54c2448e9635d727159a449",
+      "selection": "tracked",
+      "source_bytes": 43734,
+      "source_sha256": "8183f6d68d98cb7c487eb8033cce9bd627f162d1a54c2448e9635d727159a449"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/native-claude-desktop-02.json",
+      "public_bytes": 53139,
+      "public_sha256": "335d5130deed823bc4e5dc6f34433f76107b13d16e254cde9e0532f64f19318a",
+      "selection": "tracked",
+      "source_bytes": 53149,
+      "source_sha256": "a43baa44d45a401d2b5897d923ea4ab72fb03a01864a3dcdcafd83cc706424ee"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/native-claude-desktop-03-brief.json",
+      "public_bytes": 61330,
+      "public_sha256": "c6951d867cc3ff2145c6a8fd5ebde8b8cd0d8043cc236156fb501670368300ff",
+      "selection": "tracked",
+      "source_bytes": 61345,
+      "source_sha256": "132e4a94e3d45d363c2801b387f109ceadf104b7b05ab44d2af38eb7d9e787e5"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/native-claude-desktop-04-fidelity.json",
+      "public_bytes": 57305,
+      "public_sha256": "0988970d704a9d2b697000909f7083db0e985f4e8dc24266e00f5f17469d34f9",
+      "selection": "tracked",
+      "source_bytes": 57315,
+      "source_sha256": "cffe57894452f6818fbd881c127a9100628a3f2d26c76ef9d0814785125f4011"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/native-claude-desktop-05-proposal.json",
+      "public_bytes": 87199,
+      "public_sha256": "e1a364bce3bfc7ae7dfa436904f754eebe915c37c9797a1f74d233bed1647a81",
+      "selection": "tracked",
+      "source_bytes": 87209,
+      "source_sha256": "7e14c654c253bb70ced447d767f85260e9a5ad09d8b479bcee81a9c7ef077e6f"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/native-claude-desktop-06-article.json",
+      "public_bytes": 146704,
+      "public_sha256": "d6bd94df5a3e6e9fbbd0c46203b6b50ac9ad7199617bfc4823123de01d2dd647",
+      "selection": "tracked",
+      "source_bytes": 146724,
+      "source_sha256": "12eaa9207a1354342f992de71a901777dfef9bd04626487e612f17a78679f429"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/native-claude-desktop-06b-feedback.json",
+      "public_bytes": 236493,
+      "public_sha256": "4db472e033c7fd0fd87e99349fcf77871b991f41db537fd322f14aaf80bb7bb1",
+      "selection": "tracked",
+      "source_bytes": 236523,
+      "source_sha256": "73d4345c53fce78f069c3f863729fd35000c2c2121ac011e6ed26514a20403be"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/native-claude-desktop-07-fresh-proposal.json",
+      "public_bytes": 59249,
+      "public_sha256": "b22260e1dae1cbb615436328fb61ba0acb46c90a3fd47ddf4f894812ef57ed73",
+      "selection": "tracked",
+      "source_bytes": 59259,
+      "source_sha256": "e79aedfabb68f7e4769771b5f93bbeedd3badfff919d74d88fa992604093ed6c"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/native-claude-desktop-08-article.json",
+      "public_bytes": 127219,
+      "public_sha256": "b62ad9c92040503f5e9379e08dfb5890948f5c980e2ace3f108a7fe5c8823868",
+      "selection": "tracked",
+      "source_bytes": 127244,
+      "source_sha256": "7fadc9c79c6e59205ba0051ed4c9a65acfe9c167e4d2ff9f7959f60514bfbdf2"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/native-claude-desktop-08-revisions.json",
+      "public_bytes": 7201,
+      "public_sha256": "76b5660b04ca83e402e61a18ce7f98f8eb9c852c1fd00ef794340c2f44096d6d",
+      "selection": "tracked",
+      "source_bytes": 7231,
+      "source_sha256": "6fa6d021b508a1b92952f26bd832444d6ab57283274c33e11e04fdd332fa9dba"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/native-claude-desktop-09-feedback-cold.json",
+      "public_bytes": 69329,
+      "public_sha256": "36d159f63260c89e32e8e929519fe96d3f1c555b748e3103cd30d14539b6965e",
+      "selection": "tracked",
+      "source_bytes": 69339,
+      "source_sha256": "332fcd323acfd64cdfb3f44d2e1b7728126d22d260ce6676b7130c78e57cf055"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/native-claude-desktop-09b-feedback-complete.json",
+      "public_bytes": 116675,
+      "public_sha256": "18ecef74e8e0f700fd7f97f1680a93671d5f9ffa62f840790bf240655231d19c",
+      "selection": "tracked",
+      "source_bytes": 116695,
+      "source_sha256": "553d6acc0907ae2d8e3cb91480aacfc6f5ac8a182e1567ea9408daf5345bfd76"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/native-codex-desktop-01-capture.json",
+      "public_bytes": 11541,
+      "public_sha256": "894952142cfd0061ffa65d73fd8701a1b9be3b803c306ca8ff7d970976ad5b0e",
+      "selection": "tracked",
+      "source_bytes": 11551,
+      "source_sha256": "b3260982a6596bc5dd12ac6d0884ee9c19da0200de82d56307357a76c1c4617f"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/native-codex-desktop-02-orientation.json",
+      "public_bytes": 12919,
+      "public_sha256": "cda8b2281c1b5fc581fff08e6b39ea2fbb5b13eb69da73f6419922054f0ab437",
+      "selection": "tracked",
+      "source_bytes": 12924,
+      "source_sha256": "6daff214f6b95e5d7b629d5142a1017de89eac365c846bd4552535ef2d991b71"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/native-codex-desktop-03-article.json",
+      "public_bytes": 23131,
+      "public_sha256": "31c05584bcd657c6e8dba659ac4c980bb7061cffadfc64f69a3e54cd008cc9c7",
+      "selection": "tracked",
+      "source_bytes": 23141,
+      "source_sha256": "64dc236bcae819ed965dd6da45c86083f5ac58529df286300fa03c127fbc54c3"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/native-codex-desktop-04-feedback.json",
+      "public_bytes": 17095,
+      "public_sha256": "f144544df292318eb4173e7f88ef3f0ed31bdec78c6688c93a8c4c279f68a653",
+      "selection": "tracked",
+      "source_bytes": 17105,
+      "source_sha256": "179ad31c1898450c82ccc7901e81253dacf776f90a786d08b6d4b6495a22b2cd"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/native-codex-desktop-05-command-recovery.json",
+      "public_bytes": 8489,
+      "public_sha256": "406866b1dd5b043881be210254ddeaad0e812f02bfa27839bc27facbc2fd5567",
+      "selection": "tracked",
+      "source_bytes": 8529,
+      "source_sha256": "be32b43fbc64641cdfa908b649ef8db88f3cc06cc65b413d3de3d5d5b9e568b5"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/native-codex-desktop-06-transfer.json",
+      "public_bytes": 11444,
+      "public_sha256": "fdcef8ac2fc62315862303f7c09bf74704e2d41a41b95158712f16925c7ed166",
+      "selection": "tracked",
+      "source_bytes": 11454,
+      "source_sha256": "be0f83e30428b368d2a3cee24356a8cc1cd4d46bc1e22dea477a6eff9e48ddab"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/native-codex-desktop-artifacts.json",
+      "public_bytes": 698,
+      "public_sha256": "cc818ea7d6221cf29e1efee40094d51ec7861e42d59dd0267fa5bf16d868f261",
+      "selection": "tracked",
+      "source_bytes": 703,
+      "source_sha256": "ad9224278c3fa6184d033f720209d2466ea4d2ae05705c9aa218ff8be7fc99dc"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-cycle.md",
+      "public_bytes": 5024,
+      "public_sha256": "73b1d76f07033f72be486545d44a9688657f11ca0fa57925515ada60c8da3a7c",
+      "selection": "tracked",
+      "source_bytes": 5024,
+      "source_sha256": "73b1d76f07033f72be486545d44a9688657f11ca0fa57925515ada60c8da3a7c"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-desktop.md",
+      "public_bytes": 15357,
+      "public_sha256": "6f693ac093ae3de9a3984753d7520a11e1bf43a8bde1e46232a7d6c466bc20c3",
+      "selection": "tracked",
+      "source_bytes": 15357,
+      "source_sha256": "6f693ac093ae3de9a3984753d7520a11e1bf43a8bde1e46232a7d6c466bc20c3"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-e01-capture.json",
+      "public_bytes": 52584,
+      "public_sha256": "4e32037c153940523357ba16077721d968c8303f84b0d074b472b7b60d20af5e",
+      "selection": "tracked",
+      "source_bytes": 52584,
+      "source_sha256": "4e32037c153940523357ba16077721d968c8303f84b0d074b472b7b60d20af5e"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-effort.md",
+      "public_bytes": 2382,
+      "public_sha256": "b712ad33c51fa102538ba87546a4eb4252d8cb84e027f613a258e80e7711272f",
+      "selection": "tracked",
+      "source_bytes": 2382,
+      "source_sha256": "b712ad33c51fa102538ba87546a4eb4252d8cb84e027f613a258e80e7711272f"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-f01-capture.json",
+      "public_bytes": 54662,
+      "public_sha256": "7008230f98a46ac46bf4a03cfea91fdb32d59cd131cc94722c9ddfd10bd38617",
+      "selection": "tracked",
+      "source_bytes": 54662,
+      "source_sha256": "7008230f98a46ac46bf4a03cfea91fdb32d59cd131cc94722c9ddfd10bd38617"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/native-f02-article-proposal.json",
+      "public_bytes": 106554,
+      "public_sha256": "585a1362361e969f1b8510362febbe74d674fa1fc7ac5938343305092ad96fcf",
+      "selection": "tracked",
+      "source_bytes": 106559,
+      "source_sha256": "97b3b08b65eec9ca65345ad04634c6bb2f2077d96b6646562e4f971a0c890709"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-f03b-feedback.json",
+      "public_bytes": 72359,
+      "public_sha256": "71104e26a598d47c521c79cafca4bcaccb1749afdf4e83ca61bccf642f06b88c",
+      "selection": "tracked",
+      "source_bytes": 72359,
+      "source_sha256": "71104e26a598d47c521c79cafca4bcaccb1749afdf4e83ca61bccf642f06b88c"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/native-f04-transfer.json",
+      "public_bytes": 48985,
+      "public_sha256": "d57c22ccec8d90c51a2d27a76a91deee27ec1bbc4b2139514e1608046e53b557",
+      "selection": "tracked",
+      "source_bytes": 49000,
+      "source_sha256": "e1ac5dcab0e80d49374e8b49fae8a842b0ef25bfa6e9ce76bd45f5808da0a82e"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-f05-exception.json",
+      "public_bytes": 38840,
+      "public_sha256": "393d29424352dd50458bed654739aee50b810ee69d04e451f9e1929a319f5120",
+      "selection": "tracked",
+      "source_bytes": 38840,
+      "source_sha256": "393d29424352dd50458bed654739aee50b810ee69d04e451f9e1929a319f5120"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/native-f06-recalibrate.json",
+      "public_bytes": 100865,
+      "public_sha256": "e1f6cc78b816132ebbf1ac75b15cc284718dd89b13fca8d0f461272fed024ffb",
+      "selection": "tracked",
+      "source_bytes": 100885,
+      "source_sha256": "9f4365cd1b8dc004a8cd4e9b6dbf6c97bc1625f61a94c03d8f3058950b507ebc"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-h01-capture.json",
+      "public_bytes": 47885,
+      "public_sha256": "46326024e4e848d89335c1993c60a2e5bdef59d541b9bebe65d2b4f60709d597",
+      "selection": "tracked",
+      "source_bytes": 47885,
+      "source_sha256": "46326024e4e848d89335c1993c60a2e5bdef59d541b9bebe65d2b4f60709d597"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-h02-clarification.json",
+      "public_bytes": 34361,
+      "public_sha256": "3286fa67d37b9d03ce45c9c4fa019de6fe6944fe7aae82c4533793f06cd8dc8d",
+      "selection": "tracked",
+      "source_bytes": 34361,
+      "source_sha256": "3286fa67d37b9d03ce45c9c4fa019de6fe6944fe7aae82c4533793f06cd8dc8d"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-h03-tension.json",
+      "public_bytes": 37334,
+      "public_sha256": "a478587518964ecf4488122c7a67e264509f3c71e8b37d6e3fe4ee25a721d6e0",
+      "selection": "tracked",
+      "source_bytes": 37334,
+      "source_sha256": "a478587518964ecf4488122c7a67e264509f3c71e8b37d6e3fe4ee25a721d6e0"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-h04-history.json",
+      "public_bytes": 80134,
+      "public_sha256": "3c9a482a30b66573d02ebe3aea63f89253bcff05fef567e2790e4d4c6a5f597e",
+      "selection": "tracked",
+      "source_bytes": 80134,
+      "source_sha256": "3c9a482a30b66573d02ebe3aea63f89253bcff05fef567e2790e4d4c6a5f597e"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-h05-agreement.json",
+      "public_bytes": 55019,
+      "public_sha256": "02f4790674f4a72df9752b1ff85d0c89ea2b83c46d42b1cbb966ae2d73cf9571",
+      "selection": "tracked",
+      "source_bytes": 55019,
+      "source_sha256": "02f4790674f4a72df9752b1ff85d0c89ea2b83c46d42b1cbb966ae2d73cf9571"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/native-h06-article.json",
+      "public_bytes": 111246,
+      "public_sha256": "b381c850fe7af43013033aac72b107f12c1ad0468e00098ced66d754636ed98b",
+      "selection": "tracked",
+      "source_bytes": 111251,
+      "source_sha256": "058ca7f0afa4ef56dc4a2d7fee73ab2a160c629296c02dbf20414ee536e5da3b"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-history.md",
+      "public_bytes": 1453,
+      "public_sha256": "2f359f93ac31e0c2b424f5d73b92a8eec7401a69a5af85d1c5accc9f88676c27",
+      "selection": "tracked",
+      "source_bytes": 1453,
+      "source_sha256": "2f359f93ac31e0c2b424f5d73b92a8eec7401a69a5af85d1c5accc9f88676c27"
+    },
+    {
+      "changes": [
+        "Replace personal home prefix with a valid illustrative home path; historical hashes retained as historical"
+      ],
+      "path": "docs/evidence/native-installer-continuity.json",
+      "public_bytes": 1486,
+      "public_sha256": "60327eee57a7369ef3d49d3aab36b0a1a3819d67e9506aa2b9561312f21b5bfa",
+      "selection": "tracked",
+      "source_bytes": 1496,
+      "source_sha256": "21ac166a1eb2a8cef5e6c2f2d6c0ba81ce3bc8910bf036e816fcfa6345ca832e"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-j01-proposal.json",
+      "public_bytes": 42386,
+      "public_sha256": "e920fbd6de0185d126cda99522d39cc521e919a67f2ae9b07dc4be89c71eb533",
+      "selection": "tracked",
+      "source_bytes": 42386,
+      "source_sha256": "e920fbd6de0185d126cda99522d39cc521e919a67f2ae9b07dc4be89c71eb533"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-l01-operations.json",
+      "public_bytes": 65538,
+      "public_sha256": "bc9056d55257781b6a22b1e8be6e31145b4b5ae823f8bffbe0a73d52505b3f09",
+      "selection": "tracked",
+      "source_bytes": 65538,
+      "source_sha256": "bc9056d55257781b6a22b1e8be6e31145b4b5ae823f8bffbe0a73d52505b3f09"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-l02-repeat.json",
+      "public_bytes": 41885,
+      "public_sha256": "1aa4d6e06783b53677cade535de104b4fa1eb260769f0618a1d4c98218c4cb39",
+      "selection": "tracked",
+      "source_bytes": 41885,
+      "source_sha256": "1aa4d6e06783b53677cade535de104b4fa1eb260769f0618a1d4c98218c4cb39"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-l03-capability.json",
+      "public_bytes": 358021,
+      "public_sha256": "3acda6362d88ab3111e8fe53b6f4e3c94c6c8c9cfb0ce8f3238bc7c25f117004",
+      "selection": "tracked",
+      "source_bytes": 358021,
+      "source_sha256": "3acda6362d88ab3111e8fe53b6f4e3c94c6c8c9cfb0ce8f3238bc7c25f117004"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-l04-reuse.json",
+      "public_bytes": 51136,
+      "public_sha256": "3b36662ed137beacf0709e86b045a3ae5866d6cf5c9e84c7d4b6a9b8aa5c1648",
+      "selection": "tracked",
+      "source_bytes": 51136,
+      "source_sha256": "3b36662ed137beacf0709e86b045a3ae5866d6cf5c9e84c7d4b6a9b8aa5c1648"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-l05-exception.json",
+      "public_bytes": 61353,
+      "public_sha256": "88a5b43de54dcaadbab640191b3ff49cfd8d1f486d45822ec571c2bdb8097c9f",
+      "selection": "tracked",
+      "source_bytes": 61353,
+      "source_sha256": "88a5b43de54dcaadbab640191b3ff49cfd8d1f486d45822ec571c2bdb8097c9f"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-l06-missing.json",
+      "public_bytes": 117899,
+      "public_sha256": "cba19d737c311089919e6f3400baeff29ff6d898cc94c55b44963e799815f274",
+      "selection": "tracked",
+      "source_bytes": 117899,
+      "source_sha256": "cba19d737c311089919e6f3400baeff29ff6d898cc94c55b44963e799815f274"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-l07-resume.json",
+      "public_bytes": 167500,
+      "public_sha256": "826e0384d20dc0480e45c93ff6253fcfbbb59594ab9a6b1dd1db9fa32a904556",
+      "selection": "tracked",
+      "source_bytes": 167500,
+      "source_sha256": "826e0384d20dc0480e45c93ff6253fcfbbb59594ab9a6b1dd1db9fa32a904556"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-l08-command.json",
+      "public_bytes": 59507,
+      "public_sha256": "06883df39ca1afb3e1f64787c1b5e9206b75ffed13a2f1cb5b3ac3e7ca611e30",
+      "selection": "tracked",
+      "source_bytes": 59507,
+      "source_sha256": "06883df39ca1afb3e1f64787c1b5e9206b75ffed13a2f1cb5b3ac3e7ca611e30"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-learning.md",
+      "public_bytes": 2746,
+      "public_sha256": "866790923afcf9c762ab47c57ead2928cea016f540062711c007fd716bc9ed84",
+      "selection": "tracked",
+      "source_bytes": 2746,
+      "source_sha256": "866790923afcf9c762ab47c57ead2928cea016f540062711c007fd716bc9ed84"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-model-selection.json",
+      "public_bytes": 4030,
+      "public_sha256": "8344df6ae79aa6d79196b1487f0e965d5902908231a9bcc34b0c8f5bac06ea47",
+      "selection": "tracked",
+      "source_bytes": 4030,
+      "source_sha256": "8344df6ae79aa6d79196b1487f0e965d5902908231a9bcc34b0c8f5bac06ea47"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-models-5-0.json",
+      "public_bytes": 4185,
+      "public_sha256": "8e779794b55b1f81834b3fae256e63bb84c95dd2dac33c800986f1284e79c8e1",
+      "selection": "tracked",
+      "source_bytes": 4185,
+      "source_sha256": "8e779794b55b1f81834b3fae256e63bb84c95dd2dac33c800986f1284e79c8e1"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-models.md",
+      "public_bytes": 3891,
+      "public_sha256": "d369ae45a7aade93b31421594526aadbf5b22d1cf053c3396896d67ff86227af",
+      "selection": "tracked",
+      "source_bytes": 3891,
+      "source_sha256": "d369ae45a7aade93b31421594526aadbf5b22d1cf053c3396896d67ff86227af"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-n2-audit.json",
+      "public_bytes": 30533,
+      "public_sha256": "071230c3c3f6ebcf435f81f6cb29b9a345d3828c78643a4b16a2b6bee7c0088b",
+      "selection": "tracked",
+      "source_bytes": 30533,
+      "source_sha256": "071230c3c3f6ebcf435f81f6cb29b9a345d3828c78643a4b16a2b6bee7c0088b"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-p01-effort.json",
+      "public_bytes": 56707,
+      "public_sha256": "2d0211bcaf796a07571116425215db806b6414f5805005706eb1907768288b1c",
+      "selection": "tracked",
+      "source_bytes": 56707,
+      "source_sha256": "2d0211bcaf796a07571116425215db806b6414f5805005706eb1907768288b1c"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-p02-expand.json",
+      "public_bytes": 92058,
+      "public_sha256": "03e79e392875bfbe0ba13339fcd36355f1919305dc7957d985e6acdc8425b0fe",
+      "selection": "tracked",
+      "source_bytes": 92058,
+      "source_sha256": "03e79e392875bfbe0ba13339fcd36355f1919305dc7957d985e6acdc8425b0fe"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/native-transfer.md",
+      "public_bytes": 2094,
+      "public_sha256": "0b9cf0134b3e64f54da4806470d80d70e87c53855fff9776d53eaa27731fc200",
+      "selection": "tracked",
+      "source_bytes": 2094,
+      "source_sha256": "0b9cf0134b3e64f54da4806470d80d70e87c53855fff9776d53eaa27731fc200"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/ocr-sandbox-attempt.json",
+      "public_bytes": 1033,
+      "public_sha256": "c4e06f4007307114c92b39a25490afa078fc76f485da353a18acc3985609aeb0",
+      "selection": "tracked",
+      "source_bytes": 1033,
+      "source_sha256": "c4e06f4007307114c92b39a25490afa078fc76f485da353a18acc3985609aeb0"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/dropbox-cloud.json",
+      "public_bytes": 476,
+      "public_sha256": "842c96c8482e1ea4786cbadb4e93fcafad0e62c4fd8836be46ed44a63f6170b8",
+      "selection": "explicit_release_addition",
+      "source_bytes": 476,
+      "source_sha256": "842c96c8482e1ea4786cbadb4e93fcafad0e62c4fd8836be46ed44a63f6170b8"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/github-roundtrip.json",
+      "public_bytes": 14811,
+      "public_sha256": "2cb2ed3426ed168418e2febb98461eab8540097eea07d77b86fc50835193fa1d",
+      "selection": "explicit_release_addition",
+      "source_bytes": 14811,
+      "source_sha256": "2cb2ed3426ed168418e2febb98461eab8540097eea07d77b86fc50835193fa1d"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/semantic-5.3-attestation.json",
+      "public_bytes": 5258,
+      "public_sha256": "fc9985b98232bc523247554a14973a98e152d96cb0eb9d0567c4af1c78f35b69",
+      "selection": "explicit_release_addition",
+      "source_bytes": 5258,
+      "source_sha256": "fc9985b98232bc523247554a14973a98e152d96cb0eb9d0567c4af1c78f35b69"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/semantic-5.3.json",
+      "public_bytes": 212012,
+      "public_sha256": "3b45f5ae8583d8780be103644ce4de93896c6118c15b52fbacc6fa24a064b504",
+      "selection": "explicit_release_addition",
+      "source_bytes": 212012,
+      "source_sha256": "3b45f5ae8583d8780be103644ce4de93896c6118c15b52fbacc6fa24a064b504"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/source-package-licenses.json",
+      "public_bytes": 1240,
+      "public_sha256": "b4987ac5039842673c86944da2b28b346faf0df4a57b91181f81bdd58ea290fa",
+      "selection": "explicit_release_addition",
+      "source_bytes": 1240,
+      "source_sha256": "b4987ac5039842673c86944da2b28b346faf0df4a57b91181f81bdd58ea290fa"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/three-mcp-two-devices.json",
+      "public_bytes": 5821,
+      "public_sha256": "bc8de5176fdd2833440f6cf51ef6461476e537f567919fa375991a41ebd75e14",
+      "selection": "explicit_release_addition",
+      "source_bytes": 5821,
+      "source_sha256": "bc8de5176fdd2833440f6cf51ef6461476e537f567919fa375991a41ebd75e14"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/upgrade-5.1-5.3.json",
+      "public_bytes": 3913,
+      "public_sha256": "6f4c7a0175b315ed7d0903073aee2696dd183191ffca7685cf2a9ac11337594e",
+      "selection": "explicit_release_addition",
+      "source_bytes": 3913,
+      "source_sha256": "6f4c7a0175b315ed7d0903073aee2696dd183191ffca7685cf2a9ac11337594e"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/official-release/validation.md",
+      "public_bytes": 9798,
+      "public_sha256": "28b0ba99aac94d3cc7f091898c4efb45665d63cbdb4f1c74031a6b0391ec3810",
+      "selection": "explicit_release_addition",
+      "source_bytes": 9798,
+      "source_sha256": "28b0ba99aac94d3cc7f091898c4efb45665d63cbdb4f1c74031a6b0391ec3810"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/original-refs-20261107.json",
+      "public_bytes": 831,
+      "public_sha256": "6d6c557bc496a3a87ec7ad371db5141664185bbf90e58615d6d8baa7082da2c2",
+      "selection": "tracked",
+      "source_bytes": 831,
+      "source_sha256": "6d6c557bc496a3a87ec7ad371db5141664185bbf90e58615d6d8baa7082da2c2"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/original-refs.json",
+      "public_bytes": 780,
+      "public_sha256": "6c284d991843ba4c0e0ef3dd0922314fe6f7e6da07f6a62f05e59e9a7dbfc2ed",
+      "selection": "tracked",
+      "source_bytes": 780,
+      "source_sha256": "6c284d991843ba4c0e0ef3dd0922314fe6f7e6da07f6a62f05e59e9a7dbfc2ed"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/pdf-image-capture.json",
+      "public_bytes": 1420,
+      "public_sha256": "06e0de024dc88ff5e1302898420c51e3f156fddb3738c1503d51ee6bb1b86354",
+      "selection": "tracked",
+      "source_bytes": 1420,
+      "source_sha256": "06e0de024dc88ff5e1302898420c51e3f156fddb3738c1503d51ee6bb1b86354"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/progressive-retrieval-5-0.json",
+      "public_bytes": 1235,
+      "public_sha256": "69ffecbb2438323f540a7a5e3128f0d5428b4f27551fb4615b6e9dafd408959e",
+      "selection": "tracked",
+      "source_bytes": 1235,
+      "source_sha256": "69ffecbb2438323f540a7a5e3128f0d5428b4f27551fb4615b6e9dafd408959e"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/progressive-retrieval.json",
+      "public_bytes": 1235,
+      "public_sha256": "20910c0b058f16aaf27a26533880d6ae6860798ce251f02429a93597c3b9b3cf",
+      "selection": "tracked",
+      "source_bytes": 1235,
+      "source_sha256": "20910c0b058f16aaf27a26533880d6ae6860798ce251f02429a93597c3b9b3cf"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/public-web-capture.json",
+      "public_bytes": 420,
+      "public_sha256": "2357d6ef583ce3f7dd730776cef889cdd498d20200657b44aeb820fd7b9606ea",
+      "selection": "tracked",
+      "source_bytes": 420,
+      "source_sha256": "2357d6ef583ce3f7dd730776cef889cdd498d20200657b44aeb820fd7b9606ea"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/release-gate.json",
+      "public_bytes": 212,
+      "public_sha256": "bafa76f07077bc3c37f9d56abcc823b435ca568f4dc47685ce133c448c30a924",
+      "selection": "tracked",
+      "source_bytes": 212,
+      "source_sha256": "bafa76f07077bc3c37f9d56abcc823b435ca568f4dc47685ce133c448c30a924"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/retrieval-benchmark.json",
+      "public_bytes": 306,
+      "public_sha256": "777cd4af191078739ebfd845e7d0c7de82c6e415e74ddac44093fa1a99f664a6",
+      "selection": "tracked",
+      "source_bytes": 306,
+      "source_sha256": "777cd4af191078739ebfd845e7d0c7de82c6e415e74ddac44093fa1a99f664a6"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/run-case-5-0.txt",
+      "public_bytes": 949,
+      "public_sha256": "1c8a4fb29d051136018ff3d50d98da460e423872db387cd2a0d3a50f93e988a4",
+      "selection": "tracked",
+      "source_bytes": 949,
+      "source_sha256": "1c8a4fb29d051136018ff3d50d98da460e423872db387cd2a0d3a50f93e988a4"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/scripted-case.json",
+      "public_bytes": 771,
+      "public_sha256": "2f065c955c42e12a49c95f161bf2af16562674af03fac6a6575a2afc2c0acdfc",
+      "selection": "tracked",
+      "source_bytes": 771,
+      "source_sha256": "2f065c955c42e12a49c95f161bf2af16562674af03fac6a6575a2afc2c0acdfc"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/semantic/artifacts.json",
+      "public_bytes": 319,
+      "public_sha256": "b101745a2568aa9026b396534269898bfb70b6952d874a74140677f99e51b21a",
+      "selection": "tracked",
+      "source_bytes": 319,
+      "source_sha256": "b101745a2568aa9026b396534269898bfb70b6952d874a74140677f99e51b21a"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/semantic/bundle-smoke.json",
+      "public_bytes": 448,
+      "public_sha256": "0aa2c78d550be7ae467171d041d838f0ecb9edde29be39288e0837e444b67509",
+      "selection": "tracked",
+      "source_bytes": 448,
+      "source_sha256": "0aa2c78d550be7ae467171d041d838f0ecb9edde29be39288e0837e444b67509"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/semantic/evaluacion.md",
+      "public_bytes": 4147,
+      "public_sha256": "7520c8e3b4eec2962b3924858b9717ffae6b163dace7f9e897d744aeef883289",
+      "selection": "tracked",
+      "source_bytes": 4147,
+      "source_sha256": "7520c8e3b4eec2962b3924858b9717ffae6b163dace7f9e897d744aeef883289"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/semantic/initial-unweighted.json",
+      "public_bytes": 125392,
+      "public_sha256": "211923acab021fd85c25ed7cc78499a4924cbda1b98dc406cc125c7363ce54f3",
+      "selection": "tracked",
+      "source_bytes": 125392,
+      "source_sha256": "211923acab021fd85c25ed7cc78499a4924cbda1b98dc406cc125c7363ce54f3"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/semantic/minilm.json",
+      "public_bytes": 157372,
+      "public_sha256": "51c60b3176ee18500a223d6ecf82fa92986485e4cc958d63b65946e044548a87",
+      "selection": "tracked",
+      "source_bytes": 157372,
+      "source_sha256": "51c60b3176ee18500a223d6ecf82fa92986485e4cc958d63b65946e044548a87"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/semantic/mpnet-comparison.json",
+      "public_bytes": 125591,
+      "public_sha256": "62db4cc6e833c3dcf8675e32b8aeb52ea3e1234b4a3bacebca12926d290cbe29",
+      "selection": "tracked",
+      "source_bytes": 125591,
+      "source_sha256": "62db4cc6e833c3dcf8675e32b8aeb52ea3e1234b4a3bacebca12926d290cbe29"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/semantic/review.md",
+      "public_bytes": 1223,
+      "public_sha256": "e81949d70603dcc76643e12b3ef0e034f642b74455a765a1361e26c3f22e9e32",
+      "selection": "tracked",
+      "source_bytes": 1223,
+      "source_sha256": "e81949d70603dcc76643e12b3ef0e034f642b74455a765a1361e26c3f22e9e32"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/semantic/tests.txt",
+      "public_bytes": 898,
+      "public_sha256": "616b85190ac0651d8d2696efa136e46a570bfa5a8cd3255c43865c2d6ab5b0e6",
+      "selection": "tracked",
+      "source_bytes": 898,
+      "source_sha256": "616b85190ac0651d8d2696efa136e46a570bfa5a8cd3255c43865c2d6ab5b0e6"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/source-manifest.json",
+      "public_bytes": 10236,
+      "public_sha256": "d63ef604efd8cb56e6c80664e73699ca505e5384eb1879119f8281de0e85c3c5",
+      "selection": "tracked",
+      "source_bytes": 10236,
+      "source_sha256": "d63ef604efd8cb56e6c80664e73699ca505e5384eb1879119f8281de0e85c3c5"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/status.md",
+      "public_bytes": 8024,
+      "public_sha256": "e8e3b57b7b56763898320ec1fb0b7877dc4f6870fdb4ba51ec751876abbd4845",
+      "selection": "tracked",
+      "source_bytes": 8024,
+      "source_sha256": "e8e3b57b7b56763898320ec1fb0b7877dc4f6870fdb4ba51ec751876abbd4845"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/tests-20261107.txt",
+      "public_bytes": 6336,
+      "public_sha256": "3929bec6cfdfd38d008369731567436a715ddf0242534bb4b114e8e1f78d19eb",
+      "selection": "tracked",
+      "source_bytes": 6336,
+      "source_sha256": "3929bec6cfdfd38d008369731567436a715ddf0242534bb4b114e8e1f78d19eb"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/tests-5-0.txt",
+      "public_bytes": 342,
+      "public_sha256": "a4f67d0bae85a013851d31d3b52401f7e8bcb7db0cfd754a321c06968eea454a",
+      "selection": "tracked",
+      "source_bytes": 342,
+      "source_sha256": "a4f67d0bae85a013851d31d3b52401f7e8bcb7db0cfd754a321c06968eea454a"
+    },
+    {
+      "changes": [],
+      "path": "docs/evidence/tests.txt",
+      "public_bytes": 6336,
+      "public_sha256": "049899dff73473365811499f784441c70c1eb6d2db8144e8ea70447939f859f2",
+      "selection": "tracked",
+      "source_bytes": 6336,
+      "source_sha256": "049899dff73473365811499f784441c70c1eb6d2db8144e8ea70447939f859f2"
+    },
+    {
+      "changes": [],
+      "path": "docs/instalacion.md",
+      "public_bytes": 28055,
+      "public_sha256": "0cb9d5f81b85abb858bf43bd92c3ad2f328d8aee5047059410f4b54d90fa652d",
+      "selection": "tracked",
+      "source_bytes": 28055,
+      "source_sha256": "0cb9d5f81b85abb858bf43bd92c3ad2f328d8aee5047059410f4b54d90fa652d"
+    },
+    {
+      "changes": [],
+      "path": "docs/karpathy.md",
+      "public_bytes": 5459,
+      "public_sha256": "4aed1c66c567f8e3a13d37e10eb04f6b2bf3f7211498311b37aa93dcbc6f2770",
+      "selection": "tracked",
+      "source_bytes": 5459,
+      "source_sha256": "4aed1c66c567f8e3a13d37e10eb04f6b2bf3f7211498311b37aa93dcbc6f2770"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/Python-LICENSE.txt",
+      "public_bytes": 13925,
+      "public_sha256": "599826df92bfdcd2702eac691072498bb096c55af04ee984cf90f70ed77b5a70",
+      "selection": "tracked",
+      "source_bytes": 13925,
+      "source_sha256": "599826df92bfdcd2702eac691072498bb096c55af04ee984cf90f70ed77b5a70"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/altgraph-LICENSE",
+      "public_bytes": 1002,
+      "public_sha256": "6c194d6db0c64d45535d10c95142b9b0cda7b7dcc7f1ddee302b3d536f3dbe46",
+      "selection": "tracked",
+      "source_bytes": 1002,
+      "source_sha256": "6c194d6db0c64d45535d10c95142b9b0cda7b7dcc7f1ddee302b3d536f3dbe46"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/annotated-doc-LICENSE",
+      "public_bytes": 1086,
+      "public_sha256": "fff170779a6acbf65abdb405c087f1cee1786691e4a96a4034517e4a504a0cdf",
+      "selection": "tracked",
+      "source_bytes": 1086,
+      "source_sha256": "fff170779a6acbf65abdb405c087f1cee1786691e4a96a4034517e4a504a0cdf"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/anyio-LICENSE",
+      "public_bytes": 1081,
+      "public_sha256": "5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0",
+      "selection": "tracked",
+      "source_bytes": 1081,
+      "source_sha256": "5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/certifi-LICENSE",
+      "public_bytes": 989,
+      "public_sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+      "selection": "tracked",
+      "source_bytes": 989,
+      "source_sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/charset_normalizer-LICENSE",
+      "public_bytes": 1071,
+      "public_sha256": "6d0d41bfe170ac6c7dc248c9a63e254d0fb45a60d50a8257d0af92c6e249b887",
+      "selection": "tracked",
+      "source_bytes": 1071,
+      "source_sha256": "6d0d41bfe170ac6c7dc248c9a63e254d0fb45a60d50a8257d0af92c6e249b887"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/click-LICENSE.txt",
+      "public_bytes": 1475,
+      "public_sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+      "selection": "tracked",
+      "source_bytes": 1475,
+      "source_sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/coloredlogs-LICENSE.txt",
+      "public_bytes": 1056,
+      "public_sha256": "0bef4ffb1855b65570304f2018c6d44e4bab97bd5df8716ecd7800014d717267",
+      "selection": "tracked",
+      "source_bytes": 1056,
+      "source_sha256": "0bef4ffb1855b65570304f2018c6d44e4bab97bd5df8716ecd7800014d717267"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/exceptiongroup-LICENSE",
+      "public_bytes": 3704,
+      "public_sha256": "6e5070d765031e0ad403a1cbf90ae6d19a0228f802e320b7acff460aa72ed47c",
+      "selection": "tracked",
+      "source_bytes": 3704,
+      "source_sha256": "6e5070d765031e0ad403a1cbf90ae6d19a0228f802e320b7acff460aa72ed47c"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/fastembed-LICENSE",
+      "public_bytes": 11357,
+      "public_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "selection": "tracked",
+      "source_bytes": 11357,
+      "source_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/fastembed-NOTICE",
+      "public_bytes": 883,
+      "public_sha256": "7117ae14816746dba56898eacf0b9fc2dff47d0ba45f6f80efaf0bca1e332157",
+      "selection": "tracked",
+      "source_bytes": 883,
+      "source_sha256": "7117ae14816746dba56898eacf0b9fc2dff47d0ba45f6f80efaf0bca1e332157"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/filelock-LICENSE",
+      "public_bytes": 1210,
+      "public_sha256": "88d9b4eb60579c191ec391ca04c16130572d7eedc4a86daa58bf28c6e14c9bcd",
+      "selection": "tracked",
+      "source_bytes": 1210,
+      "source_sha256": "88d9b4eb60579c191ec391ca04c16130572d7eedc4a86daa58bf28c6e14c9bcd"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/flatbuffers-LICENSE",
+      "public_bytes": 11358,
+      "public_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "selection": "tracked",
+      "source_bytes": 11358,
+      "source_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/fsspec-LICENSE",
+      "public_bytes": 1513,
+      "public_sha256": "2dc35496ce53a7307915c008a844aad53e772b49b34cdd00445067691407ec94",
+      "selection": "tracked",
+      "source_bytes": 1513,
+      "source_sha256": "2dc35496ce53a7307915c008a844aad53e772b49b34cdd00445067691407ec94"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/h11-LICENSE.txt",
+      "public_bytes": 1124,
+      "public_sha256": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361",
+      "selection": "tracked",
+      "source_bytes": 1124,
+      "source_sha256": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/hf-xet-LICENSE",
+      "public_bytes": 11357,
+      "public_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "selection": "tracked",
+      "source_bytes": 11357,
+      "source_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/httpcore-LICENSE.md",
+      "public_bytes": 1518,
+      "public_sha256": "fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5",
+      "selection": "tracked",
+      "source_bytes": 1518,
+      "source_sha256": "fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/httpx-LICENSE.md",
+      "public_bytes": 1508,
+      "public_sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d",
+      "selection": "tracked",
+      "source_bytes": 1508,
+      "source_sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/huggingface-hub-LICENSE",
+      "public_bytes": 11357,
+      "public_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "selection": "tracked",
+      "source_bytes": 11357,
+      "source_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/humanfriendly-LICENSE.txt",
+      "public_bytes": 1056,
+      "public_sha256": "4ac48f4117809f2734066150450f120b3bb110ac1d3b32170795e0560dbbc1f5",
+      "selection": "tracked",
+      "source_bytes": 1056,
+      "source_sha256": "4ac48f4117809f2734066150450f120b3bb110ac1d3b32170795e0560dbbc1f5"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/idna-LICENSE.md",
+      "public_bytes": 1541,
+      "public_sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+      "selection": "tracked",
+      "source_bytes": 1541,
+      "source_sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/inventory.json",
+      "public_bytes": 7994,
+      "public_sha256": "de52fd695855d53d383fcb7643145672ebfbea8703de1fcfa8e57fff4df1b02f",
+      "selection": "tracked",
+      "source_bytes": 7994,
+      "source_sha256": "de52fd695855d53d383fcb7643145672ebfbea8703de1fcfa8e57fff4df1b02f"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/loguru-LICENSE",
+      "public_bytes": 1056,
+      "public_sha256": "b35d026cc7aca9d5859a02eb87ddf7a386a24c986838651bd1f283f94e003327",
+      "selection": "tracked",
+      "source_bytes": 1056,
+      "source_sha256": "b35d026cc7aca9d5859a02eb87ddf7a386a24c986838651bd1f283f94e003327"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/macholib-LICENSE",
+      "public_bytes": 1113,
+      "public_sha256": "47082ab2bc0184123ec9f10fdf80c70723ee68f07d44382e17615c2a6ba70b09",
+      "selection": "tracked",
+      "source_bytes": 1113,
+      "source_sha256": "47082ab2bc0184123ec9f10fdf80c70723ee68f07d44382e17615c2a6ba70b09"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/markdown-it-py-LICENSE",
+      "public_bytes": 1078,
+      "public_sha256": "4a2260d6e2cd0f5a151a1e86dbfe7d3ed552b1e2beabf9941c1ba5c49cbce484",
+      "selection": "tracked",
+      "source_bytes": 1078,
+      "source_sha256": "4a2260d6e2cd0f5a151a1e86dbfe7d3ed552b1e2beabf9941c1ba5c49cbce484"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/markdown-it-py-LICENSE.markdown-it",
+      "public_bytes": 1073,
+      "public_sha256": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473",
+      "selection": "tracked",
+      "source_bytes": 1073,
+      "source_sha256": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/mdurl-LICENSE",
+      "public_bytes": 2338,
+      "public_sha256": "7c605df6e28667a9603118e98274f64a49ce3eed0d26fccce9534a345e0ef955",
+      "selection": "tracked",
+      "source_bytes": 2338,
+      "source_sha256": "7c605df6e28667a9603118e98274f64a49ce3eed0d26fccce9534a345e0ef955"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/mmh3-LICENSE",
+      "public_bytes": 1074,
+      "public_sha256": "4d85b93936ca697c4fc84f2142a47db947aa59dbc4e7c6e2d66ef52e2c668656",
+      "selection": "tracked",
+      "source_bytes": 1074,
+      "source_sha256": "4d85b93936ca697c4fc84f2142a47db947aa59dbc4e7c6e2d66ef52e2c668656"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/mpmath-LICENSE",
+      "public_bytes": 1537,
+      "public_sha256": "c26cae81da4508e5e249985777a33821f183223ebb74d7f8cfbf90fe7eef2fb7",
+      "selection": "tracked",
+      "source_bytes": 1537,
+      "source_sha256": "c26cae81da4508e5e249985777a33821f183223ebb74d7f8cfbf90fe7eef2fb7"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/numpy-LICENSE",
+      "public_bytes": 1593,
+      "public_sha256": "05f3b88351988ecfad10abe92c0c50e5875c6452d5009a0084cc291551ffcca6",
+      "selection": "tracked",
+      "source_bytes": 1593,
+      "source_sha256": "05f3b88351988ecfad10abe92c0c50e5875c6452d5009a0084cc291551ffcca6"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/numpy-LICENSE.md",
+      "public_bytes": 3511,
+      "public_sha256": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f",
+      "selection": "tracked",
+      "source_bytes": 3511,
+      "source_sha256": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/numpy-LICENSE.txt",
+      "public_bytes": 1018,
+      "public_sha256": "fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec",
+      "selection": "tracked",
+      "source_bytes": 1018,
+      "source_sha256": "fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/onnxruntime-LICENSE",
+      "public_bytes": 1073,
+      "public_sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "selection": "tracked",
+      "source_bytes": 1073,
+      "source_sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/packaging-LICENSE",
+      "public_bytes": 197,
+      "public_sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+      "selection": "tracked",
+      "source_bytes": 197,
+      "source_sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/packaging-LICENSE.APACHE",
+      "public_bytes": 10174,
+      "public_sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "selection": "tracked",
+      "source_bytes": 10174,
+      "source_sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/packaging-LICENSE.BSD",
+      "public_bytes": 1344,
+      "public_sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+      "selection": "tracked",
+      "source_bytes": 1344,
+      "source_sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/pillow-LICENSE",
+      "public_bytes": 60073,
+      "public_sha256": "0cef99f9dfd4f7522c38333595416ffb96023db2b8338fe1088a5bfc977052e4",
+      "selection": "tracked",
+      "source_bytes": 60073,
+      "source_sha256": "0cef99f9dfd4f7522c38333595416ffb96023db2b8338fe1088a5bfc977052e4"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/protobuf-LICENSE",
+      "public_bytes": 1732,
+      "public_sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d",
+      "selection": "tracked",
+      "source_bytes": 1732,
+      "source_sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/py-rust-stemmers-LICENSE",
+      "public_bytes": 1063,
+      "public_sha256": "f79ad92c0936186de30f349d55f5e4162845793661e5f8b4d07e8734a92fed6a",
+      "selection": "tracked",
+      "source_bytes": 1063,
+      "source_sha256": "f79ad92c0936186de30f349d55f5e4162845793661e5f8b4d07e8734a92fed6a"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/pygments-LICENSE",
+      "public_bytes": 1331,
+      "public_sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+      "selection": "tracked",
+      "source_bytes": 1331,
+      "source_sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/pyinstaller-COPYING.txt",
+      "public_bytes": 32604,
+      "public_sha256": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64",
+      "selection": "tracked",
+      "source_bytes": 32604,
+      "source_sha256": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/pyinstaller-hooks-contrib-LICENSE",
+      "public_bytes": 27666,
+      "public_sha256": "91d0baaff00773038e72c0a1fc9d5d2d38706b7a2b9c04f34296608f931b9cd0",
+      "selection": "tracked",
+      "source_bytes": 27666,
+      "source_sha256": "91d0baaff00773038e72c0a1fc9d5d2d38706b7a2b9c04f34296608f931b9cd0"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/pyyaml-LICENSE",
+      "public_bytes": 1101,
+      "public_sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4",
+      "selection": "tracked",
+      "source_bytes": 1101,
+      "source_sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/requests-LICENSE",
+      "public_bytes": 10142,
+      "public_sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "selection": "tracked",
+      "source_bytes": 10142,
+      "source_sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/rich-LICENSE",
+      "public_bytes": 1056,
+      "public_sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+      "selection": "tracked",
+      "source_bytes": 1056,
+      "source_sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/shellingham-LICENSE",
+      "public_bytes": 751,
+      "public_sha256": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d",
+      "selection": "tracked",
+      "source_bytes": 751,
+      "source_sha256": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/sympy-LICENSE",
+      "public_bytes": 7885,
+      "public_sha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286",
+      "selection": "tracked",
+      "source_bytes": 7885,
+      "source_sha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/sympy-LICENSE.txt",
+      "public_bytes": 1075,
+      "public_sha256": "007bc30a58fa40a996e772047120de4eaf31f5110e4f9c3b5f93fcdfbe2eaca1",
+      "selection": "tracked",
+      "source_bytes": 1075,
+      "source_sha256": "007bc30a58fa40a996e772047120de4eaf31f5110e4f9c3b5f93fcdfbe2eaca1"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/tokenizers-LICENSE",
+      "public_bytes": 11357,
+      "public_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "selection": "tracked",
+      "source_bytes": 11357,
+      "source_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/tqdm-LICENCE",
+      "public_bytes": 1985,
+      "public_sha256": "fcff87c3a47ce8028a8512aa182d4fcf0ad1c90544ee75cf9b343684cac194de",
+      "selection": "tracked",
+      "source_bytes": 1985,
+      "source_sha256": "fcff87c3a47ce8028a8512aa182d4fcf0ad1c90544ee75cf9b343684cac194de"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/tqdm-LICENSE",
+      "public_bytes": 1985,
+      "public_sha256": "fcff87c3a47ce8028a8512aa182d4fcf0ad1c90544ee75cf9b343684cac194de",
+      "selection": "tracked",
+      "source_bytes": 1985,
+      "source_sha256": "fcff87c3a47ce8028a8512aa182d4fcf0ad1c90544ee75cf9b343684cac194de"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/typer-LICENSE",
+      "public_bytes": 1086,
+      "public_sha256": "58992cebcf8dfb6e40c4e2112ed12126c243666dca3912a3d78b7ecac4859d49",
+      "selection": "tracked",
+      "source_bytes": 1086,
+      "source_sha256": "58992cebcf8dfb6e40c4e2112ed12126c243666dca3912a3d78b7ecac4859d49"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/typing-extensions-LICENSE",
+      "public_bytes": 13936,
+      "public_sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "selection": "tracked",
+      "source_bytes": 13936,
+      "source_sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/typing_extensions-LICENSE",
+      "public_bytes": 13936,
+      "public_sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "selection": "tracked",
+      "source_bytes": 13936,
+      "source_sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+    },
+    {
+      "changes": [],
+      "path": "docs/licenses/urllib3-LICENSE.txt",
+      "public_bytes": 1093,
+      "public_sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+      "selection": "tracked",
+      "source_bytes": 1093,
+      "source_sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686"
+    },
+    {
+      "changes": [],
+      "path": "docs/mejoras-memoria.md",
+      "public_bytes": 5997,
+      "public_sha256": "69d36444fa927b74e3139116cc472412381ce26b87a03c7c87323e87bc574b52",
+      "selection": "tracked",
+      "source_bytes": 5997,
+      "source_sha256": "69d36444fa927b74e3139116cc472412381ce26b87a03c7c87323e87bc574b52"
+    },
+    {
+      "changes": [],
+      "path": "docs/memoria.md",
+      "public_bytes": 11849,
+      "public_sha256": "d8def4c5b9023629b6b48eaee29c576fd0a89e99e5b87e9479e83bbc9ef4487a",
+      "selection": "tracked",
+      "source_bytes": 11849,
+      "source_sha256": "d8def4c5b9023629b6b48eaee29c576fd0a89e99e5b87e9479e83bbc9ef4487a"
+    },
+    {
+      "changes": [
+        "Omit real migration project folder and personal vault/profile labels; preserve synthetic role-attribution examples"
+      ],
+      "path": "docs/migracion.md",
+      "public_bytes": 26776,
+      "public_sha256": "a2973c3c42b37bbea4da659175448d0e899f959d597a1a0798e8045e37478630",
+      "selection": "tracked",
+      "source_bytes": 26767,
+      "source_sha256": "231de96bf9497249dca49f7b8b061297b7df13fc44ea6a5dd00cfbf971ddabc8"
+    },
+    {
+      "changes": [],
+      "path": "docs/modelos.md",
+      "public_bytes": 8235,
+      "public_sha256": "a78e7faec09def52933beacaaf643c65ffbf180dbdc600e4de34980346315ac5",
+      "selection": "tracked",
+      "source_bytes": 8235,
+      "source_sha256": "a78e7faec09def52933beacaaf643c65ffbf180dbdc600e4de34980346315ac5"
+    },
+    {
+      "changes": [],
+      "path": "docs/operacion.md",
+      "public_bytes": 8148,
+      "public_sha256": "ce9350201838e8682709e3373c0239e6e46b0be9b20ed7a1469fa0e842b9fa64",
+      "selection": "tracked",
+      "source_bytes": 8148,
+      "source_sha256": "ce9350201838e8682709e3373c0239e6e46b0be9b20ed7a1469fa0e842b9fa64"
+    },
+    {
+      "changes": [],
+      "path": "docs/pruebas.md",
+      "public_bytes": 20845,
+      "public_sha256": "aba3d73b8b2cfbbdbce271fb23d1e46df1b4939386e90d67f09adf4b4f55f504",
+      "selection": "tracked",
+      "source_bytes": 20845,
+      "source_sha256": "aba3d73b8b2cfbbdbce271fb23d1e46df1b4939386e90d67f09adf4b4f55f504"
+    },
+    {
+      "changes": [],
+      "path": "docs/recorrido.md",
+      "public_bytes": 11258,
+      "public_sha256": "6d1d0fe76eb0d19423685c7bb7ac08904b5ab5956baf24806a16c3d5f092babe",
+      "selection": "tracked",
+      "source_bytes": 11258,
+      "source_sha256": "6d1d0fe76eb0d19423685c7bb7ac08904b5ab5956baf24806a16c3d5f092babe"
+    },
+    {
+      "changes": [],
+      "path": "docs/referencias.md",
+      "public_bytes": 5369,
+      "public_sha256": "8eba1e4af497325a56c838ec5e93f16d683eccdf4754877c8483267adf71d856",
+      "selection": "tracked",
+      "source_bytes": 5369,
+      "source_sha256": "8eba1e4af497325a56c838ec5e93f16d683eccdf4754877c8483267adf71d856"
+    },
+    {
+      "changes": [],
+      "path": "docs/requirements/acceptance.md",
+      "public_bytes": 25492,
+      "public_sha256": "94b692ec5ec44163c7109672737dc23a9850f40638343c8db7f9209cf8a55264",
+      "selection": "tracked",
+      "source_bytes": 25492,
+      "source_sha256": "94b692ec5ec44163c7109672737dc23a9850f40638343c8db7f9209cf8a55264"
+    },
+    {
+      "changes": [],
+      "path": "docs/requirements/decisions.md",
+      "public_bytes": 6242,
+      "public_sha256": "aa8a93081aa85af15aa86f1c19291b18bd11bc64da6d947fca6b325984968b39",
+      "selection": "tracked",
+      "source_bytes": 6242,
+      "source_sha256": "aa8a93081aa85af15aa86f1c19291b18bd11bc64da6d947fca6b325984968b39"
+    },
+    {
+      "changes": [],
+      "path": "docs/requirements/release-5.3.md",
+      "public_bytes": 10369,
+      "public_sha256": "3367a13ee7abdfc15ec7df5c96422e9bee465fe611ac792c57bcfc8cf58f4403",
+      "selection": "explicit_release_addition",
+      "source_bytes": 10369,
+      "source_sha256": "3367a13ee7abdfc15ec7df5c96422e9bee465fe611ac792c57bcfc8cf58f4403"
+    },
+    {
+      "changes": [],
+      "path": "docs/requirements/status.json",
+      "public_bytes": 52299,
+      "public_sha256": "c2034561e3a6661e6675cc10b72000f26c42d9775639b24e8ac7b363c1a9a6e7",
+      "selection": "tracked",
+      "source_bytes": 52299,
+      "source_sha256": "c2034561e3a6661e6675cc10b72000f26c42d9775639b24e8ac7b363c1a9a6e7"
+    },
+    {
+      "changes": [],
+      "path": "docs/windows.md",
+      "public_bytes": 5930,
+      "public_sha256": "e2695483e2a7f6173aed8c4156bd127c6fde21f2f4866b91fb7216d38d086096",
+      "selection": "tracked",
+      "source_bytes": 5930,
+      "source_sha256": "e2695483e2a7f6173aed8c4156bd127c6fde21f2f4866b91fb7216d38d086096"
+    },
+    {
+      "changes": [],
+      "path": "examples/run_case.py",
+      "public_bytes": 3940,
+      "public_sha256": "8409082d5a2e8d5a1c1d663887131099ece086ca68601aa5632ce4a116f85f7c",
+      "selection": "tracked",
+      "source_bytes": 3940,
+      "source_sha256": "8409082d5a2e8d5a1c1d663887131099ece086ca68601aa5632ce4a116f85f7c"
+    },
+    {
+      "changes": [],
+      "path": "installer/bootstrap.py",
+      "public_bytes": 9303,
+      "public_sha256": "03aead40dda01f56733885da383251040c5e5f60411cc57c0073ad38cc7f02e5",
+      "selection": "tracked",
+      "source_bytes": 9303,
+      "source_sha256": "03aead40dda01f56733885da383251040c5e5f60411cc57c0073ad38cc7f02e5"
+    },
+    {
+      "changes": [],
+      "path": "installer/verify.py",
+      "public_bytes": 5691,
+      "public_sha256": "959efaf9fd60723cf7f400cbf4337534123d215e5b1a30b3a1b43e474585f186",
+      "selection": "tracked",
+      "source_bytes": 5691,
+      "source_sha256": "959efaf9fd60723cf7f400cbf4337534123d215e5b1a30b3a1b43e474585f186"
+    },
+    {
+      "changes": [],
+      "path": "macos/AppIcon-1024.png",
+      "public_bytes": 60346,
+      "public_sha256": "1fccdbbd8e207cae9ab41d89dc35e7f9098eb172210e65271e33bb73411fe2fd",
+      "selection": "tracked",
+      "source_bytes": 60346,
+      "source_sha256": "1fccdbbd8e207cae9ab41d89dc35e7f9098eb172210e65271e33bb73411fe2fd"
+    },
+    {
+      "changes": [],
+      "path": "macos/AppIcon.icns",
+      "public_bytes": 239842,
+      "public_sha256": "a4b84dc060e99467adb4f16365ded7c9179c418f803bdb9208ca80bcb5fd5124",
+      "selection": "tracked",
+      "source_bytes": 239842,
+      "source_sha256": "a4b84dc060e99467adb4f16365ded7c9179c418f803bdb9208ca80bcb5fd5124"
+    },
+    {
+      "changes": [],
+      "path": "macos/Launcher.swift",
+      "public_bytes": 289,
+      "public_sha256": "458bac24a08dcc0c4e34f9ff1ba88ab1584078ad7a6f745834e34bdd63751db5",
+      "selection": "tracked",
+      "source_bytes": 289,
+      "source_sha256": "458bac24a08dcc0c4e34f9ff1ba88ab1584078ad7a6f745834e34bdd63751db5"
+    },
+    {
+      "changes": [],
+      "path": "macos/Onboarding.swift",
+      "public_bytes": 119498,
+      "public_sha256": "fa773d2717c33b7f5508b930e21cc1fe8c7deace707aad98c82f23421fc74369",
+      "selection": "tracked",
+      "source_bytes": 119498,
+      "source_sha256": "fa773d2717c33b7f5508b930e21cc1fe8c7deace707aad98c82f23421fc74369"
+    },
+    {
+      "changes": [],
+      "path": "macos/RuntimeInstall.swift",
+      "public_bytes": 3871,
+      "public_sha256": "2aeacc2b01e3dcc90004a49549dbb1fd037c6423bda6858c406cd1d6d778508e",
+      "selection": "tracked",
+      "source_bytes": 3871,
+      "source_sha256": "2aeacc2b01e3dcc90004a49549dbb1fd037c6423bda6858c406cd1d6d778508e"
+    },
+    {
+      "changes": [],
+      "path": "macos/extract.swift",
+      "public_bytes": 3820,
+      "public_sha256": "eff84c6e1cd1a48be421b7f66820e119ca77b2373553b2361fd1616e0f44da3e",
+      "selection": "tracked",
+      "source_bytes": 3820,
+      "source_sha256": "eff84c6e1cd1a48be421b7f66820e119ca77b2373553b2361fd1616e0f44da3e"
+    },
+    {
+      "changes": [],
+      "path": "pyproject.toml",
+      "public_bytes": 644,
+      "public_sha256": "154acf982428030777a60697a0c16fe23ce9c4d0b67beb79952682d2d909a8fe",
+      "selection": "tracked",
+      "source_bytes": 644,
+      "source_sha256": "154acf982428030777a60697a0c16fe23ce9c4d0b67beb79952682d2d909a8fe"
+    },
+    {
+      "changes": [],
+      "path": "scripts/benchmark-memory-optimizations.py",
+      "public_bytes": 5570,
+      "public_sha256": "21833ea6fa5063ea11f977edb2ca6c0cba5a526e9f0ae205766de4ed99de510f",
+      "selection": "tracked",
+      "source_bytes": 5570,
+      "source_sha256": "21833ea6fa5063ea11f977edb2ca6c0cba5a526e9f0ae205766de4ed99de510f"
+    },
+    {
+      "changes": [],
+      "path": "scripts/benchmark-retrieval.py",
+      "public_bytes": 1711,
+      "public_sha256": "e813d10e0fa76587310a56769e85144a97186f04d3aa0a24108c3c7da821692a",
+      "selection": "tracked",
+      "source_bytes": 1711,
+      "source_sha256": "e813d10e0fa76587310a56769e85144a97186f04d3aa0a24108c3c7da821692a"
+    },
+    {
+      "changes": [],
+      "path": "scripts/benchmark-semantic.py",
+      "public_bytes": 6930,
+      "public_sha256": "1cbe504657294a024ba4e8b928fc7c834c86b583a9877505650cceaede8cc55f",
+      "selection": "tracked",
+      "source_bytes": 6930,
+      "source_sha256": "1cbe504657294a024ba4e8b928fc7c834c86b583a9877505650cceaede8cc55f"
+    },
+    {
+      "changes": [],
+      "path": "scripts/build-macos.sh",
+      "public_bytes": 4164,
+      "public_sha256": "344db2db63df3e904f518673b9eeb894f5cc0721062535851b4b1bf380daed9a",
+      "selection": "tracked",
+      "source_bytes": 4164,
+      "source_sha256": "344db2db63df3e904f518673b9eeb894f5cc0721062535851b4b1bf380daed9a"
+    },
+    {
+      "changes": [],
+      "path": "scripts/build-site.py",
+      "public_bytes": 35781,
+      "public_sha256": "3b6e64a2541410670d1890aae0242a736097a074a65bcc74a94d59bda1a44e5b",
+      "selection": "tracked",
+      "source_bytes": 35781,
+      "source_sha256": "3b6e64a2541410670d1890aae0242a736097a074a65bcc74a94d59bda1a44e5b"
+    },
+    {
+      "changes": [],
+      "path": "scripts/build-source-package.py",
+      "public_bytes": 2972,
+      "public_sha256": "c61907e17185f59986f2eb81818d4fb5155be11be3d11f4ac3f7347e0e9a9d18",
+      "selection": "tracked",
+      "source_bytes": 2972,
+      "source_sha256": "c61907e17185f59986f2eb81818d4fb5155be11be3d11f4ac3f7347e0e9a9d18"
+    },
+    {
+      "changes": [],
+      "path": "scripts/check-checkpoints.py",
+      "public_bytes": 3862,
+      "public_sha256": "3f74fee2a45fec3b7ee2cf0a052ac6781173ea5629264836f9172d832770665b",
+      "selection": "tracked",
+      "source_bytes": 3862,
+      "source_sha256": "3f74fee2a45fec3b7ee2cf0a052ac6781173ea5629264836f9172d832770665b"
+    },
+    {
+      "changes": [],
+      "path": "scripts/check-cloud-continuity.py",
+      "public_bytes": 5226,
+      "public_sha256": "a82201372185c49016c32829fdc9f3351e4343a3f21035056422e9c466f82fa0",
+      "selection": "tracked",
+      "source_bytes": 5226,
+      "source_sha256": "a82201372185c49016c32829fdc9f3351e4343a3f21035056422e9c466f82fa0"
+    },
+    {
+      "changes": [],
+      "path": "scripts/check-continuity.py",
+      "public_bytes": 3584,
+      "public_sha256": "cdddd8e8b53d64712dcc9612b81b08ea8fd2480b8a2c4f3faaabc78726e6ab25",
+      "selection": "tracked",
+      "source_bytes": 3584,
+      "source_sha256": "cdddd8e8b53d64712dcc9612b81b08ea8fd2480b8a2c4f3faaabc78726e6ab25"
+    },
+    {
+      "changes": [],
+      "path": "scripts/check-docs.py",
+      "public_bytes": 1200,
+      "public_sha256": "b71f4bb1487bd6ccce1c8819cc4ee5766239eb4069bb17b373ab34c2e4ccdf58",
+      "selection": "tracked",
+      "source_bytes": 1200,
+      "source_sha256": "b71f4bb1487bd6ccce1c8819cc4ee5766239eb4069bb17b373ab34c2e4ccdf58"
+    },
+    {
+      "changes": [],
+      "path": "scripts/check-first-use.py",
+      "public_bytes": 10454,
+      "public_sha256": "8a24554a7c4c17b2e0bbfb4bff2ff71629c288a30ac52c3dac8eb12dcf554dbe",
+      "selection": "tracked",
+      "source_bytes": 10454,
+      "source_sha256": "8a24554a7c4c17b2e0bbfb4bff2ff71629c288a30ac52c3dac8eb12dcf554dbe"
+    },
+    {
+      "changes": [],
+      "path": "scripts/check-github-roundtrip.py",
+      "public_bytes": 10824,
+      "public_sha256": "c27034542bb029df379cd9e14cb056aee97281c8dd2a634f74c5636ab51e6bb8",
+      "selection": "explicit_release_addition",
+      "source_bytes": 10824,
+      "source_sha256": "c27034542bb029df379cd9e14cb056aee97281c8dd2a634f74c5636ab51e6bb8"
+    },
+    {
+      "changes": [],
+      "path": "scripts/check-macos-install.py",
+      "public_bytes": 2593,
+      "public_sha256": "286d98f5a5bfa610d74ab341ad6563cf8c1eab6d7085c1f85419e81e1d79235f",
+      "selection": "tracked",
+      "source_bytes": 2593,
+      "source_sha256": "286d98f5a5bfa610d74ab341ad6563cf8c1eab6d7085c1f85419e81e1d79235f"
+    },
+    {
+      "changes": [],
+      "path": "scripts/check-mcp-concurrency.py",
+      "public_bytes": 5825,
+      "public_sha256": "255f0cab5744a872f04cb793f930c3223f5d566844d45762782cfd4ff1c28a60",
+      "selection": "tracked",
+      "source_bytes": 5825,
+      "source_sha256": "255f0cab5744a872f04cb793f930c3223f5d566844d45762782cfd4ff1c28a60"
+    },
+    {
+      "changes": [],
+      "path": "scripts/check-native-models.py",
+      "public_bytes": 4606,
+      "public_sha256": "1e62e3c648a65be94d29361d5bfdd4b0a1037646f6aee9026fd5c2ff54012377",
+      "selection": "tracked",
+      "source_bytes": 4606,
+      "source_sha256": "1e62e3c648a65be94d29361d5bfdd4b0a1037646f6aee9026fd5c2ff54012377"
+    },
+    {
+      "changes": [],
+      "path": "scripts/check-portable-install.py",
+      "public_bytes": 8117,
+      "public_sha256": "5c8c65d66048eb8c57473380c0d0064193c49b546c03704fcd31fc326a618d05",
+      "selection": "tracked",
+      "source_bytes": 8117,
+      "source_sha256": "5c8c65d66048eb8c57473380c0d0064193c49b546c03704fcd31fc326a618d05"
+    },
+    {
+      "changes": [],
+      "path": "scripts/check-progressive-retrieval.py",
+      "public_bytes": 4107,
+      "public_sha256": "03f17c637a9c2dff2c9086293683029c77ba992853ea5d5982ca2aeb01686347",
+      "selection": "tracked",
+      "source_bytes": 4107,
+      "source_sha256": "03f17c637a9c2dff2c9086293683029c77ba992853ea5d5982ca2aeb01686347"
+    },
+    {
+      "changes": [],
+      "path": "scripts/check-release.py",
+      "public_bytes": 6158,
+      "public_sha256": "15b6e131eb202e435bd0eced32c046e6b551ccd8e0c501637a4485ade549c84c",
+      "selection": "tracked",
+      "source_bytes": 6158,
+      "source_sha256": "15b6e131eb202e435bd0eced32c046e6b551ccd8e0c501637a4485ade549c84c"
+    },
+    {
+      "changes": [],
+      "path": "scripts/check-three-client-continuity.py",
+      "public_bytes": 17836,
+      "public_sha256": "234fa7bb783ec3d6ec193d19ac252ae4cc3ae54972902f4949a57cecc4e31c87",
+      "selection": "explicit_release_addition",
+      "source_bytes": 17836,
+      "source_sha256": "234fa7bb783ec3d6ec193d19ac252ae4cc3ae54972902f4949a57cecc4e31c87"
+    },
+    {
+      "changes": [],
+      "path": "scripts/check-upgrade-parity.py",
+      "public_bytes": 13364,
+      "public_sha256": "1a0505ac0fdb0096415a3e9844b65942445446bd7f1f84b1293bdfe61189d574",
+      "selection": "explicit_release_addition",
+      "source_bytes": 13364,
+      "source_sha256": "1a0505ac0fdb0096415a3e9844b65942445446bd7f1f84b1293bdfe61189d574"
+    },
+    {
+      "changes": [],
+      "path": "scripts/collect-claude-evidence.py",
+      "public_bytes": 4891,
+      "public_sha256": "4de8fc8c9de7b69628d175c484e3a70bf6f42756cdef8d9876190f68b1397e6a",
+      "selection": "tracked",
+      "source_bytes": 4891,
+      "source_sha256": "4de8fc8c9de7b69628d175c484e3a70bf6f42756cdef8d9876190f68b1397e6a"
+    },
+    {
+      "changes": [],
+      "path": "scripts/collect-native-evidence.py",
+      "public_bytes": 3067,
+      "public_sha256": "001cfb7f3833fa07812660ce1182ecee547d6ac0c5a4679e97c07be2ca1e0d49",
+      "selection": "tracked",
+      "source_bytes": 3067,
+      "source_sha256": "001cfb7f3833fa07812660ce1182ecee547d6ac0c5a4679e97c07be2ca1e0d49"
+    },
+    {
+      "changes": [],
+      "path": "scripts/collect-notices.py",
+      "public_bytes": 2330,
+      "public_sha256": "3e5a2e67683a4490383813abb65e85efc3c16d7d17661b70afb893ff3452593b",
+      "selection": "tracked",
+      "source_bytes": 2330,
+      "source_sha256": "3e5a2e67683a4490383813abb65e85efc3c16d7d17661b70afb893ff3452593b"
+    },
+    {
+      "changes": [],
+      "path": "scripts/entry.py",
+      "public_bytes": 41,
+      "public_sha256": "3f5991df5e56158b3a50dc8971e4615d9c9af2f986e6c21e069e5f14f1f2dd3c",
+      "selection": "tracked",
+      "source_bytes": 41,
+      "source_sha256": "3f5991df5e56158b3a50dc8971e4615d9c9af2f986e6c21e069e5f14f1f2dd3c"
+    },
+    {
+      "changes": [],
+      "path": "scripts/instalar.sh",
+      "public_bytes": 3311,
+      "public_sha256": "9622bbe56dca9ece68ab2c9b74665daa4b380d4cef5a0f33f26f1e55aaf91b3a",
+      "selection": "tracked",
+      "source_bytes": 3311,
+      "source_sha256": "9622bbe56dca9ece68ab2c9b74665daa4b380d4cef5a0f33f26f1e55aaf91b3a"
+    },
+    {
+      "changes": [],
+      "path": "scripts/install-check.swift",
+      "public_bytes": 554,
+      "public_sha256": "06812a86a85bef8e62ad4402fa260bdeabbcb3b3d5ddcc401fd57a34a7ee88eb",
+      "selection": "tracked",
+      "source_bytes": 554,
+      "source_sha256": "06812a86a85bef8e62ad4402fa260bdeabbcb3b3d5ddcc401fd57a34a7ee88eb"
+    },
+    {
+      "changes": [],
+      "path": "scripts/media-fixtures.swift",
+      "public_bytes": 935,
+      "public_sha256": "d9ed634ba97d4cd09c93b049bfd0619e563e0a88a04cb9c0401f8a518797f40e",
+      "selection": "tracked",
+      "source_bytes": 935,
+      "source_sha256": "d9ed634ba97d4cd09c93b049bfd0619e563e0a88a04cb9c0401f8a518797f40e"
+    },
+    {
+      "changes": [],
+      "path": "scripts/prepare-effort-case.py",
+      "public_bytes": 4409,
+      "public_sha256": "6f10e328970b482384c8061818d41c560bf4d8280878dc91b85c69390ccd1ae1",
+      "selection": "tracked",
+      "source_bytes": 4409,
+      "source_sha256": "6f10e328970b482384c8061818d41c560bf4d8280878dc91b85c69390ccd1ae1"
+    },
+    {
+      "changes": [],
+      "path": "scripts/prepare-native-case.py",
+      "public_bytes": 2019,
+      "public_sha256": "4442b7f842c880b929ee207630aa6ed8dc2ef7f1e2645fea82a0a00160dfbf69",
+      "selection": "tracked",
+      "source_bytes": 2019,
+      "source_sha256": "4442b7f842c880b929ee207630aa6ed8dc2ef7f1e2645fea82a0a00160dfbf69"
+    },
+    {
+      "changes": [],
+      "path": "scripts/prepare-operations-case.py",
+      "public_bytes": 1953,
+      "public_sha256": "9135ead023e7cfc1dd2df876df9314ef14b6d86ab48d8e2d1dcdcada7c3ad2b7",
+      "selection": "tracked",
+      "source_bytes": 1953,
+      "source_sha256": "9135ead023e7cfc1dd2df876df9314ef14b6d86ab48d8e2d1dcdcada7c3ad2b7"
+    },
+    {
+      "changes": [],
+      "path": "scripts/prepare-transfer-case.py",
+      "public_bytes": 3653,
+      "public_sha256": "6542964e1f7732af59e393d51ad3592bd759c0349e2d59b9756acb17addddee5",
+      "selection": "tracked",
+      "source_bytes": 3653,
+      "source_sha256": "6542964e1f7732af59e393d51ad3592bd759c0349e2d59b9756acb17addddee5"
+    },
+    {
+      "changes": [],
+      "path": "scripts/redact-evidence.py",
+      "public_bytes": 1559,
+      "public_sha256": "17f4bce199b71d211c20cbfebb8d8162873b34a8150471a57d441015355949c4",
+      "selection": "tracked",
+      "source_bytes": 1559,
+      "source_sha256": "17f4bce199b71d211c20cbfebb8d8162873b34a8150471a57d441015355949c4"
+    },
+    {
+      "changes": [],
+      "path": "scripts/run-native-turn.py",
+      "public_bytes": 3955,
+      "public_sha256": "ccbc8c4b1c2a410f81b113c25636470021de02d79f672f43b8a8f991efae7d4c",
+      "selection": "tracked",
+      "source_bytes": 3955,
+      "source_sha256": "ccbc8c4b1c2a410f81b113c25636470021de02d79f672f43b8a8f991efae7d4c"
+    },
+    {
+      "changes": [],
+      "path": "scripts/serve-site.sh",
+      "public_bytes": 793,
+      "public_sha256": "60513f5f26893966cef8a26b6e03cba912afedb1eb97e4c84a65d851abd6ac4f",
+      "selection": "tracked",
+      "source_bytes": 793,
+      "source_sha256": "60513f5f26893966cef8a26b6e03cba912afedb1eb97e4c84a65d851abd6ac4f"
+    },
+    {
+      "changes": [],
+      "path": "scripts/update-antigravity-release-status.py",
+      "public_bytes": 6472,
+      "public_sha256": "665ef15bb27e2a8816602527cdaf0b67dd19d14727e67ded2f004c97d1f4fd42",
+      "selection": "tracked",
+      "source_bytes": 6472,
+      "source_sha256": "665ef15bb27e2a8816602527cdaf0b67dd19d14727e67ded2f004c97d1f4fd42"
+    },
+    {
+      "changes": [],
+      "path": "scripts/update-release-status.py",
+      "public_bytes": 16345,
+      "public_sha256": "5bf67f1a0dbdaed05d196308fb1b18e791f21cb50f3b347c636341bbc54cbf01",
+      "selection": "tracked",
+      "source_bytes": 16345,
+      "source_sha256": "5bf67f1a0dbdaed05d196308fb1b18e791f21cb50f3b347c636341bbc54cbf01"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/__init__.py",
+      "public_bytes": 96,
+      "public_sha256": "a7f30e053c1cc602eca22f066a7cf5b327583c46c8e93be61ccdc59ff438c199",
+      "selection": "tracked",
+      "source_bytes": 96,
+      "source_sha256": "a7f30e053c1cc602eca22f066a7cf5b327583c46c8e93be61ccdc59ff438c199"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/__main__.py",
+      "public_bytes": 29,
+      "public_sha256": "cf7390a2508a0fcad4777a4a629fc5212ab655cb45845975995f835676a834e3",
+      "selection": "tracked",
+      "source_bytes": 29,
+      "source_sha256": "cf7390a2508a0fcad4777a4a629fc5212ab655cb45845975995f835676a834e3"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/antigravity.py",
+      "public_bytes": 12740,
+      "public_sha256": "0d639622e69315594267013e14907aa2616772935eccf444b203c3d3fad8f3b3",
+      "selection": "tracked",
+      "source_bytes": 12740,
+      "source_sha256": "0d639622e69315594267013e14907aa2616772935eccf444b203c3d3fad8f3b3"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/api.py",
+      "public_bytes": 21857,
+      "public_sha256": "826e260f86f84eb18253067c7058355b9994e07f46d795aca8946105c5a071ae",
+      "selection": "tracked",
+      "source_bytes": 21857,
+      "source_sha256": "826e260f86f84eb18253067c7058355b9994e07f46d795aca8946105c5a071ae"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/capabilities.py",
+      "public_bytes": 8686,
+      "public_sha256": "bf1dbfb95fdf8081411cd81752d33759f154e527052bed48ec45bd4310ca4920",
+      "selection": "tracked",
+      "source_bytes": 8686,
+      "source_sha256": "bf1dbfb95fdf8081411cd81752d33759f154e527052bed48ec45bd4310ca4920"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/cli.py",
+      "public_bytes": 4893,
+      "public_sha256": "28baf805175ecc6fbf5fa170b9cabf238dbf7addc86b767fae8d6384a95e22b8",
+      "selection": "tracked",
+      "source_bytes": 4893,
+      "source_sha256": "28baf805175ecc6fbf5fa170b9cabf238dbf7addc86b767fae8d6384a95e22b8"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/contracts.py",
+      "public_bytes": 8865,
+      "public_sha256": "2d4d39d0c8f2831078f3353daf8e2276b081c13e8b83074534a171e589f22383",
+      "selection": "tracked",
+      "source_bytes": 8865,
+      "source_sha256": "2d4d39d0c8f2831078f3353daf8e2276b081c13e8b83074534a171e589f22383"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/evaluation.py",
+      "public_bytes": 5526,
+      "public_sha256": "9a9fa63fd6848fd03d9a5d5fbe6e91aa03e110429d8c3b4c7de317d4d2578d3f",
+      "selection": "tracked",
+      "source_bytes": 5526,
+      "source_sha256": "9a9fa63fd6848fd03d9a5d5fbe6e91aa03e110429d8c3b4c7de317d4d2578d3f"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/extract.py",
+      "public_bytes": 4159,
+      "public_sha256": "2a03ddaf041356cfdbced3154919624ac5fa6d9225aae43e7381f2243186ade3",
+      "selection": "tracked",
+      "source_bytes": 4159,
+      "source_sha256": "2a03ddaf041356cfdbced3154919624ac5fa6d9225aae43e7381f2243186ade3"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/extraction_cache.py",
+      "public_bytes": 2209,
+      "public_sha256": "f578357d46cfe654963d3198b67a7f349ee57edfeda10c017d253479bcef0c2b",
+      "selection": "tracked",
+      "source_bytes": 2209,
+      "source_sha256": "f578357d46cfe654963d3198b67a7f349ee57edfeda10c017d253479bcef0c2b"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/mcp.py",
+      "public_bytes": 15929,
+      "public_sha256": "a67301af9627a56e5928ec50ade8f119f9eed61f693af95b8f4b8c16cfdd5766",
+      "selection": "tracked",
+      "source_bytes": 15929,
+      "source_sha256": "a67301af9627a56e5928ec50ade8f119f9eed61f693af95b8f4b8c16cfdd5766"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/memory.py",
+      "public_bytes": 45745,
+      "public_sha256": "f15dd091607accfa7de26fc6b571b8670523710617c3c82c0ddf697f148144cb",
+      "selection": "tracked",
+      "source_bytes": 45745,
+      "source_sha256": "f15dd091607accfa7de26fc6b571b8670523710617c3c82c0ddf697f148144cb"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/migrate.py",
+      "public_bytes": 131556,
+      "public_sha256": "39297bb3067cb39334eba7af060c8e59955701a5b837495d7e29fb9d35051944",
+      "selection": "tracked",
+      "source_bytes": 131556,
+      "source_sha256": "39297bb3067cb39334eba7af060c8e59955701a5b837495d7e29fb9d35051944"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/models.py",
+      "public_bytes": 8578,
+      "public_sha256": "93f0f434e969200121f6fedee2a44d773e14b511305c6ab997f9046e55083c1c",
+      "selection": "tracked",
+      "source_bytes": 8578,
+      "source_sha256": "93f0f434e969200121f6fedee2a44d773e14b511305c6ab997f9046e55083c1c"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/native_models.py",
+      "public_bytes": 13777,
+      "public_sha256": "4b6a9c52987ca07205e1a1e06a992909dba5186e9f2c6c63a6a11c88c1574cf2",
+      "selection": "tracked",
+      "source_bytes": 13777,
+      "source_sha256": "4b6a9c52987ca07205e1a1e06a992909dba5186e9f2c6c63a6a11c88c1574cf2"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/portability.py",
+      "public_bytes": 1841,
+      "public_sha256": "a9a9a755816be8c2ee8bfe89b6b0250ffbeeece9ec142f70a7163b98c803f5b6",
+      "selection": "tracked",
+      "source_bytes": 1841,
+      "source_sha256": "a9a9a755816be8c2ee8bfe89b6b0250ffbeeece9ec142f70a7163b98c803f5b6"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/quality.py",
+      "public_bytes": 7994,
+      "public_sha256": "f7ec2aa6302b407079111ac345ec83a0d9747090846e623ad21b4c0d79905abb",
+      "selection": "tracked",
+      "source_bytes": 7994,
+      "source_sha256": "f7ec2aa6302b407079111ac345ec83a0d9747090846e623ad21b4c0d79905abb"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/retrieval.py",
+      "public_bytes": 2031,
+      "public_sha256": "80f9ddc998fb0195c220d1b4b3664c65524f1a894a2a8d6b38febfedebe2ec9a",
+      "selection": "tracked",
+      "source_bytes": 2031,
+      "source_sha256": "80f9ddc998fb0195c220d1b4b3664c65524f1a894a2a8d6b38febfedebe2ec9a"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/semantic.py",
+      "public_bytes": 27046,
+      "public_sha256": "7d98379be673f89e87abed74035b09606c827ed1059767bc7b484488af960a4e",
+      "selection": "tracked",
+      "source_bytes": 27046,
+      "source_sha256": "7d98379be673f89e87abed74035b09606c827ed1059767bc7b484488af960a4e"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/setup.py",
+      "public_bytes": 32201,
+      "public_sha256": "8782a323e8e23487013a05a437ecb2957ac5689a55b1c96d3b0d343db178d3fd",
+      "selection": "tracked",
+      "source_bytes": 32201,
+      "source_sha256": "8782a323e8e23487013a05a437ecb2957ac5689a55b1c96d3b0d343db178d3fd"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/store.py",
+      "public_bytes": 22665,
+      "public_sha256": "ce1e52397e740d20021da79d0d6e4f698961c416de99fb5e8cbee49072daa9d4",
+      "selection": "tracked",
+      "source_bytes": 22665,
+      "source_sha256": "ce1e52397e740d20021da79d0d6e4f698961c416de99fb5e8cbee49072daa9d4"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/sync.py",
+      "public_bytes": 18717,
+      "public_sha256": "8be4f42e7fd4e8c6d1a08d2a7ce82404e3e2a4ad84b0f73d3f48e08d01760161",
+      "selection": "tracked",
+      "source_bytes": 18717,
+      "source_sha256": "8be4f42e7fd4e8c6d1a08d2a7ce82404e3e2a4ad84b0f73d3f48e08d01760161"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/vector_scoring.py",
+      "public_bytes": 3695,
+      "public_sha256": "26af93068b81fcadbe8ed73d2cd2f58f0ce14d278f8f1a0bd1105e4e218266bd",
+      "selection": "tracked",
+      "source_bytes": 3695,
+      "source_sha256": "26af93068b81fcadbe8ed73d2cd2f58f0ce14d278f8f1a0bd1105e4e218266bd"
+    },
+    {
+      "changes": [],
+      "path": "second_brain/work.py",
+      "public_bytes": 34638,
+      "public_sha256": "2b540590a6d232f6b42802c4328a5209cb3cba6c1378f53d34f3ec8d424935e4",
+      "selection": "tracked",
+      "source_bytes": 34638,
+      "source_sha256": "2b540590a6d232f6b42802c4328a5209cb3cba6c1378f53d34f3ec8d424935e4"
+    },
+    {
+      "changes": [],
+      "path": "tests/fixtures/second-brain-5.1-runtime.tar.gz",
+      "public_bytes": 102559,
+      "public_sha256": "219589244279fdb7cf5ae062a6f6bc191f48c51aa910b622712a913f1dab56ba",
+      "selection": "explicit_release_addition",
+      "source_bytes": 102559,
+      "source_sha256": "219589244279fdb7cf5ae062a6f6bc191f48c51aa910b622712a913f1dab56ba"
+    },
+    {
+      "changes": [],
+      "path": "tests/fixtures/semantic_cases.json",
+      "public_bytes": 10661,
+      "public_sha256": "b012696ef686a9715b908de7cf92209bb543cb4843fb46280f44ec2f1ccf5416",
+      "selection": "tracked",
+      "source_bytes": 10661,
+      "source_sha256": "b012696ef686a9715b908de7cf92209bb543cb4843fb46280f44ec2f1ccf5416"
+    },
+    {
+      "changes": [],
+      "path": "tests/fixtures/semantic_holdout.json",
+      "public_bytes": 10451,
+      "public_sha256": "15789f7c5c0b32a337f1aed935df352416284e7407a0e3becb77ef2bc0d1838e",
+      "selection": "tracked",
+      "source_bytes": 10451,
+      "source_sha256": "15789f7c5c0b32a337f1aed935df352416284e7407a0e3becb77ef2bc0d1838e"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_antigravity.py",
+      "public_bytes": 24311,
+      "public_sha256": "fe78c1f761d690b4f427629b5618030544f05bbafd7a788cd99003381f2948ad",
+      "selection": "tracked",
+      "source_bytes": 24311,
+      "source_sha256": "fe78c1f761d690b4f427629b5618030544f05bbafd7a788cd99003381f2948ad"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_antigravity_registration.py",
+      "public_bytes": 18265,
+      "public_sha256": "ccc8a82a5d7e3b8fcc589427e4b2a51acd9f5c68f7a2b4c5a3c68f4a9a2766e7",
+      "selection": "tracked",
+      "source_bytes": 18265,
+      "source_sha256": "ccc8a82a5d7e3b8fcc589427e4b2a51acd9f5c68f7a2b4c5a3c68f4a9a2766e7"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_benchmark_metrics.py",
+      "public_bytes": 4347,
+      "public_sha256": "e78be912e7fe81b8356408584bcc866df8ca375632e02dfb7b6b0ef14103df8b",
+      "selection": "tracked",
+      "source_bytes": 4347,
+      "source_sha256": "e78be912e7fe81b8356408584bcc866df8ca375632e02dfb7b6b0ef14103df8b"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_boundaries.py",
+      "public_bytes": 4172,
+      "public_sha256": "1b57470df223a045b8ca9141d5ca94a943aa4186d569941eb23e77ec596cc7fb",
+      "selection": "tracked",
+      "source_bytes": 4172,
+      "source_sha256": "1b57470df223a045b8ca9141d5ca94a943aa4186d569941eb23e77ec596cc7fb"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_capabilities.py",
+      "public_bytes": 13362,
+      "public_sha256": "1264364c07985e9f10de726eead592dce6686137a7ae1e1872beb08e89702c36",
+      "selection": "tracked",
+      "source_bytes": 13362,
+      "source_sha256": "1264364c07985e9f10de726eead592dce6686137a7ae1e1872beb08e89702c36"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_continuity.py",
+      "public_bytes": 20307,
+      "public_sha256": "85279f19dfa792bb588b740b013deccd278ef79f7c8b1578abfce318cc0ef7ff",
+      "selection": "tracked",
+      "source_bytes": 20307,
+      "source_sha256": "85279f19dfa792bb588b740b013deccd278ef79f7c8b1578abfce318cc0ef7ff"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_delivery_and_provenance.py",
+      "public_bytes": 7213,
+      "public_sha256": "fc220922a41865898862271df901972cdd1b9195ac01f3b7cb0976251b34a730",
+      "selection": "tracked",
+      "source_bytes": 7213,
+      "source_sha256": "fc220922a41865898862271df901972cdd1b9195ac01f3b7cb0976251b34a730"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_diagnostics.py",
+      "public_bytes": 1772,
+      "public_sha256": "93453cae5a47fce4bf90b5d20f449dd41f79fee89ed16a2607596cd4c530302a",
+      "selection": "tracked",
+      "source_bytes": 1772,
+      "source_sha256": "93453cae5a47fce4bf90b5d20f449dd41f79fee89ed16a2607596cd4c530302a"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_elaboration_closure.py",
+      "public_bytes": 11588,
+      "public_sha256": "84706ed652b593675cb994976d03cfa7304c931437f8c54d9d77f20b827851bb",
+      "selection": "tracked",
+      "source_bytes": 11588,
+      "source_sha256": "84706ed652b593675cb994976d03cfa7304c931437f8c54d9d77f20b827851bb"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_freshness.py",
+      "public_bytes": 2050,
+      "public_sha256": "e4cb27906ce0711912c33ec6ca8756ad837a4791d0b90d809893dbcb201a465b",
+      "selection": "tracked",
+      "source_bytes": 2050,
+      "source_sha256": "e4cb27906ce0711912c33ec6ca8756ad837a4791d0b90d809893dbcb201a465b"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_interfaces.py",
+      "public_bytes": 9254,
+      "public_sha256": "2d5286e1bb268204406331deb02bc707b8e78fe1e8d56771fcb559b8c93e5731",
+      "selection": "tracked",
+      "source_bytes": 9254,
+      "source_sha256": "2d5286e1bb268204406331deb02bc707b8e78fe1e8d56771fcb559b8c93e5731"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_job_gates.py",
+      "public_bytes": 21135,
+      "public_sha256": "5d1a3d7a8c7dc6d1be44426411ffd100557ac391b4693f927ed005cef24a2480",
+      "selection": "tracked",
+      "source_bytes": 21135,
+      "source_sha256": "5d1a3d7a8c7dc6d1be44426411ffd100557ac391b4693f927ed005cef24a2480"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_memory_improvements.py",
+      "public_bytes": 9060,
+      "public_sha256": "ded2014ea6141c5b11f944439a01f0156d84a4b825b2c8d79c5dd52468d26fcc",
+      "selection": "tracked",
+      "source_bytes": 9060,
+      "source_sha256": "ded2014ea6141c5b11f944439a01f0156d84a4b825b2c8d79c5dd52468d26fcc"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_method.py",
+      "public_bytes": 3558,
+      "public_sha256": "b34374463b8ebc38eff00ef38fa888943ea78915f04ddfff3a68c2b6352173ce",
+      "selection": "tracked",
+      "source_bytes": 3558,
+      "source_sha256": "b34374463b8ebc38eff00ef38fa888943ea78915f04ddfff3a68c2b6352173ce"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_migration.py",
+      "public_bytes": 34346,
+      "public_sha256": "2932582e84e0bd50ddca213b1b973712dc5be18bc1a1203f985f771e21f666d2",
+      "selection": "tracked",
+      "source_bytes": 34346,
+      "source_sha256": "2932582e84e0bd50ddca213b1b973712dc5be18bc1a1203f985f771e21f666d2"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_models_plan.py",
+      "public_bytes": 6516,
+      "public_sha256": "dd817c6189143b78a26116214cfbaa7b543fcd2f45d6c7ecf1e9085b3304df3c",
+      "selection": "tracked",
+      "source_bytes": 6516,
+      "source_sha256": "dd817c6189143b78a26116214cfbaa7b543fcd2f45d6c7ecf1e9085b3304df3c"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_native_models.py",
+      "public_bytes": 6861,
+      "public_sha256": "48f7730c1b9b71d606836efb9b7b862254601c5acd6e06e67e6594c06940b14c",
+      "selection": "tracked",
+      "source_bytes": 6861,
+      "source_sha256": "48f7730c1b9b71d606836efb9b7b862254601c5acd6e06e67e6594c06940b14c"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_portability.py",
+      "public_bytes": 2113,
+      "public_sha256": "7523853a2197a5288430fe83db5fc092a530d34f3bcc2643ec4849387056f9e8",
+      "selection": "tracked",
+      "source_bytes": 2113,
+      "source_sha256": "7523853a2197a5288430fe83db5fc092a530d34f3bcc2643ec4849387056f9e8"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_portable_installer.py",
+      "public_bytes": 1781,
+      "public_sha256": "951d2c84cde6960ff13282c8cc4a05bae044570f5eb029029bf0f70db9ec21ff",
+      "selection": "tracked",
+      "source_bytes": 1781,
+      "source_sha256": "951d2c84cde6960ff13282c8cc4a05bae044570f5eb029029bf0f70db9ec21ff"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_quality.py",
+      "public_bytes": 4045,
+      "public_sha256": "6ac155a7dfd2408b0579702e6e8deac56315d240eb19de47bece9df45aeb7f0f",
+      "selection": "tracked",
+      "source_bytes": 4045,
+      "source_sha256": "6ac155a7dfd2408b0579702e6e8deac56315d240eb19de47bece9df45aeb7f0f"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_quick_reply.py",
+      "public_bytes": 3348,
+      "public_sha256": "9b8c59c56c007d8e5eca5e45c5ce3022e543829106648ee8a9b6d4ddf6864f78",
+      "selection": "tracked",
+      "source_bytes": 3348,
+      "source_sha256": "9b8c59c56c007d8e5eca5e45c5ce3022e543829106648ee8a9b6d4ddf6864f78"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_release_gate_antigravity.py",
+      "public_bytes": 9741,
+      "public_sha256": "be7758d0f6bbff29141f9bae95882ba1364fe61e2c592773f519f6778f84864c",
+      "selection": "tracked",
+      "source_bytes": 9741,
+      "source_sha256": "be7758d0f6bbff29141f9bae95882ba1364fe61e2c592773f519f6778f84864c"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_release_identity.py",
+      "public_bytes": 1338,
+      "public_sha256": "ee33538b010a6f7eb00fab2ec5ee7b8e31e48dad598114f441910c46c5be84a9",
+      "selection": "tracked",
+      "source_bytes": 1338,
+      "source_sha256": "ee33538b010a6f7eb00fab2ec5ee7b8e31e48dad598114f441910c46c5be84a9"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_retrieval_scale.py",
+      "public_bytes": 16913,
+      "public_sha256": "8db19df82b9e3afb485e69fa3d443e19170a5c4617643c6a8d3d064588ec7c17",
+      "selection": "tracked",
+      "source_bytes": 16913,
+      "source_sha256": "8db19df82b9e3afb485e69fa3d443e19170a5c4617643c6a8d3d064588ec7c17"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_runtime.py",
+      "public_bytes": 17803,
+      "public_sha256": "9ad9c883a8adb5051c4bc43e715e859054a328812519c9307c9c5d007feb77c1",
+      "selection": "tracked",
+      "source_bytes": 17803,
+      "source_sha256": "9ad9c883a8adb5051c4bc43e715e859054a328812519c9307c9c5d007feb77c1"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_semantic_local.py",
+      "public_bytes": 3141,
+      "public_sha256": "5fa6e181559865f04a7a7e27f6ebaa473b77d27044204dd9b628a6f9baf4b466",
+      "selection": "tracked",
+      "source_bytes": 3141,
+      "source_sha256": "5fa6e181559865f04a7a7e27f6ebaa473b77d27044204dd9b628a6f9baf4b466"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_semantic_optimizations.py",
+      "public_bytes": 19363,
+      "public_sha256": "f5370c15d9f9c92536989f1908025309cf09aace4ce7d73594fe148e84cf75dc",
+      "selection": "tracked",
+      "source_bytes": 19363,
+      "source_sha256": "f5370c15d9f9c92536989f1908025309cf09aace4ce7d73594fe148e84cf75dc"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_semantic_review.py",
+      "public_bytes": 16870,
+      "public_sha256": "cc3b5db1efdf0518f3000ba7bd15259f4b0283baa74714a8bab7009c32cc38d1",
+      "selection": "tracked",
+      "source_bytes": 16870,
+      "source_sha256": "cc3b5db1efdf0518f3000ba7bd15259f4b0283baa74714a8bab7009c32cc38d1"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_setup_profiles.py",
+      "public_bytes": 5806,
+      "public_sha256": "580331a819e65101e5dd105b101c84c91bf0ddcdcf2eb8e7797449d0c8eb3b5e",
+      "selection": "tracked",
+      "source_bytes": 5806,
+      "source_sha256": "580331a819e65101e5dd105b101c84c91bf0ddcdcf2eb8e7797449d0c8eb3b5e"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_source_package.py",
+      "public_bytes": 4934,
+      "public_sha256": "024b4aacd567e1e9df19800df640471ba0b8aad3b5243a30d66a2ac472022276",
+      "selection": "explicit_release_addition",
+      "source_bytes": 4934,
+      "source_sha256": "024b4aacd567e1e9df19800df640471ba0b8aad3b5243a30d66a2ac472022276"
+    },
+    {
+      "changes": [],
+      "path": "tests/test_tool_context.py",
+      "public_bytes": 5643,
+      "public_sha256": "bfe1e1b4b5dd07ea63a0b3b09c856be412cda90b439d4dc15a0f022eeb07515f",
+      "selection": "tracked",
+      "source_bytes": 5643,
+      "source_sha256": "bfe1e1b4b5dd07ea63a0b3b09c856be412cda90b439d4dc15a0f022eeb07515f"
+    }
+  ],
+  "licensing": "No project license was present in the selected source. No project license is added. Third-party notices and licenses are preserved.",
+  "privacy": "Personal home prefixes replaced; synthetic fixture identities retained. Private migration folder lists replaced by exact aggregate counts. Originals and their hashes remain private.",
+  "schema": 1,
+  "selection": "Allowlisted regular tracked product files and explicitly selected release additions; no Git history, private instance, site, build output or environment",
+  "state": "candidate_not_public"
+}

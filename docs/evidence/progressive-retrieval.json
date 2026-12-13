@@ -1,0 +1,40 @@
+{
+  "kind": "synthetic_api_retrieval_integration",
+  "measurements": [
+    {
+      "noise_notes": 100,
+      "card_chars": 392,
+      "explicit_read_chars": 185,
+      "branches_expanded": 1,
+      "decisive_clause_exact": true,
+      "history_distinct": true,
+      "original_sha256": "9ca84646b72dc3842e1dc355e23afa38db64e088ebb1bd938e85b489faad7618",
+      "seconds": 0.0021
+    },
+    {
+      "noise_notes": 1000,
+      "card_chars": 392,
+      "explicit_read_chars": 185,
+      "branches_expanded": 1,
+      "decisive_clause_exact": true,
+      "history_distinct": true,
+      "original_sha256": "9ca84646b72dc3842e1dc355e23afa38db64e088ebb1bd938e85b489faad7618",
+      "seconds": 0.0008
+    },
+    {
+      "noise_notes": 3000,
+      "card_chars": 392,
+      "explicit_read_chars": 185,
+      "branches_expanded": 1,
+      "decisive_clause_exact": true,
+      "history_distinct": true,
+      "original_sha256": "9ca84646b72dc3842e1dc355e23afa38db64e088ebb1bd938e85b489faad7618",
+      "seconds": 0.0008
+    }
+  ],
+  "limits": [
+    "Known query and exact offset, not an LLM discovery benchmark",
+    "Characters are not model tokens",
+    "Lexical retrieval requires agent-supplied variants; no semantic completeness claim"
+  ]
+}

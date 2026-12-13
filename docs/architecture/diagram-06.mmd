@@ -1,0 +1,33 @@
+flowchart TB
+    P1[1 Portada] --> P2{2 Crea tu base de conocimiento}
+    P2 -->|Crear un espacio| P3{3 ¿Dónde vas a usarlo?}
+    P2 -->|Ya tengo › En este Mac: carpeta con instance.json| P5
+    P2 -->|Ya tengo › En la nube: GitHub con código de dispositivo, repositorio con data/identity.json, Dropbox| P5
+    P2 -->|Ya tengo › En la versión anterior: bóveda 4.3.1 con .second-brain/instance.json 4.x y memoria/indice.md, nombre «carpeta 5.0», chats de 4.3.1 cerrados| P3
+    P3 -->|Solo en este Mac| P5[5 Entorno: Claude Code y/o Codex]
+    P3 -->|En varios equipos| P4[4 Conecta la nube: Dropbox y GitHub en verde]
+    P4 --> P5
+    P5 --> P6[6 Permisos del cliente: ask_first o never_ask]
+    P6 --> P7[7 Permisos del Mac: accesibilidad, pantalla, disco, Chrome]
+    P7 -->|Continuar o Hacer más tarde| P8[8 Preparando]
+    P8 --> RT[RuntimeInstall: validar huellas y copiar a runtimes/build]
+    RT --> K{Ruta}
+    K -->|A nuevo local| I1[init]
+    K -->|B nuevo en la nube| I2[init --vault Dropbox, sync configure git, sync]
+    K -->|C desde la nube| I3[restore --provider git --vault Dropbox]
+    K -->|D espacio existente| I4[sin cambios en la memoria]
+    K -->|E migrar desde 4.3.1| I5[init y migrate --from bóveda: --originals clone en local, skip en la nube. Idempotente al reintentar]
+    I5 -->|varios equipos| I2b[sync configure git y sync]
+    I2b --> SU
+    I5 -->|solo este Mac| SU
+    I1 --> SU[setup --client --profile]
+    I2 --> SU
+    I3 --> SU
+    I4 --> SU
+    SU --> P9{9 Todo listo}
+    P9 -->|Espacio nuevo| W1[Abrir cliente y escribir Bienvenida]
+    P9 -->|Espacio existente o recuperado| W2[Abrir cliente y continuar, sin bienvenida]
+    P9 -->|Migrado| W3[Tu memoria de 4.3.1 ya está aquí: recuentos y aviso de pesados enlazados o pendientes, sin bienvenida]
+    I2 -.->|GitHub aún no responde| N1[Aviso: se publicará solo, seguir]
+    I3 -.->|Originales aún no llegados| N2[Aviso: llegarán por Dropbox, seguir]
+    SU -.->|Fallo| FA[Paso en rojo, explicación y Atrás, nada se pierde]

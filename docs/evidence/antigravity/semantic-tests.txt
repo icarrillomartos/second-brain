@@ -1,0 +1,13 @@
+test_long_query_degrades_explicitly (test_semantic_local.RealLocalEncoder) ... /private/tmp/sb-antigravity-build39/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/example/Documents/second-brain-antigravity-5.2/second_brain/semantic.py:55: UserWarning: The model sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 now uses mean pooling instead of CLS embedding. In order to preserve the previous behaviour, consider either pinning fastembed version to 0.5.1 or using `add_custom_model` functionality.
+  self.model = TextEmbedding(model_name=config['model'], specific_model_path=str(directory),
+ok
+test_long_text_is_segmented_without_loss (test_semantic_local.RealLocalEncoder) ... ok
+test_mixed_lengths_encode_offline (test_semantic_local.RealLocalEncoder) ... ok
+test_real_index_and_readable_provenance (test_semantic_local.RealLocalEncoder) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.411s
+
+OK

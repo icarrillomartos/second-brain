@@ -1,0 +1,16 @@
+{
+  "kind": "real_CLI_processes_with_local_Git_remote",
+  "recovered_identity": true,
+  "freshness_before_context": true,
+  "onboarding_not_repeated": true,
+  "offline_local_progress": true,
+  "offline_marked_pending": true,
+  "local_advance_preserved_after_reconnect": true,
+  "original_bytes_recovered": true,
+  "program_version_unchanged": true,
+  "limits": [
+    "Two directories, one Mac",
+    "No claim of cloud credentials or physical transfer",
+    "Remote unavailability induced by moving the disposable bare repository"
+  ]
+}

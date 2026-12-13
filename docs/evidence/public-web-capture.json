@@ -1,0 +1,9 @@
+{
+  "kind": "packaged_runtime_public_https_capture",
+  "url": "https://example.com/",
+  "exit_code": 2,
+  "fixture_root": "/var/folders/m7/j10pzgjs1zx4c03217f5j7h40000gn/T/sb-public-capture-t4tne4xn",
+  "runtime_sha256": "760a6b2f79246b0b5c49670f186ce327bda8c496cf898de84962b3f57606e2df",
+  "complete": false,
+  "error": "{\"error\": \"[Errno 8] nodename nor servname provided, or not known\", \"complete\": false}\n"
+}

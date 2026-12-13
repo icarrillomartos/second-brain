@@ -1,0 +1,85 @@
+name: Private Mac Windows Git transport acceptance
+on:
+  workflow_dispatch:
+    inputs:
+      data_branch:
+        description: New isolated audit-* data branch in the private fixture repository
+        required: true
+        default: audit-release-20261213
+permissions:
+  contents: write
+defaults:
+  run:
+    shell: bash
+jobs:
+  seed:
+    if: contains(github.repository, '/second-brain-sync-test-')
+    runs-on: macos-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUTF8: '1'
+      AUDIT_DATA_BRANCH: ${{ inputs.data_branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install .
+      - run: python scripts/check-github-roundtrip.py --phase seed --repository "${{ github.repository }}" --branch "$AUDIT_DATA_BRANCH" --root "${{ runner.temp }}/seed-instance" --exchange exchange --authorization "Authorized fictional private cross-platform release audit"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-seed-fixture
+          path: exchange/
+  windows:
+    needs: seed
+    runs-on: windows-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUTF8: '1'
+      AUDIT_DATA_BRANCH: ${{ inputs.data_branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install .
+      - uses: actions/download-artifact@v4
+        with:
+          name: mac-seed-fixture
+          path: exchange
+      - run: python scripts/check-github-roundtrip.py --phase windows --repository "${{ github.repository }}" --branch "$AUDIT_DATA_BRANCH" --root "${{ runner.temp }}/windows-instance" --exchange exchange --authorization "Authorized fictional private cross-platform release audit"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-roundtrip-fixture
+          path: exchange/
+  verify:
+    needs: windows
+    runs-on: macos-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUTF8: '1'
+      AUDIT_DATA_BRANCH: ${{ inputs.data_branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install .
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-roundtrip-fixture
+          path: exchange
+      - run: python scripts/check-github-roundtrip.py --phase verify --repository "${{ github.repository }}" --branch "$AUDIT_DATA_BRANCH" --root "${{ runner.temp }}/verify-instance" --exchange exchange --authorization "Authorized fictional private cross-platform release audit"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-cross-platform-roundtrip
+          path: exchange/

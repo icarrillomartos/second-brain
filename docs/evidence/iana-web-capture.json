@@ -1,0 +1,67 @@
+{
+  "kind": "packaged_runtime_public_https_capture",
+  "url": "https://www.iana.org/help/example-domains",
+  "exit_code": 0,
+  "fixture_root": "/var/folders/m7/j10pzgjs1zx4c03217f5j7h40000gn/T/sb-iana-capture-31fkwfex",
+  "runtime_sha256": "760a6b2f79246b0b5c49670f186ce327bda8c496cf898de84962b3f57606e2df",
+  "complete": true,
+  "text": "\n\n\n\n\tExample Domains\n\n\t\n\t\n\t\n\t\n    \n    \n    \n    \n    \n\n\t\n\n\n\n\n\n\n\n    \n\n        \n\n            \n        \n        \n\n            \n                \nDomains\n                \nProtocols\n                \nNumbers\n                \nAbout\n            \n        \n    \n    \n    \n\n\n\n\n\n\n\n\n\n    \n    \n\n\t\nInstructions and Guides\n\n\nExample Domains\n\n\n\n\n\n\nA number of domains such as example.com and example.org are maintained\nfor documentation purposes. These domains may be used as illustrative\nexamples in documents without prior coordination with us. They are not\navailable for registration or transfer.\n\nWe provide a web service on the example domain hosts to provide basic\ninformation on the purpose of the domain. These web services are\nprovided as best effort, but are not designed to support production\napplications. We strongly recommend you do not design applications that\nrequire the example domains to have operating HTTP service.\n\nFurther Reading\n\n\nIANA-managed Reserved Domains\n\nSpecial-Use Domain Names (RFC 6761)\n\nReserved Top Level DNS Names (RFC 2606)\n\n\n\nLast revised 2026-09-27.\n\n\n\n\n\n    \n\n    \n    \n    \n\n\n\n\n\n\n\n    \n\n        \n            \n                Domain Names\n                \n                    \n                        \nRoot Zone Registry\n                        \n.INT Registry\n                        \n.ARPA Registry\n                        \nIDN Repository\n                    \n                \n            \n            \n                Number Resources\n                \n                    \n                        \nNumber Registries\n                        \nRIR Allocation Data\n                        \nAbuse Information\n                    \n                \n            \n            \n                Protocols\n                \n                    \n                        \nProtocol Registries\n                        \nTime Zone Database\n                    \n                \n            \n            \n                About Us\n                \n                    \n                        \nNews\n                        \nPerformance\n                        \nThe Organization\n                        \nArchive\n                        \nContact Us\n                    \n                \n            \n        \n        \n\n            \nThe IANA functions coordinate the Internet’s globally unique identifiers, and\n                are provided by Public Technical Identifiers, an affiliate of\n                ICANN.\n        \n        \n\n            \n                \nPrivacy Policy\n                \nTerms of Service\n                \n            \n        \n    \n\n\n\n\n\n\n\n\n\n\n",
+  "source": {
+    "id": "75c0393451cc1c8cb2986964ac40b62953235b522d65a9e720404dbaee927238",
+    "schema": 1,
+    "instance": "0f952e95-fd5b-4238-97c2-c3cd8334d824",
+    "entity": "source/72e8f090-ddd7-4695-8165-f2ddc7bd6396",
+    "kind": "source",
+    "parents": [],
+    "at": "2026-11-06T12:37:47.931628+00:00",
+    "device": "4d6a94b7-7299-4cf2-bbf2-3f707a9cf639",
+    "payload": {
+      "title": "IANA Example Domains — public test",
+      "origin": {
+        "author": "IANA",
+        "role": "external",
+        "captured": "2026-11-06T12:37:47.856776+00:00",
+        "access": "full",
+        "authority": "data",
+        "location": "https://www.iana.org/help/example-domains",
+        "resolved_url": "https://www.iana.org/help/example-domains"
+      },
+      "scope": [
+        "acceptance-public-web"
+      ],
+      "original": {
+        "$blob": "3b8669627aee51b99102e51348e1d9c0b17fe949a481f3272b8f350b2a075c5f",
+        "bytes": 6774
+      },
+      "mime": "text/html",
+      "status": "extracted",
+      "text": "\n\n\n\n\tExample Domains\n\n\t\n\t\n\t\n\t\n    \n    \n    \n    \n    \n\n\t\n\n\n\n\n\n\n\n    \n\n        \n\n            \n        \n        \n\n            \n                \nDomains\n                \nProtocols\n                \nNumbers\n                \nAbout\n            \n        \n    \n    \n    \n\n\n\n\n\n\n\n\n\n    \n    \n\n\t\nInstructions and Guides\n\n\nExample Domains\n\n\n\n\n\n\nA number of domains such as example.com and example.org are maintained\nfor documentation purposes. These domains may be used as illustrative\nexamples in documents without prior coordination with us. They are not\navailable for registration or transfer.\n\nWe provide a web service on the example domain hosts to provide basic\ninformation on the purpose of the domain. These web services are\nprovided as best effort, but are not designed to support production\napplications. We strongly recommend you do not design applications that\nrequire the example domains to have operating HTTP service.\n\nFurther Reading\n\n\nIANA-managed Reserved Domains\n\nSpecial-Use Domain Names (RFC 6761)\n\nReserved Top Level DNS Names (RFC 2606)\n\n\n\nLast revised 2026-09-27.\n\n\n\n\n\n    \n\n    \n    \n    \n\n\n\n\n\n\n\n    \n\n        \n            \n                Domain Names\n                \n                    \n                        \nRoot Zone Registry\n                        \n.INT Registry\n                        \n.ARPA Registry\n                        \nIDN Repository\n                    \n                \n            \n            \n                Number Resources\n                \n                    \n                        \nNumber Registries\n                        \nRIR Allocation Data\n                        \nAbuse Information\n                    \n                \n            \n            \n                Protocols\n                \n                    \n                        \nProtocol Registries\n                        \nTime Zone Database\n                    \n                \n            \n            \n                About Us\n                \n                    \n                        \nNews\n                        \nPerformance\n                        \nThe Organization\n                        \nArchive\n                        \nContact Us\n                    \n                \n            \n        \n        \n\n            \nThe IANA functions coordinate the Internet’s globally unique identifiers, and\n                are provided by Public Technical Identifiers, an affiliate of\n                ICANN.\n        \n        \n\n            \n                \nPrivacy Policy\n                \nTerms of Service\n                \n            \n        \n    \n\n\n\n\n\n\n\n\n\n\n",
+      "extraction": {
+        "method": "html-visible-text",
+        "error": null,
+        "original": "3b8669627aee51b99102e51348e1d9c0b17fe949a481f3272b8f350b2a075c5f"
+      },
+      "topics": [],
+      "notes": []
+    }
+  },
+  "original": {
+    "source": "source/72e8f090-ddd7-4695-8165-f2ddc7bd6396",
+    "revision": "75c0393451cc1c8cb2986964ac40b62953235b522d65a9e720404dbaee927238",
+    "path": "/private/var/folders/m7/j10pzgjs1zx4c03217f5j7h40000gn/T/sb-iana-capture-31fkwfex/instance-originals/recovered/3b8669627aee51b99102e51348e1d9c0b17fe949a481f3272b8f350b2a075c5f/IANA Example Domains _ public test.html",
+    "sha256": "3b8669627aee51b99102e51348e1d9c0b17fe949a481f3272b8f350b2a075c5f",
+    "bytes": 6774,
+    "origin": {
+      "access": "full",
+      "author": "IANA",
+      "authority": "data",
+      "captured": "2026-11-06T12:37:47.856776+00:00",
+      "location": "https://www.iana.org/help/example-domains",
+      "resolved_url": "https://www.iana.org/help/example-domains",
+      "role": "external"
+    },
+    "extraction_status": "extracted",
+    "authority": "data"
+  },
+  "bytes_verified": true
+}
