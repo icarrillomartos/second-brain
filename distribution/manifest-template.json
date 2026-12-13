@@ -1,0 +1,252 @@
+{
+  "schema": 1,
+  "product": "Second Brain",
+  "entry": "./agente.md",
+  "prepared": "2026-12-13",
+  "default_version": "5.3.0",
+  "resources": {
+    "bootstrap": "./bootstrap.py",
+    "status_schema": "./estado.schema.json",
+    "status_example": "./estado.ejemplo.json",
+    "verify": "./verificar.py",
+    "progreso_schema": "./progreso.schema.json",
+    "progreso_example": "./progreso.ejemplo.json",
+    "antigravity_guide": "./antigravity.md"
+  },
+  "packages": [
+    {
+      "version": "5.3.0",
+      "channel": "stable",
+      "recommended": true,
+      "commit": "bb61383f17172dac9a358a84280e4e183ca0d796",
+      "archive": "../documentacion/descargas/second-brain-5.3.0-fuente.zip",
+      "bytes": 274918,
+      "sha256": "05589ed9e61d7002b80bcfaa408f9a18beec187122712409f69ffc643e055813",
+      "source_manifest": "SOURCE.json",
+      "python": "Python 3.12 recommended; Windows requires Python 3.12 x64",
+      "mcp_clients": [
+        "antigravity",
+        "codex",
+        "claude",
+        "both",
+        "all",
+        "codex+antigravity",
+        "claude+antigravity"
+      ],
+      "extractor": "Windows: PDFium + RapidOCR + Whisper small CPU; macOS: Apple extractor",
+      "semantic_extra": "required; included in every Next installation",
+      "gui_installer": false,
+      "release_gate": "pre_publication_reviewed; public bytes and visibility are verified after deployment",
+      "public_distribution": "ready_for_publication",
+      "required_components": [
+        {
+          "id": "runtime",
+          "description": "El programa de Next permite trabajar con tu memoria desde el chat.",
+          "phase": "runtime",
+          "installed_bytes": null
+        },
+        {
+          "id": "local_memory",
+          "description": "La memoria local guarda tu conocimiento y los archivos originales.",
+          "phase": "instance",
+          "installed_bytes": null
+        },
+        {
+          "id": "semantic_dependencies",
+          "description": "Las bibliotecas de búsqueda permiten ejecutar el modelo en tu ordenador.",
+          "phase": "semantic_dependencies",
+          "python_extra": "semantic",
+          "dependencies": [
+            "fastembed==0.7.4",
+            "numpy>=1.24,<2"
+          ],
+          "installed_bytes": null
+        },
+        {
+          "id": "semantic_model",
+          "description": "El modelo local encuentra ideas aunque uses otras palabras.",
+          "phase": "semantic_model",
+          "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "installed_bytes": null
+        },
+        {
+          "id": "semantic_index",
+          "description": "El índice organiza tu memoria para buscar por significado.",
+          "phase": "semantic_index",
+          "installed_bytes": null,
+          "completion": {
+            "enabled": true,
+            "prepared": true,
+            "pending": 0,
+            "building_model": null
+          }
+        }
+      ],
+      "platforms": [
+        "Windows",
+        "Darwin"
+      ],
+      "portable_media": true,
+      "platform_components": {
+        "Windows": [
+          {
+            "id": "pdf_ocr",
+            "phase": "extractor",
+            "description": "Lector PDF y OCR local de imágenes",
+            "python_extra": "media",
+            "dependencies": [
+              "pypdfium2>=4.30,<6",
+              "rapidocr-onnxruntime==1.4.4",
+              "opencv-python<4.12"
+            ],
+            "installed_bytes": null
+          },
+          {
+            "id": "audio_model",
+            "phase": "extractor",
+            "description": "Modelo local de transcripción de audio",
+            "model": "Systran/faster-whisper-small",
+            "dependencies": [
+              "faster-whisper==1.2.1",
+              "av>=11,<19"
+            ],
+            "installed_bytes": null
+          }
+        ]
+      },
+      "previous_validation": {
+        "commit": "ce8f9b6f07f8201363e4ed262c68a1907480e6f8",
+        "ci": "https://github.com/icarrillomartos/second-brain/actions/runs/49050720122",
+        "status": "passed",
+        "tests_per_platform": 246,
+        "platforms": [
+          "Windows Server 2025 x64 / Python 3.12.10",
+          "macOS arm64 / Python 3.12.10"
+        ],
+        "installation": [
+          "runtime",
+          "SQLite",
+          "semantic model download",
+          "semantic index",
+          "MCP stdio",
+          "Windows PDF OCR audio capture"
+        ],
+        "desktop_client_validation": "pending"
+      },
+      "validation": {
+        "commit": "e70dfc4c07280b00e874982dc419cd043660d429",
+        "ci": "https://github.com/icarrillomartos/second-brain/actions/runs/49052686820",
+        "status": "passed",
+        "desktop_client_validation": "Gemini Mac 1.156.8.1774 native acceptance passed; Windows desktop pending",
+        "tests_per_platform": 263,
+        "skipped": 0,
+        "platforms": [
+          "Windows Server 2025 x64 / Python 3.12.10",
+          "macOS arm64 / Python 3.12.10"
+        ],
+        "installation": [
+          "runtime",
+          "SQLite",
+          "semantic model download",
+          "semantic index",
+          "MCP stdio",
+          "Windows PDF OCR audio capture"
+        ]
+      },
+      "antigravity_registration": {
+        "mode": "managed personal registration if project discovery fails",
+        "identity_guard": true,
+        "guide": "./antigravity.md",
+        "native_verification_required": true,
+        "native_evidence": {
+          "platform": "Gemini Mac 1.156.8.1774 / integrated Antigravity",
+          "source_commit": "19b4c1237a673fea88bee3142ab385490971ef21",
+          "checks": [
+            "root and UUID",
+            "capture",
+            "cold retrieval",
+            "correction and unchanged original",
+            "repeat registration and cold retrieval",
+            "managed unregister and preservation of existing plugin"
+          ],
+          "retrieval": "lexical; real semantic model tested separately in automated suite",
+          "windows_gui": "pending"
+        }
+      }
+    }
+  ],
+  "runtime": {
+    "source_zip_only": true,
+    "windows_supported": true,
+    "declared_runtime_targets": [
+      "macOS",
+      "Windows x64",
+      "Linux"
+    ],
+    "verified_runtime_targets": [
+      "macOS",
+      "Windows Server 2025 x64 (CI, no desktop client trajectory)"
+    ],
+    "minimum_python": "3.9",
+    "default_permission_profile": null,
+    "never_request_in_chat": [
+      "password",
+      "OAuth token",
+      "GitHub token",
+      "Dropbox credentials",
+      "SSH private key"
+    ],
+    "windows_architecture": "x64",
+    "windows_python": "3.12",
+    "windows_validation": "Automated runtime, URL installation, embeddings and media CI; client discovery and permissions are verified separately on each target.",
+    "recommended_python": "3.12"
+  },
+  "sync": {
+    "providers": [
+      "git",
+      "folder"
+    ],
+    "git_channel": "immutable events only",
+    "originals_channel": "existing vault folder; Dropbox desktop sync must be independently observed",
+    "credentials": "Use an already authenticated OS credential helper; never store a secret in the remote URL or authorization text."
+  },
+  "resource_sha256": {},
+  "lifecycle": {
+    "supported_modes": [
+      "new",
+      "reuse_update",
+      "recover_other_device",
+      "migrate_legacy"
+    ],
+    "already_current": "Verify every required component and resume pending phases, including semantic dependencies, model and index; no init or onboarding.",
+    "selection": "Recommended compatible version; no downgrade or experimental opt-in by default.",
+    "update_paths": [
+      {
+        "from": "5.1.0",
+        "to": "5.3.0",
+        "instance_schema": 1,
+        "channel": "stable",
+        "requires_explicit_opt_in": false,
+        "validation": "Isolated Mac fixture: identity, profile, events and original hashes preserved, repeated setup, edited config rejection and rollback copy. Windows cannot run the old runtime; prepare new runtime on target and verify recovered instance. Semantic pipeline requires explicit preparation from a valid local model copy and complete reindexing."
+      },
+      {
+        "from": "5.2.0",
+        "to": "5.3.0",
+        "instance_schema": 1,
+        "channel": "stable",
+        "requires_explicit_opt_in": false,
+        "validation": "Isolated Mac fixture: identity, profile, events and original hashes preserved, repeated setup, edited config rejection and rollback copy. Windows cannot run the old runtime; prepare new runtime on target and verify recovered instance. Semantic pipeline requires explicit preparation from a valid local model copy and complete reindexing."
+      }
+    ],
+    "migration_paths": [
+      {
+        "from": "4.3.1",
+        "to": "5.3.0",
+        "validation": "Migrator regression suite and CRLF handling; dry-run and instance-specific review required. Not a complete graphical migration test."
+      }
+    ],
+    "unknown_path": "Stop and preserve current instance; never infer compatibility from version number."
+  },
+  "installation_flow": "agent_guided_url_then_local_mcp",
+  "graphical_installer": "retired_from_current_flow_by_product_decision_2026-12-13"
+}

@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "timezone": "Europe/Madrid",
+  "scope": "Versiones documentadas por releases, etiquetas y revisiones Git conservadas; no se inventan fechas de lanzamiento para candidatos o etiquetas sin release.",
+  "versions": [
+    {
+      "version": "5.3.0",
+      "date": "2026-12-13",
+      "status": "stable",
+      "date_basis": "Fecha de publicación en GitHub",
+      "changes": [
+        "Instalación guiada desde el chat en Mac y Windows x64.",
+        "Una memoria compartida entre Codex, Claude Code y Antigravity.",
+        "Mejoras de recuperación, actualización desde 5.1 y extracción local de documentos y medios."
+      ]
+    },
+    {
+      "version": "5.2.0",
+      "date": "2026-12-08",
+      "status": "candidate",
+      "date_basis": "Fecha de revisión candidata; sin lanzamiento estable",
+      "changes": [
+        "Integración de Antigravity sobre la instancia existente.",
+        "Conservación de las configuraciones de Codex y Claude Code.",
+        "Se mantuvo como candidata: el recorrido gráfico AG-05 no se completó; no se publicó como versión estable."
+      ]
+    },
+    {
+      "version": "5.1.0",
+      "date": "2026-11-23",
+      "status": "historical",
+      "date_basis": "Fecha de publicación en GitHub",
+      "changes": [
+        "Búsqueda híbrida local: texto, embeddings multilingües y relaciones.",
+        "Índice incremental reanudable, diagnóstico y recuperación textual de respaldo.",
+        "La memoria permanece en el ordenador durante la búsqueda semántica."
+      ]
+    },
+    {
+      "version": "5.0.0",
+      "date": "2026-11-12",
+      "status": "historical",
+      "date_basis": "Fecha de publicación en GitHub",
+      "changes": [
+        "Nueva línea de memoria con procedencia y encargos con acuerdo, revisión y recibo.",
+        "Continuidad con GitHub para eventos y Dropbox para originales.",
+        "Instalador Mac y migración desde 4.3.1."
+      ]
+    },
+    {
+      "version": "0.1.0-alpha.1",
+      "date": "2026-11-06",
+      "status": "prerelease",
+      "date_basis": "Fecha de publicación en GitHub",
+      "changes": [
+        "Alpha paralela para Codex y Claude Code basada en 4.3.1.",
+        "Orientación de peticiones, revisión por criterios y conservación antes de entregar.",
+        "Instancias de prueba separadas; sin migración automática desde 4.x."
+      ]
+    },
+    {
+      "version": "4.3.1",
+      "date": "2026-10-27",
+      "status": "historical",
+      "date_basis": "Fecha de publicación en GitHub",
+      "changes": [
+        "Restauración de la composición visual de las infografías.",
+        "Sustitución de SVG por imágenes PNG y descripciones accesibles.",
+        "Corrección documental y visual, sin cambios del código de memoria."
+      ]
+    },
+    {
+      "version": "4.3.0",
+      "date": "2026-10-27",
+      "status": "historical",
+      "date_basis": "Fecha de publicación en GitHub",
+      "changes": [
+        "Recuperación compuesta opcional: notas únicas, relaciones y fragmentos con huella.",
+        "Paginación ligada a una instantánea y ampliación explícita de contexto.",
+        "Mejoras de reutilización, invalidación de dependencias y medición sin duplicados."
+      ]
+    },
+    {
+      "version": "4.2.1",
+      "date": "2026-10-22",
+      "status": "revision",
+      "date_basis": "Fecha de revisión Git",
+      "changes": [
+        "Corrección de la verificación de recibos con elementos externos que no tienen ruta local."
+      ]
+    },
+    {
+      "version": "4.2.0",
+      "date": "2026-10-22",
+      "status": "historical",
+      "date_basis": "Fecha de publicación en GitHub",
+      "changes": [
+        "Sincronización diferida con cola durable y continuidad sin esperar a la red.",
+        "Coordinación local de reservas y publicación Git sin forzar ni sobrescribir conflictos.",
+        "Índices por encargo y mantenimiento explícito para las actualizaciones."
+      ]
+    },
+    {
+      "version": "4.1.4",
+      "date": "2026-10-13",
+      "status": "tag",
+      "date_basis": "Fecha de etiqueta Git",
+      "changes": [
+        "Corrección del arranque del primer contexto sincronizado."
+      ]
+    },
+    {
+      "version": "4.1.3",
+      "date": "2026-10-13",
+      "status": "tag",
+      "date_basis": "Fecha de etiqueta Git",
+      "changes": [
+        "Conservación de entradas antes de sincronizar los hooks.",
+        "Corrección del orden de entrada y de los tiempos de espera."
+      ]
+    },
+    {
+      "version": "4.1.2",
+      "date": "2026-10-13",
+      "status": "tag",
+      "date_basis": "Fecha de etiqueta Git",
+      "changes": [
+        "Alineación de las guías y cinco infografías con la sincronización previa."
+      ]
+    },
+    {
+      "version": "4.1.1",
+      "date": "2026-10-13",
+      "status": "tag",
+      "date_basis": "Fecha de etiqueta Git",
+      "changes": [
+        "Distinción de la identidad exacta del producto y de la instancia personal."
+      ]
+    },
+    {
+      "version": "4.1.0",
+      "date": "2026-10-13",
+      "status": "tag",
+      "date_basis": "Fecha de etiqueta Git",
+      "changes": [
+        "Comprobación de sincronización antes de trabajar y antes de entregar."
+      ]
+    },
+    {
+      "version": "4.0.2",
+      "date": "2026-10-07",
+      "status": "historical",
+      "date_basis": "Fecha de publicación en GitHub",
+      "changes": [
+        "Guía completa de preparación, memoria, proyectos y continuidad.",
+        "Tres diagramas didácticos del flujo de datos, procesos y secuencia."
+      ]
+    },
+    {
+      "version": "4.0.1",
+      "date": "2026-10-07",
+      "status": "historical",
+      "date_basis": "Fecha de publicación en GitHub",
+      "changes": [
+        "Infografías de bienvenida y arquitectura en PNG.",
+        "Actualización visual que conserva el comportamiento de los controladores."
+      ]
+    },
+    {
+      "version": "4.0.0",
+      "date": "2026-10-06",
+      "status": "historical",
+      "date_basis": "Fecha de publicación en GitHub",
+      "changes": [
+        "Incorporación incremental de información y recuperación por mapas e índice local.",
+        "Originales externos y elaboración de memoria ligada a cada revisión.",
+        "Migración desde 3.0.1 y continuidad entre copias."
+      ]
+    },
+    {
+      "version": "3.0.1",
+      "date": "2026-10-06",
+      "status": "historical",
+      "date_basis": "Fecha de publicación en GitHub",
+      "changes": [
+        "Actualización visual de bienvenida y arquitectura.",
+        "Diagramas de las seis fases, memoria viva y separación entre producto e instancia."
+      ]
+    },
+    {
+      "version": "3.0.0",
+      "date": "2026-10-06",
+      "status": "historical",
+      "date_basis": "Fecha de publicación en GitHub",
+      "changes": [
+        "Instancias personales portables y memoria persistente.",
+        "Almacén externo para originales y archivos pesados con referencias y huellas.",
+        "Sincronización con checkpoints, desconexiones, conflictos y reservas."
+      ]
+    }
+  ]
+}

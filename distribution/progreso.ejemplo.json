@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-12T10:00:00Z",
+  "bootstrap_snapshot": {
+    "version": "5.1.0",
+    "commit": "e2d618ed4fb7be58bd2b144156c07ce24985d92b",
+    "runtime": "RUTA_USUARIO/SecondBrain/runtime-5.1.0/venv/bin/python",
+    "extractor": null,
+    "phases": {
+      "runtime": "done",
+      "extractor": "manual_pending",
+      "semantic_dependencies": "done",
+      "instance": "manual_pending",
+      "setup": "manual_pending",
+      "onboarding": "manual_pending",
+      "semantic_model": "manual_pending",
+      "sync": "manual_pending",
+      "semantic_index": "manual_pending"
+    },
+    "observed_at": "2026-12-12T09:45:00Z",
+    "schema": 1,
+    "installation_status": "incomplete"
+  },
+  "instance": {
+    "mode": "new",
+    "root": "RUTA_USUARIO/SecondBrain/instancia",
+    "profile_state": "absent",
+    "source": null,
+    "target_version": "5.1.0"
+  },
+  "client_choice": {
+    "mode": "choose",
+    "selected": [
+      "codex",
+      "claude"
+    ]
+  },
+  "clients": {
+    "codex": {
+      "selected": true,
+      "setup": {
+        "status": "done",
+        "observed_at": "2026-12-12T09:55:00Z",
+        "evidence": "Configuración de proyecto escrita en la raíz elegida.",
+        "next_step": null
+      },
+      "configured": {
+        "status": "done",
+        "observed_at": "2026-12-12T09:55:00Z",
+        "evidence": "Configuración del servidor presente.",
+        "next_step": null
+      },
+      "host_verified": {
+        "status": "manual_pending",
+        "observed_at": null,
+        "evidence": null,
+        "next_step": "Abrir el proyecto y comprobar que el host muestra las herramientas sb_*."
+      }
+    },
+    "claude": {
+      "selected": true,
+      "setup": {
+        "status": "done",
+        "observed_at": "2026-12-12T09:55:00Z",
+        "evidence": "Configuración de proyecto escrita en la raíz elegida.",
+        "next_step": null
+      },
+      "configured": {
+        "status": "done",
+        "observed_at": "2026-12-12T09:55:00Z",
+        "evidence": "Configuración del servidor presente.",
+        "next_step": null
+      },
+      "host_verified": {
+        "status": "manual_pending",
+        "observed_at": null,
+        "evidence": null,
+        "next_step": "Abrir el proyecto y comprobar que el host muestra las herramientas sb_*."
+      }
+    }
+  },
+  "phases": {
+    "runtime": {
+      "status": "done",
+      "observed_at": "2026-12-12T09:45:00Z",
+      "evidence": "Instalador informó versión y commit verificados.",
+      "next_step": null
+    },
+    "instance": {
+      "status": "done",
+      "observed_at": "2026-12-12T09:50:00Z",
+      "evidence": "Instancia de ejemplo creada y comprobada antes de configurar los clientes.",
+      "next_step": null
+    },
+    "onboarding": {
+      "status": "not_started",
+      "observed_at": null,
+      "evidence": null,
+      "next_step": "Preguntar si la persona quiere conocerse mejor; no crear perfil por defecto."
+    },
+    "semantic_dependencies": {
+      "status": "done",
+      "observed_at": "2026-12-12T09:45:00Z",
+      "evidence": "Dependencias semánticas instaladas según install-state.json.",
+      "next_step": null
+    },
+    "semantic_model": {
+      "status": "error",
+      "observed_at": "2026-12-12T10:00:00Z",
+      "evidence": "La descarga se interrumpió por falta de conexión; instalación incompleta.",
+      "next_step": "Retomar semantic_prepare al volver la conexión, con la aprobación del conjunto ya registrada."
+    },
+    "sync": {
+      "status": "skipped",
+      "observed_at": "2026-12-12T10:00:00Z",
+      "evidence": "La persona eligió mantenerlo local.",
+      "next_step": null
+    },
+    "verification": {
+      "status": "manual_pending",
+      "observed_at": null,
+      "evidence": null,
+      "next_step": "Ejecutar doctor, prueba stdio y comprobaciones de interfaz por host."
+    },
+    "semantic_index": {
+      "status": "not_started",
+      "observed_at": null,
+      "evidence": null,
+      "next_step": "Tras preparar el modelo, indexar hasta pending=0 y comprobar enabled y prepared."
+    }
+  },
+  "installation_status": "incomplete",
+  "approval": "approved",
+  "platform": "Darwin"
+}

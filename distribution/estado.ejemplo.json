@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "version": "5.1.0",
+  "commit": "e2d618ed4fb7be58bd2b144156c07ce24985d92b",
+  "runtime": "/ruta/runtime/venv/bin/python",
+  "extractor": null,
+  "phases": {
+    "runtime": "done",
+    "extractor": "manual_pending",
+    "semantic_dependencies": "done",
+    "instance": "manual_pending",
+    "setup": "manual_pending",
+    "onboarding": "manual_pending",
+    "semantic_model": "manual_pending",
+    "sync": "manual_pending",
+    "semantic_index": "manual_pending"
+  },
+  "installation_status": "incomplete"
+}

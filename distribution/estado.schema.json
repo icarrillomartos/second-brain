@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fotografía inicial de instalación",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "commit",
+    "runtime",
+    "extractor",
+    "phases",
+    "installation_status"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "version": {
+      "type": "string"
+    },
+    "commit": {
+      "type": "string"
+    },
+    "runtime": {
+      "type": "string"
+    },
+    "extractor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "phases": {
+      "type": "object",
+      "required": [
+        "runtime",
+        "semantic_dependencies",
+        "semantic_model",
+        "semantic_index"
+      ],
+      "additionalProperties": {
+        "enum": [
+          "done",
+          "manual_pending",
+          "error"
+        ]
+      }
+    },
+    "installation_status": {
+      "const": "incomplete",
+      "description": "Preparar el runtime no completa la instalación: faltan la instancia, el modelo, el índice y la verificación."
+    }
+  },
+  "additionalProperties": false
+}

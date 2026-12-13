@@ -1,0 +1,491 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Seguimiento de instalación Second Brain",
+  "type": "object",
+  "required": [
+    "schema",
+    "updated_at",
+    "bootstrap_snapshot",
+    "instance",
+    "client_choice",
+    "clients",
+    "phases",
+    "installation_status",
+    "approval"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "bootstrap_snapshot": {
+      "description": "Fotografía independiente e inmutable de install-state.json observado; null si aún no hay instalación.",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "schema",
+            "version",
+            "commit",
+            "runtime",
+            "extractor",
+            "phases",
+            "observed_at"
+          ],
+          "properties": {
+            "schema": {
+              "const": 1
+            },
+            "version": {
+              "type": "string"
+            },
+            "commit": {
+              "type": "string"
+            },
+            "runtime": {
+              "type": "string"
+            },
+            "extractor": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "phases": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "observed_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "installation_status": {
+              "const": "incomplete"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "instance": {
+      "type": "object",
+      "required": [
+        "mode",
+        "root",
+        "profile_state"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "new",
+            "reuse_update",
+            "recover_other_device",
+            "migrate_legacy"
+          ]
+        },
+        "root": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "profile_state": {
+          "enum": [
+            "existing",
+            "absent",
+            "unknown"
+          ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Ruta o URI no secreta indicada para recuperación/migración; no incluye credenciales."
+        },
+        "target_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "client_choice": {
+      "type": "object",
+      "required": [
+        "mode",
+        "selected"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "current",
+            "all",
+            "choose",
+            "omitted"
+          ]
+        },
+        "selected": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "codex",
+              "claude",
+              "antigravity"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "clients": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "codex",
+          "claude",
+          "antigravity"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "selected",
+          "setup",
+          "configured",
+          "host_verified"
+        ],
+        "properties": {
+          "selected": {
+            "type": "boolean"
+          },
+          "setup": {
+            "$ref": "#/$defs/phase"
+          },
+          "configured": {
+            "$ref": "#/$defs/phase"
+          },
+          "host_verified": {
+            "$ref": "#/$defs/phase"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "phases": {
+      "type": "object",
+      "required": [
+        "runtime",
+        "instance",
+        "onboarding",
+        "semantic_dependencies",
+        "semantic_model",
+        "sync",
+        "verification",
+        "semantic_index"
+      ],
+      "properties": {
+        "runtime": {
+          "$ref": "#/$defs/required_phase"
+        },
+        "instance": {
+          "$ref": "#/$defs/required_phase"
+        },
+        "onboarding": {
+          "$ref": "#/$defs/phase"
+        },
+        "semantic_dependencies": {
+          "$ref": "#/$defs/required_phase"
+        },
+        "semantic_model": {
+          "$ref": "#/$defs/required_phase"
+        },
+        "sync": {
+          "$ref": "#/$defs/phase"
+        },
+        "verification": {
+          "$ref": "#/$defs/required_phase"
+        },
+        "migration": {
+          "$ref": "#/$defs/phase"
+        },
+        "update": {
+          "$ref": "#/$defs/phase"
+        },
+        "rollback": {
+          "$ref": "#/$defs/phase"
+        },
+        "semantic_index": {
+          "$ref": "#/$defs/required_phase"
+        },
+        "extractor": {
+          "$ref": "#/$defs/required_phase"
+        }
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/phase"
+      }
+    },
+    "installation_status": {
+      "enum": [
+        "not_started",
+        "declined",
+        "incomplete",
+        "complete"
+      ]
+    },
+    "approval": {
+      "enum": [
+        "pending",
+        "approved",
+        "declined"
+      ],
+      "description": "Una sola aprobación para todos los componentes de la versión elegida."
+    },
+    "semantic_status": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "prepared",
+        "pending",
+        "building_model"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "prepared": {
+          "type": "boolean"
+        },
+        "pending": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "building_model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "platform": {
+      "enum": [
+        "Windows",
+        "Darwin",
+        "Linux"
+      ],
+      "description": "Sistema real observado; obligatorio para declarar completo."
+    }
+  },
+  "$defs": {
+    "phase": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_started",
+            "in_progress",
+            "done",
+            "skipped",
+            "manual_pending",
+            "error"
+          ]
+        },
+        "observed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "evidence": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500,
+          "description": "Resumen breve no secreto y sin contenido de memoria."
+        },
+        "next_step": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 300
+        }
+      },
+      "additionalProperties": false
+    },
+    "required_phase": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/phase"
+        },
+        {
+          "properties": {
+            "status": {
+              "enum": [
+                "not_started",
+                "in_progress",
+                "done",
+                "manual_pending",
+                "error"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "installation_status": {
+            "const": "complete"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "semantic_status",
+          "platform"
+        ],
+        "properties": {
+          "approval": {
+            "const": "approved"
+          },
+          "phases": {
+            "properties": {
+              "runtime": {
+                "properties": {
+                  "status": {
+                    "const": "done"
+                  }
+                }
+              },
+              "instance": {
+                "properties": {
+                  "status": {
+                    "const": "done"
+                  }
+                }
+              },
+              "semantic_dependencies": {
+                "properties": {
+                  "status": {
+                    "const": "done"
+                  }
+                }
+              },
+              "semantic_model": {
+                "properties": {
+                  "status": {
+                    "const": "done"
+                  }
+                }
+              },
+              "semantic_index": {
+                "properties": {
+                  "status": {
+                    "const": "done"
+                  }
+                }
+              },
+              "verification": {
+                "properties": {
+                  "status": {
+                    "const": "done"
+                  }
+                }
+              }
+            }
+          },
+          "semantic_status": {
+            "properties": {
+              "enabled": {
+                "const": true
+              },
+              "prepared": {
+                "const": true
+              },
+              "pending": {
+                "const": 0
+              },
+              "building_model": {
+                "const": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "approval": {
+            "const": "declined"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "installation_status": {
+            "const": "declined"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "platform",
+          "installation_status"
+        ],
+        "properties": {
+          "platform": {
+            "const": "Windows"
+          },
+          "installation_status": {
+            "const": "complete"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "phases": {
+            "required": [
+              "extractor"
+            ],
+            "properties": {
+              "extractor": {
+                "properties": {
+                  "status": {
+                    "const": "done"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
