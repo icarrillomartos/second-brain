@@ -29,6 +29,12 @@ class DistributionTests(unittest.TestCase):
                 self.assertTrue(url.startswith('https://github.com/owner/product/releases/download/5.4.0/'))
                 self.assertEqual(hashlib.sha256((output/url.rsplit('/',1)[1]).read_bytes()).hexdigest(),result['resource_sha256'][key])
             self.assertEqual(result['packages'][0]['sha256'], hashlib.sha256(archive.read_bytes()).hexdigest())
+            historical = result['packages'][1]
+            self.assertEqual(historical['version'], '5.3.0')
+            self.assertEqual(historical['archive'], 'https://github.com/icarrillomartos/second-brain/releases/download/5.3.0/second-brain-5.3.0-fuente.zip')
+            self.assertEqual(historical['bytes'], 274918)
+            self.assertEqual(historical['sha256'], '05589ed9e61d7002b80bcfaa408f9a18beec187122712409f69ffc643e055813')
+            self.assertEqual(historical['commit'], 'bb61383f17172dac9a358a84280e4e183ca0d796')
 
     def test_corrupt_source_and_unreviewed_version_are_rejected(self):
         for kwargs in ({'bad_hash':True}, {'version':'9.0.0'}, {'version':'5.4.0-rc.1'}):

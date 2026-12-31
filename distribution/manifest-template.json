@@ -166,7 +166,7 @@
       "channel": "historical",
       "recommended": false,
       "commit": "bb61383f17172dac9a358a84280e4e183ca0d796",
-      "archive": "../documentacion/descargas/second-brain-5.3.0-fuente.zip",
+      "archive": "https://github.com/icarrillomartos/second-brain/releases/download/5.3.0/second-brain-5.3.0-fuente.zip",
       "bytes": 274918,
       "sha256": "05589ed9e61d7002b80bcfaa408f9a18beec187122712409f69ffc643e055813",
       "source_manifest": "SOURCE.json",
