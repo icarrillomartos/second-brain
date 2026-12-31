@@ -1,20 +1,22 @@
 {
   "status": "isolated_lab_verified",
   "release_gate": "not_passed",
-  "source_commit": "453f976ecee47a6c2867b92ea0466d9e7607263b",
-  "runtime_fingerprint_sha256": "adfec468151d6b6029c6eb6b2c2d7a4e078bd707dd4762e361f408759ec3e9ad",
+  "source_commit": "bff95ab30f47047907f7ec61a1c473a1c588028b",
+  "runtime_fingerprint_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
   "source_archive": {
     "version": "5.4.0",
-    "sha256": "3667376ebfb15c33bbc571ad8e634d7d5311d89d353efd6885f88333d1e1193e",
-    "bytes": 331664,
+    "sha256": "674b9b7093949b44f43bdb989efbdde55eaba099436a60ac2bace0f18db0177b",
+    "bytes": 344466,
     "independent_builds": 2,
     "byte_identical": true,
     "source_manifest_module_count": 31,
-    "source_manifest_file_count": 100,
+    "source_manifest_file_count": 102,
     "license_directory_file_count": 55,
     "inventory_notice_count": 52,
     "candidate_document_count": 6,
-    "notice_and_source_hash_parity": true
+    "additional_product_document_count": 3,
+    "notice_and_source_hash_parity": true,
+    "source_commit_content_verified": true
   },
   "bootstrap": {
     "transport": "HTTP loopback only",
@@ -22,7 +24,7 @@
     "python": "3.12.16",
     "install_exit_code": 0,
     "installed_version": "5.4.0",
-    "installed_commit": "453f976ecee47a6c2867b92ea0466d9e7607263b",
+    "installed_commit": "bff95ab30f47047907f7ec61a1c473a1c588028b",
     "installation_status": "incomplete",
     "completed_phases": [
       "runtime",
@@ -57,12 +59,16 @@
     "test_source_package": {
       "passed": 3,
       "failed": 0
+    },
+    "package_manifest_hashes": {
+      "passed": 102,
+      "failed": 0
     }
   },
   "limits": [
     "Synthetic local fixture only; no real memory or user client was opened.",
     "No model was downloaded or indexed, and no service or LaunchAgent was created.",
     "Installer status remains incomplete; setup, onboarding and sync are manual pending.",
-    "The package lab does not pass release gates or verify Windows, native clients, TCC, or the 48-hour observation."
+    "This lab does not pass release gates or verify Windows, native clients, TCC, or the 48-hour observation."
   ]
 }

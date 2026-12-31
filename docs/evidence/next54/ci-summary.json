@@ -1,118 +1,121 @@
 {
-  "observed_at": "2026-12-31T10:17:27.768049+00:00",
-  "runtime_sha256": "39e687ac0065de182576f6f46a81740dca41c595f011a58c4de7511af94cff76",
-  "source_commit": "6f7bef9dd4d302ad45b10cf60acd3d2fb14acf89",
+  "observed_at": "2026-12-31T10:54:39.494111+00:00",
+  "runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
+  "source_commit": "bff95ab30f47047907f7ec61a1c473a1c588028b",
   "runs": [
     {
-      "id": 52943677323,
+      "id": 52949769975,
       "name": "Runtime checks",
       "status": "completed",
       "conclusion": "success",
-      "source_commit": "6f7bef9dd4d302ad45b10cf60acd3d2fb14acf89",
-      "url": "https://github.com/icarrillomartos/second-brain/actions/runs/52943677323",
+      "source_commit": "bff95ab30f47047907f7ec61a1c473a1c588028b",
+      "url": "https://github.com/icarrillomartos/second-brain/actions/runs/52949769975",
       "jobs": [
         {
-          "id": 163915868104,
-          "name": "runtime (windows-latest)",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/icarrillomartos/second-brain/actions/runs/52943677323/job/163915868104",
-          "test_cases": 398,
-          "test_seconds": 158.069,
-          "skipped": 8,
-          "executed": 390,
-          "raw_log_sha256": "d91c360f04903dd6fe2feab1f20b44efe772af9f21b6f8914abc7556390a3cc2"
-        },
-        {
-          "id": 163915868558,
+          "id": 163936257304,
           "name": "runtime (macos-latest)",
           "status": "completed",
           "conclusion": "success",
-          "url": "https://github.com/icarrillomartos/second-brain/actions/runs/52943677323/job/163915868558",
-          "test_cases": 398,
-          "test_seconds": 30.936,
+          "url": "https://github.com/icarrillomartos/second-brain/actions/runs/52949769975/job/163936257304",
+          "test_cases": 410,
+          "test_seconds": 43.391,
           "skipped": 8,
-          "executed": 390,
-          "raw_log_sha256": "1c85eb81be7afb6207774d308307730e64a97c53ef24c144767b984ed4ba6a4e"
+          "executed": 402,
+          "raw_log_sha256": "d328c851a21c75488e01b385d70b73a0eecf8fe0fc929ba14175cd6c6ec37bad"
         },
         {
-          "id": 163915870502,
+          "id": 163936257643,
+          "name": "runtime (windows-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/icarrillomartos/second-brain/actions/runs/52949769975/job/163936257643",
+          "test_cases": 410,
+          "test_seconds": 126.637,
+          "skipped": 8,
+          "executed": 402,
+          "raw_log_sha256": "874f72dff9e3a51969935d9c5fa12ec6efcd86269b5701944e9b36d7b010dbe1"
+        },
+        {
+          "id": 163936259926,
           "name": "acceptance",
           "status": "completed",
           "conclusion": "skipped",
-          "url": "https://github.com/icarrillomartos/second-brain/actions/runs/52943677323/job/163915870502"
+          "url": "https://github.com/icarrillomartos/second-brain/actions/runs/52949769975/job/163936259926"
         }
       ]
     },
     {
-      "id": 52943671114,
+      "id": 52949763418,
       "name": "Runtime checks",
       "status": "completed",
-      "conclusion": "failure",
-      "source_commit": "6f7bef9dd4d302ad45b10cf60acd3d2fb14acf89",
-      "url": "https://github.com/icarrillomartos/second-brain/actions/runs/52943671114",
+      "conclusion": "success",
+      "source_commit": "bff95ab30f47047907f7ec61a1c473a1c588028b",
+      "url": "https://github.com/icarrillomartos/second-brain/actions/runs/52949763418",
       "jobs": [
         {
-          "id": 163915846991,
+          "id": 163936237221,
+          "name": "runtime (macos-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/icarrillomartos/second-brain/actions/runs/52949763418/job/163936237221",
+          "test_cases": 410,
+          "test_seconds": 37.666,
+          "skipped": 8,
+          "executed": 402,
+          "raw_log_sha256": "e0cc1c735013e44eda014aa092829c8b979c69906e6f4cde743e200c5d8f9e75"
+        },
+        {
+          "id": 163936237487,
           "name": "runtime (windows-latest)",
           "status": "completed",
           "conclusion": "success",
-          "url": "https://github.com/icarrillomartos/second-brain/actions/runs/52943671114/job/163915846991",
-          "test_cases": 398,
-          "test_seconds": 156.308,
+          "url": "https://github.com/icarrillomartos/second-brain/actions/runs/52949763418/job/163936237487",
+          "test_cases": 410,
+          "test_seconds": 161.176,
           "skipped": 8,
-          "executed": 390,
-          "raw_log_sha256": "3fc5eee250f0a4bfe0888fdde3afc927bc18434ec45f56960fc13756b10730d7"
+          "executed": 402,
+          "raw_log_sha256": "c78d4ca1a7c165e7e7f71f0e472cec26d39b09b1638cf2e97f7d202cb649a2d8"
         },
         {
-          "id": 163915847290,
-          "name": "runtime (macos-latest)",
-          "status": "completed",
-          "conclusion": "cancelled",
-          "url": "https://github.com/icarrillomartos/second-brain/actions/runs/52943671114/job/163915847290",
-          "test_execution_observed": false,
-          "observation": "Canceled before any steps: GitHub reported hosted macOS arm64 runner capacity constraints."
-        },
-        {
-          "id": 163915849765,
+          "id": 163936239717,
           "name": "acceptance",
           "status": "completed",
           "conclusion": "skipped",
-          "url": "https://github.com/icarrillomartos/second-brain/actions/runs/52943671114/job/163915849765"
+          "url": "https://github.com/icarrillomartos/second-brain/actions/runs/52949763418/job/163936239717"
         }
       ]
     },
     {
-      "id": 52943677310,
+      "id": 52949770053,
       "name": "Windows and Mac portability",
       "status": "completed",
       "conclusion": "success",
-      "source_commit": "6f7bef9dd4d302ad45b10cf60acd3d2fb14acf89",
-      "url": "https://github.com/icarrillomartos/second-brain/actions/runs/52943677310",
+      "source_commit": "bff95ab30f47047907f7ec61a1c473a1c588028b",
+      "url": "https://github.com/icarrillomartos/second-brain/actions/runs/52949770053",
       "jobs": [
         {
-          "id": 163915868253,
+          "id": 163936257492,
           "name": "runtime (windows-latest)",
           "status": "completed",
           "conclusion": "success",
-          "url": "https://github.com/icarrillomartos/second-brain/actions/runs/52943677310/job/163915868253",
-          "test_cases": 398,
-          "test_seconds": 155.196,
+          "url": "https://github.com/icarrillomartos/second-brain/actions/runs/52949770053/job/163936257492",
+          "test_cases": 410,
+          "test_seconds": 192.208,
           "skipped": 1,
-          "executed": 397,
-          "raw_log_sha256": "bee0378d0fed5d59569075acb4e459b993f70a90490d7d2155e8d82444e60f22"
+          "executed": 409,
+          "raw_log_sha256": "302878c0a94a532a56a1e275c4cc48ef813f7efeb456c420162d66bebd23e4c9"
         },
         {
-          "id": 163915868716,
+          "id": 163936257979,
           "name": "runtime (macos-latest)",
           "status": "completed",
           "conclusion": "success",
-          "url": "https://github.com/icarrillomartos/second-brain/actions/runs/52943677310/job/163915868716",
-          "test_cases": 398,
-          "test_seconds": 53.331,
+          "url": "https://github.com/icarrillomartos/second-brain/actions/runs/52949770053/job/163936257979",
+          "test_cases": 410,
+          "test_seconds": 48.674,
           "skipped": 1,
-          "executed": 397,
-          "raw_log_sha256": "f98d91edb2e6066b7cae0d76714d80681dc094f51f73f7ddeda0690b7bcbadfa"
+          "executed": 409,
+          "raw_log_sha256": "a41b5661422be8c0f3718686747b01d82303e60f2338413d046751fa448d734b"
         }
       ]
     }
