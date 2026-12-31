@@ -1,8 +1,8 @@
-# Documentación de Second Brain 5.3
+# Documentación de Second Brain 5.4.0
 
-El candidato de 5.4 tiene una [guía separada de instalación y ciclo de vida](next54-install.md); no cambia la documentación publicada de 5.3.
+La edición estable 5.4.0 cuenta con [guía de instalación y ciclo de vida](next54-install.md). Su autorización de publicación conserva límites técnicos abiertos; consulta la [evidencia y sus límites](evidence/next54/README.md).
 
-Esta es la documentación técnica y funcional de Second Brain 5.3, publicada. La [verificación pública](evidence/official-release/publication-5.3.md) conserva las refs, las URLs y las huellas comprobadas. Conserva los mecanismos y el historial de 5.0/5.1 y añade las guías vigentes de tres clientes, Windows y entrada desde el chat. Si buscas una explicación de una página, empieza por el [README principal](../README.md). Aquí cada documento profundiza en una pieza, con referencias al código que la implementa y a las pruebas que la acreditan.
+Esta es la documentación técnica y funcional de Second Brain 5.4.0. La [verificación pública de 5.3](evidence/official-release/publication-5.3.md) conserva sus refs, URLs y huellas históricas; no acredita el release actual. Si buscas una explicación de una página, empieza por el [README principal](../README.md). Aquí cada documento profundiza en una pieza, con referencias al código, las pruebas y sus límites.
 
 Una convención recorre todos los documentos: el producto tiene **puertas en el código**, que no se pueden saltar, y **conducta en las instrucciones**, que orienta al agente dentro de cada tramo. Cuando una afirmación depende de la conducta del agente o del cliente (Claude Code, Codex o Antigravity), se dice en su sección de garantías, no en cada párrafo.
 
@@ -13,7 +13,7 @@ Una convención recorre todos los documentos: el producto tiene **puertas en el 
 | [Instalación](instalacion.md) | Entrada vigente URL → agente → MCP; conserva aparte el recorrido histórico del instalador Mac y sus resultados. |
 | [Mac y Windows](windows.md) | Instalación portable, componentes, diferencias y validación por plataforma, con sus límites de escritorio y primer uso. |
 | [Gemini/Antigravity](antigravity.md) | Descubrimiento, registro por UUID, selección de identidad, recarga y retirada. |
-| [Aceptación acumulativa 5.3](requirements/release-5.3.md) | Requisitos vigentes, evidencia, límites y cierre de publicación. |
+| [Aceptación acumulativa 5.3 (histórica)](requirements/release-5.3.md) | Requisitos y evidencia del release 5.3; el estado 5.4 se conserva en `requirements/next54-status.json`. |
 | [Migración desde 4.3.1](migracion.md) | Cómo pasar la memoria de Second Brain 4.3.1 a 5.0. |
 | [Operación](operacion.md) | Diagnóstico, fallos típicos y qué hacer, dónde vive cada cosa en disco y copia de seguridad. |
 

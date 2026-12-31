@@ -1,6 +1,6 @@
-# Next 5.4 candidate evidence summary
+# Second Brain 5.4.0 evidence and limits
 
-This page aggregates local candidate evidence without source material, personal identifiers, private paths, or user-resource hashes. The candidate is not released and the installed instance remains on 5.3.
+This page aggregates 5.4.0 evidence without source material, personal identifiers, private paths, or user-resource hashes. The owner authorized stable publication with the conditions below still open. This page distinguishes implementation checks from technical acceptance; it does not mark open gates as passed.
 
 - Public documentation was verified across four pages at commit `936de1b`; the stable manifest still points to 5.3.
 - An integrity scan verified 31,115 resource hashes across 80,577,743,137 bytes. The consistent SQLite backup was restored separately, preserving identity, events, heads, receipts and outbox. The original vault was not duplicated.
@@ -8,12 +8,12 @@ This page aggregates local candidate evidence without source material, personal 
 - Three legacy resource references have inaccurate declared sizes. Their SHA-256 identities verify; the candidate reads them and reports observed size plus a warning.
 - An isolated candidate API trial copied, verified, and restored one file larger than 256 MB (288,986,407 bytes); hash and size matched, with 24.5 MiB peak process RSS. A synthetic candidate-to-legacy rollback also reopened a capture, note, and quick receipt.
 - Windows CI exposed state-file races, locale-dependent fixtures and transient coordinator contention. Corrected runtime 39e6 passed Runtime PR and prepared-encoder Portability on Windows and macOS. A duplicate Runtime push macOS job was canceled before executing any step because GitHub hosted runner capacity was unavailable; its Windows job passed. The [CI report](ci-summary.json) retains exact commits and counts. Current code is tested separately; historical success is not relabeled.
-- The current source fingerprint is recorded in [candidate-source.json](candidate-source.json). All 410 local tests passed without skips, including four real local-encoder checks and the optional 5.3 differential. Native-client, service and release gates remain incomplete.
+- The tested source fingerprint is recorded in [candidate-source.json](candidate-source.json). All 410 local tests passed without skips, including four real local-encoder checks and the optional 5.3 differential. Native-client, service and technical acceptance gates remain incomplete.
 - The independent quality comparison failed: 3 of 12 paired cases were inferior and a critical new-content issue was found. This historical result remains unchanged.
 
 ## Retrieval default after the quality failure
 
-The candidate keeps the established `begin → orient/search → read` route as the normal path. `brief` and `read_many` remain callable only by explicit operation name and are labeled experimental. MCP advertises full operation descriptions by default; exact per-operation schemas remain available. Hooks and read-only initialization describe the same route. Search candidates do not count as reads, and preferences are checked with the matching scope and job.
+The 5.4.0 implementation keeps the established `begin → orient/search → read` route as the normal path. `brief` and `read_many` remain callable only by explicit operation name and are labeled experimental. MCP advertises full operation descriptions by default; exact per-operation schemas remain available. Hooks and read-only initialization describe the same route. Search candidates do not count as reads, and preferences are checked with the matching scope and job.
 
 A local synthetic integration test now sends the same fixture revisions through separate read-only CLI and MCP stdio processes. It compares source, note and preference responses, confirms repeated reads are idempotent, and verifies that a rejected capture leaves the fixture unchanged. The optional [5.3/5.4 differential](retrieval-differential.json) compares search order, identities and revisions plus exact reads on one byte-identical synthetic event copy; it covers lexical and auto without prepared embeddings, long-tail exception text, attribution, history and stale dependencies. These are local contract checks, not a GUI/native-client run, prepared-hybrid comparison, or generative re-evaluation. R17 remains failed and no global gate is promoted.
 
@@ -37,6 +37,10 @@ The later-step context-cost experiment completed 18 two-turn trials on runtime 3
 
 Current runtime 8692d1a (source commit bff95ab) passed Runtime PR, Runtime push and prepared-encoder Portability on Windows and macOS. Runtime jobs executed 402 of 410 cases and skipped eight optional checks; Portability executed 409 and skipped the unavailable installed 5.3 baseline. The local suite executed all 410. Acceptance jobs were skipped. The [current CI report](ci-summary.json) and [historical 39e6 report](ci-summary-39e6.json) keep those observations separate.
 
-A new isolated 48-hour observation of runtime 8692d1a started on 2026-12-31 at 10:48:00 UTC. The [snapshot](soak-running.json) records the observed duration and sample timestamp; it is not a live feed or a completed acceptance test. It makes no model calls and performs no deployment. The runtime and stable channel remain unchanged until the remaining release conditions are satisfied.
+A new isolated 48-hour observation of runtime 8692d1a started on 2026-12-31 at 10:48:00 UTC. The [snapshot](soak-running.json) records the observed duration and sample timestamp; it is not a live feed or a completed acceptance test. It makes no model calls and performs no deployment. The 5.4.0 publication authorization does not change the observation status or count this as a completed acceptance test.
 
 The [current native CLI cohort](native-clients-8692.json) completed six bounded invocations. Both clients retained the new literal correction and recovered their own prior work in a cold continuation; all seven stored artifacts verified. The independent review still found whole-answer rewriting and incomplete reference/read coverage. The final invocation crossed the operational output threshold by 3,006 tokens; no further calls followed. This is partial observed behavior, not global native or release acceptance.
+
+## Publication decision
+
+The owner explicitly authorized publication of 5.4.0 while the listed acceptance conditions remain open. The authorization is bound to the 5.4.0 runtime fingerprint and the acceptance snapshot, and applies to this release only. It does not change `R17: failed`, convert incomplete evidence into a pass, or waive source hashes, package integrity, tests, version consistency, or a new release blocker. The 48-hour observation and native/service checks remain incomplete; see the [publication decision record](publication-authorization-5.4.json).

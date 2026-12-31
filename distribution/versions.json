@@ -6,12 +6,13 @@
     {
       "version": "5.4.0",
       "date": "2026-12-31",
-      "status": "candidate",
-      "date_basis": "Fecha de preparación de la candidata; sin lanzamiento estable",
+      "status": "stable",
+      "date_basis": "Fecha de publicación en GitHub; se actualizará a la fecha observada al publicar.",
       "changes": [
-        "Candidata de consolidación y trabajo en validación; consulta README y docs/next54-install.md para su alcance y límites.",
-        "No hay paquete estable 5.4.0 ni autorización de instalación general.",
-        "La observación de 48 horas y los gates de calidad siguen pendientes."
+        "Consolidación de memoria, encargos y entrega; la corrección literal nueva debe estar respaldada por una fuente citada.",
+        "Coordinación de sincronización con intención durable, bloqueo explícito de resultados desconocidos y continuidad local.",
+        "Instalación desde manifiesto y documentación de ciclo de vida por cliente.",
+        "La publicación está autorizada con límites: R17 sigue fallida, la cohorte nativa es parcial y la observación de 48 horas no ha pasado."
       ]
     },
     {

@@ -1,6 +1,7 @@
 {
   "version": "5.4.0",
-  "state": "candidate_not_released",
+  "state": "publication_authorized_with_open_conditions",
+  "technical_acceptance_passed": false,
   "runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
   "files": {
     "installer/bootstrap.py": "5be2a0d0c69dc99c37777df90cd9b391c182a7218f7c0e1de7345166fa1c4800",

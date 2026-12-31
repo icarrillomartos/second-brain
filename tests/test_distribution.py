@@ -12,7 +12,7 @@ module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
 
 
 class DistributionTests(unittest.TestCase):
-    def archive(self, root, version='5.3.0', bad_hash=False):
+    def archive(self, root, version='5.4.0', bad_hash=False):
         archive = root/'source.zip'
         data = b'public fixture'
         source = {'version': version, 'commit': 'a'*40, 'files': {'file.txt': '0'*64 if bad_hash else hashlib.sha256(data).hexdigest()}}
@@ -24,9 +24,9 @@ class DistributionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp); archive = self.archive(root); output = root/'output'
             result = module.build(archive, output, 'owner/product')
-            self.assertEqual(result['manifest_url'], 'https://github.com/owner/product/releases/download/5.3.0/manifest.json')
+            self.assertEqual(result['manifest_url'], 'https://github.com/owner/product/releases/download/5.4.0/manifest.json')
             for key, url in {'entry': result['entry'], **result['resources']}.items():
-                self.assertTrue(url.startswith('https://github.com/owner/product/releases/download/5.3.0/'))
+                self.assertTrue(url.startswith('https://github.com/owner/product/releases/download/5.4.0/'))
                 self.assertEqual(hashlib.sha256((output/url.rsplit('/',1)[1]).read_bytes()).hexdigest(),result['resource_sha256'][key])
             self.assertEqual(result['packages'][0]['sha256'], hashlib.sha256(archive.read_bytes()).hexdigest())
 

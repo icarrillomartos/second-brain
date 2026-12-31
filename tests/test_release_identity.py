@@ -1,4 +1,4 @@
-"""Second Brain 5.4.0 candidate identity and stable manifest boundary."""
+"""Second Brain 5.4.0 stable identity and scoped acceptance boundary."""
 import re
 import unittest
 from pathlib import Path
@@ -21,15 +21,31 @@ class ReleaseIdentity(unittest.TestCase):
         self.assertIn("AppIcon.icns", build)
         self.assertTrue((ROOT / "macos/AppIcon.icns").is_file())
 
-    def test_candidate_metadata_does_not_change_stable_install_default(self):
+    def test_stable_install_default_and_open_acceptance_are_distinct(self):
         import json
         manifest = json.loads((ROOT / "distribution/manifest-template.json").read_text(encoding="utf-8"))
         catalog = json.loads((ROOT / "distribution/versions.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["default_version"], "5.3.0")
-        self.assertEqual(manifest["release_candidate"]["version"], "5.4.0")
-        self.assertFalse(manifest["release_candidate"]["available"])
+        self.assertEqual(manifest["default_version"], "5.4.0")
+        self.assertEqual(manifest["publication_status"]["version"], "5.4.0")
+        self.assertTrue(manifest["publication_status"]["publication_authorized"])
+        self.assertFalse(manifest["publication_status"]["technical_acceptance_passed"])
+        self.assertEqual(manifest["packages"][0]["version"], "5.4.0")
+        self.assertTrue(manifest["packages"][0]["recommended"])
+        self.assertEqual(manifest["packages"][1]["version"], "5.3.0")
+        self.assertFalse(manifest["packages"][1]["recommended"])
+        validation = manifest["packages"][0]["validation"]
+        self.assertEqual(validation["status"], "automated_checks_passed_with_open_acceptance_conditions")
+        self.assertEqual(validation["quality_comparison"]["status"], "failed")
+        self.assertEqual(validation["native_clients"]["status"], "partial")
+        self.assertFalse(validation["native_clients"]["antigravity_acceptance"] == "passed")
+        self.assertEqual(validation["soak_48h"]["status"], "incomplete")
+        self.assertNotIn("previous_validation", manifest["packages"][0])
+        self.assertNotIn("antigravity_registration", manifest["packages"][0])
+        update = next(item for item in manifest["lifecycle"]["update_paths"]
+                      if item["from"] == "5.3.0" and item["to"] == "5.4.0")
+        self.assertFalse(update["automatic_upgrade_verified"])
         self.assertEqual(catalog["versions"][0]["version"], "5.4.0")
-        self.assertEqual(catalog["versions"][0]["status"], "candidate")
+        self.assertEqual(catalog["versions"][0]["status"], "stable")
 
     def test_user_facing_texts_do_not_name_the_old_product(self):
         for name in ["second_brain/setup.py", "macos/Onboarding.swift"]:

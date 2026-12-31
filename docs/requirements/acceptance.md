@@ -104,3 +104,7 @@ Esta extensión añade cinco requisitos acumulativos. No sustituye, reduce ni ap
 ## Extensión 5.3 — Mac, Windows y entrada desde el chat
 
 El [contrato acumulativo 5.3](release-5.3.md) añade P53-01–P53-05 y define la aceptación vigente URL → agente → MCP de AG-05/C21. Conserva los resultados históricos de la interfaz gráfica, sin marcarlos aprobados ni sustituir pruebas nativas/físicas por un harness. El gate exige las filas nuevas desde 5.3.0.
+
+## Publicación 5.4.0 con aceptación abierta
+
+La instrucción expresa del propietario autoriza la publicación estable 5.4.0 con las condiciones enumeradas en [la decisión de publicación](../evidence/next54/publication-authorization-5.4.json). Es una autorización de distribución para esa versión y huella, no una aprobación técnica. `check_next54` conserva su resultado estricto y el informe de release separa `publication_authorized` de `technical_acceptance_passed`. La decisión solo puede enumerar condiciones de aceptación conocidas; los hashes de evidencia, pruebas, versión, etiqueta, empaquetado y bloqueadores nuevos siguen siendo obligatorios. R17 permanece fallida; los gates nativos, de servicio, restauración y observación de 48 horas permanecen abiertos.

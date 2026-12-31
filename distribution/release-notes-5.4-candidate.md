@@ -1,7 +1,7 @@
-# Second Brain 5.4.0 · candidata
+# Second Brain 5.4.0 · nota de validación previa
 
-**Estado:** candidata en validación. No es una release estable ni está disponible
-para instalación general. La estable publicada sigue siendo 5.3.0.
+Este archivo conserva el borrador de alcance escrito durante la validación. La
+nota vigente de la edición 5.4.0 está en [release-notes.md](release-notes.md).
 
 ## Alcance que se está validando
 
@@ -21,5 +21,7 @@ todavía no ha comenzado. Consulta `docs/evidence/next54/` para el estado y
 alcance de la evidencia. La
 evidencia histórica de 5.3 no acredita 5.4.
 
-La descarga estable, el manifiesto público y el canal de instalación siguen en
-5.3.0 hasta que el gate completo pase y la release se publique.
+Las observaciones de aceptación de este borrador siguen vigentes donde se
+repiten en la nota actual: R17 fallida, aceptación nativa parcial y observación
+de 48 horas incompleta. La autorización de publicación no convirtió esos puntos
+en pruebas superadas.

@@ -1,6 +1,6 @@
 # Continuidad
 
-Second Brain conserva localmente memoria, encargos y originales. Con sincronización configurada, publica y recupera cambios entre equipos sin compartir la base de datos abierta. Esta página describe la candidata 5.4 y distingue las comprobaciones locales de la aceptación pendiente del servicio real. El canal estable continúa en 5.3. Implementación: [`second_brain/store.py`](../second_brain/store.py), [`second_brain/sync.py`](../second_brain/sync.py) y [coordinador 5.4](next54-sync.md). Diagrama: [sincronización y recuperación](architecture/diagrams.md#sincronización-y-recuperación-con-concurrencia).
+Second Brain conserva localmente memoria, encargos y originales. Con sincronización configurada, publica y recupera cambios entre equipos sin compartir la base de datos abierta. Esta página describe 5.4.0 y distingue las comprobaciones locales de la aceptación pendiente del servicio real. La publicación autorizada no acredita todavía el servicio nativo ni la observación de 48 horas. Implementación: [`second_brain/store.py`](../second_brain/store.py), [`second_brain/sync.py`](../second_brain/sync.py) y [coordinador 5.4](next54-sync.md). Diagrama: [sincronización y recuperación](architecture/diagrams.md#sincronización-y-recuperación-con-concurrencia).
 
 ## Criterios por resultados
 
@@ -45,7 +45,7 @@ En el repositorio Git, una sincronización hace siempre: traer lo remoto a una c
 
 ## Trabajador de sincronización
 
-En la candidata 5.4, un coordinador independiente por instancia sustituye al trabajador ligado a cada cliente MCP. Agrupa cambios durante 30 segundos y comprueba el remoto cada 300 segundos cuando no hay cola; las solicitudes prioritarias no esperan ese agrupamiento. Son operaciones deterministas y no llaman a ningún modelo ni consumen tokens. El servicio debe estar instalado, activo y autorizado por el sistema para continuar con los clientes cerrados; la instalación por sí sola no demuestra funcionamiento. La prueba nativa de macOS sigue bloqueada por falta de acceso a Documentos.
+En la versión 5.4.0, un coordinador independiente por instancia sustituye al trabajador ligado a cada cliente MCP. Agrupa cambios durante 30 segundos y comprueba el remoto cada 300 segundos cuando no hay cola; las solicitudes prioritarias no esperan ese agrupamiento. Son operaciones deterministas y no llaman a ningún modelo ni consumen tokens. El servicio debe estar instalado, activo y autorizado por el sistema para continuar con los clientes cerrados; la instalación por sí sola no demuestra funcionamiento. La prueba nativa de macOS sigue bloqueada por falta de acceso a Documentos.
 
 La cola y la intención de cada operación remota se conservan antes de acceder a la red. Los errores transitorios se reintentan con espera creciente; permisos, integridad o un resultado desconocido tras reiniciar quedan bloqueados y visibles hasta corregir la causa y solicitar un reintento explícito. Las sesiones pueden trabajar con el contexto local mientras tanto. Los candados evitan dos coordinadores simultáneos y mantienen compatibilidad con el transporte anterior. Detalles y límites: [coordinador 5.4](next54-sync.md).
 
@@ -91,7 +91,7 @@ El perfil ya existe, así que la bienvenida no se repite. Mientras un original f
 
 ## Garantías del código frente a pruebas pendientes
 
-Las pruebas con procesos reales, remoto Git local y dos instancias en un ordenador cubren dos canales, conflictos, reservas, espera acotada, limpieza y originales pendientes o dañados ([Pruebas](pruebas.md)). No acreditan por sí solas R1–R6 en dos equipos físicos ni que el supervisor nativo funcione con los clientes cerrados. Contra GitHub real existe una prueba sintética histórica del 7 de noviembre ([evidencia](evidence/cloud-continuity.json)), anterior al diseño en dos canales. La [evidencia de la candidata](evidence/next54/README.md) conserva los resultados actuales y sus límites: servicio nativo, continuidad real y observación de 48 horas siguen siendo controles separados.
+Las pruebas con procesos reales, remoto Git local y dos instancias en un ordenador cubren dos canales, conflictos, reservas, espera acotada, limpieza y originales pendientes o dañados ([Pruebas](pruebas.md)). No acreditan por sí solas R1–R6 en dos equipos físicos ni que el supervisor nativo funcione con los clientes cerrados. Contra GitHub real existe una prueba sintética histórica del 7 de noviembre ([evidencia](evidence/cloud-continuity.json)), anterior al diseño en dos canales. La [evidencia 5.4](evidence/next54/README.md) conserva los resultados actuales y sus límites: servicio nativo, continuidad real y observación de 48 horas siguen siendo controles separados.
 
 ## Componente semántico 5.1
 

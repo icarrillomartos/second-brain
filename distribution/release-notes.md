@@ -1,16 +1,13 @@
-# Second Brain 5.3.0
+# Second Brain 5.4.0
 
-Second Brain 5.3.0 reúne la instalación guiada desde el chat para Mac y Windows, la conexión MCP con Codex, Claude Code y Gemini/Antigravity, y las mejoras de memoria y recuperación compatibles con 5.1.
+Second Brain 5.4.0 consolida el trabajo con memoria local, encargos y entregas, y añade una ruta conversacional más clara para orientación, búsqueda, lectura y continuación. Las citas nuevas de categoría `quote` deben aparecer completas en una fuente citada; las paráfrasis se conservan como síntesis atribuida.
 
-Empieza en [hardment.com/second-brain](https://hardment.com/second-brain). El agente descarga el paquete, verifica sus huellas y configura una instancia local. GitHub para los eventos y Dropbox para los originales son opciones de continuidad entre equipos.
+La sincronización usa un coordinador independiente por instancia, guarda la intención antes de acceder al remoto y muestra resultados desconocidos como bloqueados hasta un reintento explícito. La instalación selecciona la versión desde el manifiesto y conserva la instancia separada del runtime. Consulta [instalación y ciclo de vida](https://github.com/icarrillomartos/second-brain/blob/main/docs/next54-install.md) y [continuidad](https://github.com/icarrillomartos/second-brain/blob/main/docs/continuidad.md).
 
-Comprobaciones de esta versión:
+## Límites de validación
 
-- 272 pruebas por sistema en runners Mac y Windows, sin omisiones en la suite de portabilidad; instalación, búsqueda semántica real y extracción de medios comprobadas.
-- Los tres clientes nativos en Mac comparten una memoria ficticia: captura, recuperación en conversaciones nuevas, corrección con historial, preferencias y respuestas conservadas con recibo.
-- Actualización de una instancia ficticia creada con el código 5.1: identidad, eventos, originales, historial y entregas conservados.
-- Concurrencia de tres procesos MCP, continuidad GitHub entre runners Mac/Windows/Mac y descarga de un original ficticio desde Dropbox con el mismo hash.
+Esta publicación fue autorizada con condiciones de aceptación todavía abiertas. La prueba comparativa de calidad R17 sigue fallida: 3 de 12 pares fueron inferiores y se registró un problema crítico de contenido nuevo. La cohorte nativa de Codex y Claude observó recuperación y conservación en fixtures, pero quedó parcial y superó en 3.006 tokens el umbral operativo de salida. Los hooks, el servicio nativo con permisos del sistema, Antigravity y la aceptación completa de clientes no se dan por verificados.
 
-Las pruebas nativas de los clientes corresponden a Mac. Los runners no sustituyen un ensayo con dos ordenadores físicos ni el primer uso por una persona nueva. La auditoría distingue estos límites y los aplazamientos históricos en [el contrato de aceptación](https://github.com/icarrillomartos/second-brain/blob/main/docs/requirements/release-5.3.md).
+La observación aislada de 48 horas no ha terminado y no representa un servicio instalado ni dos equipos físicos. La prueba de actualización/restauración sigue pendiente, y 5.3→5.4 no tiene actualización automática verificada; una transición existente requiere evaluación asistida por instancia. Los CI automatizados de Mac y Windows pasaron las suites documentadas, con omisiones declaradas; no sustituyen esos gates. La [evidencia y sus límites](https://github.com/icarrillomartos/second-brain/blob/main/docs/evidence/next54/README.md) conserva los resultados sin marcarlos como aceptación técnica completa.
 
-El ZIP contiene el runtime, la documentación incluida en el paquete y los avisos/licencias de sus dependencias. El archivo SHA-256 permite verificar la descarga. El instalador gráfico histórico queda retirado del recorrido actual.
+La instalación desde el manifiesto estable apunta a 5.4.0. La edición histórica 5.3.0 se conserva en [release-notes-5.3.md](release-notes-5.3.md).
