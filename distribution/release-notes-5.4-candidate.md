@@ -17,8 +17,10 @@ Esta lista describe el alcance de la candidata, no resultados de aceptación.
 Las pruebas comparativas, las comprobaciones nativas, la preservación de datos,
 los requisitos de plataforma y la observación de 48 horas siguen sujetos a los
 gates de `docs/requirements/next54-status.json`; la observación de 48 horas
-todavía no ha comenzado. Consulta `docs/evidence/next54/` para el estado y
-alcance de la evidencia. La
+aún no había comenzado cuando se redactó este borrador. Después se ejecutó sobre
+el runtime 8692 y se interrumpió tras 29.468 segundos; ese tiempo no se transfiere
+al runtime corregido. Consulta `docs/evidence/next54/` para el estado y alcance
+de la evidencia. La
 evidencia histórica de 5.3 no acredita 5.4.
 
 Las observaciones de aceptación de este borrador siguen vigentes donde se

@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "version": "5.4.0",
-  "runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
-  "acceptance_status_sha256": "9701d89c1c32b772f99b2b3f5bbc01c0402e9eb66f3a8e2179cb39eed13285d4",
+  "runtime_sha256": "d6232e1b327c5ef83bda827d15ae1540aba8bf9539a5386b67f39608aae24d50",
+  "acceptance_status_sha256": "9aee9de2c146ca174bad717fd82b439fcfdc747f671f4c354b435c05c65e3aa6",
   "publication_authorized": true,
   "technical_acceptance_passed": false,
   "authorization": {
@@ -13,10 +13,10 @@
   },
   "open_conditions_summary": [
     "R17 sigue fallida: comparación no inferior no alcanzada (3 de 12 pares inferiores y problema crítico de contenido nuevo).",
-    "La observación aislada de 48 horas sigue en curso y no ha pasado; no es prueba de servicio del sistema ni de dos equipos físicos.",
-    "La cohorte nativa es parcial y superó en 3006 tokens el umbral operativo de salida; no acredita hooks, servicio/TCC, Antigravity ni aceptación completa de clientes.",
-    "La restauración/actualización permanece pendiente.",
-    "La aceptación de plataformas permanece incompleta; los CI automatizados no acreditan el servicio nativo.",
+    "La observación aislada de 48 horas del runtime 8692 fue interrumpida tras 29.468 s; dos muestras finales se excluyeron del vínculo de código y no se transfiere tiempo al runtime corregido.",
+    "La cohorte nativa observada en 8692 fue parcial y superó en 3006 tokens el umbral operativo de salida; no acredita el runtime corregido, hooks, servicio/TCC, Antigravity ni aceptación completa de clientes.",
+    "La restauración/actualización permanece pendiente de observación.",
+    "La aceptación de plataformas para el runtime corregido permanece incompleta; los CI previos corresponden al runtime 8692.",
     "Los aplazamientos históricos de DOC/SB permanecen no verificados y se siguen mostrando por separado; no se convierten en aprobaciones."
   ],
   "allowed_open_conditions": [
@@ -62,5 +62,20 @@
     "quality_comparison: missing hashed observation report and checks",
     "upgrade_restore: missing current observation",
     "upgrade_restore: missing hashed observation report and checks"
-  ]
+  ],
+  "corrected_runtime_local_suite": {
+    "status": "passed_local",
+    "tests": 420,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 8,
+    "evidence": "docs/evidence/next54/tests-summary.json"
+  },
+  "soak_state": {
+    "runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
+    "status": "interrupted_historical_only",
+    "passed_48_hours": false,
+    "transfer_duration_to_corrected_runtime": false,
+    "evidence": "docs/evidence/next54/soak-interrupted-8692.json"
+  }
 }

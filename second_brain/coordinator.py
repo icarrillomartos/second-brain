@@ -26,6 +26,7 @@ MAX_ATTEMPT_SECONDS = 120
 REMOTE_POLL_SECONDS = 300
 DELIVERY_WAIT_SECONDS = 5
 HANDOFF_WAIT_SECONDS = 30
+OWNER_LOCK_STARTUP_SECONDS = 0.25
 MAX_BATCH_EVENTS = 200
 BACKOFF_BASE_SECONDS = 2
 BACKOFF_MAX_SECONDS = 300
@@ -505,10 +506,16 @@ class SyncCoordinator:
         # Ownership is process-wide. A second service exits instead of making a shadow worker.
         owner = open(self.root / ".sync-coordinator-owner.lock", "a+b")
         try:
-            try:
-                lock_file(owner, blocking=False)
-            except BlockingIOError:
-                return
+            owner_deadline = time.monotonic() + OWNER_LOCK_STARTUP_SECONDS
+            while True:
+                try:
+                    lock_file(owner, blocking=False)
+                    break
+                except BlockingIOError:
+                    remaining = owner_deadline - time.monotonic()
+                    if self.stop_event.is_set() or remaining <= 0:
+                        return
+                    self.stop_event.wait(min(0.005, remaining))
             self._owner_lock = owner
             while not self.stop_event.is_set():
                 try:

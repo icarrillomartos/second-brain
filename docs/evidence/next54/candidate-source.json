@@ -2,7 +2,7 @@
   "version": "5.4.0",
   "state": "publication_authorized_with_open_conditions",
   "technical_acceptance_passed": false,
-  "runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
+  "runtime_sha256": "d6232e1b327c5ef83bda827d15ae1540aba8bf9539a5386b67f39608aae24d50",
   "files": {
     "installer/bootstrap.py": "5be2a0d0c69dc99c37777df90cd9b391c182a7218f7c0e1de7345166fa1c4800",
     "installer/verify.py": "959efaf9fd60723cf7f400cbf4337534123d215e5b1a30b3a1b43e474585f186",
@@ -19,7 +19,7 @@
     "second_brain/cli.py": "adb1c17d542b33f2970752b8da9814267935c05e9697ab1e4213df4b1dab48e4",
     "second_brain/context_views.py": "46332863c14494ab21b9c20a38e80954d8a9887d45ae5489c6c6744cfd18024c",
     "second_brain/contracts.py": "de1dd5fdc4626d33cc1304e955010205254a4b22240958bf8a778a9dc974fbae",
-    "second_brain/coordinator.py": "b33a9e412a099cac438015d4de4646bda958cc5cb3b9978d0e59e72cc4bf598e",
+    "second_brain/coordinator.py": "43a4d3fbbfae1ff3d1762923dfe821340c4098fd5cbc209d594e9f6e58cc368c",
     "second_brain/evaluation.py": "9a9fa63fd6848fd03d9a5d5fbe6e91aa03e110429d8c3b4c7de317d4d2578d3f",
     "second_brain/extract.py": "2a03ddaf041356cfdbced3154919624ac5fa6d9225aae43e7381f2243186ade3",
     "second_brain/extraction_cache.py": "f578357d46cfe654963d3198b67a7f349ee57edfeda10c017d253479bcef0c2b",
@@ -42,5 +42,6 @@
     "second_brain/validators.py": "1351d2bfc060d9223af657423b1aa9bdf8560b8c781127e176867ba0db54dee4",
     "second_brain/vector_scoring.py": "26af93068b81fcadbe8ed73d2cd2f58f0ce14d278f8f1a0bd1105e4e218266bd",
     "second_brain/work.py": "04d5171a7163235eb9456ecce50427e8f44be0fe2a303eb2c2faaabc031b16d9"
-  }
+  },
+  "source_state": "Working tree contains the reviewed owner-startup correction; this candidate source identity is bound by runtime fingerprint, not a commit claim."
 }

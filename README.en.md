@@ -4,7 +4,7 @@ Second Brain keeps a local, sourced memory for work with Claude Code, Codex, and
 
 **Second Brain 5.4.0** is the stable edition under an explicit owner authorization. Publication does not mean every acceptance gate passed. Quality non-inferiority remains failed, and native-client and long-running acceptance remain incomplete. See the [5.4 evidence and limits](docs/evidence/next54/README.md).
 
-The 48-hour observation has not passed. The stable installer selects 5.4.0 through the [GitHub release manifest](https://github.com/icarrillomartos/second-brain/releases/latest/download/manifest.json).
+The prior 8692 48-hour observation was interrupted after about 8.2 hours; its time does not transfer to the corrected runtime. The corrected runtime passed 420 local tests with 8 explicit skips and is awaiting CI. Native service and platform acceptance remain incomplete. The stable installer selects 5.4.0 through the [GitHub release manifest](https://github.com/icarrillomartos/second-brain/releases/latest/download/manifest.json).
 
 ## Install
 

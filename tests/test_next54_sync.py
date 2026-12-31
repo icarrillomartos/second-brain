@@ -14,7 +14,7 @@ from types import SimpleNamespace
 from pathlib import Path
 from unittest.mock import patch
 
-from second_brain.coordinator import SyncCoordinator
+from second_brain.coordinator import SyncCoordinator, status_snapshot
 from second_brain.coordinator import _owned_task, _service_python_code, install_service, serve, uninstall_service
 from second_brain.portability import lock_file
 from second_brain.store import BrainError, Store
@@ -58,6 +58,23 @@ class Next54SyncTest(unittest.TestCase):
     def put(self, title):
         return self.store.put("note:" + title.lower().replace(" ", "-"), "note",
                               {"title": title, "body": title, "topics": []})
+
+    @staticmethod
+    def _read_state_until(coordinator, predicate, deadline):
+        """Poll while tolerating only the coordinator's documented busy result."""
+        state = {}
+        while time.monotonic() < deadline:
+            try:
+                state = coordinator._read_state(timeout=min(0.05, max(0.001, deadline - time.monotonic())))
+            except TimeoutError:
+                if time.monotonic() >= deadline:
+                    break
+                time.sleep(min(0.01, max(0, deadline - time.monotonic())))
+                continue
+            if predicate(state):
+                return state
+            time.sleep(min(0.01, max(0, deadline - time.monotonic())))
+        return state
 
     def test_service_ownership_matches_escaped_windows_root(self):
         root = r"C:\Users\fixture\instance"
@@ -278,12 +295,7 @@ class Next54SyncTest(unittest.TestCase):
             coordinator.start()
             try:
                 deadline = time.monotonic() + 3
-                state = {}
-                while time.monotonic() < deadline:
-                    state = coordinator._read_state()
-                    if state.get("blocked"):
-                        break
-                    time.sleep(0.02)
+                state = self._read_state_until(coordinator, lambda value: bool(value.get("blocked")), deadline)
                 self.assertTrue(state.get("blocked"))
                 self.assertTrue(injected)
                 time.sleep(0.15)
@@ -851,15 +863,25 @@ class Next54SyncTest(unittest.TestCase):
     def test_service_owner_is_unique_and_running_request_recovers_after_restart(self):
         first = SyncCoordinator(self.root)
         second = SyncCoordinator(self.root)
-        first.start()
-        deadline = __import__("time").monotonic() + 2
-        while first._service_state() != "running" and __import__("time").monotonic() < deadline:
-            __import__("time").sleep(.01)
-        second.start()
-        self.assertEqual(first._service_state(), "running")
-        self.assertEqual(second._service_state(), "running")
-        first.close()
-        second.close()
+        try:
+            first.start()
+            deadline = time.monotonic() + 2
+            while first._owner_lock is None and time.monotonic() < deadline:
+                time.sleep(.01)
+            self.assertIsNotNone(first._owner_lock)
+            second.start()
+            second.thread.join(timeout=1)
+            self.assertFalse(second.thread.is_alive(), "a second coordinator must not acquire the held owner lock")
+            self.assertTrue(first.thread.is_alive())
+            self.assertIsNotNone(first._owner_lock)
+            self.assertIsNone(second._owner_lock)
+        finally:
+            first.close()
+            second.close()
+            if first.thread is not None:
+                first.thread.join(timeout=1)
+            if second.thread is not None:
+                second.thread.join(timeout=1)
         state = {"schema": 1, "requests": [{"id": "crashed", "status": "running", "priority": True}]}
         (self.root / ".sync-coordinator.json").write_text(json.dumps(state), encoding="utf-8")
         recovered = SyncCoordinator(self.root)
@@ -868,6 +890,70 @@ class Next54SyncTest(unittest.TestCase):
         self.assertEqual(recovered_state["requests"][0]["status"], "blocked")
         self.assertEqual(recovered_state["last_attempt"]["outcome"], "outcome_unknown")
         self.assertFalse(recovered_state["blocked"]["automatic_retry"])
+
+    def test_service_stop_interrupts_bounded_owner_lock_retry(self):
+        coordinator = SyncCoordinator(self.root)
+        attempted = threading.Event()
+        real_lock = lock_file
+
+        def held_owner(stream, blocking=True):
+            if (Path(stream.name).name == ".sync-coordinator-owner.lock"
+                    and threading.current_thread().name == "second-brain-sync-coordinator"):
+                attempted.set()
+                raise BlockingIOError("synthetic other owner")
+            return real_lock(stream, blocking=blocking)
+
+        with patch("second_brain.coordinator.lock_file", side_effect=held_owner), \
+             patch.object(Sync, "run") as remote:
+            coordinator.start()
+            try:
+                self.assertTrue(attempted.wait(timeout=1))
+            finally:
+                coordinator.close(timeout=1)
+            self.assertFalse(coordinator.thread.is_alive())
+            self.assertIsNone(coordinator._owner_lock)
+            remote.assert_not_called()
+
+    def test_owner_start_retries_while_status_observer_holds_owner_lock(self):
+        first = SyncCoordinator(self.root)
+        first.request("owner startup observer", priority=True)
+        owner_path = self.root / ".sync-coordinator-owner.lock"
+        release_observer = threading.Event()
+        worker_attempted = threading.Event()
+        real_lock = lock_file
+
+        def observed_lock(stream, blocking=True):
+            is_owner_probe = Path(stream.name).name == owner_path.name
+            is_worker_owner = (is_owner_probe
+                               and threading.current_thread().name == "second-brain-sync-coordinator")
+            if is_owner_probe and not release_observer.is_set():
+                if is_worker_owner:
+                    worker_attempted.set()
+                raise BlockingIOError("synthetic status observer holds owner lock")
+            try:
+                return real_lock(stream, blocking=blocking)
+            except BlockingIOError:
+                if is_worker_owner:
+                    worker_attempted.set()
+                raise
+
+        try:
+            with patch("second_brain.coordinator.lock_file", side_effect=observed_lock):
+                first.start()
+                self.assertTrue(worker_attempted.wait(timeout=1))
+                status = status_snapshot(self.root)
+                self.assertEqual(status["service"], "running")
+                release_observer.set()
+                deadline = time.monotonic() + 1
+                while first._owner_lock is None and time.monotonic() < deadline:
+                    time.sleep(.01)
+                self.assertIsNotNone(first._owner_lock)
+                self.assertTrue(first.thread.is_alive())
+        finally:
+            release_observer.set()
+            first.close()
+            if first.thread is not None:
+                first.thread.join(timeout=1)
 
     def test_durable_attempt_write_failure_prevents_sync_call(self):
         coordinator = SyncCoordinator(self.root)
@@ -992,12 +1078,8 @@ class Next54SyncTest(unittest.TestCase):
                     coordinator.start()
                     try:
                         deadline = time.monotonic() + 3
-                        state = {}
-                        while time.monotonic() < deadline:
-                            state = coordinator._read_state()
-                            if state.get("last_attempt"):
-                                break
-                            time.sleep(0.01)
+                        state = self._read_state_until(coordinator,
+                                                       lambda value: bool(value.get("last_attempt")), deadline)
                         self.assertEqual(state.get("last_attempt", {}).get("outcome"), expected)
                         self.assertEqual(remote.call_count, 1)
                     finally:

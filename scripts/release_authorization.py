@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 AUTHORIZATION_PATH = "docs/evidence/next54/publication-authorization-5.4.json"
-AUTHORIZATION_RECORD_SHA256 = "9b8324ff1a3a664a1f4cd21868a914e36b3d3c2cb2c634402e146822894e1dd3"
+AUTHORIZATION_RECORD_SHA256 = "f5f42aaa636a3f30d882957c119fb8ae1cd5770521c460c533ffcce14bbad4a7"
 
 
 def evaluate_54_publication(root, version, runtime_sha256, observed_open_conditions):

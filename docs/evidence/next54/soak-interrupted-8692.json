@@ -1,0 +1,18 @@
+{
+  "duration_required_seconds": 172800,
+  "status": "interrupted_historical_only",
+  "runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
+  "started_at": "2026-12-31T10:48:00.843927+00:00",
+  "last_sample_at": "2026-12-31T18:59:13.352882+00:00",
+  "observed_seconds": 29468.063225541962,
+  "samples": 492,
+  "raw_samples_preserved": 494,
+  "excluded_tail_samples": 2,
+  "attribution_cutoff_exclusive": "2026-12-31T19:00:00Z",
+  "failures": [],
+  "model_calls": 0,
+  "passed_48_hours": false,
+  "transfer_duration_to_new_runtime": false,
+  "reason": "A brief runtime worktree edit and immediate reversal occurred before graceful stop; the final tail is conservatively excluded from unchanged-code attribution. All raw observations are retained.",
+  "cutoff_source": "Private operator record; only this attribution summary is included."
+}

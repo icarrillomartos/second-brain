@@ -33,13 +33,23 @@ class ReleaseIdentity(unittest.TestCase):
         self.assertTrue(manifest["packages"][0]["recommended"])
         self.assertEqual(manifest["packages"][1]["version"], "5.3.0")
         self.assertFalse(manifest["packages"][1]["recommended"])
+        from second_brain.release_evidence import runtime_fingerprint
         validation = manifest["packages"][0]["validation"]
-        self.assertEqual(validation["status"], "automated_checks_passed_with_open_acceptance_conditions")
-        self.assertEqual(validation["quality_comparison"]["status"], "failed")
-        self.assertEqual(validation["native_clients"]["status"], "partial")
+        self.assertEqual(validation["runtime_sha256"], runtime_fingerprint(ROOT)[0])
+        self.assertEqual(validation["status"], "local_suite_passed_with_open_acceptance_conditions_ci_pending")
+        self.assertEqual(validation["local_suite"], {"tests": 420, "failures": 0, "errors": 0, "skipped": 8,
+                                                       "evidence": "https://github.com/icarrillomartos/second-brain/blob/main/docs/evidence/next54/tests-summary.json"})
+        self.assertIn("has not yet run", validation["ci_summary"])
+        self.assertEqual(validation["soak_48h"]["status"], "interrupted_historical_only")
+        self.assertFalse(validation["soak_48h"]["passed_48_hours"])
+        self.assertFalse(validation["soak_48h"]["transfer_duration_to_current_runtime"])
+        historical = manifest["packages"][0]["historical_validation"]
+        self.assertEqual(historical["runtime_sha256"], "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af")
+        self.assertEqual(historical["status"], "automated_checks_passed_with_open_acceptance_conditions")
+        self.assertEqual(historical["local_suite"], {"tests": 410, "skipped": 0})
+        self.assertEqual(validation["native_clients"]["status"], "historical_partial_not_retested_after_runtime_change")
         self.assertFalse(validation["native_clients"]["antigravity_acceptance"] == "passed")
-        self.assertEqual(validation["soak_48h"]["status"], "incomplete")
-        self.assertNotIn("previous_validation", manifest["packages"][0])
+        self.assertEqual(validation["quality_comparison"]["status"], "historical_failed_not_retested_after_runtime_change")
         self.assertNotIn("antigravity_registration", manifest["packages"][0])
         update = next(item for item in manifest["lifecycle"]["update_paths"]
                       if item["from"] == "5.3.0" and item["to"] == "5.4.0")

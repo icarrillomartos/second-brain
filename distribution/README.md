@@ -30,9 +30,10 @@ y distinguen etiquetas, borradores y publicaciones estables.
 
 La publicación 5.4.0 conserva 5.3.0 en el catálogo, sus notas y su paquete
 histórico. La autorización de 5.4.0 es limitada y no cambia el estado de
-aceptación: R17 sigue fallida, la cohorte nativa es parcial, la observación de
-48 horas no ha terminado y las comprobaciones de servicio/plataforma siguen
-incompletas. Consulta el [estado de evidencia](../docs/evidence/next54/README.md)
+aceptación: R17 sigue fallida, la cohorte nativa observada en 8692 es parcial, la observación de 48 horas de
+ese runtime se interrumpió antes de completarse y no transfiere tiempo al runtime
+corregido. El runtime corregido tiene 420 pruebas locales, 8 omitidas, y espera
+CI; las comprobaciones de servicio/plataforma siguen incompletas. Consulta el [estado de evidencia](../docs/evidence/next54/README.md)
 y el [registro de autorización](../docs/evidence/next54/publication-authorization-5.4.json).
 El historial privado anterior y los instaladores gráficos retirados se guardan
 fuera de GitHub en el respaldo privado del propietario; no se importan al

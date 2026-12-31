@@ -12,7 +12,7 @@
         "Consolidación de memoria, encargos y entrega; la corrección literal nueva debe estar respaldada por una fuente citada.",
         "Coordinación de sincronización con intención durable, bloqueo explícito de resultados desconocidos y continuidad local.",
         "Instalación desde manifiesto y documentación de ciclo de vida por cliente.",
-        "La publicación está autorizada con límites: R17 sigue fallida, la cohorte nativa es parcial y la observación de 48 horas no ha pasado."
+        "La publicación está autorizada con límites: R17 sigue fallida, la cohorte nativa es parcial y la observación de 48 horas del runtime anterior se interrumpió y no se transfiere al runtime corregido."
       ]
     },
     {

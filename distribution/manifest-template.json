@@ -114,7 +114,7 @@
           }
         ]
       },
-      "validation": {
+      "historical_validation": {
         "runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
         "source_commit": "bff95ab30f47047907f7ec61a1c473a1c588028b",
         "status": "automated_checks_passed_with_open_acceptance_conditions",
@@ -156,6 +156,50 @@
         "soak_48h": {
           "status": "incomplete",
           "scope": "isolated local peers; no system service or two physical computers"
+        },
+        "upgrade_restore": "pending",
+        "evidence": "https://github.com/icarrillomartos/second-brain/blob/main/docs/evidence/next54/README.md",
+        "record_kind": "historical_validation",
+        "historical_runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af"
+      },
+      "validation": {
+        "runtime_sha256": "d6232e1b327c5ef83bda827d15ae1540aba8bf9539a5386b67f39608aae24d50",
+        "status": "local_suite_passed_with_open_acceptance_conditions_ci_pending",
+        "local_suite": {
+          "tests": 420,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 8,
+          "evidence": "https://github.com/icarrillomartos/second-brain/blob/main/docs/evidence/next54/tests-summary.json"
+        },
+        "ci_summary": "CI has not yet run for the corrected runtime. The previous Windows/macOS CI result is preserved under historical_validation.",
+        "quality_comparison": {
+          "status": "historical_failed_not_retested_after_runtime_change",
+          "paired_cases": 12,
+          "inferior_pairs": 3,
+          "critical_new_content_issue": true
+        },
+        "native_clients": {
+          "status": "historical_partial_not_retested_after_runtime_change",
+          "historical_runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
+          "invocations": 6,
+          "output_threshold_exceeded_by": 3006,
+          "complete_native_hooks_or_service": false,
+          "antigravity_acceptance": "not verified"
+        },
+        "isolated_bootstrap": {
+          "status": "pending_retest_after_runtime_change",
+          "historical_runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
+          "service_created": false
+        },
+        "soak_48h": {
+          "status": "interrupted_historical_only",
+          "historical_runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
+          "observed_seconds": 29468.063225541962,
+          "attributed_samples": 492,
+          "excluded_tail_samples": 2,
+          "passed_48_hours": false,
+          "transfer_duration_to_current_runtime": false
         },
         "upgrade_restore": "pending",
         "evidence": "https://github.com/icarrillomartos/second-brain/blob/main/docs/evidence/next54/README.md"
