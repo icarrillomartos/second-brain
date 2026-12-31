@@ -1,15 +1,16 @@
 {
   "status": "isolated_lab_verified",
   "release_gate": "not_passed",
-  "source_commit": "4c99a2d0c6480a15b2002e9fe0b459bf3e4b2f94",
-  "runtime_fingerprint_sha256": "4883800f14a4a9760df2eee495209a843c2403b7d626f3cee97286c75d923041",
+  "source_commit": "11e409551b9ce2d3e0d769a67afc8ebc3502aaf9",
+  "runtime_fingerprint_sha256": "42cd7a8987a5077a98913c1517a875845fcf7ba456764d2fb7501f8fb83d9d77",
   "source_archive": {
     "version": "5.4.0",
-    "sha256": "688f6d7835f876f0cc1c7793e292302e8a1ce175c825dee30df132d2a1986abf",
-    "bytes": 330238,
+    "sha256": "88b31218066468f129ebd8f730cd25cff169235450159b664fc00b08cf49ce4c",
+    "bytes": 331601,
     "independent_builds": 2,
     "byte_identical": true,
     "source_manifest_module_count": 31,
+    "source_manifest_file_count": 100,
     "license_directory_file_count": 55,
     "inventory_notice_count": 52,
     "candidate_document_count": 6,
@@ -18,9 +19,10 @@
   "bootstrap": {
     "transport": "HTTP loopback only",
     "channel": "experimental",
+    "python": "3.12.16",
     "install_exit_code": 0,
     "installed_version": "5.4.0",
-    "installed_commit": "4c99a2d0c6480a15b2002e9fe0b459bf3e4b2f94",
+    "installed_commit": "11e409551b9ce2d3e0d769a67afc8ebc3502aaf9",
     "installation_status": "incomplete",
     "completed_phases": [
       "runtime",
@@ -37,17 +39,19 @@
     ],
     "semantic_model_download_attempted": false,
     "semantic_index_built": false,
-    "user_service_or_launch_agent_created": false
+    "user_service_or_launch_agent_created": false,
+    "loopback_server_stopped": true
   },
   "fictional_instance_smoke": {
     "initialized_from_installed_runtime": true,
     "read_only_cli_begin": true,
     "read_only_cli_read": true,
+    "cli_unicode_round_trip": true,
     "mcp_server_version": "5.4.0",
-    "mcp_tools": 6,
+    "mcp_tool_count": 6,
     "read_only_mcp_begin": true,
     "read_only_mcp_read": true,
-    "unicode_fixture_text_exact": true
+    "mcp_unicode_round_trip": true
   },
   "tests": {
     "test_source_package": {
@@ -59,6 +63,6 @@
     "Synthetic local fixture only; no real memory or user client was opened.",
     "No model was downloaded or indexed, and no service or LaunchAgent was created.",
     "Installer status remains incomplete; setup, onboarding and sync are manual pending.",
-    "This package smoke does not pass release gates or validate a GUI client."
+    "The package lab does not pass release gates or verify Windows, native clients, TCC, or the 48-hour observation."
   ]
 }

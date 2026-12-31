@@ -8,7 +8,7 @@ This page aggregates local candidate evidence without source material, personal 
 - Three legacy resource references have inaccurate declared sizes. Their SHA-256 identities verify; the candidate reads them and reports observed size plus a warning.
 - An isolated candidate API trial copied, verified, and restored one file larger than 256 MB (288,986,407 bytes); hash and size matched, with 24.5 MiB peak process RSS. A synthetic candidate-to-legacy rollback also reopened a capture, note, and quick receipt.
 - Windows CI exposed concurrent state-file replacement and locale-dependent fixture errors. Corrections serialize internal readers and writers, retain worker-owned transitions under temporary contention, block nonretryable periodic polls, and fail visibly if a transition cannot be persisted. The corrected Windows rerun is pending. The first isolated observation was deliberately interrupted after seven samples and 360 seconds; it does not count towards the corrected candidate.
-- The current source fingerprint is recorded in [candidate-source.json](candidate-source.json). All 390 local tests passed without skips, including four real local-encoder checks and the optional 5.3 differential. Native-client, service and release gates remain incomplete.
+- The current source fingerprint is recorded in [candidate-source.json](candidate-source.json). All 392 local tests passed without skips, including four real local-encoder checks and the optional 5.3 differential. Native-client, service and release gates remain incomplete.
 - The independent quality comparison failed: 3 of 12 paired cases were inferior and a critical new-content issue was found. This historical result remains unchanged.
 
 ## Retrieval default after the quality failure
@@ -23,4 +23,6 @@ Every request, outbox attempt and periodic poll now persists an intent before re
 
 See [upgrade-summary.json](upgrade-summary.json) and [media-summary.json](media-summary.json) for the aggregate counters and code hashes. These results do not mark any release gate as passed.
 
-Local reports: [regression](tests-summary.json), [exact lexical scale](retrieval/final-1000-10000-100000.json), [3 GiB streaming](large-resource-3gib.json), [short concurrency/restart probe](soak-smoke.json), and [candidate source identity](candidate-source.json).
+Local reports: [warm entry while transport is held](local-entry-latency.json), [regression](tests-summary.json), [exact lexical scale](retrieval/final-1000-10000-100000.json), [3 GiB streaming](large-resource-3gib.json), [short concurrency/restart probe](soak-smoke.json), and [candidate source identity](candidate-source.json).
+
+A complete local run exposed a busy-spin when the client wait observed an already-set worker signal. The corrected wait uses a bounded rest without consuming that signal; the regression checks its read count and unchanged deadline. Escaped-path ownership is also checked consistently during service installation and removal. Earlier failing observations are retained privately; the final local suite is bound to the current source fingerprint.

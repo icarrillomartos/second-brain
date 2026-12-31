@@ -163,7 +163,7 @@ def uninstall_service(root, platform=None, python=None):
             return {"removed": False, "platform": "darwin"}
         previous = plistlib.loads(destination.read_bytes())
         previous_args = previous.get("ProgramArguments", [])
-        if previous.get("Label") != label or python not in previous_args or str(root) not in " ".join(previous_args):
+        if previous.get("Label") != label or python not in previous_args or not _contains_root_argument(" ".join(previous_args), root):
             raise OSError("LaunchAgent existente no coincide con esta instancia; no se ha eliminado.")
         domain = "gui/" + str(os.getuid())
         subprocess.run(["launchctl", "bootout", domain, str(destination)], capture_output=True, text=True, timeout=15)
@@ -396,7 +396,9 @@ class SyncCoordinator:
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 return {**item, "status": item.get("status", "queued"), "wait_expired": True}
-            self.wake.wait(min(0.1, remaining))
+            # A request leaves the shared worker wake event set. Client polling
+            # must not consume that signal or spin while starving the writer.
+            time.sleep(min(0.1, remaining))
 
     def prepare_handoff(self, request_id=None):
         """Seal an immutable local event cut and resource hash manifest, then prioritize it.

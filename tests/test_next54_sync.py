@@ -362,6 +362,19 @@ class Next54SyncTest(unittest.TestCase):
         self.assertEqual(state["service"], "stopped")
         self.assertEqual(state["sync"]["pending_events"], 0)
 
+    def test_wait_does_not_busy_spin_or_consume_worker_wake(self):
+        coordinator = SyncCoordinator(self.root)
+        reads = []
+        coordinator.wake.set()
+        def queued_state():
+            reads.append(time.monotonic())
+            return {"schema": 1, "requests": [{"id": "queued-fixture", "status": "queued"}]}
+        with patch.object(coordinator, "_read_state", side_effect=queued_state):
+            result = coordinator.wait("queued-fixture", timeout=0.15)
+        self.assertTrue(result["wait_expired"])
+        self.assertLessEqual(len(reads), 4, "wait spun on a pre-set worker wake event")
+        self.assertTrue(coordinator.wake.is_set(), "client wait consumed the worker's wake signal")
+
     def test_sync_acknowledges_only_frozen_outbox_ids(self):
         remote_path = self.base / "remote"
         Sync(self.store).configure("folder", str(remote_path), "Local test destination")
@@ -475,6 +488,28 @@ class Next54SyncTest(unittest.TestCase):
             active = install_service(root, platform="win32", python=python, activate=True)
             self.assertTrue(active["enabled"])
             self.assertTrue(any("/Create" in call.args[0] for call in scheduler.call_args_list))
+
+    def test_darwin_uninstall_handles_escaped_root_and_preserves_foreign_definition(self):
+        import plistlib
+        root = self.base / "instance-quote-'backslash-\\-fixture"
+        python = str(Path(__import__("sys").executable).resolve())
+        with patch("pathlib.Path.home", return_value=self.base), \
+             patch("second_brain.coordinator.subprocess.run",
+                   return_value=SimpleNamespace(returncode=0, stdout="", stderr="")) as launchctl, \
+             patch("second_brain.coordinator.os.getuid", return_value=12345, create=True):
+            prepared = install_service(root, platform="darwin", python=python)
+            destination = Path(prepared["definition"])
+            self.assertTrue(uninstall_service(root, platform="darwin", python=python)["removed"])
+            self.assertFalse(destination.exists())
+
+            foreign = {"Label": prepared["label"], "ProgramArguments": [python, "-c", "import sys; sys.path.insert(0, '/other'); from second_brain.coordinator import main; main(['--root', '/other'])"]}
+            destination.write_bytes(plistlib.dumps(foreign, fmt=plistlib.FMT_XML))
+            before = destination.read_bytes()
+            call_count = launchctl.call_count
+            with self.assertRaisesRegex(OSError, "no coincide con esta instancia"):
+                uninstall_service(root, platform="darwin", python=python)
+            self.assertEqual(destination.read_bytes(), before)
+            self.assertEqual(launchctl.call_count, call_count)
 
     def test_setup_only_activates_service_when_sync_is_explicitly_enabled(self):
         with patch("second_brain.coordinator.install_service") as installer:
