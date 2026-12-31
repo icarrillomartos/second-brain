@@ -1,7 +1,13 @@
 """Second Brain 5.4.0 stable identity and scoped acceptance boundary."""
 import re
 import unittest
+import contextlib
+import io
+import json
+import runpy
+import sys
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -63,6 +69,43 @@ class ReleaseIdentity(unittest.TestCase):
             strings = re.findall(r'"([^"\n]*)"', text)
             offenders = [s for s in strings if re.search(r"\bNext\b|alpha", s) and "OAuth" not in s]
             self.assertEqual(offenders, [], name)
+
+    def test_release_checker_uses_utf8_when_default_text_codec_is_cp1252(self):
+        original_read_text = Path.read_text
+
+        def run_gate(alter_quote=False):
+            def cp1252_default(path, encoding=None, errors=None):
+                text = original_read_text(path, encoding=encoding or "cp1252", errors=errors)
+                if alter_quote and path == ROOT / "docs/requirements/status.json":
+                    text = text.replace("quiero tenerlo todo listo para hacer una simulación de cómo va a ser en realidad",
+                                        "quiero tenerlo todo listo para hacer una simulación de como va a ser en realidad", 1)
+                return text
+
+            output = io.StringIO()
+            original_path = sys.path[:]
+            sys.path.insert(0, str(ROOT / "scripts"))
+            try:
+                with patch.object(Path, "read_text", cp1252_default), contextlib.redirect_stdout(output):
+                    try:
+                        runpy.run_path(str(ROOT / "scripts/check-release.py"), run_name="__main__")
+                    except SystemExit as exc:
+                        exit_code = exc.code
+                    else:
+                        exit_code = 0
+            finally:
+                sys.path[:] = original_path
+            return exit_code, json.loads(output.getvalue())
+
+        exit_code, result = run_gate()
+        self.assertEqual(exit_code, 0, result)
+        self.assertTrue(result["release_allowed"])
+        self.assertFalse(result["technical_acceptance_passed"])
+        self.assertEqual(result["problems"], [])
+        altered_exit, altered = run_gate(alter_quote=True)
+        self.assertEqual(altered_exit, 1)
+        self.assertFalse(altered["release_allowed"])
+        self.assertFalse(altered["technical_acceptance_passed"])
+        self.assertTrue(any("Unexpected release blocker" in problem for problem in altered["problems"]))
 
 
 if __name__ == "__main__":

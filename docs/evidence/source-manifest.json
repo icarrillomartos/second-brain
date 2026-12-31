@@ -1,5 +1,5 @@
 {
-  "checkpoint": "524009a9dce2dd5698dd2045b578096f3f44793fd11d8449d8f2b8b180fe5182",
+  "checkpoint": "2b6523e2f44f9c168d79d4bcc9f6003653a1fd49b46d1fe8627c9f102805199d",
   "files": {
     ".gitattributes": "d3fde48aaca4e2e42c75da3887f7106b2d9c0a3dc5d0c257a6d2b348e79cb8bc",
     ".github/workflows/ci.yml": "745f91d0976dac81dfb00eb2aa8ed1798fbd9ded52ea353877ba812c86f90919",
@@ -390,7 +390,7 @@
     "scripts/check-next54.py": "d5defb1d3445040bc980d359f3133d4bed143f48f9cf269fe78bc0056d4fd75a",
     "scripts/check-portable-install.py": "5c8c65d66048eb8c57473380c0d0064193c49b546c03704fcd31fc326a618d05",
     "scripts/check-progressive-retrieval.py": "03f17c637a9c2dff2c9086293683029c77ba992853ea5d5982ca2aeb01686347",
-    "scripts/check-release.py": "cb5aa57f09022bfe7ce42ae76b9c37e09ec6f8f377c2d39827df2901561b6743",
+    "scripts/check-release.py": "d7103a7faa2182db3af5fbac29094be704a1102258f5afad67525b5d5a15481c",
     "scripts/check-three-client-continuity.py": "234fa7bb783ec3d6ec193d19ac252ae4cc3ae54972902f4949a57cecc4e31c87",
     "scripts/check-upgrade-parity.py": "1a0505ac0fdb0096415a3e9844b65942445446bd7f1f84b1293bdfe61189d574",
     "scripts/collect-claude-evidence.py": "4de8fc8c9de7b69628d175c484e3a70bf6f42756cdef8d9876190f68b1397e6a",
@@ -487,7 +487,7 @@
     "tests/test_quote_attribution.py": "7a5c92619b48147429243c5ac85d6b4144e54ea262003214a3306bb8940d3595",
     "tests/test_release_authorization.py": "3698134df77c7d4c80ad0e0790e1f7fcb4324827096f98ae7582bbbd340e9a43",
     "tests/test_release_gate_antigravity.py": "be7758d0f6bbff29141f9bae95882ba1364fe61e2c592773f519f6778f84864c",
-    "tests/test_release_identity.py": "a552a04753ad070ed9e8089b33f8f360bdcdb4ddb56792331a20bb3f5e5e00e6",
+    "tests/test_release_identity.py": "f6a892337d38b0675162317064a303b8a35865489874c780a5e9481c22e4a90d",
     "tests/test_resource_size_compat.py": "10ddfe5b5794deee958b3477636eaba87f1cdc37bd2c6999ea60083f0d63b33c",
     "tests/test_retrieval_differential.py": "40de92ce0e9be108842e4402972ad93bc7db397f97cff2661058db923e518689",
     "tests/test_retrieval_scale.py": "55add1efdb53984cdbd44543d6a685efa2684d550420348cf8eeb0f13c83a954",

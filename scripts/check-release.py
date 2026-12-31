@@ -12,12 +12,12 @@ if not path.is_file():
                       "publication_authorized": False,
                       "problems": ["Falta el estado completo de aceptación"]}))
     sys.exit(1)
-status = json.loads(path.read_text())
+status = json.loads(path.read_text(encoding="utf-8"))
 problems = []
 required = {"SB-%02d" % i for i in range(1, 27)} | {"DOC-%02d" % i for i in range(1, 8)}
 required |= {"SEM-%02d" % i for i in range(1,6)}
 version_match = re.search(r"(?m)^version\s*=\s*['\"](\d+)\.(\d+)\.(\d+)(?:[-+][^'\"]*)?['\"]\s*$",
-                         (root / "pyproject.toml").read_text())
+                         (root / "pyproject.toml").read_text(encoding="utf-8"))
 candidate = tuple(int(part) for part in version_match.groups()) if version_match else None
 if candidate and candidate >= (5, 2, 0):
     required |= {"AG-%02d" % i for i in range(1, 6)}
@@ -45,7 +45,7 @@ for item in status.get("user_deferrals", []):
         if item.get("quote") == accepted["quote"] and item.get("question_scope") == accepted["question_scope"]:
             manual_deferral_ids |= accepted["rows"] & set(item.get("requirements_with_deferred_portion", []))
 deferral = bool(manual_deferral_ids)
-manifest = json.loads((root / "docs/evidence/source-manifest.json").read_text())
+manifest = json.loads((root / "docs/evidence/source-manifest.json").read_text(encoding="utf-8"))
 for name, expected in manifest["files"].items():
     file = root / name
     if not file.is_file() or hashlib.sha256(file.read_bytes()).hexdigest() != expected:
@@ -85,7 +85,7 @@ for key in sorted(required):
 benchmark_path = root / ('docs/evidence/official-release/semantic-5.3.json'
                          if candidate and candidate >= (5, 3, 0) else 'docs/evidence/semantic/minilm.json')
 if benchmark_path.is_file():
-    benchmark = json.loads(benchmark_path.read_text())
+    benchmark = json.loads(benchmark_path.read_text(encoding="utf-8"))
     summary = {(r['split'],r['type'],r['strategy']):r for r in benchmark['summary']}
     baseline = summary.get(('independent','paraphrase','lexical'),{})
     hybrid = summary.get(('independent','paraphrase','hybrid'),{})
