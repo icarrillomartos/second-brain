@@ -18,6 +18,16 @@ version = re.search(rb'(?m)^version = "([^"]+)"', committed('pyproject.toml')).g
 files = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', commit, '--', 'second_brain'], cwd=repo, text=True).splitlines()
 files = [name for name in files if name.endswith('.py')]
 files += ['pyproject.toml', 'macos/extract.swift', 'README.md', 'THIRD_PARTY_NOTICES.md', 'docs/windows.md', 'docs/mejoras-memoria.md', 'docs/antigravity.md', 'INSTALAR-ANTIGRAVITY.md']
+# Keep the 5.4 candidate's user-facing guides together when present in the
+# committed source. Older source snapshots continue to package without them.
+candidate_docs = (
+    'README.en.md', 'docs/README.md', 'docs/next54-install.md',
+    'docs/next54-readonly.md', 'docs/next54-sync.md', 'docs/next54-work.md',
+)
+for name in candidate_docs:
+    if subprocess.run(['git', 'cat-file', '-e', commit+':'+name], cwd=repo,
+                      stderr=subprocess.DEVNULL).returncode == 0:
+        files.append(name)
 # The notices document links the full license tree and its version inventory.
 # Package committed notice bytes, not whatever happens to be in the build tree.
 notices = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', commit, '--', 'docs/licenses'], cwd=repo, text=True).splitlines()

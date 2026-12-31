@@ -28,6 +28,12 @@ class SourcePackageTests(unittest.TestCase):
             'docs/licenses/nested/NOTICE.txt': 'Nested committed notice text.\n',
             'docs/licenses/inventory.json': json.dumps([{'name': 'fictional-dependency', 'version': '1.0', 'notices': ['docs/licenses/sample-LICENSE', 'docs/licenses/nested/NOTICE.txt']}]),
             'LICENSE': 'Fixture project license.\n',
+            'README.en.md': '# Fictional English README.\n',
+            'docs/README.md': 'Candidate docs index.\n',
+            'docs/next54-install.md': 'Candidate install guide.\n',
+            'docs/next54-readonly.md': 'Candidate read-only guide.\n',
+            'docs/next54-sync.md': 'Candidate sync guide.\n',
+            'docs/next54-work.md': 'Candidate work guide.\n',
         }
         for name, text in files.items():
             path = self.root/name
@@ -78,6 +84,19 @@ class SourcePackageTests(unittest.TestCase):
             for item in inventory:
                 for name in item['notices']:
                     self.assertIn(prefix+name, archive.namelist())
+
+    def test_candidate_docs_are_optional_for_older_source_commits(self):
+        optional = ('README.en.md', 'docs/README.md', 'docs/next54-install.md',
+                    'docs/next54-readonly.md', 'docs/next54-sync.md', 'docs/next54-work.md')
+        self.git('rm', *optional)
+        self.git('commit', '-m', 'Fixture without optional candidate docs')
+        output, result = self.build('older.zip')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        with zipfile.ZipFile(output) as archive:
+            names = set(archive.namelist())
+            prefix = 'second-brain-5.3.0/'
+            for name in optional:
+                self.assertNotIn(prefix+name, names)
 
     def test_missing_inventory_notice_blocks_package_before_writing_zip(self):
         inventory = self.root/'docs/licenses/inventory.json'
