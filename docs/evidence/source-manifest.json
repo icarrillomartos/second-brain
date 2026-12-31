@@ -1,7 +1,7 @@
 {
-  "checkpoint": "7829afad54395d6cd47ce1286be0f9368342c524f9fd347ee870a13e68d05348",
+  "checkpoint": "524009a9dce2dd5698dd2045b578096f3f44793fd11d8449d8f2b8b180fe5182",
   "files": {
-    ".gitattributes": "5b87d6d3fbd829d425e9c9256bb897bdd668b42ff51368a0898319bd3e9bec2f",
+    ".gitattributes": "d3fde48aaca4e2e42c75da3887f7106b2d9c0a3dc5d0c257a6d2b348e79cb8bc",
     ".github/workflows/ci.yml": "745f91d0976dac81dfb00eb2aa8ed1798fbd9ded52ea353877ba812c86f90919",
     ".github/workflows/release.yml": "af1456173b8129e22e6ac0de6e1f7485367a3426a8be6edd71e600127c772324",
     ".github/workflows/remote-continuity.yml": "af4192a6b5699e2afd08723e08a3d4ea5fe0348d87b7a4a2dcf4bebf35904196",
