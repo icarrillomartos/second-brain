@@ -1,7 +1,7 @@
 {
   "version": "5.4.0",
   "state": "candidate_not_released",
-  "runtime_sha256": "adfec468151d6b6029c6eb6b2c2d7a4e078bd707dd4762e361f408759ec3e9ad",
+  "runtime_sha256": "39e687ac0065de182576f6f46a81740dca41c595f011a58c4de7511af94cff76",
   "files": {
     "installer/bootstrap.py": "5be2a0d0c69dc99c37777df90cd9b391c182a7218f7c0e1de7345166fa1c4800",
     "installer/verify.py": "959efaf9fd60723cf7f400cbf4337534123d215e5b1a30b3a1b43e474585f186",
@@ -18,7 +18,7 @@
     "second_brain/cli.py": "adb1c17d542b33f2970752b8da9814267935c05e9697ab1e4213df4b1dab48e4",
     "second_brain/context_views.py": "46332863c14494ab21b9c20a38e80954d8a9887d45ae5489c6c6744cfd18024c",
     "second_brain/contracts.py": "938345b7cc168ff533b7028d9e2550e3a3be8766360b54838a8cbe5db9ab105d",
-    "second_brain/coordinator.py": "e61d49f473ae05b5ca76609555915d0ded32e9d6d6976857d8ba332c4d2f538d",
+    "second_brain/coordinator.py": "b33a9e412a099cac438015d4de4646bda958cc5cb3b9978d0e59e72cc4bf598e",
     "second_brain/evaluation.py": "9a9fa63fd6848fd03d9a5d5fbe6e91aa03e110429d8c3b4c7de317d4d2578d3f",
     "second_brain/extract.py": "2a03ddaf041356cfdbced3154919624ac5fa6d9225aae43e7381f2243186ade3",
     "second_brain/extraction_cache.py": "f578357d46cfe654963d3198b67a7f349ee57edfeda10c017d253479bcef0c2b",

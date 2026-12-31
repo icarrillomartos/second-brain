@@ -1,16 +1,13 @@
 {
-  "duration_required_seconds": 172800,
-  "excluded_gap_seconds": 0,
-  "failures": [],
-  "finished_at": null,
-  "last_sample_at": "2026-12-31T09:35:53.756212+00:00",
-  "model_calls": 0,
-  "observed_seconds": 0,
-  "restarts": 0,
-  "runtime_sha256": "adfec468151d6b6029c6eb6b2c2d7a4e078bd707dd4762e361f408759ec3e9ad",
-  "samples": 1,
   "schema": 1,
+  "status": "not_started",
+  "runtime_sha256": "39e687ac0065de182576f6f46a81740dca41c595f011a58c4de7511af94cff76",
+  "duration_required_seconds": 172800,
+  "observed_seconds": 0,
+  "samples": 0,
+  "restarts": 0,
+  "model_calls": 0,
+  "failures": [],
   "scope": "two_isolated_local_peers_not_two_physical_computers",
-  "started_at": "2026-12-31T09:35:49.561011+00:00",
-  "status": "running"
+  "observation": "A new observation of this corrected runtime has not started. Interrupted earlier runtime time is not counted."
 }

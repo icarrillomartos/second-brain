@@ -23,7 +23,15 @@ from second_brain.setup import setup
 
 
 def _process_request(root, number, queue):
-    queue.put(SyncCoordinator(root).request("process-" + str(number), priority=True))
+    coordinator = SyncCoordinator(root)
+    request_id = "process-request-" + str(number)
+    deadline = time.monotonic() + 4.5
+    while True:
+        result = coordinator.request("process-" + str(number), priority=True, request_id=request_id)
+        if result.get("queued") or result.get("code") != "coordinator_busy" or time.monotonic() >= deadline:
+            queue.put({"submitted_id": request_id, "result": result})
+            return
+        time.sleep(0.02)
 
 
 def _process_write(root, number, queue):
@@ -366,7 +374,7 @@ class Next54SyncTest(unittest.TestCase):
         coordinator = SyncCoordinator(self.root)
         reads = []
         coordinator.wake.set()
-        def queued_state():
+        def queued_state(**kwargs):
             reads.append(time.monotonic())
             return {"schema": 1, "requests": [{"id": "queued-fixture", "status": "queued"}]}
         with patch.object(coordinator, "_read_state", side_effect=queued_state):
@@ -374,6 +382,124 @@ class Next54SyncTest(unittest.TestCase):
         self.assertTrue(result["wait_expired"])
         self.assertLessEqual(len(reads), 4, "wait spun on a pre-set worker wake event")
         self.assertTrue(coordinator.wake.is_set(), "client wait consumed the worker's wake signal")
+
+    def test_wait_retries_transient_busy_and_preserves_last_observation(self):
+        coordinator = SyncCoordinator(self.root)
+        complete = {"schema": 1, "requests": [{"id": "busy-read", "status": "complete"}]}
+        with patch.object(coordinator, "_read_state", side_effect=[TimeoutError("busy"), complete]):
+            result = coordinator.wait("busy-read", timeout=0.3)
+        self.assertEqual(result["status"], "complete")
+        self.assertNotIn("wait_expired", result)
+
+        queued = {"schema": 1, "requests": [{"id": "busy-read", "status": "queued", "reasons": ["fixture"]}]}
+        reads = 0
+        def queued_then_busy(**kwargs):
+            nonlocal reads
+            reads += 1
+            if reads == 1:
+                return queued
+            raise TimeoutError("synthetic busy")
+        with patch.object(coordinator, "_read_state", side_effect=queued_then_busy):
+            result = coordinator.wait("busy-read", timeout=0.12)
+        self.assertEqual(result["status"], "queued")
+        self.assertTrue(result["wait_expired"])
+
+    def test_wait_busy_exhaustion_is_unknown_and_read_errors_still_propagate(self):
+        coordinator = SyncCoordinator(self.root)
+        unobserved = coordinator.wait("zero-budget", timeout=0)
+        self.assertEqual(unobserved, {"id": "zero-budget", "status": "unknown",
+                                      "wait_expired": True, "observation": "not_observed"})
+        with patch.object(coordinator, "_read_state", side_effect=TimeoutError("busy")):
+            result = coordinator.wait("never-observed", timeout=0.12)
+        self.assertEqual(result, {"id": "never-observed", "status": "unknown",
+                                  "wait_expired": True, "observation": "busy"})
+        with patch.object(coordinator, "_read_state", side_effect=PermissionError("denied")):
+            with self.assertRaises(PermissionError):
+                coordinator.wait("permission-denied", timeout=0.2)
+        with patch.object(coordinator, "_read_state", side_effect=BrainError("corrupt", code="coordinator_state_invalid")):
+            with self.assertRaises(BrainError) as invalid:
+                coordinator.wait("corrupt", timeout=0.2)
+        self.assertEqual(invalid.exception.code, "coordinator_state_invalid")
+
+    def test_wait_uses_one_real_mutex_deadline_for_transient_and_exhausted_busy(self):
+        coordinator = SyncCoordinator(self.root)
+        request = coordinator.request("mutex deadline fixture", priority=True, request_id="mutex-wait")
+        coordinator._mutate(lambda state: next(item for item in state["requests"]
+                                               if item["id"] == request["request_id"]).update(status="complete"))
+
+        def held_mutex(release):
+            coordinator._mutex.acquire()
+            try:
+                release.set()
+                time.sleep(0.08)
+            finally:
+                coordinator._mutex.release()
+
+        held = threading.Event()
+        holder = threading.Thread(target=held_mutex, args=(held,))
+        holder.start()
+        self.assertTrue(held.wait(timeout=1))
+        started = time.monotonic()
+        result = coordinator.wait(request["request_id"], timeout=0.3)
+        holder.join(timeout=1)
+        self.assertFalse(holder.is_alive())
+        self.assertEqual(result["status"], "complete")
+        self.assertGreaterEqual(time.monotonic() - started, 0.06)
+
+        held_again = threading.Event()
+        holder = threading.Thread(target=held_mutex, args=(held_again,))
+        holder.start()
+        self.assertTrue(held_again.wait(timeout=1))
+        started = time.monotonic()
+        result = coordinator.wait(request["request_id"], timeout=0.04)
+        elapsed = time.monotonic() - started
+        holder.join(timeout=1)
+        self.assertFalse(holder.is_alive())
+        self.assertEqual(result["status"], "unknown")
+        self.assertEqual(result["observation"], "busy")
+        self.assertTrue(result["wait_expired"])
+        self.assertLess(elapsed, 0.12)
+
+    def test_request_busy_preserves_explicit_retry_id_and_legacy_missing_id_shape(self):
+        coordinator = SyncCoordinator(self.root)
+        with patch.object(coordinator, "_mutate", side_effect=TimeoutError("busy")):
+            explicit = coordinator.request("busy fixture", priority=True, request_id="stable-busy-id")
+            generated = coordinator.request("busy fixture", priority=True)
+        self.assertFalse(explicit["queued"])
+        self.assertEqual(explicit["code"], "coordinator_busy")
+        self.assertEqual(explicit["request_id"], "stable-busy-id")
+        self.assertFalse(generated["queued"])
+        self.assertEqual(generated["code"], "coordinator_busy")
+        self.assertIsNone(generated["request_id"])
+
+    def test_explicit_sync_busy_response_does_not_wait_or_claim_verified(self):
+        from second_brain.api import Brain
+        brain = Brain(self.root)
+        try:
+            busy = {"queued": False, "request_id": "explicit-busy-id",
+                    "priority": True, "code": "coordinator_busy", "reason": "busy"}
+            with patch.object(SyncCoordinator, "request", return_value=busy), \
+                 patch.object(SyncCoordinator, "wait") as wait:
+                result = brain.sync_run(wait_seconds=0.1)
+            self.assertEqual(result["request"], busy)
+            self.assertIsNone(result["attempt"])
+            self.assertFalse(result["verified"])
+            wait.assert_not_called()
+        finally:
+            brain.store.close()
+
+    def test_delivery_keeps_local_result_when_coordinator_wait_is_busy(self):
+        from second_brain.api import Brain
+        Sync(self.store).configure("folder", str(self.base / "delivery-wait-remote"), "fixture authorization")
+        brain = Brain(self.root)
+        try:
+            with patch.object(SyncCoordinator, "_read_state", side_effect=TimeoutError("busy")), \
+                 patch("second_brain.api.Work.deliver", return_value={"status": "local_delivered", "receipt": "fixture"}) as local:
+                result = brain.deliver("fixture-receipt", wait_seconds=0.12)
+            self.assertEqual(result["status"], "local_delivered")
+            local.assert_called_once_with("fixture-receipt")
+        finally:
+            brain.store.close()
 
     def test_sync_acknowledges_only_frozen_outbox_ids(self):
         remote_path = self.base / "remote"
@@ -570,10 +696,16 @@ class Next54SyncTest(unittest.TestCase):
         for process in processes:
             process.join(5)
             self.assertEqual(process.exitcode, 0)
-        self.assertTrue(all(result["queued"] for result in results))
+        self.assertTrue(all(item["result"]["queued"] for item in results))
         state = json.loads((self.root / ".sync-coordinator.json").read_text())
         active = [r for r in state["requests"] if r["status"] == "queued"]
         self.assertEqual(len(active), 1)
+        self.assertEqual(set(active[0]["reasons"]), {"process-" + str(n) for n in range(4)})
+        self.assertEqual({item["submitted_id"] for item in results},
+                         {"process-request-" + str(i) for i in range(4)})
+        self.assertEqual({item["result"]["request_id"] for item in results}, {active[0]["id"]})
+        self.assertFalse((self.root / ".sync-coordinator-owner.lock").exists(),
+                         "client requests must not start or claim the sync worker")
 
     def test_handoff_seals_event_cut_and_reports_local_hashes_without_cloud_claim(self):
         blob = self.store.put_blob(b"handoff bytes")

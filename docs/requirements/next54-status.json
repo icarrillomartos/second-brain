@@ -1,6 +1,6 @@
 {
   "candidate": "5.4.0",
-  "runtime_sha256": "adfec468151d6b6029c6eb6b2c2d7a4e078bd707dd4762e361f408759ec3e9ad",
+  "runtime_sha256": "39e687ac0065de182576f6f46a81740dca41c595f011a58c4de7511af94cff76",
   "requirements": [
     {
       "id": "R1",
@@ -10,7 +10,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ],
@@ -24,7 +24,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ]
@@ -37,7 +37,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ],
@@ -51,7 +51,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ]
@@ -64,7 +64,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ],
@@ -78,7 +78,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ]
@@ -91,7 +91,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ]
@@ -104,7 +104,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ]
@@ -117,7 +117,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ]
@@ -130,7 +130,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ]
@@ -143,7 +143,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ]
@@ -156,7 +156,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ]
@@ -169,7 +169,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ]
@@ -182,7 +182,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ]
@@ -195,7 +195,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ]
@@ -208,7 +208,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ]
@@ -235,7 +235,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         },
         {
@@ -254,7 +254,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ],
@@ -268,7 +268,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ]
@@ -281,7 +281,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ]
@@ -294,7 +294,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ]
@@ -307,7 +307,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ],
@@ -321,7 +321,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ],
@@ -335,7 +335,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ]
@@ -348,7 +348,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ],
@@ -362,7 +362,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ]
@@ -375,7 +375,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ]
@@ -388,7 +388,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ]
@@ -401,7 +401,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ]
@@ -440,7 +440,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ]
@@ -453,7 +453,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ]
@@ -466,7 +466,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "6be0b55e080019fa0f5bbd7883ffbdddc4e34b7076a5c329ad4e2d22f83fb0bf",
+          "sha256": "e42f4ea4de62e9bda93c910f97277a97c0f799f640eb62ac65171066e2208ccc",
           "role": "local_regression"
         }
       ],
@@ -474,21 +474,17 @@
     }
   ],
   "soak": {
-    "duration_required_seconds": 172800,
-    "excluded_gap_seconds": 0,
-    "failures": [],
-    "finished_at": null,
-    "last_sample_at": "2026-12-31T09:35:53.756212+00:00",
-    "model_calls": 0,
-    "observed_seconds": 0,
-    "restarts": 0,
-    "runtime_sha256": "adfec468151d6b6029c6eb6b2c2d7a4e078bd707dd4762e361f408759ec3e9ad",
-    "samples": 1,
     "schema": 1,
+    "status": "not_started",
+    "runtime_sha256": "39e687ac0065de182576f6f46a81740dca41c595f011a58c4de7511af94cff76",
+    "duration_required_seconds": 172800,
+    "observed_seconds": 0,
+    "samples": 0,
+    "restarts": 0,
+    "model_calls": 0,
+    "failures": [],
     "scope": "two_isolated_local_peers_not_two_physical_computers",
-    "started_at": "2026-12-31T09:35:49.561011+00:00",
-    "status": "running",
-    "observation": "Current isolated observation is running and incomplete. The interrupted earlier candidate is not counted. This does not certify the native macOS service or cloud arrival."
+    "observation": "A new observation of this corrected runtime has not started. Interrupted earlier runtime time is not counted."
   },
   "quality_comparison": {
     "status": "failed",
@@ -507,13 +503,13 @@
   },
   "platforms": {
     "status": "incomplete",
-    "reason": "Current macOS local suite passes. Previous Windows CI failed and the corrected rerun is pending. Native service access is blocked; supervisor restart after an unpersisted transition is not certified.",
-    "observation": "392 tests pass locally without skips, and the current Windows runtime suite passed with 8 explicit optional skips. Its subsequent documentation check exposed locale-dependent decoding; that auxiliary script now uses UTF-8. Full platform workflow rerun and native macOS service access remain pending."
+    "reason": "Current cross-platform CI reruns and native macOS service access remain pending.",
+    "observation": "398 local tests pass without skips. The prior 945a614 Runtime Windows workflow passed, but its separate prepared-encoder Portability Windows workflow failed on transient coordinator contention and an enqueue assertion. Portability macOS passed. The failures were corrected and reviewed; their observations remain retained."
   },
   "note": "Local evidence and explicit scope exclusions are not global acceptance. The historical quality experiment remains failed; fallback publication requires all non-waived measurements. Native/platform/48-hour/production gates remain open.",
   "legacy_fallback": {
     "status": "pending",
-    "runtime_sha256": "4883800f14a4a9760df2eee495209a843c2403b7d626f3cee97286c75d923041",
-    "reason": "Habitual-route contract checks pass; required later-step context cost observation and complete publication evidence remain absent."
+    "runtime_sha256": "39e687ac0065de182576f6f46a81740dca41c595f011a58c4de7511af94cff76",
+    "reason": "Habitual-route contract checks pass; final later-step context cost observation and complete publication evidence remain pending. The two preliminary turns are bound to an earlier runtime and are not final evidence."
   }
 }

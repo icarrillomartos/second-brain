@@ -293,17 +293,19 @@ class SyncCoordinator:
         finally:
             self._mutex.release()
 
-    def _read_state(self):
+    def _read_state(self, timeout=0.05):
         """Read the replaceable JSON while holding the same cross-process lock as writers.
 
         Python's normal Windows file handles do not grant delete sharing, so a
         concurrent unlocked reader can make MoveFileExW fail during replacement.
         """
-        if not self._mutex.acquire(timeout=0.05):
+        deadline = time.monotonic() + max(0.0, float(timeout))
+        if not self._mutex.acquire(timeout=max(0.0, deadline - time.monotonic())):
             raise TimeoutError("Coordinador ocupado; vuelve a consultar sync.status.")
         try:
+            if time.monotonic() >= deadline:
+                raise TimeoutError("Coordinador ocupado; vuelve a consultar sync.status.")
             with open(self.lock_path, "a+b") as lock:
-                deadline = time.monotonic() + 0.05
                 while True:
                     try:
                         lock_file(lock, blocking=False)
@@ -321,6 +323,7 @@ class SyncCoordinator:
         require_reason = isinstance(reason, str) and reason.strip() and len(reason) <= 120
         if not require_reason:
             raise ValueError("Indica un motivo breve para solicitar sincronización.")
+        supplied_request_id = request_id is not None
         request_id = str(request_id or uuid.uuid4())
         def add(state):
             same = next((r for r in state["requests"] if r.get("id") == request_id), None)
@@ -357,7 +360,9 @@ class SyncCoordinator:
         try:
             actual = self._mutate(add)
         except TimeoutError as exc:
-            return {"request_id": None, "queued": False, "priority": bool(priority), "reason": str(exc)}
+            return {"request_id": request_id if supplied_request_id else None,
+                    "queued": False, "priority": bool(priority), "code": "coordinator_busy",
+                    "reason": str(exc)}
         self.wake.set()
         return {"request_id": actual, "queued": actual is not None, "priority": bool(priority),
                 **({"blocked": True, "reason": "La sincronización espera un reintento explícito tras corregir el error."} if actual is None else {})}
@@ -388,17 +393,38 @@ class SyncCoordinator:
     def wait(self, request_id, timeout=DELIVERY_WAIT_SECONDS):
         """Bounded client wait; service continues if this caller times out."""
         deadline = time.monotonic() + min(max(float(timeout), 0), HANDOFF_WAIT_SECONDS)
+        last_item = None
+        observed = False
+        last_read_busy = False
         while True:
-            state = self._read_state()
-            item = next((r for r in state.get("requests", []) if r.get("id") == request_id), None)
-            if item is None or item.get("status") in {"complete", "failed", "blocked"}:
-                return item
             remaining = deadline - time.monotonic()
             if remaining <= 0:
-                return {**item, "status": item.get("status", "queued"), "wait_expired": True}
+                break
+            try:
+                state = self._read_state(timeout=remaining)
+            except TimeoutError:
+                last_read_busy = True
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    break
+                time.sleep(min(0.05, remaining))
+                continue
+            item = next((r for r in state.get("requests", []) if r.get("id") == request_id), None)
+            last_read_busy = False
+            if item is None or item.get("status") in {"complete", "failed", "blocked"}:
+                return item
+            last_item = item
+            observed = True
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                break
             # A request leaves the shared worker wake event set. Client polling
             # must not consume that signal or spin while starving the writer.
             time.sleep(min(0.1, remaining))
+        if observed:
+            return {**last_item, "wait_expired": True}
+        return {"id": request_id, "status": "unknown", "wait_expired": True,
+                "observation": "busy" if last_read_busy else "not_observed"}
 
     def prepare_handoff(self, request_id=None):
         """Seal an immutable local event cut and resource hash manifest, then prioritize it.
