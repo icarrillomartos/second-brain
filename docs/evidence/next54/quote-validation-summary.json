@@ -1,0 +1,31 @@
+{
+  "runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
+  "status": "local_fix_verified_native_validation_pending",
+  "repository_tests": 12,
+  "independent_tests": 11,
+  "failures": 0,
+  "mutation_expected_failures": 3,
+  "mutation_observed_failures": 3,
+  "private_review_sha256": "91db6ea87fc9df0db6840cb0a8885d661fcae7b739a3d81d3ec8059ee13fd6fa",
+  "behavior": [
+    "new quote body fully literal in cited source.text revision",
+    "valid direct literal quote needs no new mandatory field",
+    "unrelated valid claim cannot certify invented body",
+    "legacy note alone cannot certify new quote",
+    "source plus legacy note is allowed if source contains full body",
+    "author aliases preserved without identity authentication",
+    "legacy history/import/export preserved",
+    "resolve exact branch exception and warning; changed body/author/provenance do not use exception",
+    "synthesis to quote conversion rejects unsupported body",
+    "synthesis and user_position paraphrases remain valid",
+    "schema/help/METHOD specify assistant, capture new corrections, existing job IDs, require_fresh conditional use"
+  ],
+  "limitations": [
+    "Literal presence in retained/extracted source text is not source authenticity, semantic entailment, or a global guarantee of author identity.",
+    "Source creation/authorship remains agent-reported; this does not authenticate a human utterance.",
+    "No new native calls; instruction effectiveness not demonstrated by fixtures.",
+    "R17 failed and service/platform/48h/native production gates remain independent.",
+    "Legacy imported evidence is retained, not retroactively certified.",
+    "39e6 cost/native/package evidence remains historically bound to39e6."
+  ]
+}

@@ -1,6 +1,6 @@
 # Continuidad
 
-Second Brain 5.0 funciona entero en un solo Mac y, si la persona lo elige, continúa en otros equipos: lo que se cierra en uno se retoma en otro sin pedir sincronizar, sin bloquear sesiones paralelas y sin perder ni corromper nada. Implementación: [`second_brain/store.py`](../second_brain/store.py) y [`second_brain/sync.py`](../second_brain/sync.py). Diagrama: [sincronización y recuperación](architecture/diagrams.md#sincronización-y-recuperación-con-concurrencia).
+Second Brain conserva localmente memoria, encargos y originales. Con sincronización configurada, publica y recupera cambios entre equipos sin compartir la base de datos abierta. Esta página describe la candidata 5.4 y distingue las comprobaciones locales de la aceptación pendiente del servicio real. El canal estable continúa en 5.3. Implementación: [`second_brain/store.py`](../second_brain/store.py), [`second_brain/sync.py`](../second_brain/sync.py) y [coordinador 5.4](next54-sync.md). Diagrama: [sincronización y recuperación](architecture/diagrams.md#sincronización-y-recuperación-con-concurrencia).
 
 ## Criterios por resultados
 
@@ -38,18 +38,20 @@ Con Git, **solo viajan eventos de texto**: los binarios nunca se publican en el 
 ## Configurar, ejecutar y consultar
 
 - `sb_sync configure(provider, location, authorization, branch?)` exige una autorización explícita en texto para copiar datos fuera. Para `folder`, la carpeta debe estar separada del espacio y de la carpeta de originales y estar vacía o marcada con la identidad de esta instancia; nunca se adopta una carpeta de otra instancia. Para `git`, la URL puede llevar el nombre de usuario (`https://login@github.com/cuenta/repositorio.git`, como la guarda el instalador para que el llavero elija la cuenta correcta), nunca una contraseña, y la rama se valida.
-- `sb_sync run()` ejecuta una sincronización segura de reintentar.
+- `sb_sync run()` solicita sincronización al coordinador con espera acotada; no ejecuta la red dentro del cliente. Una solicitud en cola no acredita publicación remota. Un reintento explícito permite recuperar un bloqueo después de corregir su causa.
 - `sb_sync status()` informa de eventos pendientes, originales pendientes, conflictos y el estado con una frase llana.
 
 En el repositorio Git, una sincronización hace siempre: traer lo remoto a una caché propia (`.sync-cache`), importar eventos nuevos, escribir los locales como archivos inmutables, `commit` y `push` sin forzar nunca, y volver a traer para verificar la unión (otro equipo pudo publicar entretanto). Hasta tres intentos. Git se ejecuta sin ganchos, sin preguntar credenciales en la terminal y con el ayudante del llavero de macOS; se elige el Git de las herramientas de Apple, de Xcode o de GitHub Desktop antes que el de `PATH`, para no abrir el diálogo de instalación de herramientas (`SB_GIT` permite forzar uno).
 
 ## Trabajador de sincronización
 
-Mientras el servidor MCP está abierto, un hilo trabajador sincroniza al arrancar, cada 20 segundos y después de cada respuesta. Un candado de archivo (`.sync.lock`) garantiza un solo sincronizador por instancia. Si el remoto falla, los eventos siguen en la cola con su error y se reintentan; el trabajo local nunca espera a la red. No hay sincronización con todas las aplicaciones cerradas: la cola se drena al volver a abrir.
+En la candidata 5.4, un coordinador independiente por instancia sustituye al trabajador ligado a cada cliente MCP. Agrupa cambios durante 30 segundos y comprueba el remoto cada 300 segundos cuando no hay cola; las solicitudes prioritarias no esperan ese agrupamiento. Son operaciones deterministas y no llaman a ningún modelo ni consumen tokens. El servicio debe estar instalado, activo y autorizado por el sistema para continuar con los clientes cerrados; la instalación por sí sola no demuestra funcionamiento. La prueba nativa de macOS sigue bloqueada por falta de acceso a Documentos.
+
+La cola y la intención de cada operación remota se conservan antes de acceder a la red. Los errores transitorios se reintentan con espera creciente; permisos, integridad o un resultado desconocido tras reiniciar quedan bloqueados y visibles hasta corregir la causa y solicitar un reintento explícito. Las sesiones pueden trabajar con el contexto local mientras tanto. Los candados evitan dos coordinadores simultáneos y mantienen compatibilidad con el transporte anterior. Detalles y límites: [coordinador 5.4](next54-sync.md).
 
 ## Frescura antes de leer
 
-Cada `begin` sincroniza antes de devolver contexto, aunque el servidor lleve días abierto. Si otra sincronización está en marcha, espera hasta 10 segundos y, si sigue ocupada, devuelve `ready: false` y pide reintentar en lugar de leer memoria vieja. Las operaciones de memoria fuerzan esa comprobación si nadie llamó a `begin`. Pruebas: [`tests/test_freshness.py`](../tests/test_freshness.py).
+`begin` trabaja localmente por defecto. Pasa `require_fresh=true` solo si el encargo exige confirmar el remoto antes de leerlo. Esa opción solicita sincronización y devuelve `ready: false` si la frescura no puede verificarse; si la sincronización está desactivada, esperar o repetir por sí solo no la habilita. Se puede continuar con trabajo local autorizado usando el contexto local, sin afirmar frescura remota. Pruebas: [`tests/test_freshness.py`](../tests/test_freshness.py).
 
 ## Conflictos conservados y `resolve`
 
@@ -82,14 +84,14 @@ El perfil ya existe, así que la bienvenida no se repite. Mientras un original f
 | Estado | Dice | No dice |
 |---|---|---|
 | `disabled` / `local_only` | Guardado en este equipo; sin continuidad configurada. | Nada sobre otros equipos. |
-| `pending` | Guardado en este equipo; la publicación remota sigue pendiente (eventos sin confirmar u originales sin llegar) y se reintenta sola. | Que se haya perdido algo: el dato local está completo. |
+| `pending` | Guardado en este equipo; la publicación remota sigue pendiente. El coordinador activo reintenta errores transitorios; un bloqueo declarado requiere corregir su causa. | Que se haya perdido algo o que el servicio esté activo. |
 | `pending_objects` (en `run`) | Los eventos están verificados en el remoto, pero algún original no ha llegado a la carpeta de originales. | Que los originales estén en Dropbox. |
 | `verified` | Los eventos constan en el destino configurado en el momento de observarlo, y los originales citados están presentes. | Que Dropbox haya subido los bytes a la nube, ni que siga fresco mañana. |
 | `worker_active` | Otra sincronización está en marcha. | Nada sobre la frescura: hay que reintentar. |
 
 ## Garantías del código frente a pruebas pendientes
 
-Probado en este repositorio con procesos reales, remoto Git local y dos instancias en un ordenador: R1–R6, dos canales, conflictos, reservas, espera acotada en la entrega, limpieza, originales pendientes y dañados ([Pruebas](pruebas.md)). Contra GitHub real hay una prueba con datos sintéticos del 7 de noviembre ([evidencia](evidence/cloud-continuity.json)), anterior al diseño en dos canales; el guion [`scripts/check-cloud-continuity.py`](../scripts/check-cloud-continuity.py) la repite con autorización expresa. Pendiente de Iván: dos Mac físicos con Dropbox real.
+Las pruebas con procesos reales, remoto Git local y dos instancias en un ordenador cubren dos canales, conflictos, reservas, espera acotada, limpieza y originales pendientes o dañados ([Pruebas](pruebas.md)). No acreditan por sí solas R1–R6 en dos equipos físicos ni que el supervisor nativo funcione con los clientes cerrados. Contra GitHub real existe una prueba sintética histórica del 7 de noviembre ([evidencia](evidence/cloud-continuity.json)), anterior al diseño en dos canales. La [evidencia de la candidata](evidence/next54/README.md) conserva los resultados actuales y sus límites: servicio nativo, continuidad real y observación de 48 horas siguen siendo controles separados.
 
 ## Componente semántico 5.1
 

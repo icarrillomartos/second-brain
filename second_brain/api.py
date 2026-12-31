@@ -387,8 +387,24 @@ class Brain:
         old = self.store.event(expected_heads[0])
         require(old["entity"] == entity, "La revisión corresponde a otra identidad.")
         from .validators import validate_payload
-        validate_payload(old["kind"], {**payload, "resolution": explanation}, store=self.store, entity=entity)
-        return self.store.put(entity, old["kind"], {**payload, "resolution": explanation}, expected_heads)
+        legacy_exact_quote = False
+        if old["kind"] == "note" and isinstance(payload, dict) and payload.get("category") == "quote":
+            legacy_exact_quote = any(
+                (branch := self.store.event(revision)).get("entity") == entity
+                and branch.get("kind") == "note"
+                and branch.get("payload", {}).get("category") == "quote"
+                and branch.get("payload") == payload
+                for revision in expected_heads
+            )
+        if not legacy_exact_quote:
+            validate_payload(old["kind"], {**payload, "resolution": explanation}, store=self.store, entity=entity)
+        result = self.store.put(entity, old["kind"], {**payload, "resolution": explanation}, expected_heads)
+        if legacy_exact_quote:
+            result["resolution_warning"] = (
+                "Se conservó una rama quote legacy idéntica. Esta selección no verifica su literalidad, "
+                "autor ni significado; no edita ni certifica el contenido histórico."
+            )
+        return result
 
     @staticmethod
     def event_view(value, max_chars=4000):

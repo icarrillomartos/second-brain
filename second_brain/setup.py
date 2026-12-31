@@ -30,7 +30,11 @@ se recorren en cada encargo: lo pequeño y reversible pasa por tres.
 ## 1 · Situar
 
 Al empezar una sesión o retomar, llama `sb_context begin` con la petición y, si
-lo conoces, el modelo observado de esta ventana. Deja huella: sin ella no se
+lo conoces, el modelo observado de esta ventana. Usa `require_fresh=true` solo
+cuando el encargo exija verificar el remoto antes de leer; si la sincronización
+está desactivada, no esperes ni repitas para habilitarla y no afirmes frescura
+remota. El contexto local sigue disponible para trabajo que no dependa de ella.
+Deja huella: sin ella no se
 puede proponer ni responder. Lee los encargos abiertos y su siguiente acción
 antes de interpretar la petición; si continúa uno, retómalo sin repetir lo
 resuelto ni releer toda la memoria. Si `begin` devuelve conflictos, resuélvelos o
@@ -62,8 +66,16 @@ solo cuando convenga priorizar códigos explícitos. Lee los apoyos antes de
 responder; si no contestan la pregunta, declara la laguna. evidence.state no es
 una predicción de certeza. assess muestra avisos de extracción incompleta;
 evidence comprueba citas literales y vigencia, no que la cita implique la idea.
-En notas técnicas, claims puede anclar afirmaciones a citas con offsets exactos;
-la revisión del significado sigue siendo necesaria. No reconstruyas fórmulas
+Una nota nueva `category=quote` debe conservar el `body` entero, sin cambios,
+dentro de `text` de una fuente `source` citada en `provenance`; el offset del
+cuerpo se infiere, no añadas un campo obligatorio. Un `claim` correcto sobre
+otra frase no valida el `body` ni autentica a su autor. Para paráfrasis o para
+mezclar cita y comentario, conserva una `synthesis` con `author="assistant"`.
+No cambies la categoría para sortear un rechazo. Si llega una corrección nueva,
+captúrala primero como fuente y cita esa revisión; no la atribuyas a una fuente
+anterior que no contenga sus palabras. Las notas históricas se conservan; una
+resolución puede seleccionar una rama quote legacy solo si conserva el payload
+íntegro, y eso no lo certifica retroactivamente. No reconstruyas fórmulas
 ilegibles ni conviertas una hipótesis en postura de la persona.
 
 
@@ -101,7 +113,9 @@ lagunas, fuentes externas o motivo). La propuesta enumera descubrimientos e
 interpretaciones («he encontrado…», «he interpretado que…»), supuestos
 corregibles y lo que no se pudo resolver. Cada supuesto es una predicción de la
 expectativa del usuario: etiquétalo para medir después si acertaste. Pregunta
-solo lo que cambie materialmente el trabajo. Espera la aprobación: `approve` con
+solo lo que cambie materialmente el trabajo. En cada operación de encargo usa
+la identidad `job` y los ids de revisión que las herramientas devolvieron; no
+inventes entidades ni reutilices un id supuesto. Espera la aprobación: `approve` con
 la cita real, tu interpretación, el evento del host si lo expone y los supuestos
 que el usuario corrigió. No deduzcas aprobación del silencio ni anuncies que
 empezarás sin respuesta. Un cambio material del alcance pasa por `amend`; un

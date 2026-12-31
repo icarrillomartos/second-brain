@@ -6,7 +6,7 @@ new writes, so older retained history can remain readable and reconcilable.
 from pathlib import Path
 
 from .store import BrainError, require
-from .quality import validate_support_quotes
+from .quality import validate_literal_quote_body, validate_support_quotes
 
 
 NOTE_CATEGORIES = {"user_position", "external_claim", "quote", "synthesis", "hypothesis", "experience", "question"}
@@ -55,7 +55,7 @@ def validate_payload(kind, payload, store=None, *, entity=None):
             require(ref.get("location") and ref.get("access") in {"full", "excerpt", "metadata"},
                     "Procedencia sin localización o nivel de acceso.")
         if payload["category"] in {"synthesis", "hypothesis"}:
-            require(payload["author"] == "assistant", "Una síntesis o hipótesis debe atribuirse al agente.")
+            require(payload["author"] == "assistant", "Una síntesis o hipótesis debe usar author='assistant'.")
         if payload["category"] == "user_position":
             require(payload["provenance"], "Una postura del usuario requiere procedencia.")
         if store is not None:
@@ -66,6 +66,9 @@ def validate_payload(kind, payload, store=None, *, entity=None):
                 if payload["category"] == "user_position":
                     require(upstream["kind"] == "source" and upstream["payload"].get("origin", {}).get("role") == "user",
                             "Una postura del usuario requiere una fuente de origen usuario.")
+            if payload["category"] == "quote":
+                checked_body = validate_literal_quote_body(payload.get("body"), payload["provenance"], supports)
+                require(checked_body["valid"], "; ".join(checked_body["errors"]))
             for link in payload.get("links", []):
                 require(isinstance(link, dict) and link.get("entity") and link.get("relation") and link.get("reason"),
                         "Cada enlace necesita entidad, relación y motivo.")
@@ -80,7 +83,7 @@ def validate_payload(kind, payload, store=None, *, entity=None):
                 require(isinstance(claims, list) and 0 < len(claims) <= 100, "claims debe contener entre 1 y 100 afirmaciones.")
                 checked = validate_support_quotes(claims, supports)
                 require(checked["valid"], "; ".join(checked["errors"]))
-        elif payload.get("claims"):
+        elif payload.get("claims") or payload.get("category") == "quote":
             raise BrainError("No se pueden verificar citas sin el almacén de fuentes.")
     elif kind == "preference":
         for key in ("title", "body", "explanation"):

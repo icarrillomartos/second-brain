@@ -1,0 +1,49 @@
+{
+  "kind": "r17_post_step_context_cost",
+  "status": "observed",
+  "runtime_sha256": "39e687ac0065de182576f6f46a81740dca41c595f011a58c4de7511af94cff76",
+  "trial_id": "r3-E01-5.4_habitual",
+  "condition": "5.4_habitual",
+  "model_requested": "gpt-6-luna",
+  "model_reported": "unavailable",
+  "steps": [
+    {
+      "phase": "initial",
+      "trial_id": "r3-E01-5.4_habitual",
+      "call_id": "local:r3-E01-5.4_habitual:initial:020a6af386dfd9ef",
+      "id_origin": "local_invocation",
+      "provider_turn_id": "unavailable",
+      "basis": "provider_report",
+      "input_tokens": 14044,
+      "cached_input_tokens": 7040,
+      "output_tokens": 306,
+      "timestamp_utc": "2026-12-31T10:10:04.976Z",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/r17-post-step-cost/r3-E01-5.4_habitual-initial-usage.json",
+          "sha256": "24a015a45c69297ae45aff13a57b451de6a7312589cc848788e5da8593284575",
+          "role": "usage-initial"
+        }
+      ]
+    },
+    {
+      "phase": "later",
+      "trial_id": "r3-E01-5.4_habitual",
+      "call_id": "local:r3-E01-5.4_habitual:later:35b8a08e3599936d",
+      "id_origin": "local_invocation",
+      "provider_turn_id": "unavailable",
+      "basis": "provider_report",
+      "input_tokens": 14434,
+      "cached_input_tokens": 14041,
+      "output_tokens": 377,
+      "timestamp_utc": "2026-12-31T10:10:13.973Z",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/r17-post-step-cost/r3-E01-5.4_habitual-later-usage.json",
+          "sha256": "7dbb16de39c0f37358565d6e8251bc0a13ea80d6738002ddf859319c84d9d749",
+          "role": "usage-later"
+        }
+      ]
+    }
+  ]
+}

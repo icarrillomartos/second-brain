@@ -28,10 +28,14 @@ CRITERION = {"type": "object", "properties": {"id": {"type": "string"}, "descrip
 SCHEMAS = {
     "context": {"type": "object", "properties": {"expected": EXPECTED, "revision": REVISION,
         "entity": {"type": "string"}, "ttl_seconds": {"type": "number", "description": "Duración de la reserva en segundos, de 1 a 86400."},
-        "note": {"type": "string"}, "model": {"type": ["string", "null"]}, "job": {"type": ["string", "null"]}}},
+        "note": {"type": "string"}, "model": {"type": ["string", "null"]},
+        "job": {"type": ["string", "null"], "description": "Usa la identidad devuelta por jobs/orient/una operación anterior; no inventes un job."},
+        "require_fresh": {"type": "boolean", "description": "True solo si la tarea exige frescura remota verificada. Si sync está disabled, no se puede obtener; el trabajo local no afirma frescura remota."}}},
     "memory": {"type": "object", "properties": {
         "expected": EXPECTED, "revision": REVISION,
-        "category": {"type": "string", "enum": list(NOTE_CATEGORIES)},
+        "category": {"type": "string", "enum": list(NOTE_CATEGORIES),
+                      "description": "Una nueva quote debe conservar literalmente todo body en text de una fuente source citada. Para paráfrasis o comentario usa synthesis; esa categoría exige author='assistant'."},
+        "author": {"type": "string", "description": "Para synthesis o hypothesis usa exactamente 'assistant'. Una coincidencia literal en una fuente no autentica la identidad humana del autor de quote."},
         "status": {"type": "string", "enum": list(NOTE_STATUSES)},
         "role": {"type": "string", "enum": ["user", "external", "assistant"]},
         "provenance": PROVENANCE,

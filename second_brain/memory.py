@@ -242,7 +242,7 @@ class Memory:
             references.append(dict(ref))
             supports.append(upstream)
         if category in {"synthesis", "hypothesis"}:
-            require(author == "assistant", "Una síntesis del sistema debe atribuirse al agente.")
+            require(author == "assistant", "Una síntesis o hipótesis debe usar author='assistant'.")
         for link in links or []:
             self.store.get(link["entity"])
             require(link.get("relation") and link.get("reason"), "Explica qué significa y para qué sirve la conexión.")
