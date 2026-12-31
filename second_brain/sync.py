@@ -493,13 +493,23 @@ class Sync:
             if last:
                 last = {**last, "verified": False, "events_verified": False,
                         "destination_current": False}
-        return {"config": {k: v for k, v in config.items() if k != "authorization"}, "pending_events": pending,
+        result = {"config": {k: v for k, v in config.items() if k != "authorization"}, "pending_events": pending,
                 "pending_objects": missing, "state": state, "statement": STATEMENTS[state],
                 "last_attempt": last, "conflicts": self.store.conflicts(),
                 "channels": {"events": {"local_pending": pending,
                                          "remote_state": "verified" if last.get("events_verified") else "pending" if pending else "unknown"},
                              "objects": {"local_pending": missing, "provider_state": "unverified"},
                              "provider_validation": "unverified"}}
+        try:
+            from .coordinator import status_snapshot
+            control = status_snapshot(self.store.root)
+            if control:
+                result["coordinator"] = control
+                if control.get("blocked"):
+                    result["control_state"] = control["blocked"].get("outcome", "blocked")
+        except (BrainError, OSError, ValueError) as exc:
+            result["coordinator"] = {"status_error": str(exc)[:500]}
+        return result
 
 
 class SyncWorker:

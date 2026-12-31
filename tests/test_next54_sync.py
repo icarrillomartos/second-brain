@@ -61,56 +61,66 @@ class Next54SyncTest(unittest.TestCase):
 
     def test_coordinator_writers_for_same_root_serialize_in_process(self):
         first, second = SyncCoordinator(self.root), SyncCoordinator(self.root)
-        coordinator_module = __import__("second_brain.coordinator", fromlist=["atomic", "_read"])
-        real_atomic, real_read = coordinator_module.atomic, coordinator_module._read
-        active = 0
-        peak = 0
-        guard = threading.Lock()
-        barrier = threading.Barrier(2)
-
-        def enter():
-            nonlocal active, peak
-            with guard:
-                active += 1
-                peak = max(peak, active)
-            time.sleep(0.015)
-
-        def leave():
-            nonlocal active
-            with guard:
-                active -= 1
-
-        def observed_atomic(path, data):
-            enter()
-            try: real_atomic(path, data)
-            finally: leave()
+        coordinator_module = __import__("second_brain.coordinator", fromlist=["_read"])
+        real_read = coordinator_module._read
+        seed = first.request("seed-existing-state", priority=True)
+        self.assertTrue(seed["queued"])
+        reader_entered = threading.Event()
+        release_reader = threading.Event()
+        concurrent_access = threading.Event()
+        results = {}
+        errors = []
 
         def observed_read(path):
-            enter()
-            try: return real_read(path)
-            finally: leave()
+            if threading.current_thread().name == "coord-status-reader":
+                reader_entered.set()
+                if not release_reader.wait(timeout=2):
+                    raise TimeoutError("test did not release its state reader")
+            elif threading.current_thread().name == "coord-request-writer":
+                if reader_entered.is_set() and not release_reader.is_set():
+                    concurrent_access.set()
+            elif reader_entered.is_set() and not release_reader.is_set():
+                concurrent_access.set()
+            return real_read(path)
 
-        def send(coordinator, reason, priority):
-            barrier.wait(timeout=2)
-            return coordinator.request(reason, priority=priority)
+        def capture(name, operation):
+            try:
+                results[name] = operation()
+            except BaseException as exc:
+                errors.append(exc)
 
-        def read_status():
-            barrier.wait(timeout=2)
-            return first.status()
+        reader = threading.Thread(target=capture, name="coord-status-reader", args=("status", first.status))
+        writer = threading.Thread(target=capture, name="coord-request-writer",
+                                  args=("request", lambda: second.request("parallel-write", priority=False,
+                                                                            request_id="parallel-write-001")))
 
         with patch("second_brain.coordinator.lock_file"), \
-             patch("second_brain.coordinator.atomic", side_effect=observed_atomic), \
              patch("second_brain.coordinator._read", side_effect=observed_read):
-            workers = [threading.Thread(target=send, args=(second, "priority", True)),
-                       threading.Thread(target=read_status)]
-            for worker in workers:
-                worker.start()
-            for worker in workers:
-                worker.join(timeout=3)
-        self.assertTrue(all(not worker.is_alive() for worker in workers))
-        self.assertEqual(peak, 1)
+            reader.start()
+            try:
+                self.assertTrue(reader_entered.wait(timeout=2))
+                acquired = second._mutex.acquire(blocking=False)
+                if acquired:
+                    second._mutex.release()
+                self.assertFalse(acquired, "the shared-root mutex was not held during the state read")
+                writer.start()
+                overlapped = concurrent_access.wait(timeout=0.04)
+            finally:
+                release_reader.set()
+                reader.join(timeout=3)
+                if writer.ident is not None:
+                    writer.join(timeout=3)
+        self.assertFalse(reader.is_alive())
+        self.assertFalse(writer.is_alive())
+        self.assertEqual(errors, [])
+        self.assertFalse(overlapped)
+        request = results["request"]
+        self.assertFalse(concurrent_access.is_set())
+        if not request["queued"] and not request.get("blocked"):
+            request = second.request("parallel-write", priority=False, request_id="parallel-write-001")
+        self.assertTrue(request["queued"])
         state = json.loads((self.root / ".sync-coordinator.json").read_text(encoding="utf-8"))
-        self.assertEqual([item["reason"] for item in state["requests"]], ["priority"])
+        self.assertEqual({item["reason"] for item in state["requests"]}, {"seed-existing-state", "parallel-write"})
 
     def test_corrupt_or_unreadable_coordinator_state_is_never_replaced(self):
         coordinator = SyncCoordinator(self.root)
@@ -446,7 +456,8 @@ class Next54SyncTest(unittest.TestCase):
         root = self.root
         python = str(Path(__import__("sys").executable).resolve())
         with patch("pathlib.Path.home", return_value=self.base), patch("second_brain.coordinator.subprocess.run",
-                return_value=SimpleNamespace(returncode=0, stdout="", stderr="")) as launchctl:
+                return_value=SimpleNamespace(returncode=0, stdout="", stderr="")) as launchctl, \
+             patch("second_brain.coordinator.os.getuid", return_value=12345, create=True):
             prepared = install_service(root, platform="darwin", python=python)
             self.assertTrue(prepared["prepared"])
             self.assertFalse(prepared["enabled"])
@@ -686,7 +697,179 @@ class Next54SyncTest(unittest.TestCase):
         (self.root / ".sync-coordinator.json").write_text(json.dumps(state), encoding="utf-8")
         recovered = SyncCoordinator(self.root)
         recovered._recover_requests()
-        self.assertEqual(json.loads((self.root / ".sync-coordinator.json").read_text())["requests"][0]["status"], "queued")
+        recovered_state = json.loads((self.root / ".sync-coordinator.json").read_text())
+        self.assertEqual(recovered_state["requests"][0]["status"], "blocked")
+        self.assertEqual(recovered_state["last_attempt"]["outcome"], "outcome_unknown")
+        self.assertFalse(recovered_state["blocked"]["automatic_retry"])
+
+    def test_durable_attempt_write_failure_prevents_sync_call(self):
+        coordinator = SyncCoordinator(self.root)
+        request = coordinator.request("intent must be durable", priority=True)
+        real_mutate = coordinator._mutate
+        def refuse_intent(update):
+            preview = json.loads(coordinator.state_path.read_text(encoding="utf-8"))
+            update(preview)
+            if preview.get("active_attempt"):
+                raise PermissionError("synthetic write denial")
+            return real_mutate(update)
+        with patch.object(coordinator, "_mutate", side_effect=refuse_intent), \
+             patch.object(Sync, "run") as remote:
+            coordinator.start()
+            try:
+                time.sleep(0.15)
+                remote.assert_not_called()
+            finally:
+                coordinator.close()
+        saved = json.loads(coordinator.state_path.read_text(encoding="utf-8"))
+        self.assertEqual(saved["requests"][0]["status"], "queued")
+        self.assertNotIn("active_attempt", saved)
+
+    def test_restart_with_ambiguous_request_attempt_does_not_repeat_network_in_subprocess(self):
+        import sys
+        coordinator = SyncCoordinator(self.root)
+        request = coordinator.request("simulated crash after remote attempt", priority=True)
+        state = json.loads(coordinator.state_path.read_text(encoding="utf-8"))
+        attempt = {"id": "attempt-crashed", "kind": "request", "request_id": request["request_id"], "started": "fixture"}
+        state["requests"][0]["status"] = "running"
+        state["active_attempt"] = attempt
+        coordinator.state_path.write_text(json.dumps(state), encoding="utf-8")
+        marker = self.base / "unexpected-remote-call"
+        package_root = str(Path(__file__).resolve().parents[1])
+        child = (
+            "import sys,time;sys.path.insert(0," + repr(package_root) + ");from pathlib import Path;from unittest.mock import patch;"
+            "from second_brain.coordinator import SyncCoordinator;from second_brain.sync import Sync;"
+            "root=Path(sys.argv[1]); marker=Path(sys.argv[2]); c=SyncCoordinator(root);"
+            "fn=lambda *a,**k:(marker.write_text('called'),{'status':'synced'})[1];"
+            "p=patch.object(Sync,'run',side_effect=fn);p.start();c.start();"
+            "deadline=time.monotonic()+3;"
+            "exec(\"while time.monotonic()<deadline and not c._read_state().get('blocked'):\\n time.sleep(.02)\");"
+            "c.close();p.stop();s=c._read_state();assert s['blocked']['outcome']=='outcome_unknown';"
+            "assert not marker.exists();assert s['requests'][0]['status']=='blocked'"
+        )
+        result = subprocess.run([sys.executable, "-c", child, str(self.root), str(marker)],
+                                cwd=str(self.base), capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        saved = json.loads(coordinator.state_path.read_text(encoding="utf-8"))
+        self.assertEqual(saved["last_attempt"]["outcome"], "outcome_unknown")
+        self.assertFalse(marker.exists())
+        sync_status = Sync(self.store).status()
+        self.assertEqual(sync_status["control_state"], "outcome_unknown")
+        self.assertEqual(sync_status["coordinator"]["blocked"]["next_operation"], "sync.run")
+
+    def test_explicit_retry_after_unknown_keeps_history_and_runs_new_attempt(self):
+        coordinator = SyncCoordinator(self.root)
+        request = coordinator.request("retry after ambiguity", priority=True, request_id="retry-unknown")
+        state = json.loads(coordinator.state_path.read_text(encoding="utf-8"))
+        state["requests"][0]["status"] = "running"
+        state["active_attempt"] = {"id": "attempt-unknown", "kind": "request",
+                                   "request_id": request["request_id"], "started": "fixture"}
+        coordinator.state_path.write_text(json.dumps(state), encoding="utf-8")
+        coordinator._recover_requests()
+        retried = coordinator.request("retry after ambiguity", priority=True,
+                                      request_id=request["request_id"], retry_blocked=True)
+        self.assertTrue(retried["queued"])
+        result = {"status": "synced", "events_verified": True, "inbound_complete": True}
+        with patch.object(Sync, "run", return_value=result) as remote:
+            coordinator.start()
+            try:
+                finished = coordinator.wait(request["request_id"], timeout=3)
+                self.assertEqual(finished["status"], "complete")
+                self.assertEqual(remote.call_count, 1)
+            finally:
+                coordinator.close()
+        saved = json.loads(coordinator.state_path.read_text(encoding="utf-8"))
+        self.assertEqual(saved["attempt_history"][0]["outcome"], "outcome_unknown")
+        self.assertEqual(saved["last_attempt"]["outcome"], "complete")
+
+    def test_sync_exception_blocks_same_request_and_explicit_retry_runs_again(self):
+        coordinator = SyncCoordinator(self.root)
+        request = coordinator.request("exception retry proof", priority=True, request_id="exception-retry")
+        success = {"status": "synced", "events_verified": True, "inbound_complete": True}
+        with patch.object(Sync, "run", side_effect=[ValueError("synthetic ambiguous result"), success]) as remote:
+            coordinator.start()
+            try:
+                first = coordinator.wait(request["request_id"], timeout=3)
+                self.assertEqual(first["status"], "blocked")
+                self.assertEqual(first["result"]["status"], "outcome_unknown")
+                retry = coordinator.request("exception retry proof", priority=True,
+                                            request_id=request["request_id"], retry_blocked=True)
+                self.assertTrue(retry["queued"])
+                second = coordinator.wait(request["request_id"], timeout=3)
+                self.assertEqual(second["status"], "complete")
+                self.assertEqual(remote.call_count, 2)
+            finally:
+                coordinator.close()
+        saved = json.loads(coordinator.state_path.read_text(encoding="utf-8"))
+        outcomes = [item["outcome"] for item in saved["attempt_history"]]
+        self.assertIn("outcome_unknown", outcomes)
+        self.assertIn("complete", outcomes)
+
+    def test_automatic_poll_records_offline_and_partial_outcomes_honestly(self):
+        cases = (
+            ("offline", {"status": "pending", "error": "network unreachable"}, "retryable_error"),
+            ("partial", {"status": "pending_inbound", "events_verified": True,
+                          "inbound_complete": False}, "partial"),
+        )
+        for name, result, expected in cases:
+            with self.subTest(outcome=name):
+                root = self.base / ("poll-" + name)
+                store = Store.create(root)
+                coordinator = SyncCoordinator(root)
+                finish_attempt = coordinator._finish_attempt
+                def stop_after_finish(*args, **kwargs):
+                    finish_attempt(*args, **kwargs)
+                    coordinator.stop_event.set()
+                with patch.object(Sync, "run", return_value=result) as remote, \
+                     patch.object(coordinator, "_finish_attempt", side_effect=stop_after_finish), \
+                     patch("second_brain.coordinator.REMOTE_POLL_SECONDS", 0):
+                    coordinator.start()
+                    try:
+                        deadline = time.monotonic() + 3
+                        state = {}
+                        while time.monotonic() < deadline:
+                            state = coordinator._read_state()
+                            if state.get("last_attempt"):
+                                break
+                            time.sleep(0.01)
+                        self.assertEqual(state.get("last_attempt", {}).get("outcome"), expected)
+                        self.assertEqual(remote.call_count, 1)
+                    finally:
+                        coordinator.close()
+                        store.close()
+
+    def test_restart_with_ambiguous_poll_attempt_does_not_call_sync(self):
+        import sys
+        coordinator = SyncCoordinator(self.root)
+        state = {"schema": 1, "requests": [],
+                 "active_attempt": {"id": "poll-crashed", "kind": "poll", "request_id": None, "started": "fixture"}}
+        coordinator.state_path.write_text(json.dumps(state), encoding="utf-8")
+        coordinator.lock_path.touch()
+        marker = self.base / "unexpected-poll-call"
+        package_root = str(Path(__file__).resolve().parents[1])
+        child = (
+            "import sys,time;sys.path.insert(0," + repr(package_root) + ");from pathlib import Path;from unittest.mock import patch;"
+            "from second_brain.coordinator import SyncCoordinator;from second_brain.sync import Sync;"
+            "root=Path(sys.argv[1]); marker=Path(sys.argv[2]); c=SyncCoordinator(root);"
+            "fn=lambda *a,**k:(marker.write_text('called'),{'status':'synced'})[1];"
+            "p=patch.object(Sync,'run',side_effect=fn);p.start();q=patch('second_brain.coordinator.REMOTE_POLL_SECONDS',0);q.start();"
+            "c.start();time.sleep(.2);c.close();p.stop();q.stop();"
+            "s=c._read_state();assert s['blocked']['outcome']=='outcome_unknown';assert not marker.exists()"
+        )
+        result = subprocess.run([sys.executable, "-c", child, str(self.root), str(marker)],
+                                cwd=str(self.base), capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse(marker.exists())
+
+    def test_sync_status_does_not_create_coordinator_sidecars(self):
+        for name in (".sync-coordinator.json", ".sync-coordinator.lock", ".sync-coordinator-owner.lock"):
+            path = self.root / name
+            if path.exists():
+                path.unlink()
+        status = Sync(self.store).status()
+        self.assertEqual(status["coordinator"]["service"], "stopped")
+        self.assertFalse((self.root / ".sync-coordinator.json").exists())
+        self.assertFalse((self.root / ".sync-coordinator.lock").exists())
+        self.assertFalse((self.root / ".sync-coordinator-owner.lock").exists())
 
     def test_service_process_starts_outside_client_cwd_without_pythonpath(self):
         other = self.base / "other-cwd"

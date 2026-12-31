@@ -1,7 +1,7 @@
 {
   "version": "5.4.0",
   "state": "candidate_not_released",
-  "runtime_sha256": "4883800f14a4a9760df2eee495209a843c2403b7d626f3cee97286c75d923041",
+  "runtime_sha256": "42cd7a8987a5077a98913c1517a875845fcf7ba456764d2fb7501f8fb83d9d77",
   "files": {
     "installer/bootstrap.py": "5be2a0d0c69dc99c37777df90cd9b391c182a7218f7c0e1de7345166fa1c4800",
     "installer/verify.py": "959efaf9fd60723cf7f400cbf4337534123d215e5b1a30b3a1b43e474585f186",
@@ -18,7 +18,7 @@
     "second_brain/cli.py": "adb1c17d542b33f2970752b8da9814267935c05e9697ab1e4213df4b1dab48e4",
     "second_brain/context_views.py": "46332863c14494ab21b9c20a38e80954d8a9887d45ae5489c6c6744cfd18024c",
     "second_brain/contracts.py": "938345b7cc168ff533b7028d9e2550e3a3be8766360b54838a8cbe5db9ab105d",
-    "second_brain/coordinator.py": "fcb134d39576fa36f07a2d1ff63debe1519d8dd64ea4c7048a4e886529fbfa2a",
+    "second_brain/coordinator.py": "7ef3005f13a4c240e47c271c965aca4d3a214dafc87a7818ad40539bced4c38d",
     "second_brain/evaluation.py": "9a9fa63fd6848fd03d9a5d5fbe6e91aa03e110429d8c3b4c7de317d4d2578d3f",
     "second_brain/extract.py": "2a03ddaf041356cfdbced3154919624ac5fa6d9225aae43e7381f2243186ade3",
     "second_brain/extraction_cache.py": "f578357d46cfe654963d3198b67a7f349ee57edfeda10c017d253479bcef0c2b",
@@ -37,7 +37,7 @@
     "second_brain/semantic.py": "2f07034e8c4ab75e6d5be3ad4caa00729b36bc3e375ac8e2e59308192dc3533b",
     "second_brain/setup.py": "815d47e8a9700795f6beaef7e431de6da7c5e684b6b9e305da6a46360bfc4840",
     "second_brain/store.py": "8831dfcb850451d6d2a0fd3a8c685d2af050b2cd846b351a9e85cf8e8c331a7e",
-    "second_brain/sync.py": "286f9c7da12855b33c118f155ab08cb682e65cbfc6f4646f5eab0d9a31c4730a",
+    "second_brain/sync.py": "44da157fcd50799b706d9fe778ec87aa210ba5873e19af09d36f0a35531459fc",
     "second_brain/validators.py": "6a4a69b79767ba78048666f6fd20f2888b228ced455bf69ca52f7bdca551811c",
     "second_brain/vector_scoring.py": "26af93068b81fcadbe8ed73d2cd2f58f0ce14d278f8f1a0bd1105e4e218266bd",
     "second_brain/work.py": "04d5171a7163235eb9456ecce50427e8f44be0fe2a303eb2c2faaabc031b16d9"

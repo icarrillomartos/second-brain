@@ -44,7 +44,9 @@ class SetupLifecycleTests(unittest.TestCase):
                          "encargo antes de usarlas.")
             previous_generated = METHOD.replace(new_block, old_block)
             self.assertIn("Para cada petición, usa `brief`", previous_generated)
-            method.write_text(previous_generated, encoding="utf-8")
+            # Preserve the generated LF bytes on Windows; text-mode writes
+            # translate newlines and would invalidate the ownership digest.
+            method.write_bytes(previous_generated.encode("utf-8"))
             manifest_path = root / ".second-brain-files.json"
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
             manifest["METHOD.md"] = hashlib.sha256(previous_generated.encode("utf-8")).hexdigest()

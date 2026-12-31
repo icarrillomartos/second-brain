@@ -1,11 +1,12 @@
 {
   "status": "isolated_lab_verified",
   "release_gate": "not_passed",
-  "source_commit": "5325fd46844c9cf87654d62771d6ae9d9187415c",
+  "source_commit": "4c99a2d0c6480a15b2002e9fe0b459bf3e4b2f94",
+  "runtime_fingerprint_sha256": "4883800f14a4a9760df2eee495209a843c2403b7d626f3cee97286c75d923041",
   "source_archive": {
     "version": "5.4.0",
-    "sha256": "a3f162109fe0149534d743b4a8edbe2a1058130ba06c33e642ac7549a809e362",
-    "bytes": 326215,
+    "sha256": "688f6d7835f876f0cc1c7793e292302e8a1ce175c825dee30df132d2a1986abf",
+    "bytes": 330238,
     "independent_builds": 2,
     "byte_identical": true,
     "source_manifest_module_count": 31,
@@ -15,25 +16,49 @@
     "notice_and_source_hash_parity": true
   },
   "bootstrap": {
-    "transport": "HTTP on loopback only",
+    "transport": "HTTP loopback only",
     "channel": "experimental",
     "install_exit_code": 0,
     "installed_version": "5.4.0",
+    "installed_commit": "4c99a2d0c6480a15b2002e9fe0b459bf3e4b2f94",
     "installation_status": "incomplete",
-    "completed_phases": ["runtime", "semantic_dependencies", "extractor"],
-    "manual_pending_phases": ["instance", "setup", "onboarding", "semantic_model", "semantic_index", "sync"],
+    "completed_phases": [
+      "runtime",
+      "semantic_dependencies",
+      "extractor"
+    ],
+    "manual_pending_phases": [
+      "instance",
+      "setup",
+      "onboarding",
+      "semantic_model",
+      "semantic_index",
+      "sync"
+    ],
     "semantic_model_download_attempted": false,
+    "semantic_index_built": false,
     "user_service_or_launch_agent_created": false
   },
   "fictional_instance_smoke": {
-    "init": true,
+    "initialized_from_installed_runtime": true,
     "read_only_cli_begin": true,
     "read_only_cli_read": true,
     "mcp_server_version": "5.4.0",
     "mcp_tools": 6,
     "read_only_mcp_begin": true,
-    "read_only_mcp_read": true
+    "read_only_mcp_read": true,
+    "unicode_fixture_text_exact": true
   },
-  "tests": {"test_source_package": {"passed": 3, "failed": 0}},
-  "runtime_fingerprint_sha256": "8cb3bdb9209076c2e341565a5168605ff8d7e987d186b9ce8db0902ba017478f"
+  "tests": {
+    "test_source_package": {
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "limits": [
+    "Synthetic local fixture only; no real memory or user client was opened.",
+    "No model was downloaded or indexed, and no service or LaunchAgent was created.",
+    "Installer status remains incomplete; setup, onboarding and sync are manual pending.",
+    "This package smoke does not pass release gates or validate a GUI client."
+  ]
 }

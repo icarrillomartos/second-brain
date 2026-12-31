@@ -205,6 +205,56 @@ def _read(path):
     return value
 
 
+def status_snapshot(root):
+    """Return coordinator control state without creating files or doing network I/O."""
+    root = Path(root).resolve()
+    path = root / ".sync-coordinator.json"
+    if not path.is_file():
+        return {"service": _observed_service(root)}
+    lock_path = root / ".sync-coordinator.lock"
+    if not lock_path.is_file():
+        return {"service": "missing_lock", "status_error": "Falta el lock de estado; no se ha creado ni reparado desde una consulta."}
+    mutex = _process_lock(root)
+    if not mutex.acquire(timeout=0.05):
+        return {"service": "busy", "status_error": "El coordinador está ocupado; vuelve a consultar."}
+    try:
+        with open(lock_path, "r+b") as state_lock:
+            deadline = time.monotonic() + 0.05
+            while True:
+                try:
+                    lock_file(state_lock, blocking=False)
+                    break
+                except BlockingIOError:
+                    if time.monotonic() >= deadline:
+                        return {"service": "busy", "status_error": "El coordinador está ocupado; vuelve a consultar."}
+                    time.sleep(.005)
+            state = _read(path)
+    finally:
+        mutex.release()
+    active = next((r for r in reversed(state.get("requests", []))
+                   if r.get("status") in {"queued", "running"}), None)
+    service = _observed_service(root)
+    return {"service": service, "active_request": active,
+            "last_request": state.get("last_request"), "blocked": state.get("blocked"),
+            "active_attempt": state.get("active_attempt"),
+            "last_attempt": state.get("last_attempt"), "last_error": state.get("last_error")}
+
+
+def _observed_service(root):
+    owner_path = Path(root) / ".sync-coordinator-owner.lock"
+    if not owner_path.exists():
+        return "stopped"
+    try:
+        with open(owner_path, "r+b") as lock:
+            try:
+                lock_file(lock, blocking=False)
+                return "stopped"
+            except BlockingIOError:
+                return "running"
+    except OSError:
+        return "unknown"
+
+
 class SyncCoordinator:
     """Durable request queue and a single worker thread for one local instance."""
     def __init__(self, root):
@@ -313,15 +363,13 @@ class SyncCoordinator:
                 **({"blocked": True, "reason": "La sincronización espera un reintento explícito tras corregir el error."} if actual is None else {})}
 
     def status(self):
-        state = self._read_state()
+        control = status_snapshot(self.root)
         store = Store(self.root, readonly=True)
         try:
             sync = Sync(store).status()
         finally:
             store.close()
-        active = next((r for r in reversed(state.get("requests", [])) if r.get("status") in {"queued", "running"}), None)
-        return {"service": self._service_state(),
-                "active_request": active, "last_request": state.get("last_request"), "sync": sync}
+        return {**control, "sync": sync}
 
     def _service_state(self):
         try:
@@ -464,34 +512,38 @@ class SyncCoordinator:
                     due = not blocked and ((queued and (priority or (time.time() >= queued.get("not_before", 0) and now_mono >= next_attempt))) or (pending and batch_due_at is not None and now_mono >= batch_due_at and now_mono >= next_attempt))
                     if due:
                         request_id = queued.get("id") if queued else None
-                        if request_id and not self._persist_request(request_id, "running"):
-                            break
-                        result = Sync(store).run(batch_limit=MAX_BATCH_EVENTS)
+                        attempt_id = self._begin_attempt(request_id, "request" if request_id else "outbox")
+                        try:
+                            result = Sync(store).run(batch_limit=MAX_BATCH_EVENTS)
+                        except BaseException as exc:
+                            self._finish_attempt(attempt_id, request_id, "outcome_unknown",
+                                                 {"status": "outcome_unknown", "error": str(exc)[:1000]},
+                                                 request_status="blocked",
+                                                 blocked_error="outcome_unknown: la operación remota terminó sin resultado durable.")
+                            raise
                         last_remote_poll = time.monotonic()
                         batch_due_at = time.monotonic() + NORMAL_BATCH_SECONDS if store.db.execute("SELECT 1 FROM outbox WHERE acknowledged IS NULL LIMIT 1").fetchone() else None
                         inbound_complete = result.get("inbound_complete", True)
                         remaining_outbound = store.db.execute("SELECT 1 FROM outbox WHERE acknowledged IS NULL LIMIT 1").fetchone() is not None
                         if not result.get("error") and result.get("events_verified") and (not inbound_complete or remaining_outbound):
                             last_remote_poll -= REMOTE_POLL_SECONDS
-                            if request_id and not self._persist_request(request_id, "queued", result):
-                                break
+                            self._finish_attempt(attempt_id, request_id, "partial", result,
+                                                 request_status="queued")
                         elif result.get("status") in {"pending", "worker_active"} or bool(result.get("error")):
                             failures += 1
                             delay = min(BACKOFF_MAX_SECONDS, BACKOFF_BASE_SECONDS * (2 ** min(failures - 1, 8)))
                             next_attempt = time.monotonic() + delay * random.uniform(0.75, 1.25)
                             is_blocked = self._nonretryable(result.get("error", ""))
                             state_result = "blocked" if is_blocked else "failed"
-                            if is_blocked:
-                                if not self._persist_blocked_request(request_id, result,
-                                                                     result.get("error", "Error de autenticación/integridad.")):
-                                    break
-                            elif request_id and not self._persist_request(request_id, state_result, result):
-                                break
+                            self._finish_attempt(attempt_id, request_id,
+                                                 "blocked" if is_blocked else "retryable_error", result,
+                                                 request_status="blocked" if is_blocked else "failed",
+                                                 blocked_error=result.get("error", "Error de autenticación/integridad.") if is_blocked else None)
                         else:
                             failures = 0
                             next_attempt = 0.0
-                            if request_id and not self._persist_request(request_id, "complete", result):
-                                break
+                            self._finish_attempt(attempt_id, request_id, "complete", result,
+                                                 request_status="complete")
                 except (BrainError, OSError, ValueError) as exc:
                     if isinstance(exc, BrainError) and exc.code == "coordinator_transition_unpersisted":
                         raise
@@ -509,16 +561,35 @@ class SyncCoordinator:
                     poll_store = None
                     try:
                         poll_store = Store(self.root)
-                        poll_result = Sync(poll_store).run(batch_limit=MAX_BATCH_EVENTS)
-                    except (BrainError, OSError, ValueError):
+                        attempt_id = self._begin_attempt(None, "poll")
+                        try:
+                            poll_result = Sync(poll_store).run(batch_limit=MAX_BATCH_EVENTS)
+                        except BaseException as exc:
+                            self._finish_attempt(attempt_id, None, "outcome_unknown",
+                                                 {"status": "outcome_unknown", "error": str(exc)[:1000]},
+                                                 blocked_error="outcome_unknown: la consulta remota terminó sin resultado durable.")
+                            raise
+                    except (BrainError, OSError, ValueError) as exc:
+                        if isinstance(exc, BrainError) and exc.code == "coordinator_transition_unpersisted":
+                            raise
                         poll_result = None
                     finally:
                         if poll_store:
                             poll_store.close()
                         last_remote_poll = time.monotonic()
-                    if poll_result and self._nonretryable(poll_result.get("error", "")):
-                        if not self._persist_blocked_request(None, poll_result, poll_result["error"]):
-                            break
+                    if poll_result:
+                        blocked_error = poll_result.get("error") if self._nonretryable(poll_result.get("error", "")) else None
+                        if blocked_error:
+                            outcome = "blocked"
+                        elif (not poll_result.get("error") and poll_result.get("events_verified")
+                              and not poll_result.get("inbound_complete", True)):
+                            outcome = "partial"
+                        elif poll_result.get("error") or poll_result.get("status") in {"pending", "worker_active"}:
+                            outcome = "retryable_error"
+                        else:
+                            outcome = "complete"
+                        self._finish_attempt(attempt_id, None, outcome, poll_result,
+                                             blocked_error=blocked_error)
                 self._heartbeat()
                 self.wake.wait(1.0)
                 self.wake.clear()
@@ -581,11 +652,24 @@ class SyncCoordinator:
 
     def _recover_requests(self):
         def recover(state):
-            for item in state.get("requests", []):
-                if item.get("status") == "running":
-                    item["status"] = "queued"
-                    item["recovered"] = now()
-                    item["not_before"] = time.time()
+            active = state.get("active_attempt")
+            running = [item for item in state.get("requests", []) if item.get("status") == "running"]
+            if active or running:
+                request_id = active.get("request_id") if isinstance(active, dict) else None
+                record = {"id": active.get("id") if isinstance(active, dict) else str(uuid.uuid4()),
+                          "kind": active.get("kind", "legacy_request") if isinstance(active, dict) else "legacy_request",
+                          "request_id": request_id, "outcome": "outcome_unknown", "recovered": now()}
+                history = state.setdefault("attempt_history", [])
+                history.append(record)
+                state["attempt_history"] = history[-50:]
+                state["last_attempt"] = record
+                state.pop("active_attempt", None)
+                state["blocked"] = {"error": "outcome_unknown: el servicio se interrumpió antes de guardar el resultado remoto.",
+                                     "at": now(), "automatic_retry": False, "outcome": "outcome_unknown",
+                                     "next_operation": "sync.run"}
+            for item in running:
+                item.update(status="blocked", recovered=now(), result={"status": "outcome_unknown"})
+                state["last_request"] = item
         self._mutate(recover)
 
     def _heartbeat(self):
@@ -604,6 +688,63 @@ class SyncCoordinator:
 
     def _set_blocked(self, error):
         self._mutate(lambda state: state.update(blocked={"error": error[:1000], "at": now(), "automatic_retry": False}))
+
+    def _begin_attempt(self, request_id, kind):
+        attempt = {"id": str(uuid.uuid4()), "kind": kind, "request_id": request_id,
+                   "started": now()}
+        def update(state):
+            if state.get("blocked"):
+                raise BrainError("La sincronización está bloqueada y requiere reintento explícito.", code="sync_blocked")
+            if state.get("active_attempt"):
+                raise BrainError("Hay un intento remoto sin resolver; consulta sync.status.", code="outcome_unknown")
+            if request_id:
+                item = next((r for r in state.get("requests", []) if r.get("id") == request_id), None)
+                if item is None or item.get("status") != "queued":
+                    raise BrainError("La solicitud ya no está en cola.", code="coordinator_request_changed")
+                item.update(status="running", updated=now())
+            state["active_attempt"] = attempt
+        self._mutate(update)
+        return attempt["id"]
+
+    def _finish_attempt(self, attempt_id, request_id, outcome, result, request_status=None,
+                        blocked_error=None):
+        def update(state):
+            active = state.get("active_attempt")
+            if not isinstance(active, dict) or active.get("id") != attempt_id:
+                raise BrainError("Cambió el intento remoto antes de guardar su resultado.",
+                                 code="coordinator_transition_unpersisted")
+            record = {"id": attempt_id, "kind": active.get("kind"),
+                      "request_id": request_id, "outcome": outcome, "finished": now()}
+            if result.get("error"):
+                record["error"] = str(result["error"])[:1000]
+            history = state.setdefault("attempt_history", [])
+            history.append(record)
+            state["attempt_history"] = history[-50:]
+            state["last_attempt"] = record
+            state.pop("active_attempt", None)
+            if blocked_error:
+                state["blocked"] = {"error": str(blocked_error)[:1000], "at": now(),
+                                     "automatic_retry": False, "outcome": outcome,
+                                     "next_operation": "sync.run"}
+            if request_id:
+                item = next((r for r in state.get("requests", []) if r.get("id") == request_id), None)
+                if item:
+                    item.update(status=request_status or outcome, updated=now(), result=result)
+                    if request_status == "queued":
+                        item["not_before"] = time.time()
+                    state["last_request"] = item
+        while not self.stop_event.is_set():
+            try:
+                self._mutate(update)
+                self.wake.set()
+                return
+            except TimeoutError:
+                self.stop_event.wait(0.05)
+            except (BrainError, OSError, ValueError) as exc:
+                raise BrainError("No se pudo conservar el resultado remoto; el siguiente arranque marcará outcome_unknown.",
+                                 code="coordinator_transition_unpersisted", next_operation="sync.status") from exc
+        raise BrainError("El servicio se detuvo antes de guardar el resultado; consulta outcome_unknown.",
+                         code="coordinator_transition_unpersisted", next_operation="sync.status")
 
     def close(self, timeout=5):
         self.stop_event.set()
