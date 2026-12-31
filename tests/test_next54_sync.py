@@ -15,7 +15,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 from second_brain.coordinator import SyncCoordinator
-from second_brain.coordinator import _service_python_code, install_service, uninstall_service
+from second_brain.coordinator import _owned_task, _service_python_code, install_service, serve, uninstall_service
+from second_brain.portability import lock_file
 from second_brain.store import BrainError, Store
 from second_brain.sync import FolderRemote, GitRemote, Sync
 from second_brain.setup import setup
@@ -49,6 +50,298 @@ class Next54SyncTest(unittest.TestCase):
     def put(self, title):
         return self.store.put("note:" + title.lower().replace(" ", "-"), "note",
                               {"title": title, "body": title, "topics": []})
+
+    def test_service_ownership_matches_escaped_windows_root(self):
+        root = r"C:\Users\fixture\instance"
+        python = r"C:\Python\python.exe"
+        command = _service_python_code(root)
+        xml = f"<Task><Command>{python}</Command><Arguments>-c {command}</Arguments></Task>"
+        self.assertTrue(_owned_task(xml, python, root))
+        self.assertFalse(_owned_task(xml, python, r"C:\Users\other\instance"))
+
+    def test_coordinator_writers_for_same_root_serialize_in_process(self):
+        first, second = SyncCoordinator(self.root), SyncCoordinator(self.root)
+        coordinator_module = __import__("second_brain.coordinator", fromlist=["atomic", "_read"])
+        real_atomic, real_read = coordinator_module.atomic, coordinator_module._read
+        active = 0
+        peak = 0
+        guard = threading.Lock()
+        barrier = threading.Barrier(2)
+
+        def enter():
+            nonlocal active, peak
+            with guard:
+                active += 1
+                peak = max(peak, active)
+            time.sleep(0.015)
+
+        def leave():
+            nonlocal active
+            with guard:
+                active -= 1
+
+        def observed_atomic(path, data):
+            enter()
+            try: real_atomic(path, data)
+            finally: leave()
+
+        def observed_read(path):
+            enter()
+            try: return real_read(path)
+            finally: leave()
+
+        def send(coordinator, reason, priority):
+            barrier.wait(timeout=2)
+            return coordinator.request(reason, priority=priority)
+
+        def read_status():
+            barrier.wait(timeout=2)
+            return first.status()
+
+        with patch("second_brain.coordinator.lock_file"), \
+             patch("second_brain.coordinator.atomic", side_effect=observed_atomic), \
+             patch("second_brain.coordinator._read", side_effect=observed_read):
+            workers = [threading.Thread(target=send, args=(second, "priority", True)),
+                       threading.Thread(target=read_status)]
+            for worker in workers:
+                worker.start()
+            for worker in workers:
+                worker.join(timeout=3)
+        self.assertTrue(all(not worker.is_alive() for worker in workers))
+        self.assertEqual(peak, 1)
+        state = json.loads((self.root / ".sync-coordinator.json").read_text(encoding="utf-8"))
+        self.assertEqual([item["reason"] for item in state["requests"]], ["priority"])
+
+    def test_corrupt_or_unreadable_coordinator_state_is_never_replaced(self):
+        coordinator = SyncCoordinator(self.root)
+        coordinator.request("persisted", priority=True)
+        state_path = coordinator.state_path
+        state_path.write_bytes(b"{broken json")
+        corrupt = state_path.read_bytes()
+        with self.assertRaises(BrainError) as invalid:
+            coordinator.request("must not overwrite", priority=True)
+        self.assertEqual(invalid.exception.code, "coordinator_state_unreadable")
+        self.assertEqual(state_path.read_bytes(), corrupt)
+        with patch("pathlib.Path.read_text", side_effect=PermissionError("fixture access denied")):
+            with self.assertRaises(BrainError) as denied:
+                coordinator.status()
+        self.assertEqual(denied.exception.code, "coordinator_state_unreadable")
+        self.assertEqual(state_path.read_bytes(), corrupt)
+        state_path.write_text(json.dumps({"schema": 1, "requests": [1]}), encoding="utf-8")
+        malformed = state_path.read_bytes()
+        with self.assertRaises(BrainError) as invalid_shape:
+            coordinator.request("must not overwrite malformed requests", priority=True)
+        self.assertEqual(invalid_shape.exception.code, "coordinator_state_invalid")
+        self.assertEqual(state_path.read_bytes(), malformed)
+
+    def test_context_begin_remains_local_ready_when_coordinator_state_is_corrupt(self):
+        from second_brain.api import Brain
+        Sync(self.store).configure("folder", str(self.base / "begin-remote"), "fictional test")
+        coordinator = SyncCoordinator(self.root)
+        coordinator.request("persisted", priority=True)
+        coordinator.state_path.write_bytes(b"{broken json")
+        brain = Brain(self.root)
+        try:
+            result = brain.context()
+            self.assertTrue(result["local_ready"])
+            self.assertEqual(result["freshness"]["refresh_request"]["queued"], False)
+        finally:
+            brain.store.close()
+
+    def test_worker_survives_temporary_lock_contention_and_processes_queue(self):
+        Sync(self.store).configure("folder", str(self.base / "lock-contention-remote"), "fictional test")
+        self.put("Wait for state lock")
+        coordinator = SyncCoordinator(self.root)
+        request = coordinator.request("survive lock contention", priority=True)
+        with open(coordinator.lock_path, "a+b") as held:
+            lock_file(held)
+            coordinator.start()
+            time.sleep(0.15)
+            self.assertTrue(coordinator.thread.is_alive())
+        try:
+            result = coordinator.wait(request["request_id"], timeout=5)
+            self.assertEqual(result["status"], "complete")
+            self.assertIsNone(coordinator.failure)
+        finally:
+            coordinator.close()
+
+    def test_native_service_entrypoint_reports_terminal_corrupt_state(self):
+        SyncCoordinator(self.root).state_path.write_bytes(b"{broken json")
+        with self.assertRaises(BrainError) as failed:
+            serve(self.root)
+        self.assertEqual(failed.exception.code, "coordinator_state_unreadable")
+
+    def test_complete_transition_retries_without_running_sync_twice(self):
+        Sync(self.store).configure("folder", str(self.base / "complete-transition-remote"), "fictional test")
+        coordinator = SyncCoordinator(self.root)
+        request = coordinator.request("finish after brief lock contention", priority=True)
+        sync_finished = threading.Event()
+        injected = False
+        real_mutate = coordinator._mutate
+
+        def fail_first_terminal_write(update):
+            nonlocal injected
+            if sync_finished.is_set() and not injected:
+                injected = True
+                raise TimeoutError("synthetic temporary lock contention")
+            return real_mutate(update)
+
+        def successful_sync(*args, **kwargs):
+            sync_finished.set()
+            return {"status": "synced", "events_verified": True, "inbound_complete": True}
+
+        with patch.object(coordinator, "_mutate", side_effect=fail_first_terminal_write), \
+             patch.object(Sync, "run", side_effect=successful_sync) as remote:
+            coordinator.start()
+            try:
+                result = coordinator.wait(request["request_id"], timeout=5)
+                self.assertEqual(result["status"], "complete")
+                self.assertTrue(injected)
+                self.assertEqual(remote.call_count, 1)
+            finally:
+                coordinator.close()
+
+    def test_blocked_transition_retries_atomically_without_retrying_denial(self):
+        Sync(self.store).configure("folder", str(self.base / "blocked-transition-remote"), "fictional test")
+        self.put("Denied once")
+        coordinator = SyncCoordinator(self.root)
+        request = coordinator.request("permission denied once", priority=True)
+        sync_finished = threading.Event()
+        injected = False
+        real_mutate = coordinator._mutate
+
+        def fail_first_terminal_write(update):
+            nonlocal injected
+            if sync_finished.is_set() and not injected:
+                injected = True
+                raise TimeoutError("synthetic temporary lock contention")
+            return real_mutate(update)
+
+        def denied_sync(*args, **kwargs):
+            sync_finished.set()
+            return {"status": "pending", "error": "permission denied", "verified": False}
+
+        with patch.object(coordinator, "_mutate", side_effect=fail_first_terminal_write), \
+             patch.object(Sync, "run", side_effect=denied_sync) as remote:
+            coordinator.start()
+            try:
+                result = coordinator.wait(request["request_id"], timeout=5)
+                self.assertEqual(result["status"], "blocked")
+                time.sleep(0.15)
+                self.assertTrue(injected)
+                self.assertEqual(remote.call_count, 1)
+                state = json.loads(coordinator.state_path.read_text(encoding="utf-8"))
+                self.assertEqual(state["last_request"]["status"], "blocked")
+                self.assertFalse(state["blocked"]["automatic_retry"])
+            finally:
+                coordinator.close()
+
+    def test_denied_automatic_poll_persists_block_before_another_poll(self):
+        Sync(self.store).configure("folder", str(self.base / "poll-transition-remote"), "fictional test")
+        coordinator = SyncCoordinator(self.root)
+        sync_finished = threading.Event()
+        injected = False
+        real_mutate = coordinator._mutate
+
+        def fail_first_terminal_write(update):
+            nonlocal injected
+            if sync_finished.is_set() and not injected:
+                injected = True
+                raise TimeoutError("synthetic temporary lock contention")
+            return real_mutate(update)
+
+        def denied_poll(*args, **kwargs):
+            sync_finished.set()
+            return {"status": "pending", "error": "authentication denied", "verified": False}
+
+        with patch.object(coordinator, "_mutate", side_effect=fail_first_terminal_write), \
+             patch.object(Sync, "run", side_effect=denied_poll) as remote, \
+             patch("second_brain.coordinator.REMOTE_POLL_SECONDS", 0.05):
+            coordinator.start()
+            try:
+                deadline = time.monotonic() + 3
+                state = {}
+                while time.monotonic() < deadline:
+                    state = coordinator._read_state()
+                    if state.get("blocked"):
+                        break
+                    time.sleep(0.02)
+                self.assertTrue(state.get("blocked"))
+                self.assertTrue(injected)
+                time.sleep(0.15)
+                self.assertEqual(remote.call_count, 1)
+            finally:
+                coordinator.close()
+
+    def test_permission_error_persisting_complete_stops_worker_without_second_sync(self):
+        Sync(self.store).configure("folder", str(self.base / "complete-permission-remote"), "fictional test")
+        coordinator = SyncCoordinator(self.root)
+        request = coordinator.request("terminal complete write failure", priority=True)
+        sync_finished = threading.Event()
+        injected = False
+        real_mutate = coordinator._mutate
+
+        def deny_first_terminal_write(update):
+            nonlocal injected
+            if sync_finished.is_set() and not injected:
+                injected = True
+                raise PermissionError("synthetic WinError 5")
+            return real_mutate(update)
+
+        def successful_sync(*args, **kwargs):
+            sync_finished.set()
+            return {"status": "synced", "events_verified": True, "inbound_complete": True}
+
+        with patch.object(coordinator, "_mutate", side_effect=deny_first_terminal_write), \
+             patch.object(Sync, "run", side_effect=successful_sync) as remote:
+            coordinator.start()
+            deadline = time.monotonic() + 3
+            while coordinator.thread.is_alive() and time.monotonic() < deadline:
+                time.sleep(0.02)
+            self.assertFalse(coordinator.thread.is_alive())
+            self.assertTrue(injected)
+            self.assertEqual(remote.call_count, 1)
+            self.assertEqual(coordinator.failure.code, "coordinator_transition_unpersisted")
+            state = json.loads(coordinator.state_path.read_text(encoding="utf-8"))
+            request_state = next(item for item in state["requests"] if item["id"] == request["request_id"])
+            self.assertEqual(request_state["status"], "running")
+            coordinator.close()
+
+    def test_permission_error_persisting_blocked_stops_worker_without_retrying_denial(self):
+        Sync(self.store).configure("folder", str(self.base / "blocked-permission-remote"), "fictional test")
+        self.put("Permission denial fixture")
+        coordinator = SyncCoordinator(self.root)
+        request = coordinator.request("terminal blocked write failure", priority=True)
+        sync_finished = threading.Event()
+        injected = False
+        real_mutate = coordinator._mutate
+
+        def deny_first_terminal_write(update):
+            nonlocal injected
+            if sync_finished.is_set() and not injected:
+                injected = True
+                raise PermissionError("synthetic WinError 5")
+            return real_mutate(update)
+
+        def denied_sync(*args, **kwargs):
+            sync_finished.set()
+            return {"status": "pending", "error": "permission denied", "verified": False}
+
+        with patch.object(coordinator, "_mutate", side_effect=deny_first_terminal_write), \
+             patch.object(Sync, "run", side_effect=denied_sync) as remote:
+            coordinator.start()
+            deadline = time.monotonic() + 3
+            while coordinator.thread.is_alive() and time.monotonic() < deadline:
+                time.sleep(0.02)
+            self.assertFalse(coordinator.thread.is_alive())
+            self.assertTrue(injected)
+            self.assertEqual(remote.call_count, 1)
+            self.assertEqual(coordinator.failure.code, "coordinator_transition_unpersisted")
+            state = json.loads(coordinator.state_path.read_text(encoding="utf-8"))
+            request_state = next(item for item in state["requests"] if item["id"] == request["request_id"])
+            self.assertEqual(request_state["status"], "running")
+            self.assertNotIn("blocked", state)
+            coordinator.close()
 
     def test_request_persists_without_network_and_status_uses_read_only_store(self):
         coordinator = SyncCoordinator(self.root)

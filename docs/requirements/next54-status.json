@@ -1,6 +1,6 @@
 {
   "candidate": "5.4.0",
-  "runtime_sha256": "8cb3bdb9209076c2e341565a5168605ff8d7e987d186b9ce8db0902ba017478f",
+  "runtime_sha256": "4883800f14a4a9760df2eee495209a843c2403b7d626f3cee97286c75d923041",
   "requirements": [
     {
       "id": "R1",
@@ -10,10 +10,11 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
-      ]
+      ],
+      "observation": "Explicit experimental operations remain available; the habitual route is begin/orient/search/read. Quality acceptance remains open."
     },
     {
       "id": "R2",
@@ -23,7 +24,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -36,7 +37,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ],
@@ -50,7 +51,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -63,10 +64,11 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
-      ]
+      ],
+      "observation": "Explicit experimental operations remain available; the habitual route is begin/orient/search/read. Quality acceptance remains open."
     },
     {
       "id": "R6",
@@ -76,7 +78,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -89,7 +91,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -102,7 +104,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -115,7 +117,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -128,7 +130,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -141,7 +143,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -154,7 +156,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -167,7 +169,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -180,7 +182,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -193,7 +195,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -206,7 +208,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -233,7 +235,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -246,7 +248,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ],
@@ -260,7 +262,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -273,7 +275,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -286,7 +288,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -299,7 +301,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ],
@@ -313,7 +315,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ],
@@ -327,7 +329,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -340,7 +342,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ],
@@ -354,7 +356,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -367,7 +369,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -380,7 +382,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -393,7 +395,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -405,9 +407,9 @@
       "status": "excluded_as_approved",
       "evidence": [
         {
-          "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
-          "role": "local_regression"
+          "path": "docs/evidence/next54/x5-scope-exclusion.json",
+          "sha256": "8d367758efab799a49103368c8bc9cd794f282525d17cd5f065ae9f6253d40b9",
+          "role": "scope_exclusion"
         }
       ]
     },
@@ -418,9 +420,9 @@
       "status": "excluded_as_approved",
       "evidence": [
         {
-          "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
-          "role": "local_regression"
+          "path": "docs/evidence/next54/x6-scope-exclusion.json",
+          "sha256": "c3323f3d735ecac15a1d4d1971c62fa8830547fc4cd91e67fb46413b07e5bf92",
+          "role": "scope_exclusion"
         }
       ]
     },
@@ -432,7 +434,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -445,7 +447,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ]
@@ -458,7 +460,7 @@
       "evidence": [
         {
           "path": "docs/evidence/next54/tests-summary.json",
-          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "sha256": "112736e1720cfdef02a5501bbc0eaed2f1cf7a48e10c1af467eef84ac8e8daee",
           "role": "local_regression"
         }
       ],
@@ -466,8 +468,15 @@
     }
   ],
   "soak": {
-    "status": "not_started",
+    "status": "pending_restart_after_correction",
     "failures": [],
+    "previous_attempt": {
+      "runtime_sha256": "8cb3bdb9209076c2e341565a5168605ff8d7e987d186b9ce8db0902ba017478f",
+      "status": "interrupted_for_correction",
+      "samples": 7,
+      "observed_seconds": 360.0660553340567,
+      "counted_towards_current_candidate": false
+    },
     "short_probe": "docs/evidence/next54/soak-smoke.json"
   },
   "quality_comparison": {
@@ -475,7 +484,8 @@
     "report": "docs/evidence/next54/r17-quality-review.json",
     "inferior_pairs": 3,
     "paired_cases": 12,
-    "critical_new_content_issue_detected": true
+    "critical_new_content_issue_detected": true,
+    "report_sha256": "32c594df56dba751bb3b45fbed9ad465c0d6290a9c0c358d9a79dfa9e5db867c"
   },
   "native_clients": {
     "status": "incomplete",
@@ -486,7 +496,12 @@
   },
   "platforms": {
     "status": "incomplete",
-    "reason": "Local macOS tests passed; service denied Documents access. Windows CI pending."
+    "reason": "Current macOS local suite passes. Previous Windows CI failed and the corrected rerun is pending. Native service access is blocked; supervisor restart after an unpersisted transition is not certified."
   },
-  "note": "Implemented-with-local-evidence does not mean accepted. Quality failed; native/platform/48-hour/production gates remain open. No user waiver is inferred."
+  "note": "Local evidence and explicit scope exclusions are not global acceptance. The historical quality experiment remains failed; fallback publication requires all non-waived measurements. Native/platform/48-hour/production gates remain open.",
+  "legacy_fallback": {
+    "status": "pending",
+    "runtime_sha256": "4883800f14a4a9760df2eee495209a843c2403b7d626f3cee97286c75d923041",
+    "reason": "Habitual-route contract checks pass; required later-step context cost observation and complete publication evidence remain absent."
+  }
 }

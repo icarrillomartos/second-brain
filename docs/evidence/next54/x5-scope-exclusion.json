@@ -1,0 +1,7 @@
+{
+  "kind": "scope_exclusion",
+  "status": "excluded_as_approved",
+  "requirement": "X5",
+  "implemented": false,
+  "scope_basis": "Approved scope keeps autonomous conversational memory and excludes a new manual memory dashboard, viewer and bidirectional Markdown editing."
+}

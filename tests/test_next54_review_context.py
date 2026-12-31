@@ -40,7 +40,7 @@ class IndependentContextReview(unittest.TestCase):
         # coordination sidecars even for mode=ro. See docs/next54-readonly.md.
         # Inventory includes the separate originals vault, not just the DB root.
         def inventory():
-            return {str(p.relative_to(self.tmp.name)): (p.stat().st_size, hashlib.sha256(p.read_bytes()).hexdigest())
+            return {p.relative_to(self.tmp.name).as_posix(): (p.stat().st_size, hashlib.sha256(p.read_bytes()).hexdigest())
                     for p in Path(self.tmp.name).rglob('*') if p.is_file()}
         before=inventory()
         with ExitStack() as sentinels:

@@ -29,6 +29,15 @@ HANDOFF_WAIT_SECONDS = 30
 MAX_BATCH_EVENTS = 200
 BACKOFF_BASE_SECONDS = 2
 BACKOFF_MAX_SECONDS = 300
+_PROCESS_LOCKS = {}
+_PROCESS_LOCKS_GUARD = threading.Lock()
+
+
+def _process_lock(root):
+    """Share the in-process mutation lock across coordinator objects for one root."""
+    key = str(Path(root).resolve())
+    with _PROCESS_LOCKS_GUARD:
+        return _PROCESS_LOCKS.setdefault(key, threading.RLock())
 
 
 def _service_identity(root):
@@ -40,6 +49,11 @@ def _service_python_code(root):
     return "import sys;sys.path.insert(0," + repr(str(package_root)) + ");from second_brain.coordinator import main;main(['--root'," + repr(str(root)) + "])"
 
 
+def _contains_root_argument(command, root):
+    # The command embeds repr(root); Windows separators are escaped in that repr.
+    return repr(str(root)) in command
+
+
 def _owned_task(xml_text, python, root):
     try:
         import xml.etree.ElementTree as ET
@@ -48,7 +62,7 @@ def _owned_task(xml_text, python, root):
         return False
     commands = [x.text or "" for x in node.iter() if x.tag.endswith("Command")]
     args = [x.text or "" for x in node.iter() if x.tag.endswith("Arguments")]
-    return python in commands and any("second_brain.coordinator" in arg and str(root) in arg for arg in args)
+    return python in commands and any("second_brain.coordinator" in arg and _contains_root_argument(arg, root) for arg in args)
 
 
 def _schtasks(*args):
@@ -83,7 +97,7 @@ def install_service(root, platform=None, python=None, activate=False):
             except Exception as exc:
                 raise OSError("La definición LaunchAgent existente no es legible; no se ha sobrescrito.") from exc
             previous_args = previous.get("ProgramArguments", [])
-            if previous.get("Label") != label or python not in previous_args or str(root) not in " ".join(previous_args):
+            if previous.get("Label") != label or python not in previous_args or not _contains_root_argument(" ".join(previous_args), root):
                 raise OSError("La ruta LaunchAgent ya existe pero no pertenece a esta instancia.")
         atomic(destination, plistlib.dumps(definition, fmt=plistlib.FMT_XML, sort_keys=True))
         result = {"platform": "darwin", "prepared": True, "enabled": False,
@@ -178,9 +192,17 @@ def uninstall_service(root, platform=None, python=None):
 def _read(path):
     try:
         value = json.loads(path.read_text(encoding="utf-8"))
-        return value if isinstance(value, dict) else {"schema": 1, "requests": []}
-    except (OSError, ValueError):
+    except FileNotFoundError:
         return {"schema": 1, "requests": []}
+    except (OSError, UnicodeError, ValueError) as exc:
+        raise BrainError("No se pudo leer el estado del coordinador; no se ha modificado.",
+                         code="coordinator_state_unreadable", next_operation="sync.status") from exc
+    requests = value.get("requests", []) if isinstance(value, dict) else None
+    if (not isinstance(value, dict) or value.get("schema", 1) != 1 or
+            not isinstance(requests, list) or not all(isinstance(item, dict) for item in requests)):
+        raise BrainError("El estado del coordinador no tiene un formato compatible; no se ha modificado.",
+                         code="coordinator_state_invalid", next_operation="sync.status")
+    return value
 
 
 class SyncCoordinator:
@@ -193,26 +215,56 @@ class SyncCoordinator:
         self.stop_event = threading.Event()
         self.thread = None
         self._owner_lock = None
-        self._mutex = threading.RLock()
+        self._mutex = _process_lock(self.root)
+        self.failure = None
 
     def _mutate(self, fn):
         # A client request never waits on the service for more than 50 ms.
-        with open(self.lock_path, "a+b") as lock:
-            deadline = time.monotonic() + 0.05
-            while True:
-                try:
-                    lock_file(lock, blocking=False)
-                    break
-                except BlockingIOError:
-                    if time.monotonic() >= deadline:
-                        raise TimeoutError("Coordinador ocupado; el evento local sigue en la outbox.")
-                    time.sleep(.005)
-            state = _read(self.state_path)
-            state.setdefault("schema", 1)
-            state.setdefault("requests", [])
-            result = fn(state)
-            atomic(self.state_path, canonical(state))
-            return result
+        if not self._mutex.acquire(timeout=0.05):
+            raise TimeoutError("Coordinador ocupado; el evento local sigue en la outbox.")
+        try:
+            with open(self.lock_path, "a+b") as lock:
+                deadline = time.monotonic() + 0.05
+                while True:
+                    try:
+                        lock_file(lock, blocking=False)
+                        break
+                    except BlockingIOError:
+                        if time.monotonic() >= deadline:
+                            raise TimeoutError("Coordinador ocupado; el evento local sigue en la outbox.")
+                        time.sleep(.005)
+                # This read is already protected by both process and file locks.
+                state = _read(self.state_path)
+                state.setdefault("schema", 1)
+                state.setdefault("requests", [])
+                result = fn(state)
+                atomic(self.state_path, canonical(state))
+                return result
+        finally:
+            self._mutex.release()
+
+    def _read_state(self):
+        """Read the replaceable JSON while holding the same cross-process lock as writers.
+
+        Python's normal Windows file handles do not grant delete sharing, so a
+        concurrent unlocked reader can make MoveFileExW fail during replacement.
+        """
+        if not self._mutex.acquire(timeout=0.05):
+            raise TimeoutError("Coordinador ocupado; vuelve a consultar sync.status.")
+        try:
+            with open(self.lock_path, "a+b") as lock:
+                deadline = time.monotonic() + 0.05
+                while True:
+                    try:
+                        lock_file(lock, blocking=False)
+                        break
+                    except BlockingIOError:
+                        if time.monotonic() >= deadline:
+                            raise TimeoutError("Coordinador ocupado; vuelve a consultar sync.status.")
+                        time.sleep(.005)
+                return _read(self.state_path)
+        finally:
+            self._mutex.release()
 
     def request(self, reason="changes", priority=False, request_id=None, retry_blocked=False):
         """Durably enqueue an attempt and return immediately; never performs network I/O."""
@@ -261,7 +313,7 @@ class SyncCoordinator:
                 **({"blocked": True, "reason": "La sincronización espera un reintento explícito tras corregir el error."} if actual is None else {})}
 
     def status(self):
-        state = _read(self.state_path)
+        state = self._read_state()
         store = Store(self.root, readonly=True)
         try:
             sync = Sync(store).status()
@@ -289,7 +341,7 @@ class SyncCoordinator:
         """Bounded client wait; service continues if this caller times out."""
         deadline = time.monotonic() + min(max(float(timeout), 0), HANDOFF_WAIT_SECONDS)
         while True:
-            state = _read(self.state_path)
+            state = self._read_state()
             item = next((r for r in state.get("requests", []) if r.get("id") == request_id), None)
             if item is None or item.get("status") in {"complete", "failed", "blocked"}:
                 return item
@@ -360,11 +412,20 @@ class SyncCoordinator:
         if self.thread and self.thread.is_alive():
             return {"started": False, "already_running": True}
         self.stop_event.clear()
+        self.failure = None
         self.thread = threading.Thread(target=self._serve, daemon=True, name="second-brain-sync-coordinator")
         self.thread.start()
         return {"started": True}
 
     def _serve(self):
+        try:
+            self._serve_loop()
+        except BaseException as exc:
+            # The native service entry point re-raises this after the worker exits,
+            # so a terminal state-file error cannot look like a clean service stop.
+            self.failure = exc
+
+    def _serve_loop(self):
         # Ownership is process-wide. A second service exits instead of making a shadow worker.
         owner = open(self.root / ".sync-coordinator-owner.lock", "a+b")
         try:
@@ -373,7 +434,12 @@ class SyncCoordinator:
             except BlockingIOError:
                 return
             self._owner_lock = owner
-            self._recover_requests()
+            while not self.stop_event.is_set():
+                try:
+                    self._recover_requests()
+                    break
+                except TimeoutError:
+                    self.wake.wait(0.05)
             last_remote_poll = time.monotonic()
             batch_due_at = None
             next_attempt = 0.0
@@ -385,7 +451,7 @@ class SyncCoordinator:
                 try:
                     store = Store(self.root)
                     pending = store.db.execute("SELECT 1 FROM outbox WHERE acknowledged IS NULL LIMIT 1").fetchone() is not None
-                    state = _read(self.state_path)
+                    state = self._read_state()
                     queued = (next((r for r in state.get("requests", []) if r.get("status") == "queued" and r.get("priority")), None)
                               or next((r for r in state.get("requests", []) if r.get("status") == "queued"), None))
                     blocked = state.get("blocked")
@@ -398,8 +464,8 @@ class SyncCoordinator:
                     due = not blocked and ((queued and (priority or (time.time() >= queued.get("not_before", 0) and now_mono >= next_attempt))) or (pending and batch_due_at is not None and now_mono >= batch_due_at and now_mono >= next_attempt))
                     if due:
                         request_id = queued.get("id") if queued else None
-                        if request_id:
-                            self._set_request(request_id, "running")
+                        if request_id and not self._persist_request(request_id, "running"):
+                            break
                         result = Sync(store).run(batch_limit=MAX_BATCH_EVENTS)
                         last_remote_poll = time.monotonic()
                         batch_due_at = time.monotonic() + NORMAL_BATCH_SECONDS if store.db.execute("SELECT 1 FROM outbox WHERE acknowledged IS NULL LIMIT 1").fetchone() else None
@@ -407,8 +473,8 @@ class SyncCoordinator:
                         remaining_outbound = store.db.execute("SELECT 1 FROM outbox WHERE acknowledged IS NULL LIMIT 1").fetchone() is not None
                         if not result.get("error") and result.get("events_verified") and (not inbound_complete or remaining_outbound):
                             last_remote_poll -= REMOTE_POLL_SECONDS
-                            if request_id:
-                                self._set_request(request_id, "queued", result)
+                            if request_id and not self._persist_request(request_id, "queued", result):
+                                break
                         elif result.get("status") in {"pending", "worker_active"} or bool(result.get("error")):
                             failures += 1
                             delay = min(BACKOFF_MAX_SECONDS, BACKOFF_BASE_SECONDS * (2 ** min(failures - 1, 8)))
@@ -416,32 +482,43 @@ class SyncCoordinator:
                             is_blocked = self._nonretryable(result.get("error", ""))
                             state_result = "blocked" if is_blocked else "failed"
                             if is_blocked:
-                                self._set_blocked(result.get("error", "Error de autenticación/integridad."))
-                            if request_id:
-                                self._set_request(request_id, state_result, result)
+                                if not self._persist_blocked_request(request_id, result,
+                                                                     result.get("error", "Error de autenticación/integridad.")):
+                                    break
+                            elif request_id and not self._persist_request(request_id, state_result, result):
+                                break
                         else:
                             failures = 0
                             next_attempt = 0.0
-                            if request_id:
-                                self._set_request(request_id, "complete", result)
+                            if request_id and not self._persist_request(request_id, "complete", result):
+                                break
                 except (BrainError, OSError, ValueError) as exc:
+                    if isinstance(exc, BrainError) and exc.code == "coordinator_transition_unpersisted":
+                        raise
                     failures += 1
                     next_attempt = time.monotonic() + min(BACKOFF_MAX_SECONDS, 2 ** min(failures, 8)) * random.uniform(.75, 1.25)
                     self._record_error(str(exc))
                 finally:
                     if store:
                         store.close()
-                if time.monotonic() - last_remote_poll >= REMOTE_POLL_SECONDS and not pending and not queued and not _read(self.state_path).get("blocked"):
+                try:
+                    poll_state = self._read_state()
+                except TimeoutError:
+                    poll_state = {"blocked": True}
+                if time.monotonic() - last_remote_poll >= REMOTE_POLL_SECONDS and not pending and not queued and not poll_state.get("blocked"):
                     poll_store = None
                     try:
                         poll_store = Store(self.root)
-                        Sync(poll_store).run(batch_limit=MAX_BATCH_EVENTS)
+                        poll_result = Sync(poll_store).run(batch_limit=MAX_BATCH_EVENTS)
                     except (BrainError, OSError, ValueError):
-                        pass
+                        poll_result = None
                     finally:
                         if poll_store:
                             poll_store.close()
                         last_remote_poll = time.monotonic()
+                    if poll_result and self._nonretryable(poll_result.get("error", "")):
+                        if not self._persist_blocked_request(None, poll_result, poll_result["error"]):
+                            break
                 self._heartbeat()
                 self.wake.wait(1.0)
                 self.wake.clear()
@@ -467,6 +544,41 @@ class SyncCoordinator:
         self._mutate(update)
         self.wake.set()
 
+    def _persist_request(self, request_id, status, result=None):
+        """Keep retrying a worker-owned transition after brief state-lock contention."""
+        while not self.stop_event.is_set():
+            try:
+                self._set_request(request_id, status, result)
+                return True
+            except TimeoutError:
+                self.stop_event.wait(0.05)
+            except (BrainError, OSError, ValueError) as exc:
+                raise BrainError("No se pudo conservar una transición del coordinador; no se repetirá la operación remota.",
+                                 code="coordinator_transition_unpersisted", next_operation="sync.status") from exc
+        return False
+
+    def _persist_blocked_request(self, request_id, result, error):
+        """Persist the global stop and request result in the same durable update."""
+        def update(state):
+            state["blocked"] = {"error": error[:1000], "at": now(), "automatic_retry": False}
+            if request_id:
+                for item in state.get("requests", []):
+                    if item.get("id") == request_id:
+                        item.update(status="blocked", updated=now(), result=result)
+                        state["last_request"] = item
+                        break
+        while not self.stop_event.is_set():
+            try:
+                self._mutate(update)
+                self.wake.set()
+                return True
+            except TimeoutError:
+                self.stop_event.wait(0.05)
+            except (BrainError, OSError, ValueError) as exc:
+                raise BrainError("No se pudo conservar el bloqueo del coordinador; no se repetirá la operación remota.",
+                                 code="coordinator_transition_unpersisted", next_operation="sync.status") from exc
+        return False
+
     def _recover_requests(self):
         def recover(state):
             for item in state.get("requests", []):
@@ -485,7 +597,10 @@ class SyncCoordinator:
             pass
 
     def _record_error(self, error):
-        self._mutate(lambda state: state.update(last_error={"error": error[:1000], "at": now()}))
+        try:
+            self._mutate(lambda state: state.update(last_error={"error": error[:1000], "at": now()}))
+        except TimeoutError:
+            pass
 
     def _set_blocked(self, error):
         self._mutate(lambda state: state.update(blocked={"error": error[:1000], "at": now(), "automatic_retry": False}))
@@ -520,6 +635,9 @@ def serve(root):
             time.sleep(1)
     except KeyboardInterrupt:
         coordinator.close()
+        return
+    if coordinator.failure is not None:
+        raise coordinator.failure
 
 
 if __name__ == "__main__":

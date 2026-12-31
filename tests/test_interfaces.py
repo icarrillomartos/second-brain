@@ -94,6 +94,21 @@ class InterfacesTest(unittest.TestCase):
         self.assertIn("requests", read_many["required"])
         self.assertEqual(read_many["properties"]["requests"]["type"], "array")
 
+    def test_tools_list_defaults_to_full_description_and_keeps_experimental_schemas(self):
+        tools = {item["name"]: item for item in tools_list(routes=self.brain.routes())}
+        memory = tools["sb_memory"]["description"]
+        self.assertIn("Habitual retrieval", memory)
+        self.assertIn("brief(request", memory)
+        self.assertIn("read_many(requests", memory)
+        self.assertIn("experimental explicit operations", memory)
+        self.assertIn("orient", memory)
+        self.assertIn("restricts results to the supplied scope", memory)
+        self.assertIn("prioritizes the supplied scope first without excluding other scopes", memory)
+        compact_tools = {item["name"]: item for item in tools_list(compact=True, routes=self.brain.routes())}
+        self.assertNotIn("brief(request", compact_tools["sb_memory"]["description"])
+        full_branches = tools["sb_memory"]["inputSchema"]["oneOf"]
+        self.assertEqual(full_branches, compact_tools["sb_memory"]["inputSchema"]["oneOf"])
+
     def test_tools_list_contract_matches_every_dispatch_signature(self):
         routes = self.brain.routes()
         tools = {tool["name"][3:]: tool for tool in tools_list(routes=routes)}

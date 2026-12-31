@@ -1,4 +1,5 @@
 import json
+import hashlib
 import sys
 import os
 import subprocess
@@ -6,12 +7,54 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from second_brain.setup import setup
+from second_brain.setup import METHOD, setup
 from second_brain.store import Store
 from second_brain.lifecycle import hook_response
 
 
 class SetupLifecycleTests(unittest.TestCase):
+    def test_antigravity_only_preserves_human_method_and_installs_new_hook_route(self):
+        with tempfile.TemporaryDirectory(prefix="sb-antigravity-method-") as temp:
+            root = Path(temp) / "fixture"
+            Store.create(root).close()
+            method = root / "METHOD.md"
+            method.write_text("Human-maintained directions.\n", encoding="utf-8")
+            result = setup(root, client="antigravity")
+            self.assertEqual(method.read_text(encoding="utf-8"), "Human-maintained directions.\n")
+            self.assertEqual(result["method_status"], "preserved_unmanaged")
+            self.assertIn("fallback de recuperación habitual no se ha aplicado", result["method_notice"])
+            config = json.loads((root / ".agents/plugins/second-brain/mcp_config.json").read_text(encoding="utf-8"))
+            self.assertIn("second_brain", config["mcpServers"])
+
+    def test_antigravity_only_updates_old_managed_method_but_not_unowned_files(self):
+        with tempfile.TemporaryDirectory(prefix="sb-antigravity-managed-method-") as temp:
+            root = Path(temp) / "fixture"
+            setup(root, client="both")
+            method = root / "METHOD.md"
+            new_block = ("Para cada petición, usa la ruta habitual `orient` → `search` por ámbito y tipo\n"
+                         "→ `read` de las revisiones y pasajes exactos; continúa las páginas si falta\n"
+                         "apoyo. Un candidato de búsqueda no cuenta como leído. `brief` y `read_many`\n"
+                         "siguen disponibles por invocación explícita, pero son experimentales y no la\n"
+                         "ruta habitual hasta demostrar que conservan las mismas condiciones y fuentes.\n"
+                         "Consulta `preferences` con ámbito y encargo; antes de aplicar una preferencia,\n"
+                         "lee su referencia completa y comprueba condiciones y excepciones.")
+            old_block = ("Para cada petición, usa `brief` con sus palabras para recuperar contexto con\n"
+                         "procedencia y omisiones; `read_many` comparte presupuesto entre pasajes y `read`\n"
+                         "amplía lo necesario. Comprueba preferencias y candidatas aplicadas para el mismo\n"
+                         "encargo antes de usarlas.")
+            previous_generated = METHOD.replace(new_block, old_block)
+            self.assertIn("Para cada petición, usa `brief`", previous_generated)
+            method.write_text(previous_generated, encoding="utf-8")
+            manifest_path = root / ".second-brain-files.json"
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            manifest["METHOD.md"] = hashlib.sha256(previous_generated.encode("utf-8")).hexdigest()
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+            result = setup(root, client="antigravity")
+            self.assertEqual(result["method_status"], "updated_managed")
+            self.assertNotIn("method_notice", result)
+            self.assertEqual(method.read_text(encoding="utf-8"), METHOD)
+
     def test_hook_uses_configured_runtime_from_an_unrelated_directory(self):
         with tempfile.TemporaryDirectory(prefix="sb-hook-native-") as temp:
             root = Path(temp) / "fixture"
@@ -56,7 +99,8 @@ class SetupLifecycleTests(unittest.TestCase):
 
         claude = hook_response(brain, "user_request", "claude")
         self.assertEqual(claude["hookSpecificOutput"]["hookEventName"], "UserPromptSubmit")
-        self.assertIn("brief", claude["hookSpecificOutput"]["additionalContext"])
+        self.assertIn("orient/search", claude["hookSpecificOutput"]["additionalContext"])
+        self.assertIn("brief/read_many son operaciones experimentales", claude["hookSpecificOutput"]["additionalContext"])
 
         antigravity = hook_response(brain, "user_request", "antigravity")
         self.assertIn("injectSteps", antigravity)

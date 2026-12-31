@@ -1,0 +1,30 @@
+{
+  "status": "passed_for_listed_local_contract_checks",
+  "baseline_runtime": "5.3.0",
+  "candidate_runtime": "5.4.0",
+  "fixture": "public synthetic event set; byte-identical disposable instance copy",
+  "checks": {
+    "search_strategies": ["lexical", "auto_without_prepared_embeddings"],
+    "search_entity_revision_order_equal": true,
+    "same_excerpt_distinct_identities_preserved": true,
+    "read_text_and_metadata_equal": true,
+    "historical_and_current_revisions_read_separately": true,
+    "long_note_over_32000_chars_final_exception_preserved": true,
+    "user_and_external_attribution_preserved": true,
+    "stale_dependency_report_preserved": true,
+    "brief_read_many_blocked_by_sentinels_in_work_and_readonly_habitual_route": true
+  },
+  "counts": {
+    "search_strategies": 2,
+    "search_hit_entity_revision_pairs_compared_per_strategy": 2,
+    "explicit_revisions_read_in_both_runtimes": 6,
+    "habitual_route_modes_with_sentinels": 2
+  },
+  "normalization": ["read.field: new in candidate 5.4; excluded from equality comparison"],
+  "limits": [
+    "5.3 has no read-only CLI flag; its reads used only a disposable copy of the synthetic fixture.",
+    "Auto was exercised with embeddings unprepared and therefore tests the lexical fallback only.",
+    "Prepared hybrid retrieval, pagination under concurrent mutation, GUI/native client behavior, and generative answer quality were not tested.",
+    "This result does not change the failed R17 quality comparison or any release gate."
+  ]
+}

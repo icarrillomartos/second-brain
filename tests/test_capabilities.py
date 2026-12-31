@@ -50,24 +50,24 @@ class PackagedCapabilityTest(unittest.TestCase):
         exported = self.brain.call("learning", "capability_export", {"entity": cap["entity"], "destination": str(self.base / "skills")})
         folder = Path(exported["path"])
         self.assertEqual(folder.name, "escribir-como-ivan")
-        skill = (folder / "SKILL.md").read_text()
+        skill = (folder / "SKILL.md").read_text(encoding="utf-8")
         self.assertTrue(skill.startswith("---\nname: escribir-como-ivan\ndescription: Voz directa, frases cortas.\n---\n"))
         self.assertIn("## Pasos", skill)
-        self.assertEqual((folder / "references/muestra-1.md").read_text(), "Texto de muestra uno.\n")
+        self.assertEqual((folder / "references/muestra-1.md").read_text(encoding="utf-8"), "Texto de muestra uno.\n")
         self.assertEqual((folder / "assets/logo.bin").read_bytes(), "\x00\x01".encode())
         self.assertEqual({f["name"] for f in exported["files"]}, {"references/muestra-1.md", "assets/logo.bin"})
         with self.assertRaisesRegex(BrainError, "no se sobrescribe"):
             self.brain.capability_export(cap["entity"], str(self.base / "skills"))
-        self.assertEqual((folder / "references/muestra-1.md").read_text(), "Texto de muestra uno.\n")
+        self.assertEqual((folder / "references/muestra-1.md").read_text(encoding="utf-8"), "Texto de muestra uno.\n")
 
     def test_import_reads_a_skill_folder_like_the_previous_product(self):
         """C17: una carpeta de skill (SKILL.md, assets, references, agents) entra como una capacidad empaquetada y se vuelve a exportar igual."""
         skill = self.base / "capacidades" / "maquetar-everleinner"
         (skill / "assets").mkdir(parents=True); (skill / "references").mkdir(); (skill / "agents").mkdir()
-        (skill / "SKILL.md").write_text("---\nname: maquetar-everleinner\ndescription: Maqueta el libro con el diseño aprobado r7+r3.\n---\n\n# Maquetar\n\nReproducir el diseño aprobado.\n")
+        (skill / "SKILL.md").write_text("---\nname: maquetar-everleinner\ndescription: Maqueta el libro con el diseño aprobado r7+r3.\n---\n\n# Maquetar\n\nReproducir el diseño aprobado.\n", encoding="utf-8")
         (skill / "assets" / "base-libro.typ").write_bytes(b"#set text(size: 10.5pt)\n")
-        (skill / "references" / "diseno-aprobado.md").write_text("Márgenes 24/18/30/20 mm.\n")
-        (skill / "agents" / "openai.yaml").write_text("interface:\n  display_name: Maquetar\n")
+        (skill / "references" / "diseno-aprobado.md").write_text("Márgenes 24/18/30/20 mm.\n", encoding="utf-8")
+        (skill / "agents" / "openai.yaml").write_text("interface:\n  display_name: Maquetar\n", encoding="utf-8")
         (skill / ".DS_Store").write_bytes(b"\x00")
         cap = self.brain.call("learning", "capability_import", {"path": str(skill), "scope": ["everleinner"]})
         self.assertEqual(cap["payload"]["title"], "maquetar-everleinner")
@@ -90,12 +90,12 @@ class PackagedCapabilityTest(unittest.TestCase):
         """C17 (revisión D2): una capacidad de 4.3.1 sin SKILL.md (carpeta más <nombre>.md hermano) entra con su frontmatter intacto."""
         base = self.base / "capacidades"
         (base / "jcs-web" / "assets" / "source").mkdir(parents=True)
-        (base / "jcs-web" / "preparar-tema.py").write_text("print('tema')\n")
-        (base / "jcs-web" / "assets" / "source" / "package.json").write_text("{}\n")
-        (base / "jcs-web" / "assets" / "source" / ".gitignore").write_text("node_modules\n")
+        (base / "jcs-web" / "preparar-tema.py").write_text("print('tema')\n", encoding="utf-8")
+        (base / "jcs-web" / "assets" / "source" / "package.json").write_text("{}\n", encoding="utf-8")
+        (base / "jcs-web" / "assets" / "source" / ".gitignore").write_text("node_modules\n", encoding="utf-8")
         definition = ("---\nid: CU-JCS-WEB\nversion: \"1.0.0\"\ntipo: capacidad\nscopes: [\"usuario\", \"proyecto:jcs-reutilizable\"]\n"
                       "provenance:\n  - source: src-jcs-proyecto\n    access: excerpt\n---\n\n# Web como JuegoConSentido\n\n## Activación y contrato\n\nActivar con «web JCS».\n")
-        (base / "jcs-web.md").write_text(definition)
+        (base / "jcs-web.md").write_text(definition, encoding="utf-8")
         cap = self.brain.capability_import(str(base / "jcs-web"), ["proyecto:jcs-reutilizable"])
         self.assertEqual(cap["payload"]["title"], "jcs-web")
         self.assertIsNone(cap["payload"]["description"])
@@ -104,7 +104,7 @@ class PackagedCapabilityTest(unittest.TestCase):
         self.assertEqual(set(cap["payload"]["attachments"]), {"preparar-tema.py", "assets/source/package.json"})
         self.assertEqual(cap["payload"]["definition"], "capability-folder-with-sibling-definition")
         exported = self.brain.capability_export(cap["entity"], str(self.base / "out"))
-        skill = (Path(exported["path"]) / "SKILL.md").read_text()
+        skill = (Path(exported["path"]) / "SKILL.md").read_text(encoding="utf-8")
         self.assertTrue(skill.startswith('---\nname: jcs-web\ndescription: "# Web como JuegoConSentido"\nid: CU-JCS-WEB\nversion: "1.0.0"\n'))
         self.assertIn("provenance:\n  - source: src-jcs-proyecto\n    access: excerpt\n---\n", skill)
 
@@ -114,8 +114,8 @@ class PackagedCapabilityTest(unittest.TestCase):
         (base / "assets").mkdir(parents=True)
         long_description = "Convierte una semilla o fuentes en una entrada didáctica para ivancarrillo.com, con voz de Iván, imágenes útiles y montaje adaptado al sitio vigente; no publica sin autorización. " * 2
         (base / "SKILL.md").write_text("---\nname: crear-bitacora-ivan\nmetadata:\n  short-description: Crear bitácoras didácticas\ndescription: " + long_description.strip()
-                                      + "\n---\n\n# Crear una bitácora: pasos\n\nUsa esta capacidad cuando Iván pida transformar una idea.\n")
-        (base / "assets" / "plantilla.html").write_text("<html></html>\n")
+                                      + "\n---\n\n# Crear una bitácora: pasos\n\nUsa esta capacidad cuando Iván pida transformar una idea.\n", encoding="utf-8")
+        (base / "assets" / "plantilla.html").write_text("<html></html>\n", encoding="utf-8")
         first = self.brain.capability_import(str(base), ["bitacoras"])
         exported = self.brain.capability_export(first["entity"], str(self.base / "out-1"))
         second = self.brain.capability_import(exported["path"], ["bitacoras"])
@@ -127,7 +127,7 @@ class PackagedCapabilityTest(unittest.TestCase):
         again = self.brain.capability_export(second["entity"], str(self.base / "out-2"))
         self.assertEqual((Path(again["path"]) / "SKILL.md").read_bytes(), (Path(exported["path"]) / "SKILL.md").read_bytes())
         titled = self.brain.capability("Con dos puntos", "Hace X: con dos puntos\n\nCuerpo.", ["x"], [], description="Hace X: con dos puntos")
-        skill = (Path(self.brain.capability_export(titled["entity"], str(self.base / "out-3"))["path"]) / "SKILL.md").read_text()
+        skill = (Path(self.brain.capability_export(titled["entity"], str(self.base / "out-3"))["path"]) / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn('description: "Hace X: con dos puntos"\n', skill)
         reread = self.brain.capability_import(str(self.base / "out-3" / "con-dos-puntos"), ["x"])
         self.assertEqual(reread["payload"]["description"], "Hace X: con dos puntos")
@@ -151,8 +151,8 @@ class PackagedCapabilityTest(unittest.TestCase):
             self.brain.capability("Mala", "P", ["x"], [], attachments=[{"name": "a.md", "path": str(self.base / "no-existe.md")}])
         skill = self.base / "capacidades" / "enlazada"
         skill.mkdir(parents=True)
-        (skill / "SKILL.md").write_text("---\nname: enlazada\n---\n\nProcedimiento.\n")
-        outside = self.base / "secreto.txt"; outside.write_text("fuera")
+        (skill / "SKILL.md").write_text("---\nname: enlazada\n---\n\nProcedimiento.\n", encoding="utf-8")
+        outside = self.base / "secreto.txt"; outside.write_text("fuera", encoding="utf-8")
         (skill / "enlace.txt").symlink_to(outside)
         with self.assertRaisesRegex(BrainError, "fuera de su carpeta"):
             self.brain.capability_import(str(skill), ["x"])

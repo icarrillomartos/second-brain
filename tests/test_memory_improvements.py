@@ -150,7 +150,7 @@ class MemoryImprovementsTest(unittest.TestCase):
                                        source['payload']['original']['$blob'], access='excerpt')
         self.assertTrue(self.memory.assess(partial['entity'])['quality']['needs_review'])
         recovered = self.memory.original(source['entity'])
-        self.assertEqual(Path(recovered['path']).read_text(), 'Texto con � incompleto')
+        self.assertEqual(Path(recovered['path']).read_text(encoding='utf-8'), 'Texto con � incompleto')
 
     def test_new_operations_are_exposed_without_treating_checks_as_reads(self):
         source = self.source()

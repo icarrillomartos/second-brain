@@ -35,7 +35,7 @@ class NativeModelTest(unittest.TestCase):
         self.assertNotIn("--dangerously-bypass-approvals-and-sandbox", command)
         self.assertEqual(command[command.index("--sandbox") + 1], "read-only")
         self.assertIn("No delegues", instructions)
-        Path(command[command.index("-o") + 1]).write_text("Resultado provisional.")
+        Path(command[command.index("-o") + 1]).write_text("Resultado provisional.", encoding="utf-8")
         trace.write(json.dumps({"type": "turn.completed", "usage": {"input_tokens": 100, "cached_input_tokens": 70, "output_tokens": 20, "reasoning_output_tokens": 4}}) + "\n")
         return 0
 
@@ -104,17 +104,17 @@ class NativeModelTest(unittest.TestCase):
         with patch.object(NativeModels, "_execute", side_effect=changed):
             result = self.brain.native_models.run(**self.args)
         self.assertTrue(result["report"]["parent_changed"])
-        Path(result["result_path"]).write_text("Edición manual")
+        Path(result["result_path"]).write_text("Edición manual", encoding="utf-8")
         with self.assertRaises(BrainError):
             self.brain.native_models.run(**self.args)
 
     def test_actual_process_group_is_stopped_on_timeout(self):
         pidfile = Path(self.temp.name) / "child.pid"
-        command = [sys.executable, "-c", "import os,time,pathlib; pathlib.Path(%r).write_text(str(os.getpid())); time.sleep(10)" % str(pidfile)]
+        command = [sys.executable, "-c", "import os,time,pathlib; pathlib.Path(%r).write_text(str(os.getpid()), encoding='utf-8'); time.sleep(10)" % str(pidfile)]
         with (Path(self.temp.name) / "stdout").open("w") as out, (Path(self.temp.name) / "stderr").open("w") as err:
             with self.assertRaises(subprocess.TimeoutExpired):
                 NativeModels._execute(command, "", out, err, 0.3)
-        pid = int(pidfile.read_text())
+        pid = int(pidfile.read_text(encoding="utf-8"))
         if os.name == "nt":
             listed = subprocess.run(["tasklist", "/FI", "PID eq " + str(pid), "/FO", "CSV"], capture_output=True, text=True, timeout=10)
             self.assertNotIn('"' + str(pid) + '"', listed.stdout)

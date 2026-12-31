@@ -7,7 +7,7 @@ KEEP = {"product", "migrator", "dry_run", "originals_mode", "started", "finished
         "summary", "issues_total", "onboarding_profile_created", "writes"}
 for name in sys.argv[1:]:
     path = Path(name)
-    data = json.loads(path.read_text())
+    data = json.loads(path.read_text(encoding="utf-8"))
     out = {k: data[k] for k in KEEP if k in data}
     if "source_counts" in data:
         # Its per-folder breakdown has private names as dictionary keys even
@@ -23,5 +23,5 @@ for name in sys.argv[1:]:
     review = data.get("review", {})
     out["review"] = {k: v for k, v in review.items() if isinstance(v, (int, float, dict)) and not isinstance(v, list)}
     out["redaction"] = "Listas de archivos, incidencias y nombres de notas omitidos: la bóveda es privada. Recuentos íntegros."
-    path.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n")
+    path.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(path, "redacted")

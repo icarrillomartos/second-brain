@@ -36,7 +36,7 @@ antes de interpretar la petición; si continúa uno, retómalo sin repetir lo
 resuelto ni releer toda la memoria. Si `begin` devuelve conflictos, resuélvelos o
 apártalos sin bloquear lo demás; si hay reservas de otra sesión, avisa y coordina.
 Los hooks opcionales pueden recordar encargos pendientes y preferencias al abrir,
-y recordar `brief`/lecturas al recibir una petición. Verifica siempre el encargo
+y recordar `orient`/`search`/`read` al recibir una petición. Verifica siempre el encargo
 y alcance con las herramientas: el hook no conoce necesariamente la petición
 completa ni aplica preferencias por sí solo.
 Cualquier petición es un encargo. Pequeña y reversible: ruta rápida con supuestos
@@ -74,10 +74,13 @@ criterio lo exija. Para en lo suficiente: Pareto, no exhaustividad. Dos
 profundidades: ligera antes de proponer, profunda tras la aprobación y dentro
 de la línea acordada. Recupera voz, expectativas, correcciones, preferencias,
 destino y procedimientos, además del tema; proyectos comparables cuentan.
-Para cada petición, usa `brief` con sus palabras para recuperar contexto con
-procedencia y omisiones; `read_many` comparte presupuesto entre pasajes y `read`
-amplía lo necesario. Comprueba preferencias y candidatas aplicadas para el mismo
-encargo antes de usarlas.
+Para cada petición, usa la ruta habitual `orient` → `search` por ámbito y tipo
+→ `read` de las revisiones y pasajes exactos; continúa las páginas si falta
+apoyo. Un candidato de búsqueda no cuenta como leído. `brief` y `read_many`
+siguen disponibles por invocación explícita, pero son experimentales y no la
+ruta habitual hasta demostrar que conservan las mismas condiciones y fuentes.
+Consulta `preferences` con ámbito y encargo; antes de aplicar una preferencia,
+lee su referencia completa y comprueba condiciones y excepciones.
 Si el host permite delegar, expandir focos y leer tarjetas lo hace un modelo
 barato que devuelve solo los apoyos decisivos; tú decides con ellos.
 
@@ -508,8 +511,23 @@ def setup(root, client="both", command=None, profile=None):
                         "AGENTS.md": "# Second Brain\n\nHabla con sencillez: explica lo que vas a conseguir, sin narrar archivos internos ni herramientas. Lee [METHOD.md](METHOD.md). Usa las herramientas sb_*; el usuario no necesita comandos.\n",
                         "CLAUDE.md": "# Second Brain\n\nHabla con sencillez: explica lo que vas a conseguir, sin narrar archivos internos ni herramientas. Lee [METHOD.md](METHOD.md). Usa las herramientas sb_*; el usuario no necesita comandos.\n",
                         "BIENVENIDA.md": WELCOME}
-        files = {name: text for name, text in common_files.items()
-                 if not antigravity_only or not (root / name).exists()}
+        if antigravity_only:
+            files = {name: text for name, text in common_files.items()
+                     if name != "METHOD.md" and not (root / name).exists()}
+            method_path = root / "METHOD.md"
+            if not method_path.exists():
+                files["METHOD.md"] = METHOD
+                method_status = "installed"
+            elif managed.get("METHOD.md") and digest(method_path.read_bytes()) == managed["METHOD.md"]:
+                files["METHOD.md"] = METHOD
+                method_status = "already_current_managed" if method_path.read_text(encoding="utf-8") == METHOD else "updated_managed"
+            else:
+                # Preserve unowned or human-edited METHOD.md; report that the
+                # fallback instructions were not installed into this space.
+                method_status = "preserved_unmanaged"
+        else:
+            files = dict(common_files)
+            method_status = "managed"
         if "codex" in selected:
             files[".agents/skills/second-brain/SKILL.md"] = "---\nname: second-brain\ndescription: Recupera memoria, conduce encargos y conserva resultados en esta instancia de Second Brain.\n---\n\nLee METHOD.md y llama sb_context begin. Lenguaje natural y comandos comparten el mismo estado.\n"
             config = root / ".codex/config.toml"
@@ -639,6 +657,10 @@ def setup(root, client="both", command=None, profile=None):
         result = {"root": str(root), "instance": store.config["instance"], "configured_clients": list(selected),
                   "profile": None if antigravity_only else profile, "product_gates_unchanged": True,
                   "native_verified": False, "next": "Abrir la carpeta en el cliente y revisar su permiso de proyecto/MCP. Di hola o plantea tu encargo."}
+        if antigravity_only:
+            result["method_status"] = method_status
+            if method_status == "preserved_unmanaged":
+                result["method_notice"] = "METHOD.md se conservó porque no consta como archivo gestionado; el fallback de recuperación habitual no se ha aplicado en ese archivo. Revísalo o reconcilia su propiedad antes de actualizarlo."
         # A configured sync instance needs an independent coordinator. Never
         # create/activate a service for a new or sync-disabled instance.
         sync_config = store.config.get("sync", {})
