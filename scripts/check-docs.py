@@ -13,7 +13,7 @@ problems = []
 count = 0
 pages = [*root.glob("*.md"), *root.joinpath("docs").rglob("*.md")]
 for page in [p for p in pages if evidence not in p.parents]:
-    content = page.read_text()
+    content = page.read_text(encoding="utf-8")
     links = re.findall(r"\[[^\]]*\]\(([^)]+)\)", content)
     links += re.findall(r'''(?:src|href)=["']([^"']+)["']''', content)
     for link in links:

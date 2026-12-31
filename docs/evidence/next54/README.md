@@ -26,3 +26,5 @@ See [upgrade-summary.json](upgrade-summary.json) and [media-summary.json](media-
 Local reports: [warm entry while transport is held](local-entry-latency.json), [regression](tests-summary.json), [exact lexical scale](retrieval/final-1000-10000-100000.json), [3 GiB streaming](large-resource-3gib.json), [short concurrency/restart probe](soak-smoke.json), and [candidate source identity](candidate-source.json).
 
 A complete local run exposed a busy-spin when the client wait observed an already-set worker signal. The corrected wait uses a bounded rest without consuming that signal; the regression checks its read count and unchanged deadline. Escaped-path ownership is also checked consistently during service installation and removal. Earlier failing observations are retained privately; the final local suite is bound to the current source fingerprint.
+
+The current isolated 48-hour observation started at 2026-12-31T09:35:49.561011+00:00. It remains running and incomplete, with no generative model calls. The earlier interrupted attempt is not counted. See [running observation snapshot](soak-running.json); this snapshot is not a continuous live status.

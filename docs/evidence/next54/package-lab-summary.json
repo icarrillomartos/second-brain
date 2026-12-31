@@ -1,12 +1,12 @@
 {
   "status": "isolated_lab_verified",
   "release_gate": "not_passed",
-  "source_commit": "11e409551b9ce2d3e0d769a67afc8ebc3502aaf9",
-  "runtime_fingerprint_sha256": "42cd7a8987a5077a98913c1517a875845fcf7ba456764d2fb7501f8fb83d9d77",
+  "source_commit": "453f976ecee47a6c2867b92ea0466d9e7607263b",
+  "runtime_fingerprint_sha256": "adfec468151d6b6029c6eb6b2c2d7a4e078bd707dd4762e361f408759ec3e9ad",
   "source_archive": {
     "version": "5.4.0",
-    "sha256": "88b31218066468f129ebd8f730cd25cff169235450159b664fc00b08cf49ce4c",
-    "bytes": 331601,
+    "sha256": "3667376ebfb15c33bbc571ad8e634d7d5311d89d353efd6885f88333d1e1193e",
+    "bytes": 331664,
     "independent_builds": 2,
     "byte_identical": true,
     "source_manifest_module_count": 31,
@@ -22,7 +22,7 @@
     "python": "3.12.16",
     "install_exit_code": 0,
     "installed_version": "5.4.0",
-    "installed_commit": "11e409551b9ce2d3e0d769a67afc8ebc3502aaf9",
+    "installed_commit": "453f976ecee47a6c2867b92ea0466d9e7607263b",
     "installation_status": "incomplete",
     "completed_phases": [
       "runtime",
