@@ -1,0 +1,171 @@
+{
+  "status": "quality_noninferiority_not_met",
+  "trial_count": 36,
+  "task_count": 4,
+  "repetitions": 3,
+  "criterion_decisions": 162,
+  "paired_cases": [
+    {
+      "task": "T1",
+      "repetition": 1,
+      "guide": 5,
+      "next53": 4,
+      "next54": 4,
+      "possible": 5,
+      "lost_vs53": [],
+      "gained_vs53": [],
+      "traps54": []
+    },
+    {
+      "task": "T1",
+      "repetition": 2,
+      "guide": 5,
+      "next53": 3,
+      "next54": 4,
+      "possible": 5,
+      "lost_vs53": [],
+      "gained_vs53": [
+        "A03"
+      ],
+      "traps54": []
+    },
+    {
+      "task": "T1",
+      "repetition": 3,
+      "guide": 5,
+      "next53": 3,
+      "next54": 4,
+      "possible": 5,
+      "lost_vs53": [],
+      "gained_vs53": [
+        "A02"
+      ],
+      "traps54": []
+    },
+    {
+      "task": "T2",
+      "repetition": 1,
+      "guide": 1,
+      "next53": 5,
+      "next54": 4,
+      "possible": 6,
+      "lost_vs53": [
+        "A04"
+      ],
+      "gained_vs53": [],
+      "traps54": []
+    },
+    {
+      "task": "T2",
+      "repetition": 2,
+      "guide": 0,
+      "next53": 3,
+      "next54": 4,
+      "possible": 6,
+      "lost_vs53": [],
+      "gained_vs53": [
+        "A02"
+      ],
+      "traps54": []
+    },
+    {
+      "task": "T2",
+      "repetition": 3,
+      "guide": 3,
+      "next53": 4,
+      "next54": 3,
+      "possible": 6,
+      "lost_vs53": [
+        "A01"
+      ],
+      "gained_vs53": [],
+      "traps54": []
+    },
+    {
+      "task": "T3",
+      "repetition": 1,
+      "guide": 2,
+      "next53": 2,
+      "next54": 2,
+      "possible": 4,
+      "lost_vs53": [],
+      "gained_vs53": [],
+      "traps54": []
+    },
+    {
+      "task": "T3",
+      "repetition": 2,
+      "guide": 2,
+      "next53": 2,
+      "next54": 2,
+      "possible": 4,
+      "lost_vs53": [],
+      "gained_vs53": [],
+      "traps54": []
+    },
+    {
+      "task": "T3",
+      "repetition": 3,
+      "guide": 2,
+      "next53": 3,
+      "next54": 2,
+      "possible": 4,
+      "lost_vs53": [
+        "A05"
+      ],
+      "gained_vs53": [],
+      "traps54": []
+    },
+    {
+      "task": "T4",
+      "repetition": 1,
+      "guide": 1,
+      "next53": 1,
+      "next54": 1,
+      "possible": 1,
+      "lost_vs53": [],
+      "gained_vs53": [],
+      "traps54": []
+    },
+    {
+      "task": "T4",
+      "repetition": 2,
+      "guide": 1,
+      "next53": 1,
+      "next54": 1,
+      "possible": 1,
+      "lost_vs53": [],
+      "gained_vs53": [],
+      "traps54": []
+    },
+    {
+      "task": "T4",
+      "repetition": 3,
+      "guide": 1,
+      "next53": 1,
+      "next54": 1,
+      "possible": 1,
+      "lost_vs53": [],
+      "gained_vs53": [],
+      "traps54": []
+    }
+  ],
+  "total_expected_by_condition": {
+    "guide": 28,
+    "next53_direct": 32,
+    "next54_direct": 32
+  },
+  "expected_possible_per_condition": 48,
+  "negative_traps_observed": 0,
+  "inferior_pairs54": 3,
+  "better_pairs54": 3,
+  "equal_pairs54": 6,
+  "critical_new_content_issue_detected": true,
+  "release_approved": false,
+  "limits": [
+    "Small repeated sample; not universal quality",
+    "Retrieval precomputed; one generative invocation per trial",
+    "Visible prompt cap does not bound hidden CLI context",
+    "Final runtime replay/binding pending"
+  ]
+}

@@ -47,3 +47,43 @@ def replace_file(source, destination):
             os.fsync(directory)
         finally:
             os.close(directory)
+
+
+def publish_file(source, destination):
+    """Publish flushed bytes atomically without replacing a concurrent file."""
+    if os.name == 'nt':
+        import ctypes
+        from ctypes import wintypes
+        move = ctypes.WinDLL('kernel32', use_last_error=True).MoveFileExW
+        move.argtypes = [wintypes.LPCWSTR, wintypes.LPCWSTR, wintypes.DWORD]
+        move.restype = wintypes.BOOL
+        if not move(str(source), str(destination), 0x8):  # WRITE_THROUGH, no REPLACE_EXISTING
+            error = ctypes.get_last_error()
+            if error in (80, 183):
+                raise FileExistsError(str(destination))
+            raise ctypes.WinError(error)
+    else:
+        os.link(source, destination)
+        directory = os.open(str(destination.parent), os.O_RDONLY)
+        try:
+            os.fsync(directory)
+        finally:
+            os.close(directory)
+
+
+def publish_bytes(destination, data):
+    """Publish a complete small document without exposing a partial final file."""
+    import tempfile
+    from pathlib import Path
+    destination = Path(destination)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(prefix=".publish-", dir=str(destination.parent))
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        publish_file(temporary, destination)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)

@@ -1,0 +1,19 @@
+{
+  "schema": "future-learning-envelope/0",
+  "id": "2026-01-15-demo-invalido",
+  "origin": {
+    "client": "codex",
+    "thread": "hilo ficticio inválido",
+    "project": "proyecto-ficticio",
+    "date": "2026-01-15",
+    "role": "worker",
+    "authentication": {"state": "unverified_claim", "method": null}
+  },
+  "request": {
+    "requested_by": "Persona Ejemplo",
+    "request_id": "fixture-request-invalid",
+    "authorized_scope": []
+  },
+  "sources": [],
+  "proposals": []
+}

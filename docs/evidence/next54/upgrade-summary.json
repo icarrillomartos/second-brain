@@ -1,0 +1,69 @@
+{
+  "product_version_candidate": "5.4.0",
+  "release_status": "candidate_not_released",
+  "installed_instance_version": "5.3.0",
+  "published_documentation": {
+    "commit": "936de1b",
+    "pages_verified": 4,
+    "stable_manifest_version": "5.3.0"
+  },
+  "backup_restore": {
+    "objects_sha256_verified": 31115,
+    "verified_bytes": 80577743137,
+    "failures": 0,
+    "database_integrity": "ok",
+    "identity_events_heads_receipts_outbox_preserved": true,
+    "vault_duplicated": false,
+    "scope": "Original hashes checked in place; SQLite consistent snapshot restored separately."
+  },
+  "cleanup": {
+    "files_moved_to_recoverable_quarantine": 1,
+    "quarantined_bytes": 12571,
+    "canonical_objects_removed": 0,
+    "events_removed": 0,
+    "physical_bytes_reclaimed": 0
+  },
+  "legacy_resource_metadata": {
+    "mismatched_size_references": 3,
+    "sha256_verified": true,
+    "candidate_read_reports_observed_size_and_warning": true
+  },
+  "large_resource_trial": {
+    "fixtures": 1,
+    "bytes": 288986407,
+    "block_copy_verified_and_restored": true,
+    "hash_match": true,
+    "peak_rss_mib": 24.5
+  },
+  "synthetic_rollback": {
+    "candidate_to_legacy_readable_events": 3,
+    "capture_note_quick_receipt": true
+  },
+  "coordinator": {
+    "reproduced_regressions_corrected": 4,
+    "focused_checks_passed": 34,
+    "sync_run_routed_through_coordinator": true,
+    "native_service_gate": "blocked_by_TCC",
+    "soak_48h": "not_started"
+  },
+  "quality": {
+    "status": "failed",
+    "trials": 36,
+    "paired_cases": 12,
+    "inferior_pairs": 3,
+    "critical_new_content_issue": true
+  },
+  "native_clients": "incomplete",
+  "full_suite": {
+    "tests": 355,
+    "passed": true,
+    "skipped": 0
+  },
+  "final_frozen_candidate": "8cb3bdb9209076c2e341565a5168605ff8d7e987d186b9ce8db0902ba017478f",
+  "production_or_stable_release": false,
+  "code_sha256": {
+    "second_brain/resources.py": "7fe1ac98f059c10addadd2bc6ca904d94a2c0f70c51441d828276f01903ab251",
+    "second_brain/memory.py": "008aab39e337fb4e35754a8bb0d3091f7ee42bf17a0478c407f555723411ab8b",
+    "candidate_python_tree_aggregate": "de895a18c56084ba098c9ba954b29374834fadb80cd730b55bf1741582988903"
+  }
+}

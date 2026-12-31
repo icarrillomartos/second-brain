@@ -1,0 +1,492 @@
+{
+  "candidate": "5.4.0",
+  "runtime_sha256": "8cb3bdb9209076c2e341565a5168605ff8d7e987d186b9ce8db0902ba017478f",
+  "requirements": [
+    {
+      "id": "R1",
+      "topic": "Contexto en una llamada",
+      "decision": "Adaptar · P1",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "topic": "Solo consulta",
+      "decision": "Implementar · P0",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "topic": "Presencia al empezar",
+      "decision": "Adaptar · P1",
+      "status": "incomplete",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ],
+      "observation": "Implemented locally; acceptance blockers remain. See evidence/next54."
+    },
+    {
+      "id": "R4",
+      "topic": "Descripciones y tipos",
+      "decision": "Implementar · P1",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "topic": "Lectura por lotes",
+      "decision": "Implementar · P1",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "topic": "Cierre con menos llamadas",
+      "decision": "Implementar · P1",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "R7",
+      "topic": "Entrega según acuerdo vigente",
+      "decision": "Corregir · P0",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "R8",
+      "topic": "Validar reconciliación",
+      "decision": "Corregir · P0",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "R9",
+      "topic": "Preferencias candidatas",
+      "decision": "Adaptar a gestión autónoma · P0",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "topic": "Origen verificable",
+      "decision": "Implementar con límites · P0",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "topic": "Pendientes visibles",
+      "decision": "Corregir · P0",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "topic": "Instalación, licencia e idioma",
+      "decision": "Implementar parcialmente · P1",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "topic": "Errores accionables",
+      "decision": "Implementar · P0/P1",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "R14",
+      "topic": "Sesiones separadas",
+      "decision": "Corregir · P0",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "R15",
+      "topic": "Visibilidad y corrección de memoria",
+      "decision": "Adaptar al uso conversacional; retirar interfaz · P1",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "R16",
+      "topic": "Medir escala",
+      "decision": "Implementar medición y optimizaciones justificadas · P1",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "R17",
+      "topic": "Medidas reproducibles",
+      "decision": "Adaptar · P1",
+      "status": "failed",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/r17-quality-review.json",
+          "sha256": "32c594df56dba751bb3b45fbed9ad465c0d6290a9c0c358d9a79dfa9e5db867c",
+          "role": "failed_quality_comparison"
+        }
+      ],
+      "observation": "Independent blind review: 3/12 pairs inferior, new critical content issue. No release approval."
+    },
+    {
+      "id": "S1",
+      "topic": "Entrada no bloqueada por sincronización",
+      "decision": "Corregir P0",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "topic": "Coordinador único y cola",
+      "decision": "Implementar P0",
+      "status": "incomplete",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ],
+      "observation": "Implemented locally; acceptance blockers remain. See evidence/next54."
+    },
+    {
+      "id": "S3",
+      "topic": "Dropbox y estados por canal",
+      "decision": "Implementar P0",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "topic": "Destinos y limpieza",
+      "decision": "Implementar P0",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "topic": "Archivos grandes",
+      "decision": "Implementar P0",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "topic": "Servicio offline y fallos",
+      "decision": "Implementar P0",
+      "status": "incomplete",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ],
+      "observation": "Implemented locally; acceptance blockers remain. See evidence/next54."
+    },
+    {
+      "id": "S7",
+      "topic": "Versionado y producción",
+      "decision": "5.4.0 compatible",
+      "status": "incomplete",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ],
+      "observation": "Implemented locally; acceptance blockers remain. See evidence/next54."
+    },
+    {
+      "id": "S8",
+      "topic": "Base local del cerebro servidor y despliegue futuro",
+      "decision": "Base implementada P1; despliegue remoto P2",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "S9",
+      "topic": "Conservación y no regresión",
+      "decision": "Obligatorio P0",
+      "status": "incomplete",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ],
+      "observation": "Implemented locally; acceptance blockers remain. See evidence/next54."
+    },
+    {
+      "id": "X1",
+      "topic": "Reparto de modelos",
+      "decision": "Adaptar P1; piloto P2",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "X2",
+      "topic": "Guía como control",
+      "decision": "Implementar P1",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "X3",
+      "topic": "Encargo completo y trazabilidad del contexto",
+      "decision": "Implementar P1",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "X4",
+      "topic": "Paquete de aprendizaje futuro",
+      "decision": "Contrato P1; despliegue P2",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "X5",
+      "topic": "Edición local sin agente",
+      "decision": "Descartar por preferencia de uso",
+      "status": "excluded_as_approved",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "X6",
+      "topic": "Fuera del alcance actual",
+      "decision": "Exclusión visible",
+      "status": "excluded_as_approved",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "X7",
+      "topic": "Memoria autónoma y conversación",
+      "decision": "Obligatorio P0",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "X8",
+      "topic": "Base implementada para cerebro servidor",
+      "decision": "Implementar P1",
+      "status": "implemented_with_local_evidence",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ]
+    },
+    {
+      "id": "X9",
+      "topic": "Consolidación de funciones actuales",
+      "decision": "Obligatorio P0",
+      "status": "incomplete",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "cd309943372f58d7725bc8b1edc8249ce4ead081e5f36fe4a962ff2ff688a8bf",
+          "role": "local_regression"
+        }
+      ],
+      "observation": "Implemented locally; acceptance blockers remain. See evidence/next54."
+    }
+  ],
+  "soak": {
+    "status": "not_started",
+    "failures": [],
+    "short_probe": "docs/evidence/next54/soak-smoke.json"
+  },
+  "quality_comparison": {
+    "status": "failed",
+    "report": "docs/evidence/next54/r17-quality-review.json",
+    "inferior_pairs": 3,
+    "paired_cases": 12,
+    "critical_new_content_issue_detected": true
+  },
+  "native_clients": {
+    "status": "incomplete",
+    "reason": "Codex and Claude runs observed, errors recovered; no complete three-client acceptance. Antigravity UI blocked."
+  },
+  "upgrade_restore": {
+    "status": "pending"
+  },
+  "platforms": {
+    "status": "incomplete",
+    "reason": "Local macOS tests passed; service denied Documents access. Windows CI pending."
+  },
+  "note": "Implemented-with-local-evidence does not mean accepted. Quality failed; native/platform/48-hour/production gates remain open. No user waiver is inferred."
+}

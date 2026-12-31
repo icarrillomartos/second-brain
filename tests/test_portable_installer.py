@@ -12,6 +12,13 @@ spec.loader.exec_module(bootstrap)
 
 
 class PortableInstallerTests(unittest.TestCase):
+    def test_version_defaults_to_manifest_and_explicit_version_wins(self):
+        manifest = {'default_version': '5.4.0-rc.1', 'packages': [{'version': '5.3.0'}, {'version': '5.4.0-rc.1'}]}
+        self.assertEqual(bootstrap.manifest_version(manifest), '5.4.0-rc.1')
+        self.assertEqual(bootstrap.manifest_version(manifest, '5.3.0'), '5.3.0')
+        with self.assertRaisesRegex(ValueError, 'default_version'):
+            bootstrap.manifest_version({'packages': []})
+
     def test_windows_unsafe_archive_paths_are_rejected_on_every_platform(self):
         for name in ('../escape', 'C:/escape', 'source/file:stream', 'source/NUL.txt', 'source/COM1', 'source/trailing.', 'source/trailing '):
             with self.subTest(name=name), tempfile.TemporaryDirectory() as temp:

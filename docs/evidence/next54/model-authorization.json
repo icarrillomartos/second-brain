@@ -1,0 +1,57 @@
+{
+  "status": "36_invocations_complete_pending_independent_literal_rubric_review",
+  "executor": "codex_native_cli",
+  "model_requested": "gpt-6-luna",
+  "effort_requested": "medium",
+  "backend_identity_certified": false,
+  "quota_certified": false,
+  "max_model_invocations": 36,
+  "input_char_cap": 24000,
+  "visible_output_target_tokens": 1500,
+  "native_output_hard_cap_exposed": false,
+  "timeout_seconds_per_invocation": 180,
+  "conditions": [
+    "5.3 direct context",
+    "5.4 brief/read_many context",
+    "frozen guide context"
+  ],
+  "same_model_required": true,
+  "provider_substitution_allowed": false,
+  "six_supplemental_cases": "not authorized in this phase",
+  "prompt_hashes_private": true,
+  "frozen_source_hashes": {
+    "tasks.json": "4dd20eb737b79344ff97802454eafa19ccb72465ef7dbbecc07623729beb361b",
+    "rubric.json": "a8cdebb2c8c7cd8a0584f14cf48389eeb58bbacaa2f065089ba0ee6bb7dc951f",
+    "guide-videos.md": "4464ff6c84fcb2bad70a63c57844c2dc52aae2298218ee04296f956b9c2ea412",
+    "context-packs-v2-provisional.json": "868e330f34e5a5dff795e92b4fbe38e891465d3daa63d1c5fbf1cc951414e09b"
+  },
+  "no_core_changes": true,
+  "no_personal_memory_context_loaded": "Only the approved existing job is supplied to native_run for authorization and telemetry; trial context comes from private fictional/guide-derived packs.",
+  "calls_completed": 36,
+  "calls_per_condition": {
+    "guide": {
+      "n": 12,
+      "input_tokens_total": 202542,
+      "output_tokens_total": 3867,
+      "latency_median_seconds": 7.558290582965128
+    },
+    "next53_direct": {
+      "n": 12,
+      "input_tokens_total": 227244,
+      "output_tokens_total": 5070,
+      "latency_median_seconds": 9.28924089553766
+    },
+    "next54_direct": {
+      "n": 12,
+      "input_tokens_total": 228849,
+      "output_tokens_total": 4374,
+      "latency_median_seconds": 8.577143271046225
+    }
+  },
+  "provider_reported_input_tokens_total": 658635,
+  "provider_reported_output_tokens_total": 13311,
+  "reported_output_tokens_max": 702,
+  "responses_over_visible_target": 0,
+  "trial_prompt_index_sha256": "bb30b5da66ad98d9e65e911c690465bad20a2637fd5293410dd51d1c2e7c5d83",
+  "notes": "Prompt-visible target was met by observed token counts. Native CLI exposes no hard output cap; no claim that a hard cap was enforced."
+}

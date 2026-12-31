@@ -77,11 +77,20 @@ def required_extras(pkg):
     return '[semantic]'
 
 
+def manifest_version(manifest, requested=None):
+    """Resolve an omitted version only from the manifest's declared default."""
+    version = requested if requested is not None else manifest.get('default_version')
+    if not isinstance(version, str) or not version.strip():
+        raise ValueError('El manifiesto no declara default_version; indica --version explícitamente')
+    return version.strip()
+
+
 def install(args):
     manifest_url = args.manifest
     manifest = json.loads(fetch(manifest_url))
-    pkg = next((p for p in manifest['packages'] if p['version'] == args.version), None)
-    if not pkg: raise ValueError('Versión desconocida')
+    version = manifest_version(manifest, args.version)
+    pkg = next((p for p in manifest['packages'] if p['version'] == version), None)
+    if not pkg: raise ValueError('Versión desconocida en el manifiesto: ' + version)
     if pkg['channel'] != 'stable' and not args.experimental: raise ValueError('La versión experimental requiere --experimental')
     target = Path(args.prefix).expanduser().resolve()
     if target.exists(): raise ValueError('La ruta del runtime ya existe; no se reemplaza')
@@ -162,7 +171,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action', required=True)
     a = sub.add_parser('install'); a.add_argument('--manifest', required=True, help='URL HTTP(S) o file:// del manifiesto')
-    a.add_argument('--prefix', required=True); a.add_argument('--version', default='5.1.0'); a.add_argument('--experimental', action='store_true'); a.add_argument('--semantic', action='store_true', help='Compatibilidad con órdenes anteriores; la búsqueda se instala siempre')
+    a.add_argument('--prefix', required=True); a.add_argument('--version', help='Versión exacta del manifiesto; si se omite usa default_version del manifiesto'); a.add_argument('--experimental', action='store_true'); a.add_argument('--semantic', action='store_true', help='Compatibilidad con órdenes anteriores; la búsqueda se instala siempre')
     c = sub.add_parser('cli'); c.add_argument('--prefix', required=True); c.add_argument('--root', required=True); c.add_argument('arguments', nargs=argparse.REMAINDER)
     args = parser.parse_args()
     try:

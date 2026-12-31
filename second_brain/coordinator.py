@@ -1,0 +1,526 @@
+"""One durable sync coordinator per instance, independent of client processes.
+
+Clients use request()/status(); the service owns scheduling and remote work. Requests
+are persisted before acknowledgement so a service restart cannot forget a handoff.
+"""
+import argparse
+import getpass
+import html
+import json
+import os
+import random
+import sys
+import threading
+import time
+import uuid
+import subprocess
+from pathlib import Path
+
+from .portability import lock_file
+from .store import BrainError, Store, atomic, canonical, now
+from .sync import Sync, write_once
+from .store import blob_ids
+
+NORMAL_BATCH_SECONDS = 30
+MAX_ATTEMPT_SECONDS = 120
+REMOTE_POLL_SECONDS = 300
+DELIVERY_WAIT_SECONDS = 5
+HANDOFF_WAIT_SECONDS = 30
+MAX_BATCH_EVENTS = 200
+BACKOFF_BASE_SECONDS = 2
+BACKOFF_MAX_SECONDS = 300
+
+
+def _service_identity(root):
+    return __import__("hashlib").sha256(str(Path(root).resolve()).encode()).hexdigest()[:12]
+
+
+def _service_python_code(root):
+    package_root = Path(__file__).absolute().parent.parent
+    return "import sys;sys.path.insert(0," + repr(str(package_root)) + ");from second_brain.coordinator import main;main(['--root'," + repr(str(root)) + "])"
+
+
+def _owned_task(xml_text, python, root):
+    try:
+        import xml.etree.ElementTree as ET
+        node = ET.fromstring(xml_text)
+    except Exception:
+        return False
+    commands = [x.text or "" for x in node.iter() if x.tag.endswith("Command")]
+    args = [x.text or "" for x in node.iter() if x.tag.endswith("Arguments")]
+    return python in commands and any("second_brain.coordinator" in arg and str(root) in arg for arg in args)
+
+
+def _schtasks(*args):
+    result = subprocess.run(["schtasks", *args], capture_output=True, text=True, encoding="utf-8", timeout=30)
+    if result.returncode:
+        raise OSError("Task Scheduler no pudo completar la operación: " + result.stderr[-1000:])
+    return result.stdout
+
+
+def install_service(root, platform=None, python=None, activate=False):
+    """Prepare a per-user service definition; activation is opt-in and reversible."""
+    root = Path(root).resolve()
+    platform = platform or sys.platform
+    # Keep a venv's executable symlink. Resolving it may escape the venv and lose
+    # its installed package dependencies (and the product itself).
+    python = os.path.abspath(os.path.expanduser(str(python or sys.executable)))
+    identity = _service_identity(root)
+    command = _service_python_code(root)
+    if platform == "darwin":
+        import plistlib
+        folder = Path.home() / "Library" / "LaunchAgents"
+        folder.mkdir(parents=True, exist_ok=True)
+        label = "com.secondbrain.sync." + identity
+        destination = folder / (label + ".plist")
+        definition = {"Label": label, "ProgramArguments": [python, "-c", command],
+                      "RunAtLoad": True, "KeepAlive": True,
+                      "StandardOutPath": str(root / "sync-service.log"),
+                      "StandardErrorPath": str(root / "sync-service-error.log")}
+        if destination.exists():
+            try:
+                previous = plistlib.loads(destination.read_bytes())
+            except Exception as exc:
+                raise OSError("La definición LaunchAgent existente no es legible; no se ha sobrescrito.") from exc
+            previous_args = previous.get("ProgramArguments", [])
+            if previous.get("Label") != label or python not in previous_args or str(root) not in " ".join(previous_args):
+                raise OSError("La ruta LaunchAgent ya existe pero no pertenece a esta instancia.")
+        atomic(destination, plistlib.dumps(definition, fmt=plistlib.FMT_XML, sort_keys=True))
+        result = {"platform": "darwin", "prepared": True, "enabled": False,
+                  "definition": str(destination), "label": label}
+        if activate:
+            domain = "gui/" + str(os.getuid())
+            subprocess.run(["launchctl", "bootout", domain, str(destination)], capture_output=True, text=True, timeout=15)
+            for command in (["bootstrap", domain, str(destination)], ["enable", domain + "/" + label],
+                            ["kickstart", "-k", domain + "/" + label]):
+                completed = subprocess.run(["launchctl", *command], capture_output=True, text=True, timeout=15)
+                if completed.returncode:
+                    raise OSError("launchd no pudo activar el coordinador: " + completed.stderr[-1000:])
+            result["enabled"] = True
+        return result
+    if platform in {"win32", "cygwin"}:
+        name = "SecondBrainSync-" + identity
+        definition_path = root / ".sync-service-task.xml"
+        user = html.escape((os.environ.get("USERDOMAIN", "") + "\\" + getpass.getuser()).lstrip("\\"))
+        arguments = "-c \"" + command + "\""
+        xml = f'''<?xml version="1.0" encoding="UTF-16"?>
+<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo><Description>Second Brain sync for {html.escape(str(root))}</Description></RegistrationInfo>
+  <Triggers><LogonTrigger><Enabled>true</Enabled></LogonTrigger></Triggers>
+  <Principals><Principal id="User"><UserId>{user}</UserId><LogonType>InteractiveToken</LogonType><RunLevel>LeastPrivilege</RunLevel></Principal></Principals>
+  <Settings><MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy><StartWhenAvailable>true</StartWhenAvailable>
+    <RestartOnFailure><Interval>PT1M</Interval><Count>999</Count></RestartOnFailure><ExecutionTimeLimit>PT0S</ExecutionTimeLimit>
+  </Settings><Actions Context="User"><Exec><Command>{html.escape(python)}</Command>
+    <Arguments>{html.escape(arguments)}</Arguments>
+    <WorkingDirectory>{html.escape(str(root))}</WorkingDirectory></Exec></Actions>
+</Task>'''
+        existing = subprocess.run(["schtasks", "/Query", "/TN", name, "/XML"], capture_output=True, text=True, encoding="utf-8", timeout=30)
+        if existing.returncode == 0 and not _owned_task(existing.stdout, python, root):
+            raise OSError("La tarea Scheduler ya existe y no pertenece a esta instancia; no se ha reemplazado.")
+        if definition_path.exists():
+            try:
+                previous_text = definition_path.read_text(encoding="utf-16")
+            except (OSError, UnicodeError) as exc:
+                raise OSError("El XML Task Scheduler existente no es legible; no se ha sobrescrito.") from exc
+            if not _owned_task(previous_text, python, root):
+                raise OSError("El XML Task Scheduler local no pertenece a esta instancia; no se ha sobrescrito.")
+        atomic(definition_path, xml.encode("utf-16"))
+        result = {"platform": "windows", "prepared": True, "enabled": False,
+                  "task_name": name, "definition": str(definition_path), "program": python}
+        if activate:
+            _schtasks("/Create", "/TN", name, "/XML", str(definition_path), "/F")
+            _schtasks("/Run", "/TN", name)
+            result["enabled"] = True
+        return result
+    raise ValueError("La instalación del servicio está descrita para macOS y Windows.")
+
+
+def uninstall_service(root, platform=None, python=None):
+    """Remove only a service definition that matches the exact local instance."""
+    root = Path(root).resolve()
+    platform = platform or sys.platform
+    python = os.path.abspath(os.path.expanduser(str(python or sys.executable)))
+    identity = _service_identity(root)
+    if platform == "darwin":
+        import plistlib
+        label = "com.secondbrain.sync." + identity
+        destination = Path.home() / "Library" / "LaunchAgents" / (label + ".plist")
+        if not destination.exists():
+            return {"removed": False, "platform": "darwin"}
+        previous = plistlib.loads(destination.read_bytes())
+        previous_args = previous.get("ProgramArguments", [])
+        if previous.get("Label") != label or python not in previous_args or str(root) not in " ".join(previous_args):
+            raise OSError("LaunchAgent existente no coincide con esta instancia; no se ha eliminado.")
+        domain = "gui/" + str(os.getuid())
+        subprocess.run(["launchctl", "bootout", domain, str(destination)], capture_output=True, text=True, timeout=15)
+        destination.unlink()
+        return {"removed": True, "platform": "darwin", "definition": str(destination)}
+    if platform in {"win32", "cygwin"}:
+        name = "SecondBrainSync-" + identity
+        existing = subprocess.run(["schtasks", "/Query", "/TN", name, "/XML"], capture_output=True, text=True, encoding="utf-8", timeout=30)
+        if not existing.returncode and not _owned_task(existing.stdout, python, root):
+            raise OSError("La tarea Scheduler no coincide con esta instancia; no se ha eliminado.")
+        removed = False
+        if not existing.returncode:
+            _schtasks("/End", "/TN", name)
+            _schtasks("/Delete", "/TN", name, "/F")
+            removed = True
+        definition = root / ".sync-service-task.xml"
+        if definition.exists():
+            if not _owned_task(definition.read_text(encoding="utf-16"), python, root):
+                raise OSError("El XML local no coincide con esta instancia; no se ha eliminado.")
+            definition.unlink()
+            removed = True
+        return {"removed": removed, "platform": "windows", "task_name": name}
+    raise ValueError("La instalación del servicio está descrita para macOS y Windows.")
+
+
+def _read(path):
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+        return value if isinstance(value, dict) else {"schema": 1, "requests": []}
+    except (OSError, ValueError):
+        return {"schema": 1, "requests": []}
+
+
+class SyncCoordinator:
+    """Durable request queue and a single worker thread for one local instance."""
+    def __init__(self, root):
+        self.root = Path(root).resolve()
+        self.state_path = self.root / ".sync-coordinator.json"
+        self.lock_path = self.root / ".sync-coordinator.lock"
+        self.wake = threading.Event()
+        self.stop_event = threading.Event()
+        self.thread = None
+        self._owner_lock = None
+        self._mutex = threading.RLock()
+
+    def _mutate(self, fn):
+        # A client request never waits on the service for more than 50 ms.
+        with open(self.lock_path, "a+b") as lock:
+            deadline = time.monotonic() + 0.05
+            while True:
+                try:
+                    lock_file(lock, blocking=False)
+                    break
+                except BlockingIOError:
+                    if time.monotonic() >= deadline:
+                        raise TimeoutError("Coordinador ocupado; el evento local sigue en la outbox.")
+                    time.sleep(.005)
+            state = _read(self.state_path)
+            state.setdefault("schema", 1)
+            state.setdefault("requests", [])
+            result = fn(state)
+            atomic(self.state_path, canonical(state))
+            return result
+
+    def request(self, reason="changes", priority=False, request_id=None, retry_blocked=False):
+        """Durably enqueue an attempt and return immediately; never performs network I/O."""
+        require_reason = isinstance(reason, str) and reason.strip() and len(reason) <= 120
+        if not require_reason:
+            raise ValueError("Indica un motivo breve para solicitar sincronización.")
+        request_id = str(request_id or uuid.uuid4())
+        def add(state):
+            same = next((r for r in state["requests"] if r.get("id") == request_id), None)
+            if same:
+                if reason not in same.get("reasons", [same.get("reason")]):
+                    raise BrainError("El identificador ya corresponde a otra solicitud; utiliza uno nuevo para este corte.",
+                                     code="conflict", field="request_id")
+                if same.get("status") == "complete":
+                    return same["id"]
+                if state.get("blocked") and not retry_blocked:
+                    return None
+                if retry_blocked:
+                    state.pop("blocked", None)
+                    if same.get("status") in {"failed", "blocked"}:
+                        same.update(status="queued", not_before=time.time(), updated=now())
+                return same["id"]
+            if state.get("blocked") and not retry_blocked:
+                return None
+            if retry_blocked:
+                state.pop("blocked", None)
+            active = next((r for r in state["requests"] if r.get("status") in {"queued", "running"}
+                           and r.get("priority") == bool(priority)), None)
+            if active:
+                reasons = active.setdefault("reasons", [])
+                if reason not in reasons and len(reasons) < 20:
+                    reasons.append(reason)
+                return active["id"]
+            state["requests"].append({"id": request_id, "reason": reason, "reasons": [reason],
+                                      "priority": bool(priority), "status": "queued", "created": now(),
+                                      "not_before": time.time() if priority else time.time() + NORMAL_BATCH_SECONDS})
+            state["requests"] = [r for r in state["requests"] if r.get("status") in {"queued", "running"}][-100:] + \
+                                 [r for r in state["requests"] if r.get("status") not in {"queued", "running"}][-50:]
+            return request_id
+        try:
+            actual = self._mutate(add)
+        except TimeoutError as exc:
+            return {"request_id": None, "queued": False, "priority": bool(priority), "reason": str(exc)}
+        self.wake.set()
+        return {"request_id": actual, "queued": actual is not None, "priority": bool(priority),
+                **({"blocked": True, "reason": "La sincronización espera un reintento explícito tras corregir el error."} if actual is None else {})}
+
+    def status(self):
+        state = _read(self.state_path)
+        store = Store(self.root, readonly=True)
+        try:
+            sync = Sync(store).status()
+        finally:
+            store.close()
+        active = next((r for r in reversed(state.get("requests", [])) if r.get("status") in {"queued", "running"}), None)
+        return {"service": self._service_state(),
+                "active_request": active, "last_request": state.get("last_request"), "sync": sync}
+
+    def _service_state(self):
+        try:
+            lock = open(self.root / ".sync-coordinator-owner.lock", "a+b")
+        except OSError:
+            return "unknown"
+        try:
+            try:
+                lock_file(lock, blocking=False)
+                return "stopped"
+            except BlockingIOError:
+                return "running"
+        finally:
+            lock.close()
+
+    def wait(self, request_id, timeout=DELIVERY_WAIT_SECONDS):
+        """Bounded client wait; service continues if this caller times out."""
+        deadline = time.monotonic() + min(max(float(timeout), 0), HANDOFF_WAIT_SECONDS)
+        while True:
+            state = _read(self.state_path)
+            item = next((r for r in state.get("requests", []) if r.get("id") == request_id), None)
+            if item is None or item.get("status") in {"complete", "failed", "blocked"}:
+                return item
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                return {**item, "status": item.get("status", "queued"), "wait_expired": True}
+            self.wake.wait(min(0.1, remaining))
+
+    def prepare_handoff(self, request_id=None):
+        """Seal an immutable local event cut and resource hash manifest, then prioritize it.
+
+        Local presence is recorded honestly; provider arrival remains unverified until a
+        provider adapter supplies proof. No uploader is started by this operation.
+        """
+        store = Store(self.root)
+        try:
+            store.db.execute("BEGIN")
+            instance = store.config["instance"]
+            ids, refs = [], set()
+            for event_id, document in store.db.execute("SELECT id,document FROM events ORDER BY rowid"):
+                event = json.loads(document)
+                payload = event.get("payload", {})
+                # The durable manifest-reference observation is not part of the
+                # user event cut; excluding it keeps retries on the same cut.
+                if (event.get("kind") == "observation"
+                        and payload.get("type") == "sync_handoff"
+                        and event.get("entity") == "handoff:" + str(payload.get("manifest_sha256"))):
+                    continue
+                ids.append(event_id)
+                refs.update(blob_ids(payload))
+            store.db.execute("COMMIT")
+        except BaseException:
+            if store.db.in_transaction:
+                store.db.execute("ROLLBACK")
+            raise
+        finally:
+            store.close()
+        manifest = {"schema": 1, "instance": instance,
+                    "event_cut": ids, "event_count": len(ids),
+                    "resources": [{"sha256": value, "local_state": "not_checked",
+                                   "provider_state": "unverified"} for value in sorted(refs)],
+                    "provider_state": "unverified"}
+        manifest["manifest_sha256"] = __import__("hashlib").sha256(canonical(manifest)).hexdigest()
+        folder = self.root / "handoffs"
+        folder.mkdir(exist_ok=True)
+        path = folder / (manifest["manifest_sha256"] + ".json")
+        manifest_bytes = canonical(manifest)
+        write_once(path, manifest_bytes)
+        store = Store(self.root)
+        try:
+            manifest_ref = store.put_blob_file(path)
+            handoff_entity = "handoff:" + manifest["manifest_sha256"]
+            with store.transaction():
+                existing = store.heads(handoff_entity)
+                if not existing:
+                    store.put(handoff_entity, "observation", {"type": "sync_handoff",
+                                "manifest": manifest_ref, "manifest_sha256": manifest["manifest_sha256"],
+                                "event_count": len(ids)})
+        finally:
+            store.close()
+        request = self.request("handoff:" + manifest["manifest_sha256"][:12], priority=True,
+                               request_id=request_id or "handoff-" + manifest["manifest_sha256"], retry_blocked=True)
+        return {"manifest": str(path), "manifest_sha256": manifest["manifest_sha256"],
+                "manifest_ref": manifest_ref, "events": len(ids), "resources": len(refs),
+                "provider_state": "unverified", "request": request}
+
+    def start(self):
+        if self.thread and self.thread.is_alive():
+            return {"started": False, "already_running": True}
+        self.stop_event.clear()
+        self.thread = threading.Thread(target=self._serve, daemon=True, name="second-brain-sync-coordinator")
+        self.thread.start()
+        return {"started": True}
+
+    def _serve(self):
+        # Ownership is process-wide. A second service exits instead of making a shadow worker.
+        owner = open(self.root / ".sync-coordinator-owner.lock", "a+b")
+        try:
+            try:
+                lock_file(owner, blocking=False)
+            except BlockingIOError:
+                return
+            self._owner_lock = owner
+            self._recover_requests()
+            last_remote_poll = time.monotonic()
+            batch_due_at = None
+            next_attempt = 0.0
+            failures = 0
+            while not self.stop_event.is_set():
+                store = None
+                pending = False
+                queued = None
+                try:
+                    store = Store(self.root)
+                    pending = store.db.execute("SELECT 1 FROM outbox WHERE acknowledged IS NULL LIMIT 1").fetchone() is not None
+                    state = _read(self.state_path)
+                    queued = (next((r for r in state.get("requests", []) if r.get("status") == "queued" and r.get("priority")), None)
+                              or next((r for r in state.get("requests", []) if r.get("status") == "queued"), None))
+                    blocked = state.get("blocked")
+                    priority = bool(queued and queued.get("priority"))
+                    now_mono = time.monotonic()
+                    if pending and batch_due_at is None:
+                        batch_due_at = now_mono + NORMAL_BATCH_SECONDS
+                    elif not pending:
+                        batch_due_at = None
+                    due = not blocked and ((queued and (priority or (time.time() >= queued.get("not_before", 0) and now_mono >= next_attempt))) or (pending and batch_due_at is not None and now_mono >= batch_due_at and now_mono >= next_attempt))
+                    if due:
+                        request_id = queued.get("id") if queued else None
+                        if request_id:
+                            self._set_request(request_id, "running")
+                        result = Sync(store).run(batch_limit=MAX_BATCH_EVENTS)
+                        last_remote_poll = time.monotonic()
+                        batch_due_at = time.monotonic() + NORMAL_BATCH_SECONDS if store.db.execute("SELECT 1 FROM outbox WHERE acknowledged IS NULL LIMIT 1").fetchone() else None
+                        inbound_complete = result.get("inbound_complete", True)
+                        remaining_outbound = store.db.execute("SELECT 1 FROM outbox WHERE acknowledged IS NULL LIMIT 1").fetchone() is not None
+                        if not result.get("error") and result.get("events_verified") and (not inbound_complete or remaining_outbound):
+                            last_remote_poll -= REMOTE_POLL_SECONDS
+                            if request_id:
+                                self._set_request(request_id, "queued", result)
+                        elif result.get("status") in {"pending", "worker_active"} or bool(result.get("error")):
+                            failures += 1
+                            delay = min(BACKOFF_MAX_SECONDS, BACKOFF_BASE_SECONDS * (2 ** min(failures - 1, 8)))
+                            next_attempt = time.monotonic() + delay * random.uniform(0.75, 1.25)
+                            is_blocked = self._nonretryable(result.get("error", ""))
+                            state_result = "blocked" if is_blocked else "failed"
+                            if is_blocked:
+                                self._set_blocked(result.get("error", "Error de autenticación/integridad."))
+                            if request_id:
+                                self._set_request(request_id, state_result, result)
+                        else:
+                            failures = 0
+                            next_attempt = 0.0
+                            if request_id:
+                                self._set_request(request_id, "complete", result)
+                except (BrainError, OSError, ValueError) as exc:
+                    failures += 1
+                    next_attempt = time.monotonic() + min(BACKOFF_MAX_SECONDS, 2 ** min(failures, 8)) * random.uniform(.75, 1.25)
+                    self._record_error(str(exc))
+                finally:
+                    if store:
+                        store.close()
+                if time.monotonic() - last_remote_poll >= REMOTE_POLL_SECONDS and not pending and not queued and not _read(self.state_path).get("blocked"):
+                    poll_store = None
+                    try:
+                        poll_store = Store(self.root)
+                        Sync(poll_store).run(batch_limit=MAX_BATCH_EVENTS)
+                    except (BrainError, OSError, ValueError):
+                        pass
+                    finally:
+                        if poll_store:
+                            poll_store.close()
+                        last_remote_poll = time.monotonic()
+                self._heartbeat()
+                self.wake.wait(1.0)
+                self.wake.clear()
+        finally:
+            self._owner_lock = None
+            owner.close()
+
+    @staticmethod
+    def _nonretryable(error):
+        text = (error or "").lower()
+        return any(word in text for word in ("credencial", "auth", "permission denied", "integridad", "alterado", "conflicto", "pertenece a otra instancia"))
+
+    def _set_request(self, request_id, status, result=None):
+        def update(state):
+            for item in state["requests"]:
+                if item.get("id") == request_id:
+                    item["status"] = status
+                    item["updated"] = now()
+                    if result is not None:
+                        item["result"] = result
+                    state["last_request"] = item
+                    break
+        self._mutate(update)
+        self.wake.set()
+
+    def _recover_requests(self):
+        def recover(state):
+            for item in state.get("requests", []):
+                if item.get("status") == "running":
+                    item["status"] = "queued"
+                    item["recovered"] = now()
+                    item["not_before"] = time.time()
+        self._mutate(recover)
+
+    def _heartbeat(self):
+        def update(state):
+            state["heartbeat"] = {"at": now(), "pid": os.getpid()}
+        try:
+            self._mutate(update)
+        except TimeoutError:
+            pass
+
+    def _record_error(self, error):
+        self._mutate(lambda state: state.update(last_error={"error": error[:1000], "at": now()}))
+
+    def _set_blocked(self, error):
+        self._mutate(lambda state: state.update(blocked={"error": error[:1000], "at": now(), "automatic_retry": False}))
+
+    def close(self, timeout=5):
+        self.stop_event.set()
+        self.wake.set()
+        if self.thread:
+            self.thread.join(timeout=min(max(timeout, 0), MAX_ATTEMPT_SECONDS))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Second Brain background sync service")
+    parser.add_argument("--root", required=True, help="Local instance directory")
+    args = parser.parse_args(argv)
+    serve(args.root)
+
+
+def request(root, reason="changes", priority=False):
+    return SyncCoordinator(root).request(reason, priority)
+
+
+def status(root):
+    return SyncCoordinator(root).status()
+
+
+def serve(root):
+    coordinator = SyncCoordinator(root)
+    coordinator.start()
+    try:
+        while coordinator.thread and coordinator.thread.is_alive():
+            time.sleep(1)
+    except KeyboardInterrupt:
+        coordinator.close()
+
+
+if __name__ == "__main__":
+    main()

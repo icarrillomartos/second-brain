@@ -109,6 +109,8 @@ class Semantic:
         self.store = store
         self._encoder = None
         self._identity = None
+        if store.readonly:
+            return
         self.store.db.executescript('''
           CREATE TABLE IF NOT EXISTS semantic_docs(
             generation TEXT, entity TEXT, revision TEXT, count INTEGER,
@@ -127,6 +129,8 @@ class Semantic:
 
     def maintain(self):
         """One bounded local batch per interaction; never download implicitly."""
+        if self.store.readonly:
+            return self.status()
         enabled = self.store.local('semantic_enabled')
         bundled = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parent)) / 'semantic-model'
         try:
@@ -203,7 +207,9 @@ class Semantic:
         if kinds:
             where.append('c.kind IN (' + ','.join('?' for _ in kinds) + ')'); params.extend(kinds)
         if scope:
-            where.append('EXISTS(SELECT 1 FROM scopes s WHERE s.entity=c.entity AND s.scope=?)'); params.append(scope)
+            from .memory import scope_clause
+            predicate, values = scope_clause('s.scope', scope)
+            where.append('EXISTS(SELECT 1 FROM scopes s WHERE s.entity=c.entity AND '+predicate+')'); params.extend(values)
         sql = 'SELECT c.entity,h.event FROM cards c JOIN heads h ON h.entity=c.entity'
         sql += ' WHERE (SELECT count(*) FROM heads hh WHERE hh.entity=c.entity)=1'
         if where: sql += ' AND ' + ' AND '.join(where)

@@ -1,10 +1,12 @@
-# Second Brain 5.3
+# Second Brain 5.4 candidate
 
 **Dile qué necesitas. Tu second brain hace el resto.**
 
 Second Brain es un segundo cerebro para trabajar con inteligencia artificial. Le hablas con normalidad desde Claude Code, Codex o Antigravity, y él recuerda lo que le has contado, entiende lo que pides aunque lo digas a medias, trabaja contigo y aprende de cada corrección.
 
-Versión 5.3.0 publicada. [Instalar desde el chat](https://hardment.com/second-brain/) · [Release y descarga verificable](https://github.com/icarrillomartos/second-brain/releases/tag/5.3.0). Añade soporte nativo Windows al runtime y a la instalación por URL, manteniendo Mac y los adaptadores de Codex, Claude Code y Antigravity. Las pruebas automáticas de instalación, MCP y memoria se distinguen de la comprobación dentro de cada aplicación. [Alcance Windows y validación](docs/windows.md).
+Este checkout prepara el candidato 5.4.0. **La versión estable publicada sigue siendo 5.3.0**: [instalar desde el chat](https://hardment.com/second-brain/) · [release y descarga verificable](https://github.com/icarrillomartos/second-brain/releases/tag/5.3.0). El candidato sigue sujeto a las pruebas de publicación; esta rama no cambia la descarga estable ni acredita por sí sola el comportamiento descrito abajo. [Alcance Windows y validación de 5.3](docs/windows.md).
+
+Las capacidades y evidencias de la instalación pública siguen identificadas como 5.3. Los cambios de la candidata, sus pruebas pendientes y el estado del gate se describen por separado en [README en inglés](README.en.md) y [la guía candidata](docs/next54-install.md).
 
 **Nuevo: búsqueda por significado.** Encuentra ideas expresadas con otras palabras combinando embeddings locales, búsqueda textual y relaciones. El instalador incluye el modelo; la memoria no se envía a una API. Conserva lectura, fuentes, revisiones y controles. Añade consumo de disco y cálculo; no promete acertar siempre. [Funcionamiento y resultados](docs/busqueda-semantica.md).
 

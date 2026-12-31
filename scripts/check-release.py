@@ -95,5 +95,10 @@ if benchmark_path.is_file():
             problems.append('Semantic fixture changed after evaluation: '+filename)
 else:
     problems.append('Missing observed semantic benchmark')
+if candidate and candidate >= (5, 4, 0):
+    sys.path.insert(0, str(root))
+    from second_brain.release_evidence import check_next54
+    current = check_next54(root)
+    problems.extend(current["problems"])
 print(json.dumps({"release_allowed": not problems, "deferred_to_user_not_passed": deferred, "problems": problems}, ensure_ascii=False, indent=2))
 sys.exit(1 if problems else 0)

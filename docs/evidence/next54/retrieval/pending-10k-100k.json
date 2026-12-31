@@ -1,0 +1,12 @@
+{
+  "status": "process_no_longer_active_without_result",
+  "command": "Python 3.12.16 scripts/benchmark-next54.py retrieval --sizes 10000 100000 --runs 5",
+  "started_utc_approx": null,
+  "script_sha256": "e3d63471263f0ec9db7253d53e4375fe1476dd25ec67b91692a67e55d31576bf",
+  "model_calls": 0,
+  "personal_data": false,
+  "note": "The original process ended without producing its result. A new measured run is required. The approximate start timestamp was not a verified UTC timestamp.",
+  "result_written": false,
+  "cause": "unknown_from_available_session_output",
+  "followup": "Do not infer 10k/100k values. Rerun with per-size checkpoint output if R16 continuation is needed."
+}

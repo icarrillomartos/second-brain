@@ -5,6 +5,8 @@ arguments are still checked against the callable signature; domain rules remain 
 their modules. This intentionally implements only the schema subset declared here.
 """
 import re
+import inspect
+from copy import deepcopy
 from .memory import ELABORATION_OUTCOMES, NOTE_CATEGORIES, NOTE_STATUSES
 from .store import SEARCH_KINDS
 from .models import USAGE_BASES, CHANNELS, TASK_ROLES
@@ -108,6 +110,66 @@ def data_schema(group):
     return SCHEMAS.get(group, {"type": "object"})
 
 
+# Shapes used by the new operations are shared by discovery, help and dispatch.
+SCHEMAS["memory"]["properties"].update({
+    "requests": {"type": "array", "items": {"type": "object", "properties": {
+        "entity": {"type": "string"}, "revision": REVISION,
+        "offset": {"type": "number"}, "max_chars": {"type": "number"}},
+        "required": ["entity"], "additionalProperties": False}},
+    "conditions": {"type": ["array", "null"], "items": {"type": "string"}},
+    "exceptions": {"type": ["array", "null"], "items": {"type": "string"}},
+})
+SCHEMAS["work"]["properties"]["reviews"] = {"type": "array", "items": {
+    "type": "object", "properties": {
+        "criterion": {"type": "string"}, "names": {"type": "array", "items": {"type": "string"}},
+        "passed": {"type": "boolean"}, "explanation": {"type": "string"},
+        "reviewer": SCHEMAS["work"]["properties"]["reviewer"], "dependencies": REFERENCES},
+    "required": ["criterion", "names", "passed", "explanation", "reviewer"], "additionalProperties": False}}
+SCHEMAS["learning"]["properties"]["application"] = {"type": ["object", "null"], "properties": {
+    "job": {"type": "string"}, "scope": {"type": ["array", "string"], "items": {"type": "string"}},
+    "reason": {"type": "string"}}, "required": ["job", "scope", "reason"], "additionalProperties": False}
+
+
+def operation_schema(group, operation, function):
+    """The callable signature is authoritative; detailed nested shapes are shared."""
+    declared = data_schema(group).get("properties", {})
+    properties, required = {}, []
+    list_names = {"scope", "queries", "requests", "reviews", "criteria", "output", "topics", "aliases", "provenance", "links", "depends_on", "memory_refs", "declarations", "corrections", "expected_heads", "names", "checks", "catalog", "tasks", "required", "allowed_models", "attachments", "test_evidence", "conditions", "exceptions", "notes", "effects", "limits", "assumptions", "dependencies"}
+    object_names = {"context", "payload", "reviewer", "event", "application", "origin_event"}
+    boolean_names = {"passed", "enabled", "clear", "include_history", "require_fresh", "pending_only", "cache_enabled", "wait_for_active"}
+    number_names = {"input_tokens", "output_tokens", "cached_input", "reasoning_output", "batch_limit", "max_bytes", "limit", "offset", "max_chars", "budget_chars", "wait_seconds", "ttl_seconds", "timeout_seconds", "max_chunks", "max_candidates", "max_matches"}
+    for name, parameter in inspect.signature(function).parameters.items():
+        if name == "self" or parameter.kind in {parameter.VAR_POSITIONAL, parameter.VAR_KEYWORD}:
+            continue
+        if name in declared:
+            schema = deepcopy(declared[name])
+        elif name in list_names:
+            schema = {"type": "array"}
+        elif name in object_names:
+            schema = {"type": "object"}
+        elif name in boolean_names or type(parameter.default) is bool:
+            schema = {"type": "boolean"}
+        elif name in number_names or type(parameter.default) in (int, float):
+            schema = {"type": "number"}
+        else:
+            schema = {"type": "string"}
+        if name == "scope":
+            allowed_types = ["array", "string"]
+            if parameter.default is None:
+                allowed_types.append("null")
+            schema = {"type": allowed_types, "items": {"type": "string"}}
+        elif parameter.default is None:
+            observed = schema["type"] if isinstance(schema["type"], list) else [schema["type"]]
+            schema["type"] = list(dict.fromkeys(observed + ["null"]))
+        if "null" in (schema["type"] if isinstance(schema["type"], list) else [schema["type"]]):
+            if "enum" in schema and None not in schema["enum"]:
+                schema["enum"] = [*schema["enum"], None]
+        if parameter.default is inspect.Parameter.empty:
+            required.append(name)
+        properties[name] = schema
+    return {"type": "object", "properties": properties, "required": required, "additionalProperties": False}
+
+
 def validate(schema, value, path="data"):
     types = schema.get("type")
     types = types if isinstance(types, list) else [types]
@@ -118,11 +180,14 @@ def validate(schema, value, path="data"):
     if value is None:
         return
     if "enum" in schema:
-        require(value in schema["enum"], path + " admite: " + ", ".join(schema["enum"]) + ".")
+        require(value in schema["enum"], path + " admite: " + ", ".join(str(item) for item in schema["enum"]) + ".")
     if "pattern" in schema:
         require(re.fullmatch(schema["pattern"], value) is not None,
                 path + ": " + schema.get("description", "Formato incorrecto."))
     if isinstance(value, dict):
+        if schema.get("additionalProperties") is False:
+            for key in value:
+                require(key in schema.get("properties", {}), path + "." + key + " no es un argumento admitido.", field=path + "." + key)
         for key in schema.get("required", []):
             require(key in value, path + "." + key + " es obligatorio.")
         for key, subschema in schema.get("properties", {}).items():

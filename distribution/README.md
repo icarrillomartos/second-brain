@@ -24,6 +24,13 @@ requiere otra versión. Los catálogos históricos conservan las fechas document
 y distinguen etiquetas, borradores y publicaciones estables.
 
 La consolidación de diciembre de 2026 conserva 5.3.0 con su ZIP original.
+El checkout actual identifica el código como candidata 5.4.0, pero conserva
+5.3.0 como `default_version` y único paquete instalable del manifiesto. La
+candidata no se añade a `packages` hasta que estén completos los gates, la
+observación de 48 horas y la revisión de publicación.
 El historial privado anterior y los instaladores gráficos retirados se guardan
 fuera de GitHub en el respaldo privado del propietario; no se importan al
 repositorio público porque contienen contexto privado.
+
+La nota de 5.4.0 está en `release-notes-5.4-candidate.md`. No reemplaza las
+notas de la estable ni se usa para preparar una release mientras falten gates.

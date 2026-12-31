@@ -16,11 +16,18 @@ def main():
     parser.add_argument("--root", required=True)
     parser.add_argument("--expected-instance", help="Rechaza una identidad distinta antes de abrir la memoria")
     parser.add_argument("--extractor")
+    parser.add_argument("--read-only", action="store_true", help="Consulta sin cambios, mantenimiento ni sincronización implícitos")
     sub = parser.add_subparsers(dest="command", required=True)
     init = sub.add_parser("init"); init.add_argument("--vault"); init.add_argument("--identity")
     sub.add_parser("serve"); sub.add_parser("doctor")
+    hook = sub.add_parser("hook")
+    hook.add_argument("--event", choices=["session_start", "user_request", "session_close"], required=True)
+    hook.add_argument("--client", choices=["claude", "codex", "antigravity"], required=True)
     setup = sub.add_parser("setup"); setup.add_argument("--client", choices=CLIENT_CHOICES, default="both")
     setup.add_argument("--profile", choices=["ask_first", "full_control", "never_ask"], default=None)
+    service = sub.add_parser("sync-service", help="Preparar, activar, consultar o retirar el servicio independiente de sincronización")
+    service.add_argument("action", choices=["install", "activate", "status", "uninstall"])
+    service.add_argument("--python", help="Ejecutable Python del entorno instalado del producto")
     for action in ("antigravity-register", "antigravity-unregister"):
         registration = sub.add_parser(action)
         registration.add_argument("--plugins-dir", required=True, help="Directorio personal de plugins observado en el cliente")
@@ -49,6 +56,23 @@ def main():
         elif args.command == "setup":
             from .setup import setup
             value = setup(args.root, args.client, profile=args.profile)
+        elif args.command == "sync-service":
+            from .coordinator import SyncCoordinator, install_service, uninstall_service
+            service_store = Store(args.root, readonly=True)
+            try:
+                enabled = service_store.config.get("sync", {}).get("enabled", False)
+            finally:
+                service_store.close()
+            if args.read_only and args.action != "status":
+                raise BrainError("El modo de solo consulta no permite cambiar el servicio de sincronización.")
+            if args.action in {"install", "activate"} and not enabled:
+                raise BrainError("La continuidad está desactivada; configura explícitamente la sincronización antes de instalar el servicio.")
+            if args.action == "status":
+                value = SyncCoordinator(args.root).status()
+            elif args.action == "uninstall":
+                value = uninstall_service(args.root, python=args.python)
+            else:
+                value = install_service(args.root, python=args.python, activate=args.action == "activate")
         elif args.command in ("antigravity-register", "antigravity-unregister"):
             from .antigravity import register, unregister
             value = (register if args.command == "antigravity-register" else unregister)(args.root, args.plugins_dir)
@@ -57,7 +81,11 @@ def main():
             value = run_migration(args.source, args.root, args.vault, args.originals, args.dry_run, args.user_source, args.report,
                                   args.user_source_declaration, args.only_originals)
         else:
-            brain = Brain(args.root, args.extractor)
+            brain = Brain(args.root, args.extractor, readonly=args.read_only or args.command == "hook")
+            if args.command == "hook":
+                from .lifecycle import hook_response
+                print(json.dumps(hook_response(brain, args.event, args.client), ensure_ascii=False))
+                return
             if args.command == "serve":
                 serve(brain); return
             if args.command == "doctor":

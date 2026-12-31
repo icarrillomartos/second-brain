@@ -3,10 +3,14 @@ import json
 import re
 import shutil
 import uuid
+import hashlib
+import os
+import tempfile
 from datetime import datetime
 from pathlib import Path
 from .store import BrainError, atomic, canonical, digest, now, require
 from .memory import support_is_current
+from .portability import publish_bytes
 
 
 def contract_id(contract):
@@ -26,6 +30,7 @@ def scope_list(value, what="scope"):
     return value
 NOTE_KINDS = {"progress", "strategy", "discovery", "return"}
 REVIEWER_ROLES = {"producer", "reviewer", "auditor"}
+DELIVERY_BLOCK_BYTES = 4 * 1024 * 1024
 
 
 class Work:
@@ -218,9 +223,11 @@ class Work:
                 "El encargo se propuso sin bloque de contexto: aporta contexto con contextualize antes de pedir la aprobación.")
         approval = {"quote": quote, "interpretation": interpretation, "contract_id": p["contract_id"], "at": now()}
         if event is not None:
-            approval.update(verification="host_event_bound", event=self._host_event(event, job))
+            approval.update(verification="host_event_bound", origin_assurance="agent_reported_locator",
+                            event=self._host_event(event, job))
         else:
-            approval["verification"] = "agent_reported_not_native_attestation"
+            approval.update(verification="agent_reported_not_native_attestation",
+                            origin_assurance="agent_reported_no_attestation")
         direct = p.get("amendments", 0) == 0 and not corrected
         p.update(status="working", approval=approval, next_action="Ejecutar dentro del acuerdo",
                  assumptions=self._mark_assumptions(p["assumptions"], corrected, True))
@@ -279,14 +286,22 @@ class Work:
         require((text is None) != (path is None), "Proporciona texto o archivo del borrador.")
         if path is not None:
             file = Path(path).resolve()
-            require(file.is_file() and file.stat().st_size <= 256_000_000, "Archivo ausente o demasiado grande.")
-            data = file.read_bytes()
+            require(file.is_file(), "Archivo ausente o demasiado grande.")
+            blob = self.store.put_blob_file(file)
         else:
             data = text.encode()
+            fd, temporary = tempfile.mkstemp(prefix=".artifact-", dir=str(self.store.root))
+            try:
+                with os.fdopen(fd, "wb") as stream:
+                    stream.write(data)
+                    stream.flush(); os.fsync(stream.fileno())
+                blob = self.store.put_blob_file(temporary)
+            finally:
+                if os.path.exists(temporary):
+                    os.unlink(temporary)
         deps = dependencies or []
         for dep in deps:
             self.store.get(dep["entity"], dep["revision"])
-        blob = self.store.put_blob(data)
         require(producer is None or isinstance(producer, dict), "producer es un objeto con el modelo observado.")
         p["draft"] = {**p["draft"], name: {"content": blob, "dependencies": deps, "saved": now(), "producer": producer or {"model": "not_observed"}}}
         return self.store.put(job, "job", p, expected)
@@ -298,7 +313,7 @@ class Work:
         for name in names:
             require(name in p["draft"], "Falta el entregable que se intenta comprobar: " + name)
             a = p["draft"][name]
-            self.store.read_blob(a["content"])
+            self.store.verify_blob(a["content"])
             artifacts[name] = a["content"]["$blob"]
         for dep in dependencies:
             require(support_is_current(self.store, dep), "El apoyo ha cambiado: " + dep["entity"])
@@ -324,6 +339,24 @@ class Work:
              "explanation": explanation, "binding": binding, "reviewer": reviewer,
              "verification": "agent_judgment_with_mechanical_integrity", "at": now()}, old)
 
+    def review_batch(self, job, expected, reviews):
+        """Record several per-criterion reviews atomically against one job revision."""
+        require(isinstance(reviews, list) and reviews, "Incluye al menos una revisión.")
+        event = self.store.get(job)
+        require(event["id"] == expected, "El encargo cambió; recupera su versión antes de revisar.")
+        criteria = {c["id"] for c in event["payload"]["contract"]["criteria"]}
+        ids = [r.get("criterion") for r in reviews if isinstance(r, dict)]
+        require(len(ids) == len(reviews) and len(ids) == len(set(ids)) and set(ids) <= criteria,
+                "Cada revisión debe identificar un criterio único del acuerdo vigente.")
+        # Nested store writes use savepoints; an invalid later review rolls the whole batch back.
+        result = []
+        with self.store.transaction():
+            require(self.store.get(job)["id"] == expected, "El encargo cambió durante la revisión.")
+            for r in reviews:
+                result.append(self.review(job, r["criterion"], r.get("names"), r.get("passed"),
+                    r.get("explanation"), dependencies=r.get("dependencies"), reviewer=r.get("reviewer")))
+        return {"job": job, "job_revision": expected, "reviews": result}
+
     def audit(self, job):
         e = self.store.get(job); p = e["payload"]
         issues = []
@@ -333,6 +366,7 @@ class Work:
             if name not in p["draft"]:
                 issues.append({"kind": "missing_artifact", "name": name})
         checks = []
+        covered_outputs = set()
         for criterion in p["contract"]["criteria"]:
             key = "evidence/" + digest((job + "|" + criterion["id"]).encode())
             try:
@@ -340,19 +374,30 @@ class Work:
                 b = evidence["payload"]["binding"]
                 actual = self._binding(e, list(b["artifacts"]), b["dependencies"])
                 valid = actual == b and evidence["payload"]["passed"] is True
+                if valid:
+                    covered_outputs.update(b["artifacts"])
                 if not valid:
                     issues.append({"kind": "criterion", "id": criterion["id"], "reason": "Comprobación fallida u obsoleta."})
                 checks.append({"entity": key, "revision": evidence["id"], "valid": valid})
             except BrainError as exc:
                 issues.append({"kind": "criterion", "id": criterion["id"], "reason": str(exc)})
+        uncovered = sorted(set(p["contract"]["output"]) - covered_outputs)
+        if uncovered:
+            issues.append({"kind": "unreviewed_outputs", "names": uncovered,
+                           "reason": "Cada archivo de la entrega vigente debe aparecer en una revisión aprobada."})
         # Even artifacts outside the criterion subset must still have present bytes.
-        for name, a in p["draft"].items():
+        # Retired drafts remain in job history but are not part of this delivery
+        # and cannot block closing the current agreement.
+        for name in p["contract"]["output"]:
+            if name not in p["draft"]:
+                continue
+            a = p["draft"][name]
             if self.store.is_pending(a["content"]["$blob"]):
                 issues.append({"kind": "pending_object", "name": name, "blob": a["content"]["$blob"],
                                "reason": "El original de este borrador aún no ha llegado por la carpeta compartida."})
                 continue
             try:
-                self.store.read_blob(a["content"])
+                self.store.verify_blob(a["content"])
                 for dep in a["dependencies"]:
                     require(support_is_current(self.store, dep), "Apoyo del artefacto cambiado: " + dep["entity"])
             except BrainError as exc:
@@ -395,8 +440,9 @@ class Work:
                       "direction_and_execution_same_model": (declaration or {}).get("direction_and_execution_same_model"),
                       "plan_declaration": declaration}
             receipt_entity = "receipt/" + str(uuid.uuid4())
+            current_artifacts = {name: p["draft"][name] for name in p["contract"]["output"]}
             receipt = {"job": job, "job_revision": expected, "contract": p["contract"], "contract_id": p["contract_id"],
-                       "artifacts": p["draft"], "checks": audit["checks"], "memory": {"summary": memory_summary, "refs": refs},
+                       "artifacts": current_artifacts, "checks": audit["checks"], "memory": {"summary": memory_summary, "refs": refs},
                        "review": review, "closed_at": now(), "acceptance": "awaiting_feedback"}
             # Use the same primitive as batch without a nested transaction.
             writes = [(receipt_entity, "receipt", receipt, []),
@@ -412,23 +458,60 @@ class Work:
         return {"receipt": saved[0], "job": saved[1], "local": "verified", "remote": "pending" if self.store.config["sync"]["enabled"] else "disabled"}
 
     def deliver(self, receipt):
+        return self._deliver(receipt, force_vault=False)
+
+    def _deliver(self, receipt, *, force_vault):
         e = self.store.get(receipt)
         require(e["kind"] == "receipt", "La entrega necesita un recibo conservado.")
         artifacts = []
+        manifest_files = []
+        configured = self.store.config.get("delivery_root")
+        vault_policy = force_vault or self.store.config.get("delivery_policy") == "vault"
+        delivery_root = (Path(configured).expanduser().resolve() if configured else self.store.vault / "entregas") if vault_policy else self.store.root / "deliveries"
+        delivery_root.mkdir(parents=True, exist_ok=True)
+        require((delivery_root == self.store.vault or self.store.vault in delivery_root.parents) if vault_policy else self.store.root in delivery_root.parents,
+                "La carpeta de entrega debe permanecer dentro del almacén de recursos.")
+        job_slug = re.sub(r"[^a-zA-Z0-9._-]+", "-", e["payload"]["job"]).strip("-")[:100] or "encargo"
+        folder = (delivery_root / job_slug / e["id"]) if vault_policy else (delivery_root / e["id"])
+        require(delivery_root in folder.resolve().parents, "La entrega apunta fuera del almacén.")
+        folder.mkdir(parents=True, exist_ok=True)
         for name, artifact in e["payload"]["artifacts"].items():
             require(not self.store.is_pending(artifact["content"]["$blob"]),
                     "El entregable " + name + " aún no ha llegado a este equipo: su original está pendiente en la carpeta compartida.")
-            data = self.store.read_blob(artifact["content"])
+            source = self.store.verify_blob(artifact["content"])
             require(Path(name).name == name and name not in {".", ".."}, "Nombre de entrega no válido.")
             # A readable projection has the real filename/extension, while the
             # immutable blob remains authoritative. Never overwrite user edits.
-            path = self.store.root / "deliveries" / e["id"] / name
-            require(self.store.root in path.resolve().parents, "La entrega apunta fuera de la instancia.")
-            if path.exists():
-                require(path.read_bytes() == data, "La copia de entrega fue editada; conserva esos cambios antes de recuperarla: " + str(path))
-            else:
-                atomic(path, data)
-            artifacts.append({"name": name, "path": str(path), "sha256": artifact["content"]["$blob"]})
+            path = folder / name
+            require(folder in path.resolve().parents, "La entrega apunta fuera de su carpeta.")
+            blocks = []
+            with source.open("rb") as stream:
+                while True:
+                    block = stream.read(DELIVERY_BLOCK_BYTES)
+                    if not block:
+                        break
+                    blocks.append(hashlib.sha256(block).hexdigest())
+            materialized = self.store.materialize_blob(artifact["content"], path)
+            entry = {"name": name, "path": str(path), "sha256": artifact["content"]["$blob"], "bytes": materialized["bytes"],
+                     "block_bytes": DELIVERY_BLOCK_BYTES, "block_sha256": blocks}
+            artifacts.append(entry); manifest_files.append({k: entry[k] for k in ("name", "sha256", "bytes", "block_bytes", "block_sha256")})
+        # Metadata lives beside the approved output directory so the formerly
+        # valid output name "manifest.json" remains available to the job.
+        manifest_path = folder.parent / (e["id"] + ".manifest.json")
+        manifest = {"schema": 1, "receipt": e["id"], "job": e["payload"]["job"],
+                    "contract_id": e["payload"]["contract_id"], "files": manifest_files}
+        encoded_manifest = canonical(manifest)
+        if manifest_path.exists():
+            require(manifest_path.read_bytes() == encoded_manifest,
+                    "El manifiesto de entrega fue editado; se conserva sin sobrescribir: " + str(manifest_path))
+        else:
+            # Atomic no-clobber publication keeps a crash before rename from
+            # leaving a partial manifest that would obstruct every later retry.
+            try:
+                publish_bytes(manifest_path, encoded_manifest)
+            except FileExistsError:
+                require(manifest_path.read_bytes() == encoded_manifest,
+                        "El manifiesto de entrega fue editado; se conserva sin sobrescribir: " + str(manifest_path))
         last = self.store.local("last_sync") or {}
         enabled = bool(self.store.config.get("sync", {}).get("enabled"))
         # The remote state is what was observed for THIS delivery: its receipt and job events must be
@@ -438,12 +521,57 @@ class Work:
         rows = self.store.db.execute("SELECT event, acknowledged FROM outbox WHERE event IN (%s)" % ",".join("?" * len(ids)), ids).fetchall()
         acknowledged = all(r[1] for r in rows) and len(rows) == len(ids)
         objects_pending = [a["sha256"] for a in artifacts if self.store.is_pending(a["sha256"])]
-        state = "local_only" if not enabled else "verified" if acknowledged and not objects_pending and last.get("verified") else "pending"
-        return {"receipt": receipt, "artifacts": artifacts, "acceptance": "no_inference_from_silence",
+        # Git event acknowledgement and local Dropbox-folder presence do not
+        # prove provider confirmation for these exact delivery resources.
+        state = "local_only" if not enabled else "pending"
+        return {"receipt": receipt, "manifest": str(manifest_path), "artifacts": artifacts, "acceptance": "no_inference_from_silence",
                 "remote": {"state": state, "last_sync": last or None, "events_acknowledged": acknowledged, "objects_pending": objects_pending, "statement": {
                     "local_only": "Entrega guardada en este equipo; sin continuidad configurada.",
                     "pending": "Entrega guardada en este equipo; la publicación remota sigue pendiente y se reintenta sola.",
                     "verified": "Entrega guardada y verificada en el destino configurado; una carpeta de Dropbox no prueba su subida a la nube."}[state]}}
+
+    def close(self, job, expected, memory_summary, memory_refs=None, *, idempotency_key,
+              independent_reviewer_available=None, declaration=None, wait_seconds=0):
+        """Durable resumable close: seal once, materialize, then clean only this job."""
+        require(isinstance(idempotency_key, str) and idempotency_key.strip(), "close requiere una clave estable de reintento.")
+        args = {"job": job, "expected": expected, "memory_summary": memory_summary, "memory_refs": memory_refs or [],
+                "independent_reviewer_available": independent_reviewer_available, "declaration": declaration}
+        fingerprint = digest(canonical(args))
+        marker = "observation/close-" + digest((job + "|" + idempotency_key).encode())
+        with self.store.transaction():
+            heads = self.store.heads(marker)
+            if heads:
+                saved = self.store.get(marker)["payload"]
+                require(saved["arguments"] == fingerprint, "La clave de cierre ya identifica otros argumentos.")
+            else:
+                self.store.put(marker, "observation", {"arguments": fingerprint, "job": job, "receipt": None, "phase": "started"})
+                saved = self.store.get(marker)["payload"]
+        receipt_id = saved.get("receipt")
+        if not receipt_id:
+            job_event = self.store.get(job)
+            # Recover a seal committed immediately before a process interruption.
+            prior = [r for r in self.store.all("receipt") if r["payload"].get("job") == job and
+                     r["payload"].get("job_revision") == expected and r["payload"].get("contract_id") == job_event["payload"].get("contract_id")]
+            if prior:
+                receipt_id = prior[-1]["entity"]
+                prior_payload = prior[-1]["payload"]
+                require(prior_payload.get("memory", {}).get("summary") == memory_summary and
+                        prior_payload.get("memory", {}).get("refs", []) == (memory_refs or []) and
+                        prior_payload.get("review", {}).get("independent_reviewer_available") == independent_reviewer_available and
+                        prior_payload.get("review", {}).get("plan_declaration") == declaration,
+                        "Hay un sello previo con argumentos distintos; no se reutiliza como cierre actual.")
+            else:
+                sealed = self.seal(job, expected, memory_summary, memory_refs,
+                    independent_reviewer_available=independent_reviewer_available, declaration=declaration)
+                receipt_id = sealed["receipt"]["entity"]
+            current = self.store.get(marker)
+            self.store.put(marker, "observation", {**current["payload"], "receipt": receipt_id, "phase": "sealed"}, current["id"])
+        delivery = self._deliver(receipt_id, force_vault=True)
+        current = self.store.get(marker)
+        if current["payload"].get("phase") != "complete":
+            self.tidy(job)
+            self.store.put(marker, "observation", {**current["payload"], "phase": "complete"}, current["id"])
+        return {"complete": True, "receipt": receipt_id, "delivery": delivery, "cleanup": "complete", "wait_seconds": wait_seconds}
 
     def scratch(self, job):
         """A disposable folder for this job's temporaries, inside the instance; tidy removes it."""

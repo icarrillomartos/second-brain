@@ -4,6 +4,17 @@
   "scope": "Versiones documentadas por releases, etiquetas y revisiones Git conservadas; no se inventan fechas de lanzamiento para candidatos o etiquetas sin release.",
   "versions": [
     {
+      "version": "5.4.0",
+      "date": "2026-12-31",
+      "status": "candidate",
+      "date_basis": "Fecha de preparación de la candidata; sin lanzamiento estable",
+      "changes": [
+        "Candidata de consolidación y trabajo en validación; consulta README y docs/next54-install.md para su alcance y límites.",
+        "No hay paquete estable 5.4.0 ni autorización de instalación general.",
+        "La observación de 48 horas y los gates de calidad siguen pendientes."
+      ]
+    },
+    {
       "version": "5.3.0",
       "date": "2026-12-13",
       "status": "stable",

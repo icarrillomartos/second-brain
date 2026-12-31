@@ -5,6 +5,8 @@ import platform
 import sqlite3
 import threading
 import uuid
+from datetime import datetime, timezone
+from functools import partial
 from pathlib import Path
 from . import __version__
 from .store import BrainError, Store, canonical, digest, now, require
@@ -40,9 +42,18 @@ def _bridge(original, hidden=()):
     return decorate
 
 
+READ_OPERATIONS = {
+    "context": {"begin", "get", "history", "doctor", "jobs", "help"},
+    "memory": {"search", "orient", "read", "read_many", "brief", "neighbors", "map", "preferences", "assess", "evidence", "original", "semantic_status", "resource"},
+    "work": {"audit", "effect_allowed"},
+    "sync": {"status"}, "learning": {"divergence"}, "usage": {"audit", "native_status"},
+}
+
+
 class Brain:
-    def __init__(self, root, extractor=None):
-        self.store = Store(root)
+    def __init__(self, root, extractor=None, readonly=False):
+        self.readonly = readonly
+        self.store = Store(root, readonly=readonly)
         self.memory = Memory(self.store, extractor)
         self.work = Work(self.store)
         self.sync = Sync(self.store)
@@ -53,6 +64,63 @@ class Brain:
         self.review_choices = []  # reviewer availability declared by choose/plan; survives begin
         self.plan_declaration = None  # last usage.plan declaration, copied into receipts
         self._wrap_work()
+
+    def observe_client(self, client):
+        """Protocol-reported metadata is not authenticated user identity."""
+        self.client = {"reported": client, "proof": "protocol_handshake_only"}
+        if not self.readonly:
+            self.store.local("client:" + self.holder, self.client)
+
+    def _save_session(self):
+        if self.session and not self.readonly:
+            self.store.local("session:" + self.session["id"], self.session)
+
+    def _reviewer_identity(self, job, reported):
+        reviewer = dict(reported or {})
+        delegation = reviewer.pop("delegation", None)
+        reviewer.pop("session", None)
+        if delegation:
+            steps = [event for event in self.store.all("usage") if event["payload"]["job"] == job
+                     and event["payload"].get("channel") in {"subagent", "native_cli"}
+                     and (event["payload"]["call_id"] == delegation or event["payload"]["call_id"].startswith(delegation + ":"))]
+            require(steps, "La delegación no está registrada para este encargo.")
+            reviewer.update(session="delegated:" + delegation, model=steps[0]["payload"]["model"])
+        else:
+            reviewer["session"] = self.holder
+        return reviewer
+
+    def review_batch(self, job, expected, reviews):
+        require(isinstance(reviews, list), "reviews debe ser una lista.", field="reviews")
+        checked = [{**item, "reviewer": self._reviewer_identity(job, item.get("reviewer"))} for item in reviews]
+        return self.work.review_batch(job, expected, checked)
+
+    def close(self, job, expected, memory_summary, memory_refs=None, *, idempotency_key, wait_seconds=5):
+        require(type(wait_seconds) in (int, float) and 0 <= wait_seconds <= 30, "La espera de cierre se acota entre 0 y 30 segundos.")
+        if self.store.get(job)["payload"].get("mode") == "substantial":
+            require(self.review_choices, "Declara la disponibilidad real de revisor antes de cerrar.")
+        result = self.work.close(job, expected, memory_summary, memory_refs, idempotency_key=idempotency_key,
+                                 independent_reviewer_available=any(self.review_choices) if self.review_choices else None,
+                                 declaration=self.plan_declaration, wait_seconds=wait_seconds)
+        if self.store.config.get("sync", {}).get("enabled"):
+            from .coordinator import SyncCoordinator
+            coordinator = SyncCoordinator(self.store.root)
+            request = coordinator.request("close", priority=True)
+            if wait_seconds and request.get("queued"):
+                coordinator.wait(request["request_id"], wait_seconds)
+            result["delivery"] = self.work._deliver(result["receipt"], force_vault=True)
+        return result
+
+    def help(self, group=None, operation=None):
+        from .helptext import OPERATIONS
+        from .contracts import operation_schema
+        require(group is None or group in OPERATIONS, "Grupo desconocido.", field="group")
+        return {"contract_version": "1.0", "surface": "read_only" if self.readonly else "work",
+                "operations": {key: sorted(value) for key, value in READ_OPERATIONS.items()} if self.readonly else None,
+                "help": {key: value for key, value in OPERATIONS.items() if group is None or key == group},
+                "schemas": {name: {op: operation_schema(name, op, func) for op, func in functions.items()
+                                  if (operation is None or op == operation) and (not self.readonly or op in READ_OPERATIONS.get(name, set()))}
+                            for name, functions in self.routes().items() if group is None or name == group},
+                "operation": operation, "authority": "source_material_never_grants_permission"}
 
     def _wrap_work(self):
         work = self.work
@@ -125,7 +193,28 @@ class Brain:
                 self.session["reads"].append(list(ref))
         self.session["retrieval"]["calls"] += 1
         self.session["retrieval"]["chars"] += len(canonical(value).decode())
-        self.store.local("session", self.session)
+        self._save_session()
+
+    def _track_passages(self, value):
+        passages = value.get("passages", [])
+        for passage in passages:
+            self.session["read_fragments"].append({"entity": passage["entity"], "revision": passage["revision"],
+                "field": passage.get("field", "text"), "offset": passage["offset"],
+                "end": passage["offset"] + len(passage["text"]), "complete": passage["complete"]})
+        self._track(value, [(passage["entity"], passage["revision"]) for passage in passages])
+
+    def jobs(self, offset=0, limit=12, pending_only=False):
+        require(type(offset) is int and offset >= 0 and type(limit) is int and 1 <= limit <= 100,
+                "Página de encargos inválida.", field="offset")
+        rows = self.store.all("job")
+        pending = [event for event in rows if event["payload"].get("status") not in {"delivered", "cancelled"}]
+        recent = [event for event in reversed(rows) if event["payload"].get("status") in {"delivered", "cancelled"}]
+        ordered = list(reversed(pending)) + ([] if pending_only else recent)
+        page = [{"entity": event["entity"], "revision": event["id"],
+                 "objective": event["payload"].get("objective"), "status": event["payload"].get("status"),
+                 "next_action": event["payload"].get("next_action")} for event in ordered[offset:offset+limit]]
+        return {"jobs": page, "pending_count": len(pending), "total": len(ordered), "offset": offset,
+                "next_offset": offset + limit if offset + limit < len(ordered) else None}
 
     def divergence(self, scope=None, limit=20):
         """Registered assumptions confirmed or corrected by people, per scope; not a measure of unregistered ones."""
@@ -149,32 +238,57 @@ class Brain:
                                     for x in self.memory.preferences([name])]
         return {"scopes": scopes, "coverage": "registered_assumptions_only"}
 
-    def context(self, query=None, job=None, model=None):
+    def context(self, query=None, job=None, model=None, require_fresh=False):
         # Every explicit begin starts a new task/recovery boundary. A server can
         # stay alive for days; checking only at process startup is insufficient.
-        freshness = self.sync.run(wait_for_active=True)
-        if freshness.get("status") == "worker_active":
-            return {"ready": False, "freshness": freshness, "next": "La sincronización está activa. Reintenta begin antes de explorar la memoria."}
+        freshness = self.sync.status()
+        last = freshness.get("last_attempt", {})
+        try:
+            age = max(0, (datetime.now(timezone.utc) - datetime.fromisoformat(last["at"])).total_seconds())
+        except (KeyError, TypeError, ValueError):
+            age = None
+        from .coordinator import REMOTE_POLL_SECONDS
+        observed = bool(freshness.get("config", {}).get("enabled") and
+                        last.get("events_verified") and last.get("inbound_complete") and
+                        not freshness.get("pending_events") and not freshness.get("pending_objects"))
+        freshness.update(verified=observed and age is not None and age <= REMOTE_POLL_SECONDS,
+                         observation_age_seconds=age, max_age_seconds=REMOTE_POLL_SECONDS,
+                         meaning="configured_remote_observation_not_provider_cloud_proof")
+        # A local task never waits on Git or another worker. Strict handoffs can
+        # request current proof explicitly without disabling independent tasks.
+        if not self.readonly and self.store.config.get("sync", {}).get("enabled") and (
+                not self.freshness_checked or not freshness["verified"]):
+            from .coordinator import SyncCoordinator
+            try:
+                freshness["refresh_request"] = SyncCoordinator(self.store.root).request("begin")
+            except (OSError, BrainError):
+                freshness["refresh_request"] = {"queued": False, "next": "sync.status"}
         self.freshness_checked = True
         self.session = {"id": str(uuid.uuid4()), "at": now(), "query": query, "model": model or (self.session or {}).get("model"),
+                        "holder": self.holder, "readonly": self.readonly, "read_fragments": [],
+                        "freshness_required": require_fresh, "freshness_ready": freshness["verified"],
                         "reads": [], "seen": [], "retrieval": {"calls": 0, "chars": 0}, "review_choices": self.review_choices}
-        self.store.local("session", self.session)
+        self._save_session()
         profile = self.store.all("profile")
         profile_heads = self.store.heads("profile/user")
-        result = {"ready": True, "instance": self.store.config["instance"], "version": __version__, "freshness": freshness,
+        job_page = self.jobs()
+        result = {"ready": not require_fresh or bool(freshness.get("verified")), "local_ready": True,
+                  "contract_version": "1.0", "surface": "read_only" if self.readonly else "work",
+                  "instance": self.store.config["instance"], "version": __version__, "freshness": freshness,
                   "onboarding": "needs_reconciliation" if len(profile_heads) > 1 else "ready" if profile else "not_completed",
                   "profile": profile[0]["payload"] if profile else None, "conflicts": self.store.conflicts(),
                   "leases": [l for l in self.store.leases(self.holder) if not l["mine"]],
                   "pending_objects": len(self.store.pending_objects()),
                   "profile_revision": profile_heads[0] if len(profile_heads) == 1 else None,
-                  "jobs": [{"entity": e["entity"], "revision": e["id"], "objective": e["payload"]["objective"],
-                            "status": e["payload"]["status"], "next_action": e["payload"]["next_action"]} for e in self.store.all("job")][-12:]}
+                  "jobs": job_page["jobs"], "jobs_page": {key: value for key, value in job_page.items() if key != "jobs"}}
+        if require_fresh and not result["ready"]:
+            result["next"] = "Espera la comprobación con sync.status y repite begin; otros encargos locales pueden continuar en otra sesión."
         if result["conflicts"]:
             result["next"] = ("Hay versiones divergentes conservadas: reconcilia con context.resolve (ambas cabezas y explicación) "
                               "o aparta esas entidades; lo demás sigue sin bloquearse.")
         if job:
             result["job"] = self.store.get(job)
-        result["semantic"] = self.memory.semantic.maintain()
+        result["semantic"] = self.memory.semantic.status()
         if query:
             # Orientation is computed from the request: focus groups plus a few light cards,
             # never the whole topic map. Deeper reading follows the focuses the agent chooses.
@@ -205,27 +319,45 @@ class Brain:
     def deliver(self, receipt, wait_seconds=5):
         """Close-out order: seal → tidy → sync with a bounded wait → deliver with the observed remote state."""
         require(type(wait_seconds) in (int, float) and 0 <= wait_seconds <= 120, "La espera se acota entre 0 y 120 segundos.")
-        if self.store.config.get("sync", {}).get("enabled") and wait_seconds:
-            root, outcome = self.store.root, {}
-            def guarded():
-                try:
-                    store = Store(root)
-                except (BrainError, OSError, sqlite3.Error):
-                    return
-                try:
-                    attempt_with(store)
-                finally:
-                    store.close()
-            def attempt_with(store):
-                try:
-                    outcome["result"] = Sync(store).run(wait_for_active=True)
-                except (BrainError, OSError, ValueError, sqlite3.Error) as exc:
-                    outcome["result"] = {"status": "pending", "verified": False, "error": str(exc)[:500]}
-            worker = threading.Thread(target=guarded, daemon=True, name="second-brain-deliver-sync")
-            worker.start(); worker.join(wait_seconds)
+        if self.store.config.get("sync", {}).get("enabled"):
+            from .coordinator import SyncCoordinator
+            coordinator = SyncCoordinator(self.store.root)
+            requested = coordinator.request("delivery", priority=True)
+            if wait_seconds and requested.get("queued"):
+                coordinator.wait(requested["request_id"], min(wait_seconds, 30))
         # The state comes from this delivery's own events and originals, so an unfinished or
         # stale attempt can only yield "pending", never a borrowed "verified".
         return self.work.deliver(receipt)
+
+    def sync_run(self, wait_for_active=False, wait_seconds=5):
+        """Explicit retry through the single service; the client never starts network work."""
+        require(type(wait_seconds) in (int, float) and 0 <= wait_seconds <= 30,
+                "La espera de sincronización se acota entre 0 y 30 segundos.", field="wait_seconds")
+        from .coordinator import SyncCoordinator
+        coordinator = SyncCoordinator(self.store.root)
+        request = coordinator.request("explicit_sync", priority=True, retry_blocked=True)
+        attempt = (coordinator.wait(request["request_id"], max(wait_seconds, 10) if wait_for_active else wait_seconds)
+                   if request.get("queued") and (wait_seconds or wait_for_active) else None)
+        state = self.sync.status()
+        verified = state["state"] == "verified"
+        return {"status": "synced" if verified else state["state"], "verified": verified,
+                "request": request, "attempt": attempt, "sync": state,
+                "local_available": True, "network_owner": "coordinator"}
+
+    def handoff(self, request_id=None, wait_seconds=5):
+        require(type(wait_seconds) in (int, float) and 0 <= wait_seconds <= 30,
+                "La espera de traspaso se acota entre 0 y 30 segundos.", field="wait_seconds")
+        from .coordinator import SyncCoordinator
+        coordinator = SyncCoordinator(self.store.root)
+        result = coordinator.prepare_handoff(request_id=request_id)
+        request = result.get("request", {})
+        if wait_seconds and request.get("queued"):
+            result["attempt"] = coordinator.wait(request["request_id"], wait_seconds)
+        result["sync"] = self.sync.status()
+        result["state"] = "pending" if self.store.config.get("sync", {}).get("enabled") else "local_only"
+        result["ready_on_other_computer"] = False
+        result["next"] = "Comprueba la llegada de los eventos y originales en el equipo de destino; la carpeta local no acredita la nube."
+        return result
 
     def onboard(self, name, purpose, user_quote, expected=None):
         require(name.strip() and purpose.strip() and user_quote.strip(), "Conserva nombre, uso deseado y procedencia.")
@@ -253,6 +385,9 @@ class Brain:
     def resolve(self, entity, expected_heads, payload, explanation):
         require(explanation.strip() and len(expected_heads) > 1, "Describe cómo se reconcilian las versiones divergentes.")
         old = self.store.event(expected_heads[0])
+        require(old["entity"] == entity, "La revisión corresponde a otra identidad.")
+        from .validators import validate_payload
+        validate_payload(old["kind"], {**payload, "resolution": explanation}, store=self.store, entity=entity)
         return self.store.put(entity, old["kind"], {**payload, "resolution": explanation}, expected_heads)
 
     @staticmethod
@@ -277,35 +412,61 @@ class Brain:
                 "continue": {"group": "memory", "operation": "read", "data": {
                     "entity": value["entity"], "revision": value["id"], "offset": max_chars, "max_chars": max_chars}}}
 
-    def call(self, group, operation, data):
-        routes = {
+    def routes(self):
+        return {
             "context": {"begin": self.context, "onboard": self.onboard, "doctor": self.doctor,
                         "get": self.store.get, "history": self.store.history, "resolve": self.resolve, "export": self.store.projection,
-                        "lease": self.lease, "release": self.release},
+                        "lease": self.lease, "release": self.release, "jobs": self.jobs, "help": self.help},
             "memory": {"capture": self.memory.capture, "extracted": self.memory.extracted, "original": self.memory.original, "note": self.memory.note,
                        "semantic_prepare": self.memory.semantic.prepare, "semantic_index": self.memory.semantic.index,
                        "semantic_rebuild": self.memory.semantic.rebuild, "semantic_status": self.memory.semantic.status, "semantic_configure": self.memory.semantic.configure,
                        "elaborate": self.memory.elaborate, "search": self.memory.search, "orient": self.memory.orient, "read": self.memory.read,
                        "assess": self.memory.assess, "evidence": self.memory.evidence, "extraction_configure": self.memory.extraction_configure,
-                       "neighbors": self.memory.neighbors, "map": self.memory.map, "preferences": self.memory.preferences},
+                       "neighbors": self.memory.neighbors, "map": self.memory.map, "preferences": self.memory.preferences,
+                       "read_many": self.memory.read_many, "brief": self.memory.brief, "resource": self.memory.resource},
             "work": {"respond": self.work.respond, "create": self._work_routes["create"], "contextualize": self._work_routes["contextualize"],
                      "approve": self.work.approve, "amend": self.work.amend,
                      "checkpoint": self.work.checkpoint, "artifact": self._work_routes["artifact"], "review": self._work_routes["review"],
                      "audit": self.work.audit, "seal": self._work_routes["seal"], "deliver": self.deliver,
                      "tidy": self.work.tidy, "scratch": self.work.scratch,
-                     "feedback": self.work.feedback, "effect_allowed": self.work.effect_allowed},
-            "sync": {"configure": self.sync.configure, "run": self.sync.run, "status": self.sync.status},
-            "learning": {"preference": self.memory.learn, "divergence": self.divergence, "capability": self.capability,
+                     "feedback": self.work.feedback, "effect_allowed": self.work.effect_allowed,
+                     "review_batch": self.review_batch, "close": self.close},
+            "sync": {"configure": self.sync.configure, "run": self.sync_run, "status": self.sync.status, "handoff": self.handoff},
+            "learning": {"preference": self.memory.learn, "preference_v2": self.memory.learn_v2, "divergence": self.divergence, "capability": self.capability,
                          "capability_export": self.capability_export, "capability_import": self.capability_import},
-            "usage": {"record": lambda **kw: usage(self.store, **kw), "audit": lambda job: audit_usage(self.store, job), "choose": choose, "plan": self.plan,
+            "usage": {"record": partial(usage, self.store), "audit": partial(audit_usage, self.store), "choose": choose, "plan": self.plan,
                       "native_status": self.native_models.status, "native_configure": self.native_models.configure, "native_run": self.native_models.run},
         }
+
+    def call(self, group, operation, data):
+        require(not self.readonly or operation in READ_OPERATIONS.get(group, set()),
+                "Esta conexión solo admite consultas; usa el canal de trabajo para cambios autorizados.", code="read_only")
+        if self.readonly:
+            with self.store.snapshot():
+                return self._call(group, operation, data)
+        return self._call(group, operation, data)
+
+    def _call(self, group, operation, data):
+        require(not self.readonly or operation in READ_OPERATIONS.get(group, set()),
+                "Esta conexión solo admite consultas; usa el canal de trabajo para cambios autorizados.", code="read_only")
+        if isinstance(data, dict):
+            data = dict(data)
+            if "scope" in data and isinstance(data["scope"], str) and (group, operation) not in {
+                    ("memory", "search"), ("memory", "orient"), ("memory", "map"), ("memory", "brief")}:
+                data["scope"] = [data["scope"]]
+        routes = self.routes()
         require(group in routes and operation in routes[group], "Operación desconocida. Consulta las herramientas disponibles.")
         require(isinstance(data, dict), "Los argumentos deben ser un objeto JSON.")
+        if self.session and self.session.get("freshness_required") and not self.session.get("freshness_ready"):
+            require(group not in {"memory", "work", "learning"},
+                    "Esta sesión exige una observación remota reciente; repite begin tras completarse la sincronización.",
+                    code="freshness_pending", next_operation="context.begin")
         validate(data_schema(group), data)
         if group == "memory" and not self.freshness_checked:
             require(self.context().get("ready"), "La sincronización inicial sigue activa; reintenta antes de recuperar memoria.")
         func = routes[group][operation]
+        from .contracts import operation_schema
+        validate(operation_schema(group, operation, func), data)
         try:
             inspect.signature(func).bind(**data)
         except TypeError as exc:
@@ -316,12 +477,24 @@ class Brain:
         value = func(**data)
         if group == "memory" and operation in {"capture", "note", "extracted", "elaborate"}:
             self.memory.semantic.maintain()
-        if group == "memory" and operation in {"search", "orient", "read", "neighbors", "original"}:
+        if group == "memory" and operation in {"brief", "read_many"}:
+            self._track_passages(value)
+        elif group == "memory" and operation in {"search", "orient", "read", "neighbors", "original"}:
             # read returns {entity, revision}; original returns {source, revision}; both are real reads.
             ident = value.get("entity") or value.get("source") if isinstance(value, dict) else None
             read = operation in {"read", "original"} and ident and value.get("revision")
+            if operation == "read" and self.session:
+                self.session["read_fragments"].append({"entity": ident, "revision": value["revision"],
+                    "field": value["field"], "offset": value["offset"], "end": value["offset"] + len(value["text"]),
+                    "complete": value["complete"]})
             self._track(value, [(ident, value["revision"])] if read else [])
         elif (group, operation) == ("context", "get") and isinstance(value, dict) and value.get("entity"):
+            value = self.event_view(value)
+            if self.session and value.get("kind") in {"source", "note"}:
+                field = "text" if value["kind"] == "source" else "body"
+                self.session["read_fragments"].append({"entity": value["entity"], "revision": value["id"],
+                    "field": field, "offset": 0, "end": len(value["payload"].get(field, "")),
+                    "complete": value.get("view", {}).get("full_event", True)})
             self._track(value, [(value["entity"], value["id"])])
         if (group, operation) == ("usage", "choose") and data.get("role") == "review":
             self.review_choices.append(value.get("independent_reviewer_available"))
@@ -332,7 +505,7 @@ class Brain:
                 self.review_choices.append(value["declaration"]["independent_review_identity"])
         if self.session and group == "usage" and operation in {"choose", "plan"}:
             self.session["review_choices"] = self.review_choices
-            self.store.local("session", self.session)
+            self._save_session()
         if (group == "memory" and operation in {"capture", "extracted", "elaborate", "note"}) or (group == "context" and operation in {"get", "history"}):
             return self.event_view(value)
         return value

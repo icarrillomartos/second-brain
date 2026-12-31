@@ -137,7 +137,8 @@ class AntigravitySetupTest(unittest.TestCase):
         default = setup(other)
         self.assertEqual(default["configured_clients"], ["codex", "claude"])
         self.assertEqual(set(default), {"root", "instance", "configured_clients", "profile", "product_gates_unchanged",
-                                        "native_verified", "next"})
+                                        "native_verified", "next", "sync_service"})
+        self.assertEqual(default["sync_service"], {"enabled": False, "prepared": False})
         self.assertFalse((other / ".agents/mcp_config.json").exists())
 
     def test_foreign_server_conflict_leaves_other_files_untouched(self):

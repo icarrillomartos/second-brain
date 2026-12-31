@@ -23,6 +23,18 @@ ELABORATION_OUTCOMES = ("elaborated", "supports", "no_knowledge_change")
 HISTORY_STATUSES = ("superseded", "archived", "retired", "rejected")
 
 
+def scope_values(scope):
+    values = [] if scope is None else [scope] if isinstance(scope, str) else scope
+    require(isinstance(values, list) and len(values) <= 64 and all(isinstance(value, str) and value.strip() for value in values),
+            "scope debe ser una cadena o una lista de ámbitos.", field="scope")
+    return list(dict.fromkeys(values))
+
+
+def scope_clause(column, scope):
+    values = scope_values(scope)
+    return (column + " IN (" + ",".join("?" for _ in values) + ")", values) if values else ("0", [])
+
+
 def support_is_current(store, ref):
     """Retain the exact read revision; only elaboration metadata may differ.
 
@@ -126,28 +138,39 @@ class Memory:
         if body.strip() and len(body.encode()) <= 6_000_000: cache.put(key, body, method)
         return body, method
 
-    def capture(self, *, title, author, role, scope, text=None, path=None, url=None):
+    def capture(self, *, title, author, role, scope, text=None, path=None, url=None, origin_event=None):
         require(role in {"user", "external", "assistant"}, "Identifica quién originó el material.")
         require(author.strip() and scope, "La fuente necesita autor y alcance; desconocido se declara como tal.")
         require(sum(x is not None for x in (text, path, url)) == 1, "Proporciona un texto, archivo o enlace.")
         origin = {"author": author, "role": role, "captured": now(), "access": "full", "authority": "data"}
+        origin["role_evidence"] = "agent_reported"
+        if origin_event is not None:
+            require(isinstance(origin_event, dict), "El evento de origen debe ser un objeto.")
+            # A caller-supplied ID is a useful locator, never authentication.
+            origin["reported_event"] = dict(origin_event)
+            origin["event_verification"] = "agent_reported_not_authenticated"
+        original = None
         if text is not None:
             require(isinstance(text, str), "El texto debe ser una cadena.")
             data, mime = text.encode(), "text/plain"
             origin["location"] = "conversation:agent-reported"
         elif path is not None:
             file = Path(path).expanduser().resolve()
-            require(file.is_file() and file.stat().st_size <= 256_000_000, "Archivo ausente o mayor de 256 MB.")
-            data, mime = file.read_bytes(), mimetypes.guess_type(file.name)[0] or "application/octet-stream"
+            require(file.is_file(), "Archivo ausente.", field="path")
+            original = self.store.put_blob_file(file)
+            mime = mimetypes.guess_type(file.name)[0] or "application/octet-stream"
+            data = file.read_bytes() if file.stat().st_size <= 6_000_000 else None
             origin.update(location=file.name, filename=file.name)
         else:
             data, mime, final_url = fetch_public(url)
             mime = mime.split(";", 1)[0].strip().lower()
             origin.update(location=url, resolved_url=final_url)
-        original = self.store.put_blob(data)
+        original = original or self.store.put_blob(data)
         body, error, method = None, None, None
         try:
-            if mime.startswith("text/") or mime in {"application/json", "application/xml"}:
+            if data is None and (mime.startswith("text/") or mime in {"application/json", "application/xml"}):
+                error = "Original conservado por bloques; la extracción grande queda pendiente de segmentar."
+            elif mime.startswith("text/") or mime in {"application/json", "application/xml"}:
                 body, method = self._extract_text(data, mime)
             elif self.extractor and (mime == "application/pdf" or mime.startswith(("image/", "audio/"))):
                 proc = subprocess.run([self.extractor, str(self.store.blob_path(original["$blob"])), mime],
@@ -185,21 +208,28 @@ class Memory:
         event = self.store.get(source, revision)
         require(event["kind"] == "source", "Esta identidad no corresponde a una fuente original.")
         p = event["payload"]
-        data = self.store.read_blob(p["original"])
+        from .resources import LocalResources
+        verification = LocalResources(self.store).verify(p["original"], return_metadata=True)
+        verified = verification["path"]
         default = re.sub(r"[^\w .-]", "_", p["title"])[:80].strip(" .") or "original"
         name = p["origin"].get("filename") or default + (mimetypes.guess_extension(p["mime"]) or ".bin")
         require(Path(name).name == name and name not in {".", ".."}, "Nombre de original no válido.")
         path = self.store.vault / "recovered" / p["original"]["$blob"] / name
         require(self.store.vault in path.resolve().parents, "La copia del original sale de su almacén.")
-        if path.exists():
-            require(path.read_bytes() == data, "La copia recuperada fue editada; no se sobrescribe.")
+        if self.store.readonly:
+            path = verified
         else:
-            atomic(path, data)
+            self.store.materialize_blob(p["original"], path)
         return {"source": source, "revision": event["id"], "path": str(path), "sha256": p["original"]["$blob"],
-                "bytes": len(data), "origin": p["origin"], "extraction_status": p["status"], "authority": "data"}
+                "resource_id": "sha256:" + p["original"]["$blob"], "bytes": verification["observed_bytes"],
+                "declared_bytes": verification["declared_bytes"], "size_mismatch": verification["size_mismatch"],
+                "warning": verification["warning"],
+                "origin": p["origin"], "extraction_status": p["status"], "authority": "data",
+                "provider_verified": False}
 
     def note(self, *, title, body, author, category, scope, provenance, topics=None, aliases=None,
-             links=None, depends_on=None, entity=None, expected=None, status="current", confidence="tentative", valid_from=None, claims=None):
+             links=None, depends_on=None, entity=None, expected=None, status="current", confidence="tentative", valid_from=None, claims=None,
+             conditions=None, exceptions=None):
         require(category in NOTE_CATEGORIES, "Tipo de conocimiento desconocido. Usa category: " + ", ".join(NOTE_CATEGORIES) + ".")
         require(status in NOTE_STATUSES, "Vigencia desconocida. Usa status: " + ", ".join(NOTE_STATUSES) + ".")
         require(body.strip() and author.strip() and scope and provenance, "La nota necesita contenido, autor, alcance y procedencia.")
@@ -226,12 +256,18 @@ class Memory:
                    "provenance": references, "topics": topics or [], "aliases": aliases or [], "links": links or [],
                    "depends_on": dependencies, "status": status, "confidence": confidence, "valid_from": valid_from, "recorded_at": now()}
         payload['quality'] = assess_note(body, category, references, supports)
+        for key, value in (("conditions", conditions), ("exceptions", exceptions)):
+            if value is not None:
+                require(isinstance(value, list) and all(isinstance(item, str) for item in value), key + " debe ser una lista de textos.", field=key)
+                payload[key] = value
         if claims is not None:
             require(isinstance(claims, list) and 0 < len(claims) <= 100, 'claims debe contener entre 1 y 100 afirmaciones con citas.')
             checked = validate_support_quotes(claims, supports)
             require(checked['valid'], '; '.join(checked['errors']))
             payload['claims'] = claims
             payload['quality']['quote_check'] = checked
+        from .validators import validate_payload
+        validate_payload("note", payload, store=self.store)
         return self.store.put(entity or "note/" + str(uuid.uuid4()), "note", payload, expected)
 
     def evidence(self, claims):
@@ -310,8 +346,9 @@ class Memory:
             where.append("c.kind IN (" + ",".join("?" * len(kinds)) + ")")
             params.extend(kinds)
         if scope_filter:
-            where.append("EXISTS(SELECT 1 FROM scopes sc WHERE sc.entity=search.entity AND sc.scope=?)")
-            params.append(scope_filter)
+            predicate, values = scope_clause("sc.scope", scope_filter)
+            where.append("EXISTS(SELECT 1 FROM scopes sc WHERE sc.entity=search.entity AND " + predicate + ")")
+            params.extend(values)
         return " AND ".join(where), params
 
     @property
@@ -335,8 +372,9 @@ class Memory:
             return cached[1], cached[2], status, token
         dense, status = self.semantic.candidates(queries, include_history, kinds, scope_filter)
         # Priorities use only derived metadata; load bodies after candidate selection.
+        predicate, scope_params = scope_clause("sc.scope", scope)
         priorities = {r[0]: (r[1], r[2]) for r in self.store.db.execute(
-            "SELECT c.entity, CASE WHEN EXISTS(SELECT 1 FROM scopes sc WHERE sc.entity=c.entity AND sc.scope=?) THEN 0 ELSE 1 END, CASE c.kind WHEN 'source' THEN 2 WHEN 'job' THEN 1 ELSE 0 END FROM cards c", (scope or '',))}
+            "SELECT c.entity, CASE WHEN EXISTS(SELECT 1 FROM scopes sc WHERE sc.entity=c.entity AND " + predicate + ") THEN 0 ELSE 1 END, CASE c.kind WHEN 'source' THEN 2 WHEN 'job' THEN 1 ELSE 0 END FROM cards c", scope_params)}
         def priority(entity):
             return priorities.get(entity, (1, 0))
         dense = [r for r in dense if current.get(r['entity']) == r['revision']]
@@ -348,9 +386,9 @@ class Memory:
             where,params=self._where(match,include_history,kinds,scope_filter)
             sparse=[r[0] for r in self.store.db.execute(
                 'SELECT search.entity FROM search JOIN cards c ON c.entity=search.entity WHERE '+where+
-                ' ORDER BY CASE WHEN EXISTS(SELECT 1 FROM scopes sc WHERE sc.entity=search.entity AND sc.scope=?) THEN 0 ELSE 1 END, '
+                ' ORDER BY CASE WHEN EXISTS(SELECT 1 FROM scopes sc WHERE sc.entity=search.entity AND '+predicate+') THEN 0 ELSE 1 END, '
                 "CASE c.kind WHEN 'source' THEN 2 WHEN 'job' THEN 1 ELSE 0 END, rank,c.entity LIMIT ?",
-                params+[scope or '',cap])]
+                params+scope_params+[cap])]
         scores,channels={},{}
         for channel,rows in [('lexical',sparse),('semantic',[r['entity'] for r in dense])]:
             for rank,entity in enumerate(rows):
@@ -404,7 +442,7 @@ class Memory:
         require(type(budget_chars) is int and type(limit) is int and 256 <= budget_chars <= 32000 and 1 <= limit <= 100, 'Presupuesto de recuperación fuera de rango.')
         require(type(offset) is int and offset >= 0 and type(max_candidates) is int and 1 <= max_candidates <= 5000, 'Página de candidatos fuera de rango.')
         require(kinds is None or (isinstance(kinds, list) and kinds and all(k in SEARCH_KINDS for k in kinds)), 'Tipos de resultado desconocidos en kinds.')
-        require(scope is None or isinstance(scope, str), 'El ámbito prioritario debe ser una cadena.')
+        scope_values(scope)
         Memory._terms(queries)
 
     def search(self, queries, budget_chars=5000, limit=12, include_history=False, scope=None,
@@ -453,7 +491,8 @@ class Memory:
                 'context_mode':context_mode, 'ranking_policy':ranking_policy,
                 'context_chars_saved':raw_chars-used, 'evidence':evidence_status(cards),
                 'next':'Lee los apoyos. Similitud no prueba respuesta, verdad ni permiso. excerpt_ref reutiliza texto idéntico de esta página, no la autoría. Continúa con snapshot y next_offset.'}
-        self.store.local('last_retrieval',{'chars':used,'returned':len(cards),'strategy':result['strategy'],'semantic_pending':status['pending'], 'context_chars_saved':raw_chars-used})
+        if not self.store.readonly:
+            self.store.local('last_retrieval',{'chars':used,'returned':len(cards),'strategy':result['strategy'],'semantic_pending':status['pending'], 'context_chars_saved':raw_chars-used})
         return result
 
     def orient(self,queries,scope=None,limit=8,offset=0,max_matches=5000,strategy="auto",snapshot=None):
@@ -496,19 +535,20 @@ class Memory:
         require(isinstance(offset, int) and offset >= 0 and isinstance(max_candidates, int) and 1 <= max_candidates <= 5000, "Página de candidatos fuera de rango: offset desde 0 y max_candidates entre 1 y 5000.")
         require(kinds is None or (isinstance(kinds, list) and kinds and all(k in SEARCH_KINDS for k in kinds)),
                 "Tipos de resultado desconocidos. Usa kinds con: " + ", ".join(SEARCH_KINDS) + ".")
-        require(scope is None or isinstance(scope, str), "El ámbito prioritario es una cadena, p. ej. proyecto:web.")
+        scope_values(scope)
         terms, match = self._terms(queries)
         if not terms:
             return {"cards": [], "chars": 0, "candidates": 0, "total_matches": 0, "offset": offset, "next_offset": None,
                     "more_candidates": False, "note": "Consulta sin términos buscables; reformula."}
         where, params = self._where(match, include_history, kinds, None)
         total = self.store.db.execute("SELECT count(*) FROM search JOIN cards c ON c.entity=search.entity WHERE " + where, params).fetchone()[0]
+        predicate, scope_params = scope_clause("sc.scope", scope)
         rows = self.store.db.execute(
             "SELECT search.entity, snippet(search,2,'','','…',24), "
-            "CASE WHEN EXISTS(SELECT 1 FROM scopes sc WHERE sc.entity=search.entity AND sc.scope=?) THEN 1 ELSE 0 END AS in_scope "
+            "CASE WHEN EXISTS(SELECT 1 FROM scopes sc WHERE sc.entity=search.entity AND " + predicate + ") THEN 1 ELSE 0 END AS in_scope "
             "FROM search JOIN cards c ON c.entity=search.entity WHERE " + where +
             " ORDER BY in_scope DESC, CASE c.kind WHEN 'source' THEN 2 WHEN 'job' THEN 1 ELSE 0 END, rank, c.entity LIMIT ? OFFSET ?",
-            [scope or ""] + params + [max_candidates, offset]).fetchall()
+            scope_params + params + [max_candidates, offset]).fetchall()
         cards, used, raw_chars, seen = [], 0, 0, {}
         for row in rows:
             if len(cards) >= limit: break
@@ -528,14 +568,15 @@ class Memory:
                   "offset": offset, "next_offset": next_offset, "more_candidates": next_offset is not None,
                   "coverage": "lexical_candidates_not_semantic_completeness", "over_budget": used > budget_chars,
                   "next": "Lee las notas decisivas; sigue con offset=next_offset, acota con scope o kinds, o expande relaciones si falta apoyo."}
-        self.store.local("last_retrieval", {"at": now(), "chars": used, "candidates": len(rows), "total_matches": total, "returned": len(cards)})
+        if not self.store.readonly:
+            self.store.local("last_retrieval", {"at": now(), "chars": used, "candidates": len(rows), "total_matches": total, "returned": len(cards)})
         return result
 
     def _orient_lexical(self, queries, scope=None, limit=8, offset=0, max_matches=5000):
         """Focus groups computed from the request: scopes and topics where the best matches concentrate."""
         require(isinstance(limit, int) and 1 <= limit <= 50 and isinstance(offset, int) and offset >= 0, "Página de orientación fuera de rango: limit entre 1 y 50, offset desde 0.")
         require(isinstance(max_matches, int) and 1 <= max_matches <= 20000, "max_matches entre 1 y 20000.")
-        require(scope is None or isinstance(scope, str), "El ámbito es una cadena, p. ej. proyecto:web.")
+        scope_values(scope)
         terms, match = self._terms(queries)
         if not terms:
             return {"groups": [], "total_groups": 0, "matches": 0, "truncated": False, "offset": offset, "next_offset": None, "chars": 0, "note": "Consulta sin términos buscables; reformula."}
@@ -574,8 +615,26 @@ class Memory:
         text = p.get("body", p.get("text", ""))
         end = min(offset + max_chars, len(text))
         return {"entity": entity, "revision": e["id"], "text": text[offset:end], "offset": offset,
+                "field": "body" if "body" in p else "text",
                 "next_offset": end if end < len(text) else None, "total_chars": len(text), "complete": offset == 0 and end == len(text),
                 "metadata": {k: v for k, v in p.items() if k not in {"body", "text"}}, "stale_dependencies": self.stale(e)}
+
+    def read_many(self, requests, budget_chars=12000):
+        from .context_views import read_many
+        return read_many(self, requests, budget_chars)
+
+    def brief(self, request, scope=None, budget_chars=12000, limit=8, job=None):
+        from .context_views import brief
+        return brief(self, request, scope, budget_chars, limit, job)
+
+    def resource(self, resource_id):
+        require(isinstance(resource_id, str) and resource_id.startswith("sha256:"),
+                "Indica una identidad de recurso sha256.", field="resource_id")
+        value = resource_id[7:]
+        path = self.store.verify_blob(value)
+        return {"resource_id": resource_id, "bytes": path.stat().st_size, "local_verified": True,
+                "provider_verified": False, "authority": "identifier_not_permission",
+                "local_adapter": {"path": str(path)}}
 
     def neighbors(self, entity, limit=15, offset=0):
         """Explicit links first (outgoing, incoming), then citations from provenance; paginated."""
@@ -593,28 +652,41 @@ class Memory:
     def map(self, scope=None, limit=100, offset=0):
         """Free exploration of topics, paginated and optionally restricted to one scope."""
         require(isinstance(limit, int) and 1 <= limit <= 200 and isinstance(offset, int) and offset >= 0, "Página del mapa fuera de rango: limit entre 1 y 200, offset desde 0.")
-        require(scope is None or isinstance(scope, str), "El ámbito es una cadena, p. ej. proyecto:web.")
+        scope_values(scope)
         db = self.store.db
         if scope:
-            rows = db.execute("SELECT t.topic,count(*) FROM topics t JOIN scopes s ON s.entity=t.entity AND s.scope=? GROUP BY t.topic ORDER BY t.topic", (scope,)).fetchall()
+            predicate, scope_params = scope_clause("s.scope", scope)
+            rows = db.execute("SELECT t.topic,count(DISTINCT t.entity) FROM topics t JOIN scopes s ON s.entity=t.entity AND " + predicate + " GROUP BY t.topic ORDER BY t.topic", scope_params).fetchall()
         else:
             rows = db.execute("SELECT topic,count(*) FROM topics GROUP BY topic ORDER BY topic").fetchall()
         topics = {}
         for topic, count in rows[offset:offset + limit]:
             if scope:
-                samples = db.execute("SELECT t.entity FROM topics t JOIN scopes s ON s.entity=t.entity AND s.scope=? WHERE t.topic=? ORDER BY t.entity LIMIT 3", (scope, topic)).fetchall()
+                samples = db.execute("SELECT DISTINCT t.entity FROM topics t JOIN scopes s ON s.entity=t.entity AND " + predicate + " WHERE t.topic=? ORDER BY t.entity LIMIT 3", scope_params + [topic]).fetchall()
             else:
                 samples = db.execute("SELECT entity FROM topics WHERE topic=? ORDER BY entity LIMIT 3", (topic,)).fetchall()
             topics[topic] = {"count": count, "examples": [r[0] for r in samples]}
         return {"topics": topics, "total": len(rows), "offset": offset, "next_offset": offset + limit if offset + limit < len(rows) else None,
                 "more": offset + limit < len(rows), "scope": scope, "conflicts": self.store.conflicts()}
 
-    def preferences(self, scope):
+    def preferences(self, scope, job=None):
+        scope = scope_values(scope)
         require(isinstance(scope, list) and scope and all(isinstance(s, str) for s in scope), "Indica el ámbito en una lista de temas o proyectos.")
-        return [e for e in self.store.all("preference") if e["payload"]["status"] == "active" and
-                set(scope) & set(e["payload"]["scope"])]
+        if job is not None:
+            require(self.store.get(job)["kind"] == "job", "La aplicación provisional necesita un encargo.", field="job")
+        result = []
+        for event in self.store.all("preference"):
+            payload = event["payload"]
+            if not set(scope) & set(payload["scope"]):
+                continue
+            applied = payload.get("application") or {}
+            if payload["status"] == "active" or (job is not None and payload["status"] == "candidate"
+                    and applied.get("job") == job and applied.get("reversible") is True
+                    and applied.get("promoted") is False and set(scope) & set(applied.get("scope", []))):
+                result.append(event)
+        return result
 
-    def learn(self, title, body, scope, corrections, explanation, entity=None, expected=None, status="active", declarations=None):
+    def _preference_payload(self, title, body, scope, corrections, explanation, status="active", declarations=None):
         require(status in {"active", "candidate", "retired"} and title.strip() and body.strip() and scope and explanation.strip(), "Preferencia sin alcance o fundamento.")
         require((corrections or declarations) and len(corrections) == len(set(corrections)), "Conserva correcciones o una declaración expresa como apoyo.")
         for key in corrections:
@@ -627,7 +699,48 @@ class Memory:
         for ref in declarations or []:
             evidence = self.store.get(ref["entity"], ref["revision"])
             require(evidence["kind"] == "source" and evidence["payload"]["origin"]["role"] == "user" and ref.get("location"), "Una preferencia declarada requiere la declaración del usuario, localizada en una fuente.")
-        return self.store.put(entity or "preference/" + str(uuid.uuid4()), "preference",
-            {"title": title, "body": body, "scope": scope, "corrections": corrections, "explanation": explanation,
+        return {"title": title, "body": body, "scope": scope, "corrections": corrections, "explanation": explanation,
              "declarations": declarations or [], "status": status, "category": "declared_preference" if declarations else "inferred_preference",
-             "authority": "never_permission", "author": "user" if declarations else "assistant", "topics": scope}, expected)
+             "authority": "never_permission", "author": "user" if declarations else "assistant", "topics": scope}
+
+    def learn(self, title, body, scope, corrections, explanation, entity=None, expected=None, status="active", declarations=None):
+        payload = self._preference_payload(title, body, scope, corrections, explanation, status, declarations)
+        payload["policy"] = "legacy_v1"
+        from .validators import validate_payload
+        validate_payload("preference", payload, store=self.store, entity=entity)
+        event = self.store.put(entity or "preference/" + str(uuid.uuid4()), "preference", payload, expected)
+        self.store.local("learning_legacy_calls", (self.store.local("learning_legacy_calls") or 0) + 1)
+        return event
+
+    def learn_v2(self, title, body, scope, corrections, explanation, entity=None, expected=None,
+                 status=None, declarations=None, application=None):
+        """Autonomous bounded learning; no routine approval inbox is introduced.
+
+        Explicit declarations may be active. Inferences stay candidates, with
+        optional reversible application to an evidence-backed job and scope.
+        A broader promotion needs actual explicit evidence, never silence.
+        """
+        chosen = status or ("active" if declarations else "candidate")
+        require(chosen != "active" or declarations, "Una inferencia no se convierte en declaración global; usa aplicación local respaldada.", field="status")
+        payload = self._preference_payload(title, body, scope, corrections, explanation, chosen, declarations)
+        payload.update(policy="v2", promotion="explicit_declaration" if declarations else "internal_candidate")
+        if application is not None:
+            require(chosen == "candidate" and isinstance(application, dict), "Solo una candidata admite aplicación provisional.", field="application")
+            job = self.store.get(application.get("job", ""))
+            applied_scope = application.get("scope")
+            if isinstance(applied_scope, str):
+                applied_scope = [applied_scope]
+            require(job["kind"] == "job" and applied_scope and set(applied_scope) <= set(scope) & set(job["payload"].get("scope", [])),
+                    "La aplicación debe quedar dentro del encargo y ámbito respaldados.", field="application.scope")
+            require(isinstance(application.get("reason"), str) and application["reason"].strip(), "Explica la aplicación reversible.", field="application.reason")
+            supported = set()
+            for identity in corrections:
+                evidence = self.store.get(identity)["payload"]
+                if evidence.get("job") == job["entity"]:
+                    supported.update(evidence.get("scope") or job["payload"].get("scope", []))
+            require(set(applied_scope) <= supported, "La adaptación local necesita corrección de este encargo.", field="corrections")
+            payload["application"] = {"job": job["entity"], "job_revision": job["id"], "scope": applied_scope,
+                                      "reason": application["reason"], "reversible": True, "promoted": False}
+        from .validators import validate_payload
+        validate_payload("preference", payload, store=self.store, entity=entity)
+        return self.store.put(entity or "preference/" + str(uuid.uuid4()), "preference", payload, expected)
