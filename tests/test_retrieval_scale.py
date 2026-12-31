@@ -227,13 +227,16 @@ class RetrievalScaleTest(unittest.TestCase):
         full = self.memory.orient(["motivación"])
         self.assertFalse(full["truncated"])
         self.assertEqual(sum(g["count"] for g in full["groups"]), 20)
-        for bad in (dict(offset=-1), dict(limit=51), dict(max_matches=0), dict(scope=["lista"])):
+        for bad in (dict(offset=-1), dict(limit=51), dict(max_matches=0), dict(scope=[17])):
             with self.assertRaises(BrainError):
                 self.memory.orient(["motivación"], **bad)
-        with self.assertRaises(BrainError):
-            self.memory.search(["motivación"], scope=["lista"])
-        with self.assertRaises(BrainError):
-            self.memory.map(scope=["lista"])
+        # 5.4 accepts a single scope and its list form with identical semantics.
+        self.assertEqual(self.memory.orient(["motivación"], scope="ambito-1")["matches"],
+                         self.memory.orient(["motivación"], scope=["ambito-1"])["matches"])
+        self.assertEqual(self.memory.map(scope="ambito-1")["topics"],
+                         self.memory.map(scope=["ambito-1"])["topics"])
+        self.assertEqual([x["entity"] for x in self.memory.search(["motivación"], scope="ambito-1")["cards"]],
+                         [x["entity"] for x in self.memory.search(["motivación"], scope=["ambito-1"])["cards"]])
 
     def test_index_rebuilds_for_instances_created_before_this_version(self):
         """Puerta de índice: una instancia anterior reconstruye cards, scopes y cites al abrirse."""

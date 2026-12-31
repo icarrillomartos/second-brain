@@ -1,0 +1,15 @@
+{
+  "status": "isolated_candidate_api_trial_passed",
+  "fixture_count": 1,
+  "source_size_bytes": 288986407,
+  "over_256mb": true,
+  "block_copy": true,
+  "sha256_verified": true,
+  "restoration_hash_match": true,
+  "size_match": true,
+  "peak_process_rss_mib": 24.5,
+  "elapsed_seconds": 0.48,
+  "source_name_or_content_included": false,
+  "candidate_python_tree_aggregate_sha256": "de895a18c56084ba098c9ba954b29374834fadb80cd730b55bf1741582988903",
+  "scope_limit": "One real-file isolated copy trial; see separate 3 GiB synthetic failure-recovery test. Native Windows and provider arrival remain separate."
+}

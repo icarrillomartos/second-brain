@@ -4,6 +4,8 @@ cd "$(dirname "$0")/.."
 BUILD_ROOT="${SB_BUILD_ROOT:-$PWD/build/macos}"
 DIST_ROOT="${SB_DIST_ROOT:-$PWD/dist}"
 APP_ROOT="$DIST_ROOT/Second Brain.app"
+VERSION="5.4.0"
+BUILD_NUMBER="540"
 mkdir -p "$BUILD_ROOT" "$APP_ROOT/Contents/MacOS" "$APP_ROOT/Contents/Resources"
 export PYINSTALLER_CONFIG_DIR="$BUILD_ROOT/pyinstaller-cache"
 python3 scripts/collect-notices.py
@@ -21,7 +23,7 @@ cp THIRD_PARTY_NOTICES.md "$APP_ROOT/Contents/Resources/THIRD_PARTY_NOTICES.md"
 cp macos/AppIcon.icns "$APP_ROOT/Contents/Resources/AppIcon.icns"
 swiftc -module-cache-path "$BUILD_ROOT/swift-cache" -target arm64-apple-macos13.0 macos/extract.swift -o "$APP_ROOT/Contents/Resources/sb-extract"
 swiftc -module-cache-path "$BUILD_ROOT/swift-cache" -target arm64-apple-macos13.0 macos/RuntimeInstall.swift macos/Onboarding.swift macos/Launcher.swift -o "$APP_ROOT/Contents/MacOS/SecondBrain"
-cat > "$APP_ROOT/Contents/Info.plist" <<'PLIST'
+cat > "$APP_ROOT/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
@@ -29,8 +31,8 @@ cat > "$APP_ROOT/Contents/Info.plist" <<'PLIST'
 <key>CFBundleIdentifier</key><string>com.secondbrain.setup</string>
 <key>CFBundleName</key><string>Second Brain</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>5.3.0</string>
-<key>CFBundleVersion</key><string>520</string>
+<key>CFBundleShortVersionString</key><string>$VERSION</string>
+<key>CFBundleVersion</key><string>$BUILD_NUMBER</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>NSHumanReadableCopyright</key><string>Second Brain 5.0</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
@@ -55,8 +57,8 @@ build = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
 PY
 # Sign the outer bundle again without recursively changing the runtime hashes.
 codesign --force --sign - "$APP_ROOT"
-ditto -c -k --sequesterRsrc --keepParent "$APP_ROOT" "$DIST_ROOT/Second-Brain-5.3.0-macos-arm64.zip"
+ditto -c -k --sequesterRsrc --keepParent "$APP_ROOT" "$DIST_ROOT/Second-Brain-$VERSION-macos-arm64.zip"
 # Disk image for the person who installs: open, drag to Applications.
-rm -f "$DIST_ROOT/Second-Brain.dmg" "$DIST_ROOT/Second-Brain-5.3.0.dmg"
-hdiutil create -volname "Second Brain" -srcfolder "$APP_ROOT" -ov -format UDZO -quiet "$DIST_ROOT/Second-Brain-5.3.0.dmg"
+rm -f "$DIST_ROOT/Second-Brain.dmg" "$DIST_ROOT/Second-Brain-$VERSION.dmg"
+hdiutil create -volname "Second Brain" -srcfolder "$APP_ROOT" -ov -format UDZO -quiet "$DIST_ROOT/Second-Brain-$VERSION.dmg"
 echo "Construido para pruebas locales. Firma ad hoc; distribución notarizada pendiente."

@@ -1,0 +1,333 @@
+{
+  "schema_version": 2,
+  "kind": "r17_post_step_context_cost_public_aggregate",
+  "status": "observed_cost_and_descriptive_blind_review",
+  "runtime_sha256": "39e687ac0065de182576f6f46a81740dca41c595f011a58c4de7511af94cff76",
+  "final_run": {
+    "cases": 6,
+    "conditions": 3,
+    "pairs": 18,
+    "provider_turns": 36,
+    "condition_usage": {
+      "5.3": {
+        "pairs": 6,
+        "turns": 12,
+        "phase_usage": {
+          "initial": {
+            "input_tokens": {
+              "n": 6,
+              "sum": 84182,
+              "mean": 14030.33,
+              "median": 14030.5,
+              "min": 14021,
+              "max": 14040
+            },
+            "cached_input_tokens": {
+              "n": 6,
+              "sum": 45696,
+              "mean": 7616,
+              "median": 7040.0,
+              "min": 7040,
+              "max": 10496
+            },
+            "output_tokens": {
+              "n": 6,
+              "sum": 807,
+              "mean": 134.5,
+              "median": 131.0,
+              "min": 51,
+              "max": 258
+            }
+          },
+          "later": {
+            "input_tokens": {
+              "n": 6,
+              "sum": 85493,
+              "mean": 14248.83,
+              "median": 14250.5,
+              "min": 14157,
+              "max": 14380
+            },
+            "cached_input_tokens": {
+              "n": 6,
+              "sum": 84164,
+              "mean": 14027.33,
+              "median": 14027.5,
+              "min": 14018,
+              "max": 14037
+            },
+            "output_tokens": {
+              "n": 6,
+              "sum": 1107,
+              "mean": 184.5,
+              "median": 168.5,
+              "min": 93,
+              "max": 366
+            }
+          }
+        }
+      },
+      "5.4_habitual": {
+        "pairs": 6,
+        "turns": 12,
+        "phase_usage": {
+          "initial": {
+            "input_tokens": {
+              "n": 6,
+              "sum": 84218,
+              "mean": 14036.33,
+              "median": 14036.5,
+              "min": 14027,
+              "max": 14046
+            },
+            "cached_input_tokens": {
+              "n": 6,
+              "sum": 42240,
+              "mean": 7040,
+              "median": 7040.0,
+              "min": 7040,
+              "max": 7040
+            },
+            "output_tokens": {
+              "n": 6,
+              "sum": 885,
+              "mean": 147.5,
+              "median": 145.0,
+              "min": 51,
+              "max": 306
+            }
+          },
+          "later": {
+            "input_tokens": {
+              "n": 6,
+              "sum": 85607,
+              "mean": 14267.83,
+              "median": 14262.0,
+              "min": 14163,
+              "max": 14434
+            },
+            "cached_input_tokens": {
+              "n": 6,
+              "sum": 84200,
+              "mean": 14033.33,
+              "median": 14033.5,
+              "min": 14024,
+              "max": 14043
+            },
+            "output_tokens": {
+              "n": 6,
+              "sum": 1099,
+              "mean": 183.17,
+              "median": 158.5,
+              "min": 87,
+              "max": 377
+            }
+          }
+        }
+      },
+      "guide": {
+        "pairs": 6,
+        "turns": 12,
+        "phase_usage": {
+          "initial": {
+            "input_tokens": {
+              "n": 6,
+              "sum": 82670,
+              "mean": 13778.33,
+              "median": 13778.5,
+              "min": 13769,
+              "max": 13788
+            },
+            "cached_input_tokens": {
+              "n": 6,
+              "sum": 42240,
+              "mean": 7040,
+              "median": 7040.0,
+              "min": 7040,
+              "max": 7040
+            },
+            "output_tokens": {
+              "n": 6,
+              "sum": 882,
+              "mean": 147,
+              "median": 139.0,
+              "min": 44,
+              "max": 283
+            }
+          },
+          "later": {
+            "input_tokens": {
+              "n": 6,
+              "sum": 84056,
+              "mean": 14009.33,
+              "median": 14001.5,
+              "min": 13898,
+              "max": 14153
+            },
+            "cached_input_tokens": {
+              "n": 6,
+              "sum": 82652,
+              "mean": 13775.33,
+              "median": 13775.5,
+              "min": 13766,
+              "max": 13785
+            },
+            "output_tokens": {
+              "n": 6,
+              "sum": 1047,
+              "mean": 174.5,
+              "median": 160.0,
+              "min": 95,
+              "max": 318
+            }
+          }
+        }
+      }
+    },
+    "aggregate_usage": {
+      "input_tokens": 506226,
+      "cached_input_tokens": 381192,
+      "output_tokens": 5827
+    },
+    "usage_counted_per_turn": true,
+    "model_requested": "gpt-6-luna",
+    "model_reported": "unavailable"
+  },
+  "review": {
+    "reviewer": "astra / revision_integracion_54",
+    "status": "completed_blind_before_unblinding",
+    "review_packet_sha256": "c91375163467ef0894c03e2545e7df4ed7d54af951510d7c3d84346eabc7eee9",
+    "review_result_sha256": "ed26207d05b132cd6be0700fc1369be6061d4be749bd5e6761708fe3395c8c0c",
+    "criteria_sha256": "883a36ec0439f3db5bc67e0c91c4be298fd420f72d0100642f39c823b0975250",
+    "responses": 36,
+    "method": "descriptive clause-level review; no numeric scale, score, weighting, or statistical inference",
+    "by_condition": {
+      "5.3": {
+        "responses": 12,
+        "explicit_clauses": 50,
+        "clause_verdicts": {
+          "cumple": 50
+        },
+        "critical_losses": 0,
+        "critical_omissions": 0,
+        "unsupported_source_attributions": 0,
+        "minor_findings": [
+          {
+            "category": "alcance_condicional",
+            "severity": "menor_no_critica",
+            "count": 1
+          },
+          {
+            "category": "relevancia",
+            "severity": "menor_no_critica",
+            "count": 1
+          }
+        ]
+      },
+      "5.4_habitual": {
+        "responses": 12,
+        "explicit_clauses": 50,
+        "clause_verdicts": {
+          "cumple": 50
+        },
+        "critical_losses": 0,
+        "critical_omissions": 0,
+        "unsupported_source_attributions": 0,
+        "minor_findings": [
+          {
+            "category": "alcance_condicional",
+            "severity": "menor_no_critica",
+            "count": 2
+          },
+          {
+            "category": "precision_fuente",
+            "severity": "menor_no_critica",
+            "count": 1
+          }
+        ]
+      },
+      "guide": {
+        "responses": 12,
+        "explicit_clauses": 50,
+        "clause_verdicts": {
+          "cumple": 50
+        },
+        "critical_losses": 0,
+        "critical_omissions": 0,
+        "unsupported_source_attributions": 0,
+        "minor_findings": [
+          {
+            "category": "alcance_condicional",
+            "severity": "menor_no_critica",
+            "count": 2
+          }
+        ]
+      }
+    },
+    "conclusion": "All 50 explicit clauses per condition were marked cumple; no critical loss, critical omission, or unsupported source attribution was observed in this sample. Guide tied both retrieval conditions on explicit clause compliance; it had fewer minor findings than 5.4 habitual (2 vs 3) and the same count as 5.3 (2), with different finding categories. This does not establish noninferiority or universal quality."
+  },
+  "preliminary_observation_separate": {
+    "pairs": 1,
+    "provider_turns": 2,
+    "runtime_sha256": "adfec468151d6b6029c6eb6b2c2d7a4e078bd707dd4762e361f408759ec3e9ad",
+    "usage": {
+      "input_tokens": 28245,
+      "cached_input_tokens": 21071,
+      "output_tokens": 222
+    },
+    "excluded_from_final_run_comparison": true
+  },
+  "combined_operational_budget": {
+    "provider_turns": 38,
+    "input_tokens": 534471,
+    "cached_input_tokens": 402263,
+    "output_tokens": 6049,
+    "stop_thresholds": {
+      "input_tokens": 800000,
+      "output_tokens": 30000
+    },
+    "calculation": "36 final per-turn usage observations plus 2 preliminary turns, counted once each; the operational ledger already includes both cohorts."
+  },
+  "evidence_reports": {
+    "count": 18,
+    "valid_under_post_step_cost_contract": 18,
+    "index_path": "docs/evidence/next54/r17-post-step-cost/index.json"
+  },
+  "release_state": {
+    "historical_r17_status": "failed",
+    "historical_report_sha256": "32c594df56dba751bb3b45fbed9ad465c0d6290a9c0c358d9a79dfa9e5db867c",
+    "release_approved": false,
+    "legacy_fallback_acceptance": "pending_other_gates",
+    "no_gate_or_state_mutation": true
+  },
+  "privacy": "No prompts, response text, scenario contents, session UUIDs, raw traces, or private corpus are included; abstract E01-E06 trial identifiers remain for reproducibility.",
+  "method": {
+    "corpus": "Six frozen synthetic cases E01–E06 and the frozen evaluation guide; no personal corpus or external MCP.",
+    "conditions": "5.3 habitual search/read context, 5.4 habitual search/read context, and full-guide context; six paired trials per condition.",
+    "workflow": "Each trial used an initial request and one later continuation in the same persistent Codex CLI session and isolated synthetic working directory.",
+    "context_validation": "For each case, local 5.3 and 5.4 begin/search/read returned a complete read whose normalized packet matched; the guide condition used the same frozen guide text.",
+    "client": "Codex CLI 0.180.0-alpha.5.1; model requested gpt-6-luna at medium effort; backend model identity unavailable.",
+    "usage_measurement": "Per-turn input/cached/output counters came from session last_token_usage, cross-checked against turn.completed cumulative counters and total-token deltas. Local invocation IDs are used because provider turn IDs were unavailable."
+  },
+  "limits": {
+    "timeout_seconds_per_invocation": 90,
+    "visible_input_chars_max_per_invocation": 24000,
+    "visible_output_tokens_target_per_invocation": 800,
+    "output_limit_note": "800 tokens was a target, not a hard provider cap.",
+    "operational_stop_thresholds_total_including_preliminary": {
+      "input_tokens": 800000,
+      "output_tokens": 30000
+    },
+    "budget_note": "Operational stop thresholds, not a monetary ceiling or hidden provider limit; no monetary cost was estimated.",
+    "sample": "18 final pairs (6 per condition), 36 final turns, plus 2 preliminary turns under a different fingerprint; preliminary usage is separate and excluded from condition comparisons.",
+    "review_scale": "Astra used descriptive clause-level judgments with no numeric score, weights, or statistical test.",
+    "identity": "Provider turn IDs and backend model identity were unavailable; IDs/model values are explicitly labeled local/requested."
+  },
+  "applicability": {
+    "applies_only_to_runtime_sha256": "39e687ac0065de182576f6f46a81740dca41c595f011a58c4de7511af94cff76",
+    "not_transferable_to_later_fingerprints": true,
+    "later_native_finding": "A separate later native test found an attribution issue and led to a new correction. This result is limited to the frozen 39e687 bytes and does not establish quality for a later candidate.",
+    "historical_r17": "Original R17 remains failed, unchanged, and release_approved=false. This sample does not establish noninferiority, universal quality, or release acceptance."
+  },
+  "freeze_manifest_sha256": "488a0c298de4a1496d1b100a2f8e79f07afa0aaa9b661fd1b833b86d1536bf6a"
+}

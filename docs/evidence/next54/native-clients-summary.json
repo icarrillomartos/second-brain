@@ -1,0 +1,95 @@
+{
+  "status": "incomplete",
+  "observations": [
+    {
+      "client": "Codex CLI",
+      "version": "0.180.0-alpha.5.1",
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "runs": [
+        {
+          "source_sha256": "2a0d79efe2f9134ec269b27479b0acdb71fc7e26047e5570fe0071cf2a6942ae",
+          "outer_turns": 1,
+          "usage": {"input_tokens": 293922, "cached_input_tokens": 278007, "output_tokens": 1528, "reasoning_output_tokens": 0},
+          "cost": "not_reported",
+          "error_counts": {"invalid_input_wrong_field": 1}
+        },
+        {
+          "source_sha256": "2a0d79efe2f9134ec269b27479b0acdb71fc7e26047e5570fe0071cf2a6942ae",
+          "outer_turns": 1,
+          "usage": {"input_tokens": 285444, "cached_input_tokens": 262580, "output_tokens": 1265, "reasoning_output_tokens": 0},
+          "cost": "not_reported",
+          "error_counts": {"invalid_input_wrong_field": 4}
+        },
+        {
+          "source_sha256": "b1b32692a0f3b64f3dfffeb8a3f53dbbfeeb3d10e3f60affc13c51167cc15fd1",
+          "outer_turns": 1,
+          "usage": {"input_tokens": 335919, "cached_input_tokens": 308884, "output_tokens": 2687, "reasoning_output_tokens": 549},
+          "cost": "not_reported",
+          "error_counts": {"freshness_pending": 3, "invalid_input_missing_reference": 1}
+        }
+      ],
+      "limitations": [
+        "No live quota or cost was exposed by the CLI.",
+        "No hook event was observed; project trust was not changed and hook trust was not bypassed.",
+        "The newest run recovered from freshness gating and a missing fictional reference; no wrong-field rejection occurred in that run."
+      ]
+    },
+    {
+      "client": "Claude Code",
+      "version": "2.1.358",
+      "model": "claude-haiku-5-5",
+      "requested_alias": "haiku",
+      "effort": "low",
+      "runs": [
+        {
+          "outer_turns": 1,
+          "model_turns": 11,
+          "usage": {"input_tokens": 14, "cache_creation_input_tokens": 26584, "cache_read_input_tokens": 188766, "output_tokens": 3200},
+          "cost_usd": 0.00880586,
+          "maximum_budget_usd": 0.05,
+          "error_counts": {"invalid_input_wrong_field": 2},
+          "hooks_observed": {"SessionStart": 1, "UserPromptSubmit": 1, "SessionEnd": 0}
+        },
+        {
+          "source_sha256": "9e9076b29012eb3cbd92ca621886de6a1f62c538d1bf4ed0f0d1d4c0ae5fa0fb",
+          "outer_turns": 1,
+          "model_turns": 11,
+          "usage": {"input_tokens": 16, "cache_creation_input_tokens": 17971, "cache_read_input_tokens": 199348, "output_tokens": 2952, "reasoning_output_tokens": 679},
+          "cost_usd": 0.00706528,
+          "maximum_budget_usd": 0.05,
+          "error_counts": {"invalid_input_wrong_field_or_required": 4},
+          "hooks_observed": {"SessionStart": 1, "UserPromptSubmit": 1, "SessionEnd": 0}
+        }
+      ],
+      "blocked_pre_model_invocations": {"hook_blocked": 2, "cli_argument_rejected": 1},
+      "limitations": [
+        "Both successful runs created a fixture response receipt.",
+        "The saved response text appeared exactly in the final output, with surrounding prose in the newest run.",
+        "No SessionEnd response was present in the native event stream; close-hook behavior remains unverified.",
+        "Wrong-field and missing-required-input errors remained despite per-operation schemas in tools/list."
+      ]
+    },
+    {
+      "client": "Antigravity",
+      "version": "2.40.0",
+      "model": null,
+      "outer_turns": 0,
+      "usage": {"input_tokens": 0, "output_tokens": 0},
+      "cost": "not_observed",
+      "error_counts": {"workspace_ui_unavailable": 1},
+      "limitations": ["No CLI executable or accessible new workspace UI was available; no agent prompt was submitted."]
+    }
+  ],
+  "invocation_counts": {"model_reached": 5, "failed_before_model": 3, "native_turn_cap": 12},
+  "runtime_fingerprints": {
+    "global_at_latest_native_run": "40ffb642a695c7e58af8ec2c5a3a8ff1f4a503963dfeb10c1d1ea1bf18058b8f",
+    "global_end_after_offline_probe_update": "8cb3bdb9209076c2e341565a5168605ff8d7e987d186b9ce8db0902ba017478f",
+    "fixture_source_at_latest_native_run": "9e9076b29012eb3cbd92ca621886de6a1f62c538d1bf4ed0f0d1d4c0ae5fa0fb"
+  },
+  "code_sha256": {
+    "second_brain/mcp.py": "ea220d6b8a2b5e43f9b6026fb7690a91c817f9a5a70a89039f5348ad9e293c89",
+    "second_brain/contracts.py": "938345b7cc168ff533b7028d9e2550e3a3be8766360b54838a8cbe5db9ab105d",
+    "second_brain/lifecycle.py": "839fff8d71d0d1056519d8e9036592ebfc6b878362b754a91003c1d0ed71ae0c"
+  }
+}

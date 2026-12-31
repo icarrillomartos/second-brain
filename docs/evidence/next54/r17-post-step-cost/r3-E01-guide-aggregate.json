@@ -1,0 +1,49 @@
+{
+  "kind": "r17_post_step_context_cost",
+  "status": "observed",
+  "runtime_sha256": "39e687ac0065de182576f6f46a81740dca41c595f011a58c4de7511af94cff76",
+  "trial_id": "r3-E01-guide",
+  "condition": "guide",
+  "model_requested": "gpt-6-luna",
+  "model_reported": "unavailable",
+  "steps": [
+    {
+      "phase": "initial",
+      "trial_id": "r3-E01-guide",
+      "call_id": "local:r3-E01-guide:initial:9d4a9c1061d14b30",
+      "id_origin": "local_invocation",
+      "provider_turn_id": "unavailable",
+      "basis": "provider_report",
+      "input_tokens": 13786,
+      "cached_input_tokens": 7040,
+      "output_tokens": 283,
+      "timestamp_utc": "2026-12-31T10:07:31.509Z",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/r17-post-step-cost/r3-E01-guide-initial-usage.json",
+          "sha256": "7bad9236ba4c15965a903524a8d92c98bbf4b295a62cc1bfaa2ec323bd112980",
+          "role": "usage-initial"
+        }
+      ]
+    },
+    {
+      "phase": "later",
+      "trial_id": "r3-E01-guide",
+      "call_id": "local:r3-E01-guide:later:34b1d4a4613e11fe",
+      "id_origin": "local_invocation",
+      "provider_turn_id": "unavailable",
+      "basis": "provider_report",
+      "input_tokens": 14153,
+      "cached_input_tokens": 13783,
+      "output_tokens": 318,
+      "timestamp_utc": "2026-12-31T10:07:39.623Z",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/r17-post-step-cost/r3-E01-guide-later-usage.json",
+          "sha256": "0d273b9085de2a034140759dcf77ac19764209ab61d2cc596b3b3ec5bdfa482f",
+          "role": "usage-later"
+        }
+      ]
+    }
+  ]
+}

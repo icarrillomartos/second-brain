@@ -1,0 +1,17 @@
+{
+  "kind": "provider_usage_observation",
+  "status": "observed",
+  "runtime_sha256": "39e687ac0065de182576f6f46a81740dca41c595f011a58c4de7511af94cff76",
+  "trial_id": "r3-E03-guide",
+  "phase": "later",
+  "call_id": "local:r3-E03-guide:later:ffbd3592d6cb27ee",
+  "id_origin": "local_invocation",
+  "provider_turn_id": "unavailable",
+  "input_tokens": 14055,
+  "cached_input_tokens": 13778,
+  "output_tokens": 211,
+  "timestamp_utc": "2026-12-31T10:09:22.292Z",
+  "usage_basis": "Codex CLI session last_token_usage; cross-checked against turn.completed cumulative usage and total delta",
+  "model_requested": "gpt-6-luna",
+  "model_reported": "unavailable"
+}

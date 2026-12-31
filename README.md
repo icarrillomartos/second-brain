@@ -1,12 +1,14 @@
-# Second Brain 5.3
+# Second Brain 5.4.0
 
 **Dile qué necesitas. Tu second brain hace el resto.**
 
 Second Brain es un segundo cerebro para trabajar con inteligencia artificial. Le hablas con normalidad desde Claude Code, Codex o Antigravity, y él recuerda lo que le has contado, entiende lo que pides aunque lo digas a medias, trabaja contigo y aprende de cada corrección.
 
-Versión 5.3.0 publicada. [Instalar desde el chat](https://hardment.com/second-brain/) · [Release y descarga verificable](https://github.com/icarrillomartos/second-brain/releases/tag/5.3.0). Añade soporte nativo Windows al runtime y a la instalación por URL, manteniendo Mac y los adaptadores de Codex, Claude Code y Antigravity. Las pruebas automáticas de instalación, MCP y memoria se distinguen de la comprobación dentro de cada aplicación. [Alcance Windows y validación](docs/windows.md).
+Second Brain 5.4.0 es la edición estable con una autorización de publicación limitada. Sus límites de aceptación abiertos se explican en [el estado de evidencia](docs/evidence/next54/README.md); autorización de publicación no significa que todas las pruebas de aceptación hayan pasado. La web y el instalador usan el manifiesto estable de GitHub: [instalar desde el chat](https://hardment.com/second-brain/) · [manifiesto estable](https://github.com/icarrillomartos/second-brain/releases/latest/download/manifest.json). [Alcance Windows y validación](docs/windows.md).
 
-**Nuevo: búsqueda por significado.** Encuentra ideas expresadas con otras palabras combinando embeddings locales, búsqueda textual y relaciones. El instalador incluye el modelo; la memoria no se envía a una API. Conserva lectura, fuentes, revisiones y controles. Añade consumo de disco y cálculo; no promete acertar siempre. [Funcionamiento y resultados](docs/busqueda-semantica.md).
+Las capacidades de 5.4 y sus límites se describen en [README en inglés](README.en.md), [instalación y ciclo de vida](docs/next54-install.md) y [evidencia de 5.4](docs/evidence/next54/README.md). La evaluación de calidad sigue fallida; las comprobaciones nativas y la observación prolongada siguen incompletas.
+
+**Búsqueda por significado.** Encuentra ideas expresadas con otras palabras combinando embeddings locales, búsqueda textual y relaciones. El modelo funciona localmente; su preparación y la creación del índice son pasos separados que consumen disco y cálculo. La memoria no se envía a una API. No promete acertar siempre. [Funcionamiento y resultados](docs/busqueda-semantica.md) y [límites de instalación 5.4](https://github.com/icarrillomartos/second-brain/blob/main/docs/evidence/next54/README.md).
 
 ## Qué es
 
@@ -50,9 +52,9 @@ Lo pequeño y reversible (una pregunta, un dato) se resuelve al momento, sin pla
 
 ## Instalar desde tu chat
 
-En la página de instalación, copia la petición y pégala en tu aplicación de IA. El agente comprueba si empiezas de cero o ya tienes una instancia, acuerda dónde guardarla y prepara el programa, la base de datos, el modelo de búsqueda y el índice. En Windows prepara también el lector local de PDF e imágenes y el modelo local de voz.
+En la página de instalación, copia la petición y pégala en tu aplicación de IA. El agente comprueba si empiezas de cero o ya tienes una instancia y acuerda dónde guardar el runtime. Después, sigue los pasos separados de instancia, bienvenida, modelo e índice; la verificación aislada del bootstrap 5.4 dejó esas fases pendientes y no se presenta como instalación completa. El manifiesto no marca una actualización automática verificada de 5.3 a 5.4; cualquier actualización existente requiere evaluación asistida de esa instancia. Las instrucciones para Windows describen la preparación local de PDF, imágenes y voz; la evidencia detalla qué se comprobó y qué no.
 
-El flujo vigente es **URL → agente → MCP**. No requiere una app instaladora ni un DMG. La versión 5.3 está publicada. La [verificación pública](docs/evidence/official-release/publication-5.3.md) comprueba las URLs, el tag y las descargas por sus huellas. Una dirección `127.0.0.1` solo funciona en el ordenador que sirve esa página: para otro equipo debe publicarse la página y todos los recursos que enlaza.
+El flujo vigente es **URL → agente → MCP**. No requiere una app instaladora ni un DMG. La versión 5.4.0 se distribuirá desde la release estable y el manifiesto de GitHub; una dirección `127.0.0.1` solo funciona en el ordenador que sirve esa página. La [verificación pública de 5.3](docs/evidence/official-release/publication-5.3.md) queda como historial, no como prueba de la instalación 5.4.
 
 El agente verifica los componentes antes de dar la instalación por terminada. Los permisos y el inicio de sesión se atienden en la aplicación correspondiente. Para actualizar, conserva tu instancia y prepara una copia comprobada antes de cambiar nada. [Detalle técnico y límites](docs/windows.md).
 
@@ -61,7 +63,7 @@ El agente verifica los componentes antes de dar la instalación por terminada. L
 El producto se mantiene en un único repositorio público. La memoria personal se conserva en instancias y repositorios privados separados. La web consulta la última versión estable y descarga sus recursos directamente desde GitHub; no aloja una copia del programa.
 
 - [Histórico de versiones](https://hardment.com/second-brain/documentacion/historico-versiones/).
-- [Catálogo versionado](distribution/versions.json) y [cómo publicar la siguiente versión](distribution/README.md).
+- [Catálogo versionado](distribution/versions.json), [notas de 5.4.0](distribution/release-notes.md) y [cómo publicar la siguiente versión](distribution/README.md).
 - [Manifiesto estable de instalación](https://github.com/icarrillomartos/second-brain/releases/latest/download/manifest.json).
 
 ## Más información

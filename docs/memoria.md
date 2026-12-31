@@ -45,6 +45,8 @@ Una extracción incompleta, vacía o mayor de 6 MB no se da por lectura: la fuen
 | `valid_from` | Desde cuándo vale. |
 | `entity`, `expected` | Para actualizar: la identidad y la revisión actual. |
 
+Una nota nueva con `category="quote"` debe copiar el `body` completo literalmente de `text` en una revisión de tipo `source` incluida en `provenance`. No hace falta guardar un `offset`: se infiere al encontrar el texto. Una afirmación (`claims`) que cite otro pasaje no valida el `body`. Si solo hay una paráfrasis o se mezcla una cita con comentario, conserva ese contenido como `category="synthesis"` y usa exactamente `author="assistant"`; no cambies la categoría para eludir la regla. La coincidencia prueba presencia textual en la fuente conservada, no significado ni identidad humana. Para citar una nota anterior, localiza y cita su fuente original.
+
 **Protección de autoría.** El código impide dos errores frecuentes:
 
 - Una `user_position` solo se acepta si todas sus fuentes son de rol `user`. Una deducción del agente o una cita externa no demuestran una postura de la persona; el respaldo externo se expresa con vínculos.

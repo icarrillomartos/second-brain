@@ -251,8 +251,10 @@ class RuntimeTest(unittest.TestCase):
         other = Store(self.store.root)
         try:
             self.assertEqual(Memory(other).read(source["entity"])["text"], source["payload"]["text"])
-            with self.assertRaises(BrainError):
-                other.put_blob(b"new")
+            pending = other.put_blob(b"new")
+            self.assertEqual(pending["storage"], "pending_local")
+            self.assertEqual(other.read_blob(pending), b"new")
+            self.assertFalse(other.vault.exists())
             with self.assertRaises(BrainError):
                 other.read_blob(source["payload"]["original"])
         finally:

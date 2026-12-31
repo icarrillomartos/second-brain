@@ -1,0 +1,24 @@
+{
+  "status": "complete_quality_noninferiority_not_met",
+  "calls_planned": 36,
+  "calls_made": 36,
+  "conditions": {
+    "next53_direct": 12,
+    "next54_direct": 12,
+    "guide": 12
+  },
+  "repetitions_per_task_condition": 3,
+  "task_count": 4,
+  "guide_arm_max_estimated_chars": 11363,
+  "runtime_context_packs": "completed and frozen before all 36 invocations; same eight notes per task, exact reconstructed bodies",
+  "private_trials_index_sha256": "bb30b5da66ad98d9e65e911c690465bad20a2637fd5293410dd51d1c2e7c5d83",
+  "private_trials": 36,
+  "model": "gpt-6-luna requested through authorized native CLI; backend identity not certified",
+  "supplemental_cases": 6,
+  "supplemental_status": "draft private; not included in 36",
+  "max_input_char_limit_now": 24000,
+  "reported_output_target_tokens": 1500,
+  "hard_output_cap_exposed": false,
+  "historical_preflight_input_chars": 16000,
+  "input_cap_scope": "visible prompt only; hidden CLI system/tool context not capped"
+}

@@ -34,6 +34,9 @@ class MethodTest(unittest.TestCase):
         self.assertIn("Nunca digas «está en la nube»", METHOD)
         self.assertIn("Aprender es predecir mejor la expectativa del usuario", METHOD)
         self.assertIn("El coste de retomar debe ser una fracción", METHOD)
+        self.assertIn("ruta habitual `orient` → `search`", METHOD)
+        self.assertIn("son experimentales y no la", METHOD)
+        self.assertIn("preferences` con ámbito y encargo", METHOD)
 
     def test_method_has_no_previous_product_names(self):
         self.assertIsNone(re.search(r"alpha|\bnext\b", METHOD, flags=re.I))
@@ -47,18 +50,18 @@ class MethodTest(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="sb-welcome-") as temp:
             root = Path(temp) / "instance"
             setup(root, "both")
-            self.assertEqual((root / "BIENVENIDA.md").read_text(), WELCOME)
-            self.assertIn("BIENVENIDA.md", (root / ".claude/commands/bienvenida.md").read_text())
+            self.assertEqual((root / "BIENVENIDA.md").read_text(encoding="utf-8"), WELCOME)
+            self.assertIn("BIENVENIDA.md", (root / ".claude/commands/bienvenida.md").read_text(encoding="utf-8"))
 
     def test_setup_installs_method_for_both_clients(self):
         with tempfile.TemporaryDirectory(prefix="sb-method-") as temp:
             root = Path(temp) / "instance"
             result = setup(root, "both")
             self.assertEqual(result["configured_clients"], ["codex", "claude"])
-            self.assertEqual((root / "METHOD.md").read_text(), METHOD)
+            self.assertEqual((root / "METHOD.md").read_text(encoding="utf-8"), METHOD)
             for name in ("AGENTS.md", "CLAUDE.md"):
-                self.assertIn("METHOD.md", (root / name).read_text())
-            self.assertIn("second_brain", json.loads((root / ".mcp.json").read_text())["mcpServers"])
+                self.assertIn("METHOD.md", (root / name).read_text(encoding="utf-8"))
+            self.assertIn("second_brain", json.loads((root / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"])
 
 
 if __name__ == "__main__":

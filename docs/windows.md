@@ -1,6 +1,6 @@
-# Windows nativo: versión 5.3
+# Windows: versión 5.4.0
 
-El recorrido es el mismo que en Mac: copiar la petición de la web, pegarla en un cliente con herramientas locales y seguir la conversación. La implementación Windows usa procesos nativos; no necesita WSL. La versión 5.3 está preparada para publicación; la validación de aplicaciones y equipos tiene el alcance que se detalla en esta guía.
+El recorrido previsto es el mismo que en Mac: copiar la petición de la web, pegarla en un cliente con herramientas locales y seguir la conversación. La implementación Windows usa procesos nativos; no necesita WSL. La versión 5.4.0 pasó comprobaciones automatizadas en Windows, con omisiones declaradas. Estas no verifican un cliente de escritorio nativo, permisos del sistema ni una instalación completa; consulta la [evidencia de 5.4](evidence/next54/README.md).
 
 ## Qué prepara el agente
 

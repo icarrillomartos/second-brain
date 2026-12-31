@@ -2,7 +2,9 @@
 import json
 import os
 import shutil
+import shlex
 import stat
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -28,11 +30,19 @@ se recorren en cada encargo: lo pequeño y reversible pasa por tres.
 ## 1 · Situar
 
 Al empezar una sesión o retomar, llama `sb_context begin` con la petición y, si
-lo conoces, el modelo observado de esta ventana. Deja huella: sin ella no se
+lo conoces, el modelo observado de esta ventana. Usa `require_fresh=true` solo
+cuando el encargo exija verificar el remoto antes de leer; si la sincronización
+está desactivada, no esperes ni repitas para habilitarla y no afirmes frescura
+remota. El contexto local sigue disponible para trabajo que no dependa de ella.
+Deja huella: sin ella no se
 puede proponer ni responder. Lee los encargos abiertos y su siguiente acción
 antes de interpretar la petición; si continúa uno, retómalo sin repetir lo
 resuelto ni releer toda la memoria. Si `begin` devuelve conflictos, resuélvelos o
 apártalos sin bloquear lo demás; si hay reservas de otra sesión, avisa y coordina.
+Los hooks opcionales pueden recordar encargos pendientes y preferencias al abrir,
+y recordar `orient`/`search`/`read` al recibir una petición. Verifica siempre el encargo
+y alcance con las herramientas: el hook no conoce necesariamente la petición
+completa ni aplica preferencias por sí solo.
 Cualquier petición es un encargo. Pequeña y reversible: ruta rápida con supuestos
 visibles. Sustancial: propuesta y aprobación. No narres herramientas, índices,
 recibos ni estados internos salvo que el usuario los pida o cambien su decisión.
@@ -56,8 +66,16 @@ solo cuando convenga priorizar códigos explícitos. Lee los apoyos antes de
 responder; si no contestan la pregunta, declara la laguna. evidence.state no es
 una predicción de certeza. assess muestra avisos de extracción incompleta;
 evidence comprueba citas literales y vigencia, no que la cita implique la idea.
-En notas técnicas, claims puede anclar afirmaciones a citas con offsets exactos;
-la revisión del significado sigue siendo necesaria. No reconstruyas fórmulas
+Una nota nueva `category=quote` debe conservar el `body` entero, sin cambios,
+dentro de `text` de una fuente `source` citada en `provenance`; el offset del
+cuerpo se infiere, no añadas un campo obligatorio. Un `claim` correcto sobre
+otra frase no valida el `body` ni autentica a su autor. Para paráfrasis o para
+mezclar cita y comentario, conserva una `synthesis` con `author="assistant"`.
+No cambies la categoría para sortear un rechazo. Si llega una corrección nueva,
+captúrala primero como fuente y cita esa revisión; no la atribuyas a una fuente
+anterior que no contenga sus palabras. Las notas históricas se conservan; una
+resolución puede seleccionar una rama quote legacy solo si conserva el payload
+íntegro, y eso no lo certifica retroactivamente. No reconstruyas fórmulas
 ilegibles ni conviertas una hipótesis en postura de la persona.
 
 
@@ -68,6 +86,13 @@ criterio lo exija. Para en lo suficiente: Pareto, no exhaustividad. Dos
 profundidades: ligera antes de proponer, profunda tras la aprobación y dentro
 de la línea acordada. Recupera voz, expectativas, correcciones, preferencias,
 destino y procedimientos, además del tema; proyectos comparables cuentan.
+Para cada petición, usa la ruta habitual `orient` → `search` por ámbito y tipo
+→ `read` de las revisiones y pasajes exactos; continúa las páginas si falta
+apoyo. Un candidato de búsqueda no cuenta como leído. `brief` y `read_many`
+siguen disponibles por invocación explícita, pero son experimentales y no la
+ruta habitual hasta demostrar que conservan las mismas condiciones y fuentes.
+Consulta `preferences` con ámbito y encargo; antes de aplicar una preferencia,
+lee su referencia completa y comprueba condiciones y excepciones.
 Si el host permite delegar, expandir focos y leer tarjetas lo hace un modelo
 barato que devuelve solo los apoyos decisivos; tú decides con ellos.
 
@@ -88,7 +113,9 @@ lagunas, fuentes externas o motivo). La propuesta enumera descubrimientos e
 interpretaciones («he encontrado…», «he interpretado que…»), supuestos
 corregibles y lo que no se pudo resolver. Cada supuesto es una predicción de la
 expectativa del usuario: etiquétalo para medir después si acertaste. Pregunta
-solo lo que cambie materialmente el trabajo. Espera la aprobación: `approve` con
+solo lo que cambie materialmente el trabajo. En cada operación de encargo usa
+la identidad `job` y los ids de revisión que las herramientas devolvieron; no
+inventes entidades ni reutilices un id supuesto. Espera la aprobación: `approve` con
 la cita real, tu interpretación, el evento del host si lo expone y los supuestos
 que el usuario corrigió. No deduzcas aprobación del silencio ni anuncies que
 empezarás sin respuesta. Un cambio material del alcance pasa por `amend`; un
@@ -144,6 +171,12 @@ o verificado. Nunca digas «está en la nube» por una carpeta local ni por una
 cola pendiente; si queda pendiente, la cola sigue y lo dices. El encargo queda
 entregado con aceptación pendiente; el silencio no es aceptación. Límites solo
 si afectan; detalle a petición. No repitas el cierre con `checkpoint`.
+En trabajo sustancial, `review_batch` registra la revisión por criterio y
+`close` sella, ordena la entrega y limpia temporales. En respuestas pequeñas,
+`respond` guarda respuesta y comprobaciones. El cierre humano de la conversación
+debe terminar en el mensaje final; SessionEnd/Stop de los clientes instalados
+no pueden entregar un recordatorio al agente sin control de continuación, así
+que esos hooks no sellan, capturan ni llaman a un modelo.
 
 ## 6 · Aprender y retomar
 
@@ -158,6 +191,11 @@ inventaste. Una comprobación o procedimiento que va a repetirse se conserva com
 capacidad con sus archivos (plantillas, referencias, muestras) y su evidencia de
 prueba; recupérala antes de reconstruirla y descártala si sus supuestos no
 encajan. Sin cuotas: no todo encargo aprende ni crea capacidades.
+`preference_v2` conserva declaraciones explícitas como activas y las inferencias
+como candidatas internas. Una candidata puede aplicarse de forma reversible solo
+dentro de un encargo y ámbito con evidencia; no crea una bandeja de aprobaciones
+ni concede permisos. `preference` heredada sigue disponible con política legacy
+explícita en su registro.
 Al retomar, lee el encargo, su siguiente acción y el último punto de control;
 no releas la memoria entera. El coste de retomar debe ser una fracción del
 original.
@@ -300,6 +338,85 @@ def _merge_antigravity(old, server, managed_digest):
     return json.dumps({**value, "mcpServers": {**servers, "second_brain": server}}, ensure_ascii=False, indent=2) + "\n"
 
 
+def _shell_command(parts):
+    """Quote an argv for the shell used by the local client hook runner."""
+    return subprocess.list2cmdline([str(part) for part in parts]) if os.name == "nt" else " ".join(shlex.quote(str(part)) for part in parts)
+
+
+def _hook_entries(executable, args, client, event):
+    command = _shell_command([executable, *args, "hook", "--client", client, "--event", event])
+    return {"type": "command", "command": command, "timeout": 8}
+
+
+def _replace_managed_hook(groups, previous, replacement):
+    if not previous:
+        return groups
+    result = []
+    for group in groups:
+        handlers = group.get("hooks", [])
+        require(isinstance(handlers, list), "La lista de hooks existente no es válida.")
+        # Replace our exact registered handler in place. The group may contain
+        # user matchers or future client metadata which also must survive an upgrade.
+        result.append({**group, "hooks": [replacement if handler == previous else handler
+                                           for handler in handlers]})
+    return result
+
+
+def _merge_codex_hooks(old, additions, previous=None):
+    """Add project hooks without replacing unrelated event handlers."""
+    try:
+        value = json.loads(old) if old else {}
+    except (ValueError, TypeError) as exc:
+        raise BrainError(".codex/hooks.json no contiene JSON válido; no se ha cambiado nada.") from exc
+    require(isinstance(value, dict), ".codex/hooks.json debe contener un objeto JSON; no se ha cambiado nada.")
+    hooks = value.get("hooks", {})
+    require(isinstance(hooks, dict), "hooks en .codex/hooks.json debe ser un objeto; no se ha cambiado nada.")
+    merged = dict(hooks)
+    for event, handler in additions.items():
+        groups = list(merged.get(event, []))
+        require(all(isinstance(group, dict) for group in groups), "Los hooks existentes de " + event + " no son válidos; reconcilia antes de instalar.")
+        groups = _replace_managed_hook(groups, (previous or {}).get(event), handler)
+        if not any(handler in group.get("hooks", []) for group in groups):
+            groups.append({"hooks": [handler]})
+        merged[event] = groups
+    return json.dumps({**value, "hooks": merged}, ensure_ascii=False, indent=2) + "\n"
+
+
+def _merge_claude_hooks(settings, additions, previous=None):
+    hooks = settings.get("hooks", {})
+    require(isinstance(hooks, dict), "hooks en .claude/settings.json debe ser un objeto; no se ha cambiado nada.")
+    merged = dict(hooks)
+    for event, handler in additions.items():
+        groups = list(merged.get(event, []))
+        require(all(isinstance(group, dict) for group in groups), "Los hooks existentes de Claude " + event + " no son válidos; reconcilia antes de instalar.")
+        groups = _replace_managed_hook(groups, (previous or {}).get(event), handler)
+        if not any(handler in group.get("hooks", []) for group in groups):
+            groups.append({"hooks": [handler]})
+        merged[event] = groups
+    return {**settings, "hooks": merged}
+
+
+def _merge_antigravity_hooks(old, additions, previous=None):
+    """Merge the workspace hook definition while retaining unrelated named hooks."""
+    try:
+        value = json.loads(old) if old else {}
+    except (ValueError, TypeError) as exc:
+        raise BrainError(".agents/hooks.json no contiene JSON válido; no se ha cambiado nada.") from exc
+    require(isinstance(value, dict), ".agents/hooks.json debe contener un objeto JSON; no se ha cambiado nada.")
+    block = value.get("second-brain-lifecycle", {})
+    require(isinstance(block, dict), "La definición Second Brain en hooks de Antigravity no es válida; no se ha cambiado nada.")
+    merged_block = dict(block)
+    for event, handlers in additions.items():
+        entries = list(merged_block.get(event, []))
+        require(all(isinstance(entry, dict) for entry in entries), "Los hooks existentes de Antigravity " + event + " no son válidos; reconcilia antes de instalar.")
+        entries = [entry for entry in entries if entry not in (previous or {}).get(event, [])]
+        for handler in handlers:
+            if handler not in entries:
+                entries.append(handler)
+        merged_block[event] = entries
+    return json.dumps({**value, "second-brain-lifecycle": merged_block}, ensure_ascii=False, indent=2) + "\n"
+
+
 def _commit_setup_transaction(root, files, managed_path, managed):
     """Commit new-client adapter files and their ownership manifest as one rollback unit."""
     targets = list(files) + [".second-brain-files.json"]
@@ -377,6 +494,10 @@ def setup(root, client="both", command=None, profile=None):
         if "antigravity" in selected:
             require(not managed_path.is_symlink(), "Un enlace simbólico desvía el registro de instalación.")
         managed = json.loads(managed_path.read_text(encoding="utf-8")) if managed_path.exists() else {}
+        hooks_manifest_path = root / ".second-brain-hooks.json"
+        managed_hooks = (json.loads(hooks_manifest_path.read_text(encoding="utf-8"))
+                         if hooks_manifest_path.exists() else dict(managed.pop("lifecycle_hooks", {})))
+        require(isinstance(managed_hooks, dict), "El registro local de hooks no es válido; no se ha cambiado nada.")
         profile = profile or managed.get("profile")
         frozen = getattr(sys, "frozen", False)
         if command:
@@ -394,12 +515,33 @@ def setup(root, client="both", command=None, profile=None):
             common_args += ["--extractor", str(extractor)]
         common_args += ["serve"]
         env = {} if frozen else {"PYTHONPATH": str(Path(__file__).resolve().parent.parent)}
+        hook_args = args + ["--root", str(root)]
+        if not frozen and args[:2] == ["-m", "second_brain"]:
+            # Hook runners do not inherit the MCP server's env. Pin the same
+            # module location so an older installation cannot handle a new hook.
+            code = "import sys; sys.path.insert(0, " + repr(str(Path(__file__).resolve().parent.parent)) + "); from second_brain.cli import main; main()"
+            hook_args = ["-c", code, *args[2:], "--root", str(root)]
         common_files = {"METHOD.md": METHOD,
                         "AGENTS.md": "# Second Brain\n\nHabla con sencillez: explica lo que vas a conseguir, sin narrar archivos internos ni herramientas. Lee [METHOD.md](METHOD.md). Usa las herramientas sb_*; el usuario no necesita comandos.\n",
                         "CLAUDE.md": "# Second Brain\n\nHabla con sencillez: explica lo que vas a conseguir, sin narrar archivos internos ni herramientas. Lee [METHOD.md](METHOD.md). Usa las herramientas sb_*; el usuario no necesita comandos.\n",
                         "BIENVENIDA.md": WELCOME}
-        files = {name: text for name, text in common_files.items()
-                 if not antigravity_only or not (root / name).exists()}
+        if antigravity_only:
+            files = {name: text for name, text in common_files.items()
+                     if name != "METHOD.md" and not (root / name).exists()}
+            method_path = root / "METHOD.md"
+            if not method_path.exists():
+                files["METHOD.md"] = METHOD
+                method_status = "installed"
+            elif managed.get("METHOD.md") and digest(method_path.read_bytes()) == managed["METHOD.md"]:
+                files["METHOD.md"] = METHOD
+                method_status = "already_current_managed" if method_path.read_text(encoding="utf-8") == METHOD else "updated_managed"
+            else:
+                # Preserve unowned or human-edited METHOD.md; report that the
+                # fallback instructions were not installed into this space.
+                method_status = "preserved_unmanaged"
+        else:
+            files = dict(common_files)
+            method_status = "managed"
         if "codex" in selected:
             files[".agents/skills/second-brain/SKILL.md"] = "---\nname: second-brain\ndescription: Recupera memoria, conduce encargos y conserva resultados en esta instancia de Second Brain.\n---\n\nLee METHOD.md y llama sb_context begin. Lenguaje natural y comandos comparten el mismo estado.\n"
             config = root / ".codex/config.toml"
@@ -410,6 +552,15 @@ def setup(root, client="both", command=None, profile=None):
             old = config.read_text(encoding="utf-8") if config.exists() else ""
             require("[mcp_servers.second_brain]" not in old or digest(old.encode()) == managed.get(".codex/config.toml"), "Ya existe un servidor Second Brain configurado fuera del asistente; reconcilia antes de cambiarlo.")
             files[".codex/config.toml"] = _merge_codex(old, block, profile)
+            codex_hooks = {
+                "SessionStart": _hook_entries(executable, hook_args, "codex", "session_start"),
+                "UserPromptSubmit": _hook_entries(executable, hook_args, "codex", "user_request"),
+                "SessionEnd": _hook_entries(executable, hook_args, "codex", "session_close"),
+            }
+            hooks_path = root / ".codex/hooks.json"
+            old_hooks = hooks_path.read_text(encoding="utf-8") if hooks_path.exists() else ""
+            files[".codex/hooks.json"] = _merge_codex_hooks(old_hooks, codex_hooks, managed_hooks.get("codex"))
+            managed_hooks["codex"] = codex_hooks
         if "claude" in selected:
             config = root / ".mcp.json"
             old = json.loads(config.read_text(encoding="utf-8")) if config.exists() else {}
@@ -418,16 +569,24 @@ def setup(root, client="both", command=None, profile=None):
             require("second_brain" not in servers or servers["second_brain"] == server or digest(config.read_bytes()) == managed.get(".mcp.json"), "Configuración Second Brain ajena: no se sobrescribe.")
             servers["second_brain"] = server
             files[".mcp.json"] = json.dumps({**old, "mcpServers": servers}, ensure_ascii=False, indent=2)
+            claude_hooks = {
+                "SessionStart": _hook_entries(executable, hook_args, "claude", "session_start"),
+                "UserPromptSubmit": _hook_entries(executable, hook_args, "claude", "user_request"),
+                "SessionEnd": _hook_entries(executable, hook_args, "claude", "session_close"),
+            }
+            settings = root / ".claude/settings.json"
+            settings_value = json.loads(settings.read_text(encoding="utf-8")) if settings.exists() else {}
             for name, text in {"empezar": "Recupera mi Second Brain y ayúdame a empezar.", "continuar": "Recupera el encargo y continúa lo ya aprobado.", "sincronizar": "Comprueba y sincroniza la instancia.",
                                "bienvenida": "Bienvenida: sigue el guion de BIENVENIDA.md para esta primera conversación."}.items():
                 files[".claude/commands/" + name + ".md"] = text + "\n\nAplica METHOD.md y herramientas sb_*.\n"
             if profile:
-                settings = root / ".claude/settings.json"
-                old = json.loads(settings.read_text(encoding="utf-8")) if settings.exists() else {}
+                old = settings_value
                 require(not settings.exists() or digest(settings.read_bytes()) == managed.get(".claude/settings.json") or
                         all(old.get(k) in (None, v) for k, v in CLAUDE_PROFILES[profile].items()),
                         "Ajustes de Claude Code editados por la persona; no se sobrescriben.")
-                files[".claude/settings.json"] = json.dumps({**old, **CLAUDE_PROFILES[profile]}, ensure_ascii=False, indent=2)
+                settings_value = {**settings_value, **CLAUDE_PROFILES[profile]}
+            files[".claude/settings.json"] = json.dumps(_merge_claude_hooks(settings_value, claude_hooks, managed_hooks.get("claude")), ensure_ascii=False, indent=2)
+            managed_hooks["claude"] = claude_hooks
         if profile and not antigravity_only:
             files["PERMISOS.md"] = PERMISSIONS_NOTE.format(profile={"ask_first": "pregunta antes de actuar", "full_control": "control amplio", "never_ask": "control total"}[profile])
         if "antigravity" in selected:
@@ -456,6 +615,16 @@ def setup(root, client="both", command=None, profile=None):
             server = {"command": executable, "args": common_args[:-1] +
                       ["--expected-instance", store.config["instance"], "serve"], "env": env}
             files[config_path] = _merge_antigravity(old, server, managed.get(config_path))
+            agy_hooks = {
+                "SessionStart": [_hook_entries(executable, hook_args, "antigravity", "session_start")],
+                "PreInvocation": [_hook_entries(executable, hook_args, "antigravity", "user_request")],
+                "Stop": [_hook_entries(executable, hook_args, "antigravity", "session_close")],
+            }
+            hooks_path = root / ".agents/hooks.json"
+            _reject_symlink_path(root, ".agents/hooks.json")
+            old_hooks = hooks_path.read_text(encoding="utf-8") if hooks_path.exists() else ""
+            files[".agents/hooks.json"] = _merge_antigravity_hooks(old_hooks, agy_hooks, managed_hooks.get("antigravity"))
+            managed_hooks["antigravity"] = agy_hooks
             # Retire an earlier project-level registration only when the ownership
             # manifest and exact runtime command both prove it belongs to this instance.
             legacy_path = ".agents/mcp_config.json"
@@ -477,6 +646,7 @@ def setup(root, client="both", command=None, profile=None):
                     files[legacy_path] = json.dumps({**legacy, "mcpServers": {k: v for k, v in legacy_servers.items() if k != "second_brain"}},
                                                     ensure_ascii=False, indent=2) + "\n"
         # Check all paths before mutating any adapter. A partial write remains retryable.
+        files[".second-brain-hooks.json"] = json.dumps(managed_hooks, ensure_ascii=False, indent=2) + "\n"
         for name, text in files.items():
             path = root / name
             if "antigravity" in selected:
@@ -484,6 +654,7 @@ def setup(root, client="both", command=None, profile=None):
             else:
                 require(root in path.resolve().parents, "Un enlace simbólico desvía la instalación fuera de la instancia.")
             if path.exists() and name not in {".mcp.json", ".codex/config.toml", ".claude/settings.json",
+                                               ".codex/hooks.json", ".agents/hooks.json",
                                                ".agents/plugins/second-brain/plugin.json", ".agents/plugins/second-brain/mcp_config.json",
                                                ".agents/mcp_config.json"}:
                 require(path.read_bytes() == text.encode() or digest(path.read_bytes()) == managed.get(name), "Archivo editado por la persona; no se sobrescribe: " + name)
@@ -500,6 +671,18 @@ def setup(root, client="both", command=None, profile=None):
         result = {"root": str(root), "instance": store.config["instance"], "configured_clients": list(selected),
                   "profile": None if antigravity_only else profile, "product_gates_unchanged": True,
                   "native_verified": False, "next": "Abrir la carpeta en el cliente y revisar su permiso de proyecto/MCP. Di hola o plantea tu encargo."}
+        if antigravity_only:
+            result["method_status"] = method_status
+            if method_status == "preserved_unmanaged":
+                result["method_notice"] = "METHOD.md se conservó porque no consta como archivo gestionado; el fallback de recuperación habitual no se ha aplicado en ese archivo. Revísalo o reconcilia su propiedad antes de actualizarlo."
+        # A configured sync instance needs an independent coordinator. Never
+        # create/activate a service for a new or sync-disabled instance.
+        sync_config = store.config.get("sync", {})
+        if sync_config.get("enabled"):
+            from .coordinator import install_service
+            result["sync_service"] = install_service(root, activate=True)
+        else:
+            result["sync_service"] = {"enabled": False, "prepared": False}
         if "antigravity" in selected:
             result.update(permission_setup="manual_required", requested_profile=requested_profile)
         return result

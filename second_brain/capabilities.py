@@ -89,16 +89,19 @@ def capability(store, title, procedure, scope, test_evidence, *, entity=None, ex
         require((item.get("path") is None) != (item.get("text") is None), "Cada adjunto aporta path o text, no ambos: " + name)
         if item.get("path") is not None:
             file = Path(item["path"]).expanduser().resolve()
-            require(file.is_file() and file.stat().st_size <= 256_000_000, "Adjunto ausente o mayor de 256 MB: " + name)
-            data = file.read_bytes()
+            require(file.is_file(), "Adjunto ausente: " + name)
+            content = store.put_blob_file(file)
         else:
             require(isinstance(item["text"], str), "El texto del adjunto debe ser una cadena: " + name)
-            data = item["text"].encode()
-        packaged[name] = {"content": store.put_blob(data), "mime": mimetypes.guess_type(name)[0] or "application/octet-stream"}
-    return store.put(entity or "capability/" + str(uuid.uuid4()), "capability", {
+            content = store.put_blob(item["text"].encode())
+        packaged[name] = {"content": content, "mime": mimetypes.guess_type(name)[0] or "application/octet-stream"}
+    payload = {
         "title": title, "body": procedure, "description": description, "scope": scope, "test_evidence": list(test_evidence or []),
         "attachments": packaged, "frontmatter": frontmatter or "", "definition": definition,
-        "status": status, "optional": True, "authority": "no_new_permissions", "topics": scope}, expected)
+        "status": status, "optional": True, "authority": "no_new_permissions", "topics": scope}
+    from .validators import validate_payload
+    validate_payload("capability", payload, store=store)
+    return store.put(entity or "capability/" + str(uuid.uuid4()), "capability", payload, expected)
 
 
 def export_skill(store, entity, destination):

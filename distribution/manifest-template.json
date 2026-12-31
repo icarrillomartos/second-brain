@@ -2,8 +2,8 @@
   "schema": 1,
   "product": "Second Brain",
   "entry": "./agente.md",
-  "prepared": "2026-12-13",
-  "default_version": "5.3.0",
+  "prepared": "2026-12-31",
+  "default_version": "5.4.0",
   "resources": {
     "bootstrap": "./bootstrap.py",
     "status_schema": "./estado.schema.json",
@@ -15,11 +15,202 @@
   },
   "packages": [
     {
-      "version": "5.3.0",
+      "version": "5.4.0",
       "channel": "stable",
       "recommended": true,
+      "commit": null,
+      "archive": "https://github.com/icarrillomartos/second-brain/releases/download/5.4.0/second-brain-5.4.0-fuente.zip",
+      "bytes": null,
+      "sha256": null,
+      "source_manifest": "SOURCE.json",
+      "python": "Python 3.12 recommended; Windows requires Python 3.12 x64",
+      "mcp_clients": [
+        "antigravity",
+        "codex",
+        "claude",
+        "both",
+        "all",
+        "codex+antigravity",
+        "claude+antigravity"
+      ],
+      "extractor": "Windows: PDFium + RapidOCR + Whisper small CPU; macOS: Apple extractor",
+      "semantic_extra": "required; included in every Next installation",
+      "gui_installer": false,
+      "release_gate": "owner_authorized_with_open_acceptance_conditions; see docs/evidence/next54/README.md",
+      "public_distribution": "pending_github_release",
+      "required_components": [
+        {
+          "id": "runtime",
+          "description": "El programa de Next permite trabajar con tu memoria desde el chat.",
+          "phase": "runtime",
+          "installed_bytes": null
+        },
+        {
+          "id": "local_memory",
+          "description": "La memoria local guarda tu conocimiento y los archivos originales.",
+          "phase": "instance",
+          "installed_bytes": null
+        },
+        {
+          "id": "semantic_dependencies",
+          "description": "Las bibliotecas de búsqueda permiten ejecutar el modelo en tu ordenador.",
+          "phase": "semantic_dependencies",
+          "python_extra": "semantic",
+          "dependencies": [
+            "fastembed==0.7.4",
+            "numpy>=1.24,<2"
+          ],
+          "installed_bytes": null
+        },
+        {
+          "id": "semantic_model",
+          "description": "El modelo local encuentra ideas aunque uses otras palabras.",
+          "phase": "semantic_model",
+          "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "installed_bytes": null
+        },
+        {
+          "id": "semantic_index",
+          "description": "El índice organiza tu memoria para buscar por significado.",
+          "phase": "semantic_index",
+          "installed_bytes": null,
+          "completion": {
+            "enabled": true,
+            "prepared": true,
+            "pending": 0,
+            "building_model": null
+          }
+        }
+      ],
+      "platforms": [
+        "Windows",
+        "Darwin"
+      ],
+      "portable_media": true,
+      "platform_components": {
+        "Windows": [
+          {
+            "id": "pdf_ocr",
+            "phase": "extractor",
+            "description": "Lector PDF y OCR local de imágenes",
+            "python_extra": "media",
+            "dependencies": [
+              "pypdfium2>=4.30,<6",
+              "rapidocr-onnxruntime==1.4.4",
+              "opencv-python<4.12"
+            ],
+            "installed_bytes": null
+          },
+          {
+            "id": "audio_model",
+            "phase": "extractor",
+            "description": "Modelo local de transcripción de audio",
+            "model": "Systran/faster-whisper-small",
+            "dependencies": [
+              "faster-whisper==1.2.1",
+              "av>=11,<19"
+            ],
+            "installed_bytes": null
+          }
+        ]
+      },
+      "historical_validation": {
+        "runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
+        "source_commit": "bff95ab30f47047907f7ec61a1c473a1c588028b",
+        "status": "automated_checks_passed_with_open_acceptance_conditions",
+        "local_suite": {
+          "tests": 410,
+          "skipped": 0
+        },
+        "ci_summary": "Runtime CI passed on Windows and macOS with 402 of 410 cases executed per job and 8 optional skips. Prepared-encoder Portability passed on both with 409 of 410 cases executed and one unavailable installed-baseline skip. Acceptance jobs were skipped.",
+        "quality_comparison": {
+          "status": "failed",
+          "paired_cases": 12,
+          "inferior_pairs": 3,
+          "critical_new_content_issue": true
+        },
+        "native_clients": {
+          "status": "partial",
+          "invocations": 6,
+          "output_threshold_exceeded_by": 3006,
+          "complete_native_hooks_or_service": false,
+          "antigravity_acceptance": "not verified"
+        },
+        "isolated_bootstrap": {
+          "status": "incomplete",
+          "completed": [
+            "runtime",
+            "semantic_dependencies",
+            "extractor"
+          ],
+          "pending": [
+            "instance",
+            "setup",
+            "onboarding",
+            "semantic_model",
+            "semantic_index",
+            "sync"
+          ],
+          "service_created": false
+        },
+        "soak_48h": {
+          "status": "incomplete",
+          "scope": "isolated local peers; no system service or two physical computers"
+        },
+        "upgrade_restore": "pending",
+        "evidence": "https://github.com/icarrillomartos/second-brain/blob/main/docs/evidence/next54/README.md",
+        "record_kind": "historical_validation",
+        "historical_runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af"
+      },
+      "validation": {
+        "runtime_sha256": "d6232e1b327c5ef83bda827d15ae1540aba8bf9539a5386b67f39608aae24d50",
+        "status": "local_suite_passed_with_open_acceptance_conditions_ci_pending",
+        "local_suite": {
+          "tests": 420,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 8,
+          "evidence": "https://github.com/icarrillomartos/second-brain/blob/main/docs/evidence/next54/tests-summary.json"
+        },
+        "ci_summary": "CI has not yet run for the corrected runtime. The previous Windows/macOS CI result is preserved under historical_validation.",
+        "quality_comparison": {
+          "status": "historical_failed_not_retested_after_runtime_change",
+          "paired_cases": 12,
+          "inferior_pairs": 3,
+          "critical_new_content_issue": true
+        },
+        "native_clients": {
+          "status": "historical_partial_not_retested_after_runtime_change",
+          "historical_runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
+          "invocations": 6,
+          "output_threshold_exceeded_by": 3006,
+          "complete_native_hooks_or_service": false,
+          "antigravity_acceptance": "not verified"
+        },
+        "isolated_bootstrap": {
+          "status": "pending_retest_after_runtime_change",
+          "historical_runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
+          "service_created": false
+        },
+        "soak_48h": {
+          "status": "interrupted_historical_only",
+          "historical_runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
+          "observed_seconds": 29468.063225541962,
+          "attributed_samples": 492,
+          "excluded_tail_samples": 2,
+          "passed_48_hours": false,
+          "transfer_duration_to_current_runtime": false
+        },
+        "upgrade_restore": "pending",
+        "evidence": "https://github.com/icarrillomartos/second-brain/blob/main/docs/evidence/next54/README.md"
+      }
+    },
+    {
+      "version": "5.3.0",
+      "channel": "historical",
+      "recommended": false,
       "commit": "bb61383f17172dac9a358a84280e4e183ca0d796",
-      "archive": "../documentacion/descargas/second-brain-5.3.0-fuente.zip",
+      "archive": "https://github.com/icarrillomartos/second-brain/releases/download/5.3.0/second-brain-5.3.0-fuente.zip",
       "bytes": 274918,
       "sha256": "05589ed9e61d7002b80bcfaa408f9a18beec187122712409f69ffc643e055813",
       "source_manifest": "SOURCE.json",
@@ -36,7 +227,7 @@
       "extractor": "Windows: PDFium + RapidOCR + Whisper small CPU; macOS: Apple extractor",
       "semantic_extra": "required; included in every Next installation",
       "gui_installer": false,
-      "release_gate": "pre_publication_reviewed; public bytes and visibility are verified after deployment",
+      "release_gate": "historical_5.3_release_verified; not 5.4 evidence",
       "public_distribution": "ready_for_publication",
       "required_components": [
         {
@@ -236,6 +427,15 @@
         "channel": "stable",
         "requires_explicit_opt_in": false,
         "validation": "Isolated Mac fixture: identity, profile, events and original hashes preserved, repeated setup, edited config rejection and rollback copy. Windows cannot run the old runtime; prepare new runtime on target and verify recovered instance. Semantic pipeline requires explicit preparation from a valid local model copy and complete reindexing."
+      },
+      {
+        "from": "5.3.0",
+        "to": "5.4.0",
+        "instance_schema": 1,
+        "channel": "stable",
+        "automatic_upgrade_verified": false,
+        "requires_explicit_opt_in": true,
+        "validation": "No universal compatibility claim. An individually assessed, assisted transition may proceed only after a coherent backup, isolated-copy checks, exact root/UUID verification and explicit approval. Keep sync disabled while the 5.3 MCP worker is stopped and confirmed not to relaunch; enable only the 5.4 coordinator after the 5.4 client is verified. See docs/next54-install.md."
       }
     ],
     "migration_paths": [
@@ -248,5 +448,11 @@
     "unknown_path": "Stop and preserve current instance; never infer compatibility from version number."
   },
   "installation_flow": "agent_guided_url_then_local_mcp",
-  "graphical_installer": "retired_from_current_flow_by_product_decision_2026-12-13"
+  "graphical_installer": "retired_from_current_flow_by_product_decision_2026-12-13",
+  "publication_status": {
+    "version": "5.4.0",
+    "publication_authorized": true,
+    "technical_acceptance_passed": false,
+    "open_conditions": "See docs/evidence/next54/README.md; publication authorization does not change acceptance evidence."
+  }
 }

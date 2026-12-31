@@ -15,6 +15,7 @@ from second_brain.api import Brain
 from second_brain.store import Store, canonical, blob_ids
 from second_brain.store import BrainError
 from second_brain.sync import restore
+from second_brain.coordinator import SyncCoordinator
 
 EMPTY = {"memory_refs": [], "memory_empty_reason": "Sin memoria previa", "gaps": [], "external_refs": []}
 CRITERIA = [{"id": "brief", "description": "Una página"}]
@@ -27,14 +28,23 @@ class ContinuityTest(unittest.TestCase):
         Store.create(self.base / "a").close()
         self.a = Brain(self.base / "a")
         self.opened = [self.a]
+        self.coordinators = []
 
     def tearDown(self):
+        for coordinator in self.coordinators:
+            coordinator.close()
         for brain in self.opened:
             brain.store.close()
         self.temp.cleanup()
 
     def brain(self, root):
         brain = Brain(root); self.opened.append(brain); return brain
+
+    def coordinator(self, store):
+        coordinator = SyncCoordinator(store.root)
+        coordinator.start()
+        self.coordinators.append(coordinator)
+        return coordinator
 
     def delivered_job(self, brain):
         brain.context(model="m-a")
@@ -51,8 +61,14 @@ class ContinuityTest(unittest.TestCase):
         remote = self.base / "remote"
         self.a.sync.configure("folder", str(remote), "Autorizo la copia de prueba")
         job, receipt = self.delivered_job(self.a)
+        self.coordinator(self.a.store)
         delivery = self.a.deliver(receipt["entity"], wait_seconds=5)
-        self.assertEqual(delivery["remote"]["state"], "verified")
+        self.assertEqual(delivery["remote"]["state"], "pending")  # configured-folder presence is not provider proof
+        self.assertTrue(delivery["remote"]["events_acknowledged"])
+        self.assertTrue(delivery["remote"]["last_sync"]["events_verified"])
+        self.assertTrue(delivery["remote"]["last_sync"]["inbound_complete"])
+        for artifact in delivery["artifacts"]:
+            self.assertEqual(Path(artifact["path"]).read_bytes(), self.a.store.read_blob(artifact["sha256"]))
         self.assertNotIn("nube", delivery["remote"]["statement"].split("no prueba")[0])
         # R1: the other computer sees the job and its next action at begin; R2: nobody asked to sync.
         recovered = restore(self.base / "b", "folder", str(remote), "Recuperar en el otro equipo")
@@ -81,15 +97,19 @@ class ContinuityTest(unittest.TestCase):
         self.a.sync.run()
         restore(self.base / "b", "folder", str(remote), "Recuperar")
         b = self.brain(self.base / "b")
+        service_b = self.coordinator(b.store)
         b.context()
         left = self.a.store.put(note["entity"], "source", {**note["payload"], "title": "Idea (A)"}, note["id"])
         right = b.store.put(note["entity"], "source", {**note["payload"], "title": "Idea (B)"}, note["id"])
         self.a.sync.run()
+        refresh = service_b.request("fixture conflict import", priority=True)
+        self.assertEqual(service_b.wait(refresh["request_id"], 5)["status"], "complete")
         opening = b.context()
         self.assertEqual(set(opening["conflicts"][note["entity"]]), {left["id"], right["id"]})
         self.assertIn("reconcilia", opening["next"].lower())
         # R3: the conflict does not stop other work on either side.
         other = b.memory.capture(title="Otra", author="Ana", role="user", scope=["notas"], text="Sigue trabajando.")
+        self.a.sync.run()
         self.assertEqual(self.a.context()["conflicts"].keys(), {note["entity"]})
         self.a.memory.capture(title="Y otra", author="Ana", role="user", scope=["notas"], text="También en A.")
         merged = b.resolve(note["entity"], sorted([left["id"], right["id"]]), {**note["payload"], "title": "Idea (A y B)"}, "Se conservan ambas aportaciones")
@@ -163,7 +183,12 @@ class ContinuityTest(unittest.TestCase):
         remote = self.base / "data.git"
         subprocess.run(["git", "init", "--bare", "-b", "main", str(remote)], check=True, capture_output=True)
         self.a.sync.configure("git", str(remote), "Repositorio de prueba")
-        self.assertEqual(self.a.deliver(receipt["entity"], wait_seconds=20)["remote"]["state"], "verified")
+        self.coordinator(self.a.store)
+        delivered = self.a.deliver(receipt["entity"], wait_seconds=20)
+        self.assertEqual(delivered["remote"]["state"], "pending")
+        self.assertTrue(delivered["remote"]["events_acknowledged"])
+        self.assertTrue(delivered["remote"]["last_sync"]["events_verified"])
+        self.assertTrue(Path(delivered["artifacts"][0]["path"]).is_file())
         remote.rename(self.base / "unavailable.git")
         self.a.memory.capture(title="Nuevo", author="Ana", role="user", scope=["notas"], text="Cambio sin remoto.")
         started = time.monotonic()
@@ -208,7 +233,13 @@ class ContinuityTest(unittest.TestCase):
         # last_sync says verified, but the receipt was sealed after it: with no wait, honesty requires pending.
         quick = self.a.deliver(receipt["entity"], wait_seconds=0)
         self.assertEqual(quick["remote"]["state"], "pending"); self.assertFalse(quick["remote"]["events_acknowledged"])
-        self.assertEqual(self.a.deliver(receipt["entity"], wait_seconds=20)["remote"]["state"], "verified")
+        self.coordinator(self.a.store)
+        delivered = self.a.deliver(receipt["entity"], wait_seconds=20)
+        self.assertEqual(delivered["remote"]["state"], "pending")
+        self.assertTrue(delivered["remote"]["events_acknowledged"])
+        self.assertTrue(delivered["remote"]["last_sync"]["events_verified"])
+        self.assertTrue(delivered["remote"]["last_sync"]["inbound_complete"])
+        self.assertTrue(Path(delivered["artifacts"][0]["path"]).is_file())
         # A delivery whose original has not arrived is pending on the other computer, and says why.
         restore(self.base / "b", "git", str(remote), "Recuperar", vault=self.base / "b-vault")
         b = self.brain(self.base / "b"); b.context()

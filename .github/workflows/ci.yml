@@ -2,7 +2,11 @@ name: Runtime checks
 on: [push, pull_request, workflow_dispatch]
 jobs:
   runtime:
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -12,6 +16,13 @@ jobs:
       - run: python scripts/check-docs.py
       - run: python examples/run_case.py
       - run: python scripts/benchmark-retrieval.py
+      - run: python scripts/check-large-resource.py --size-mib 1024 --output build/large-resource.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: next54-runtime-${{ matrix.os }}
+          path: build/large-resource.json
+          if-no-files-found: warn
   acceptance:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest

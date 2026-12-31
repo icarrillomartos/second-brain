@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Prueba local, sintética y temporal del runtime instalado. No toca instancias existentes.
-Ejecutar con el Python del entorno instalado: python verificar-instalacion.py --version 5.3.0
+Ejecutar con el Python del entorno instalado: python verificar-instalacion.py --version 5.4.0
 """
 import argparse,json,os,queue,threading,subprocess,sys,tempfile
 from pathlib import Path
 
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--version',default='5.3.0')
+parser.add_argument('--version',default='5.4.0')
 args=parser.parse_args()
 with tempfile.TemporaryDirectory(prefix='second-brain-verificacion-') as folder:
     base=Path(folder);root=base/'instancia';vault=base/'originales'

@@ -1,0 +1,16 @@
+{
+  "duration_required_seconds": 172800,
+  "excluded_gap_seconds": 0,
+  "failures": [],
+  "finished_at": null,
+  "last_sample_at": "2026-12-31T10:37:43.550438+00:00",
+  "model_calls": 0,
+  "observed_seconds": 90.1450023750076,
+  "restarts": 3,
+  "runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
+  "samples": 10,
+  "schema": 1,
+  "scope": "two_isolated_local_peers_not_two_physical_computers",
+  "started_at": "2026-12-31T10:36:09.596023+00:00",
+  "status": "probe_completed_not_48h"
+}

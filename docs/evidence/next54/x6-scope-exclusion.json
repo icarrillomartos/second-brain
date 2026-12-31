@@ -1,0 +1,7 @@
+{
+  "kind": "scope_exclusion",
+  "status": "excluded_as_approved",
+  "requirement": "X6",
+  "implemented": false,
+  "scope_basis": "Approved scope defers a remote central server, mobile/team operation, remote learning receiver and public procedures catalogue; adds no Linux or Windows ARM support promise, new licence grant or approximate search without evidence."
+}

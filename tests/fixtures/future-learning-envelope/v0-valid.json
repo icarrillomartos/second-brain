@@ -1,0 +1,65 @@
+{
+  "schema": "future-learning-envelope/0",
+  "id": "2026-01-15-demo-orden",
+  "origin": {
+    "client": "codex",
+    "thread": "hilo ficticio de formato",
+    "project": "proyecto-ficticio",
+    "date": "2026-01-15",
+    "role": "worker",
+    "authentication": {
+      "state": "unverified_claim",
+      "method": null
+    }
+  },
+  "request": {
+    "requested_by": "Persona Ejemplo",
+    "request_id": "fixture-request-01",
+    "authorized_scope": [
+      "proyecto-ficticio"
+    ]
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "role": "person_literal",
+      "name": "persona.txt",
+      "text": "Para esta prueba, conserva el orden original de los pasos.",
+      "sha256": "346a6360e04216e7edd11f4a8e092ff3d97e21b1444dc0c0bb2817ce56bd821f"
+    },
+    {
+      "id": "S02",
+      "role": "agent_reported",
+      "name": "relato.txt",
+      "text": "En el ejemplo ficticio, reordenar los pasos hizo que faltara una comprobación.",
+      "sha256": "3298bb0d70e55f032720499cb314c976408915d4e0f10fedb06d3c8e7729fd69"
+    }
+  ],
+  "proposals": [
+    {
+      "id": "P01",
+      "title": "En esta prueba se conserva el orden de los pasos",
+      "body": "Para el procedimiento ficticio de esta prueba, mantener el orden original conserva la comprobación observada.",
+      "scope": [
+        "proyecto-ficticio"
+      ],
+      "conditions": {
+        "problem": "La versión reordenada omitió una comprobación.",
+        "tried": "Se probó una secuencia reordenada.",
+        "worked": "La secuencia original conservó la comprobación.",
+        "repeat_when": "Solo al repetir este procedimiento ficticio con los mismos pasos.",
+        "not_applicable_when": "No se ha probado en otros procedimientos."
+      },
+      "citations": [
+        {
+          "source_id": "S01",
+          "quote": "conserva el orden original de los pasos."
+        },
+        {
+          "source_id": "S02",
+          "quote": "reordenar los pasos hizo que faltara una comprobación."
+        }
+      ]
+    }
+  ]
+}

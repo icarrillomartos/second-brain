@@ -1,0 +1,54 @@
+{
+  "kind": "native_cli_cohort_independent_review",
+  "runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
+  "status": "observed_partial_with_budget_exceeded",
+  "invocations": 6,
+  "clients": [
+    "Codex CLI",
+    "Claude Code"
+  ],
+  "functional_observations": [
+    "Both clients preserved newly captured literal correction sources and matching quote notes.",
+    "Generated paraphrase notes used assistant attribution in the observed writes.",
+    "Both cold continuations recovered their own prior work and receipt and retained distinct project conditions.",
+    "All seven stored receipt artifact hashes and sizes verified."
+  ],
+  "limits": [
+    "First phase began empty and does not demonstrate retrieval of previous knowledge.",
+    "Preference text was retained without an active preference entity; cold-turn source reading was not fully registered for every support.",
+    "Two Claude final answers reformatted or rewrote the complete saved response; underlying draft facts were retained.",
+    "One Claude correction receipt omitted direct memory references to the new correction despite its separate preservation.",
+    "Recovered argument errors remain recorded; exit0 is not acceptance.",
+    "No complete native hooks, graphical-client, service, Antigravity or production acceptance."
+  ],
+  "usage": {
+    "input_including_cache": 1348305,
+    "output": 23006,
+    "output_threshold": 20000,
+    "output_excess": 3006,
+    "output_before_last_invocation": 18232,
+    "calls_after_excess": 0,
+    "claude_input_uncached": 48,
+    "claude_cache_creation": 71627,
+    "claude_cache_read": 640109,
+    "claude_cost_usd_reported": 0.02882529,
+    "codex_cost_usd": "unavailable"
+  },
+  "historical_39e6_results_preserved": true,
+  "historical_r17_status": "failed",
+  "release_approved": false,
+  "private_review_sha256": "62fe4223cff4b1b5d964e88690d6076b3d7aa4ad1ccf9fe7dd01489d9702ac6d",
+  "privacy": "No scenario names, dates, source contents, answers, entity IDs, private paths or session UUIDs included.",
+  "source_commit": "bff95ab30f47047907f7ec61a1c473a1c588028b",
+  "protocol_sha256": "e1aa1c297a617594857a64ac67a5a6385cf40f60cda9c17754576ad9b4fe62a1",
+  "models": {
+    "codex_requested": "gpt-6-luna",
+    "codex_backend_identity": "unreported",
+    "claude_reported": "claude-haiku-5-5",
+    "effort_requested": "low"
+  },
+  "client_versions": {
+    "codex": "0.180.0-alpha.5.1",
+    "claude": "2.1.358"
+  }
+}

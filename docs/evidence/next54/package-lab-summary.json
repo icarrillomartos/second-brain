@@ -1,0 +1,74 @@
+{
+  "status": "isolated_lab_verified",
+  "release_gate": "not_passed",
+  "source_commit": "bff95ab30f47047907f7ec61a1c473a1c588028b",
+  "runtime_fingerprint_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
+  "source_archive": {
+    "version": "5.4.0",
+    "sha256": "674b9b7093949b44f43bdb989efbdde55eaba099436a60ac2bace0f18db0177b",
+    "bytes": 344466,
+    "independent_builds": 2,
+    "byte_identical": true,
+    "source_manifest_module_count": 31,
+    "source_manifest_file_count": 102,
+    "license_directory_file_count": 55,
+    "inventory_notice_count": 52,
+    "candidate_document_count": 6,
+    "additional_product_document_count": 3,
+    "notice_and_source_hash_parity": true,
+    "source_commit_content_verified": true
+  },
+  "bootstrap": {
+    "transport": "HTTP loopback only",
+    "channel": "experimental",
+    "python": "3.12.16",
+    "install_exit_code": 0,
+    "installed_version": "5.4.0",
+    "installed_commit": "bff95ab30f47047907f7ec61a1c473a1c588028b",
+    "installation_status": "incomplete",
+    "completed_phases": [
+      "runtime",
+      "semantic_dependencies",
+      "extractor"
+    ],
+    "manual_pending_phases": [
+      "instance",
+      "setup",
+      "onboarding",
+      "semantic_model",
+      "semantic_index",
+      "sync"
+    ],
+    "semantic_model_download_attempted": false,
+    "semantic_index_built": false,
+    "user_service_or_launch_agent_created": false,
+    "loopback_server_stopped": true
+  },
+  "fictional_instance_smoke": {
+    "initialized_from_installed_runtime": true,
+    "read_only_cli_begin": true,
+    "read_only_cli_read": true,
+    "cli_unicode_round_trip": true,
+    "mcp_server_version": "5.4.0",
+    "mcp_tool_count": 6,
+    "read_only_mcp_begin": true,
+    "read_only_mcp_read": true,
+    "mcp_unicode_round_trip": true
+  },
+  "tests": {
+    "test_source_package": {
+      "passed": 3,
+      "failed": 0
+    },
+    "package_manifest_hashes": {
+      "passed": 102,
+      "failed": 0
+    }
+  },
+  "limits": [
+    "Synthetic local fixture only; no real memory or user client was opened.",
+    "No model was downloaded or indexed, and no service or LaunchAgent was created.",
+    "Installer status remains incomplete; setup, onboarding and sync are manual pending.",
+    "This lab does not pass release gates or verify Windows, native clients, TCC, or the 48-hour observation."
+  ]
+}

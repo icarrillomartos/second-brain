@@ -1,0 +1,10 @@
+{
+  "scope": ["fixture/topic"],
+  "source_title": "Fixture de consulta",
+  "source_text": "La entrega ficticia debe conservar la excepción: solo se publica después de revisar el dato.",
+  "note_title": "Condición de publicación",
+  "note_body": "Solo se publica después de revisar el dato.",
+  "preference_title": "Preferencia de entrega",
+  "preference_body": "Revisar el dato antes de publicar.",
+  "explanation": "Declaración ficticia en la fuente de prueba."
+}

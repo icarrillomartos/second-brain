@@ -1,0 +1,34 @@
+{
+  "checks": {
+    "bounded_python_allocations": true,
+    "cancelled_without_partial_final": true,
+    "candidate_unchanged": true,
+    "disk_full_preserves_source": true,
+    "exact_materialization": true,
+    "exact_original": true,
+    "human_edit_never_overwritten": true,
+    "integrity": true,
+    "offline_original_readable": true,
+    "offline_original_saved": true,
+    "promoted_after_vault_returns": true,
+    "queue_not_deleted_to_hide_pending": true
+  },
+  "cloud_verification": false,
+  "elapsed_seconds": 22.714199124951847,
+  "model_calls": 0,
+  "passed": true,
+  "process_peak_rss_bytes": 68239360,
+  "python": "3.12.16",
+  "python_tracemalloc_peak_bytes": 10707704,
+  "runtime_sha256": "a1853b81b9af2ae3b790e3e964e98f805e2fe406756ed1eaae82cad26ee99fe0",
+  "source_bytes": 3221225472,
+  "synthetic_only": true,
+  "system": "Darwin",
+  "binding_note": "Measured runtime identity preserved; subsequent changes were nullable-enum validation and the soak observer. Resource implementation is unchanged.",
+  "resource_files": {
+    "second_brain/resources.py": "7fe1ac98f059c10addadd2bc6ca904d94a2c0f70c51441d828276f01903ab251",
+    "second_brain/store.py": "8831dfcb850451d6d2a0fd3a8c685d2af050b2cd846b351a9e85cf8e8c331a7e",
+    "second_brain/memory.py": "008aab39e337fb4e35754a8bb0d3091f7ee42bf17a0478c407f555723411ab8b",
+    "second_brain/portability.py": "c4d6a78360f016b8909cb5ee3d82237ef1892968f6303b5b2235c64d1c69d559"
+  }
+}

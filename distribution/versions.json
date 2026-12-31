@@ -4,6 +4,18 @@
   "scope": "Versiones documentadas por releases, etiquetas y revisiones Git conservadas; no se inventan fechas de lanzamiento para candidatos o etiquetas sin release.",
   "versions": [
     {
+      "version": "5.4.0",
+      "date": "2026-12-31",
+      "status": "stable",
+      "date_basis": "Fecha de publicación en GitHub; se actualizará a la fecha observada al publicar.",
+      "changes": [
+        "Consolidación de memoria, encargos y entrega; la corrección literal nueva debe estar respaldada por una fuente citada.",
+        "Coordinación de sincronización con intención durable, bloqueo explícito de resultados desconocidos y continuidad local.",
+        "Instalación desde manifiesto y documentación de ciclo de vida por cliente.",
+        "La publicación está autorizada con límites: R17 sigue fallida, la cohorte nativa es parcial y la observación de 48 horas del runtime anterior se interrumpió y no se transfiere al runtime corregido."
+      ]
+    },
+    {
       "version": "5.3.0",
       "date": "2026-12-13",
       "status": "stable",

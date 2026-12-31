@@ -8,14 +8,16 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 path = root / "docs/requirements/status.json"
 if not path.is_file():
-    print(json.dumps({"release_allowed": False, "problems": ["Falta el estado completo de aceptación"]}))
+    print(json.dumps({"release_allowed": False, "technical_acceptance_passed": False,
+                      "publication_authorized": False,
+                      "problems": ["Falta el estado completo de aceptación"]}))
     sys.exit(1)
-status = json.loads(path.read_text())
+status = json.loads(path.read_text(encoding="utf-8"))
 problems = []
 required = {"SB-%02d" % i for i in range(1, 27)} | {"DOC-%02d" % i for i in range(1, 8)}
 required |= {"SEM-%02d" % i for i in range(1,6)}
 version_match = re.search(r"(?m)^version\s*=\s*['\"](\d+)\.(\d+)\.(\d+)(?:[-+][^'\"]*)?['\"]\s*$",
-                         (root / "pyproject.toml").read_text())
+                         (root / "pyproject.toml").read_text(encoding="utf-8"))
 candidate = tuple(int(part) for part in version_match.groups()) if version_match else None
 if candidate and candidate >= (5, 2, 0):
     required |= {"AG-%02d" % i for i in range(1, 6)}
@@ -43,7 +45,7 @@ for item in status.get("user_deferrals", []):
         if item.get("quote") == accepted["quote"] and item.get("question_scope") == accepted["question_scope"]:
             manual_deferral_ids |= accepted["rows"] & set(item.get("requirements_with_deferred_portion", []))
 deferral = bool(manual_deferral_ids)
-manifest = json.loads((root / "docs/evidence/source-manifest.json").read_text())
+manifest = json.loads((root / "docs/evidence/source-manifest.json").read_text(encoding="utf-8"))
 for name, expected in manifest["files"].items():
     file = root / name
     if not file.is_file() or hashlib.sha256(file.read_bytes()).hexdigest() != expected:
@@ -83,7 +85,7 @@ for key in sorted(required):
 benchmark_path = root / ('docs/evidence/official-release/semantic-5.3.json'
                          if candidate and candidate >= (5, 3, 0) else 'docs/evidence/semantic/minilm.json')
 if benchmark_path.is_file():
-    benchmark = json.loads(benchmark_path.read_text())
+    benchmark = json.loads(benchmark_path.read_text(encoding="utf-8"))
     summary = {(r['split'],r['type'],r['strategy']):r for r in benchmark['summary']}
     baseline = summary.get(('independent','paraphrase','lexical'),{})
     hybrid = summary.get(('independent','paraphrase','hybrid'),{})
@@ -95,5 +97,43 @@ if benchmark_path.is_file():
             problems.append('Semantic fixture changed after evaluation: '+filename)
 else:
     problems.append('Missing observed semantic benchmark')
-print(json.dumps({"release_allowed": not problems, "deferred_to_user_not_passed": deferred, "problems": problems}, ensure_ascii=False, indent=2))
-sys.exit(1 if problems else 0)
+next54_problems = []
+next54_passed = None
+if candidate and candidate >= (5, 4, 0):
+    sys.path.insert(0, str(root))
+    from second_brain.release_evidence import check_next54
+    current = check_next54(root)
+    next54_passed = current["passed"]
+    next54_problems = current["problems"]
+    problems.extend(next54_problems)
+
+if candidate == (5, 4, 0):
+    from release_authorization import evaluate_54_publication
+    # A user authorization can account for named acceptance conditions only.
+    # Source-manifest mismatches remain unconditional integrity failures.
+    integrity_prefix = "La evidencia corresponde a otro contenido: "
+    integrity_problems = [item for item in problems if item.startswith(integrity_prefix)]
+    observed_open_conditions = [item for item in problems if not item.startswith(integrity_prefix)]
+    decision = evaluate_54_publication(
+        root, "5.4.0", current["runtime_sha256"], observed_open_conditions)
+    hard_problems = integrity_problems + decision["problems"]
+    release_allowed = bool(decision["authorized"] and not integrity_problems)
+    result = {
+        "release_allowed": release_allowed,
+        "publication_authorized": bool(decision["authorized"]),
+        "technical_acceptance_passed": bool(next54_passed and not observed_open_conditions),
+        "runtime_sha256": current["runtime_sha256"],
+        "deferred_to_user_not_passed": deferred,
+        "open_conditions": decision.get("open_conditions", observed_open_conditions),
+        "problems": hard_problems if release_allowed else hard_problems + observed_open_conditions,
+    }
+else:
+    result = {
+        "release_allowed": not problems,
+        "publication_authorized": False,
+        "technical_acceptance_passed": not problems,
+        "deferred_to_user_not_passed": deferred,
+        "problems": problems,
+    }
+print(json.dumps(result, ensure_ascii=False, indent=2))
+sys.exit(0 if result["release_allowed"] else 1)

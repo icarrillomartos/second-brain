@@ -1,0 +1,45 @@
+{
+  "kind": "local_regression_suite",
+  "status": "passed",
+  "runtime_sha256": "d6232e1b327c5ef83bda827d15ae1540aba8bf9539a5386b67f39608aae24d50",
+  "python": "3.12.16",
+  "system": "Darwin",
+  "tests": 420,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 8,
+  "seconds": 21.283,
+  "skip_categories": {
+    "baseline_5_3_unavailable": 1,
+    "prepared_model_not_downloaded": 4,
+    "optional_numpy_extra_unavailable": 3
+  },
+  "targeted_sync_tests": 48,
+  "targeted_sync_failures": 0,
+  "targeted_sync_skipped": 0,
+  "targeted_sync_seconds": 8.196,
+  "owner_startup_review": "Independent review passed: 5/5 directed cases, original startup behavior mutation fails the observer regression.",
+  "owner_startup_review_sha256": "6b11ddb1ee80676d91f5197e51da34a1bcd15d6af0681c06ebd02f6f2a258828",
+  "previous_runtime_summary": "docs/evidence/next54/tests-summary-8692.json",
+  "previous_runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
+  "raw_log_sha256": "eebd0c68cbdf43838def10e07b9143272e17caeb8f296c2ad54d6639f51344c2",
+  "raw_log_private": "next54-publish-now/full-suite-d6232e1.log",
+  "test_definitions_sha256": "5c6569f3b426bda000490151da746c74f0ade954b7f8c572fc9605be40a2e103",
+  "test_definitions_encoding": "SHA-256 of UTF-8 compact sorted JSON mapping relative test paths to SHA-256",
+  "limits": [
+    "Native application behavior and launchd are separate checks",
+    "Cross-platform CI observations retain their own source commits",
+    "A passing unit suite does not pass the release gate",
+    "The 8692 soak is historical and interrupted; no time is transferred to this runtime"
+  ],
+  "owner_startup_review_record": "Private independent review; SHA-256 6b11ddb1ee80676d91f5197e51da34a1bcd15d6af0681c06ebd02f6f2a258828",
+  "post_suite_regression": {
+    "test_file": "tests/test_release_identity.py",
+    "test_file_sha256": "a552a04753ad070ed9e8089b33f8f360bdcdb4ddb56792331a20bb3f5e5e00e6",
+    "tests": 3,
+    "failures": 0,
+    "skipped": 0,
+    "note": "Run after the 420-test suite; this test-definition change is not represented as part of the full-suite run."
+  },
+  "test_definitions_sha256_scope": "Hash identifies test files present during the 420-test full-suite run. The later 3-test release-identity check is recorded separately above."
+}

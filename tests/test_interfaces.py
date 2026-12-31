@@ -8,6 +8,7 @@ from pathlib import Path
 from second_brain.store import Store, BrainError
 from second_brain.api import Brain
 from second_brain.mcp import Server, serve, tools_list
+from second_brain.contracts import operation_schema, validate
 from second_brain.setup import setup
 from second_brain.sync import Sync, restore
 
@@ -46,8 +47,10 @@ class InterfacesTest(unittest.TestCase):
             self.brain.call("memory", "capture", {"shell": "bad"})
 
     def test_note_vocabulary_is_discoverable_and_bad_call_is_repairable(self):
-        memory = next(t for t in tools_list() if t["name"] == "sb_memory")
-        categories = memory["inputSchema"]["properties"]["data"]["properties"]["category"]["enum"]
+        memory = next(t for t in tools_list(routes=self.brain.routes()) if t["name"] == "sb_memory")
+        note_schema = next(branch["properties"]["data"] for branch in memory["inputSchema"]["oneOf"]
+                           if branch["properties"]["operation"]["const"] == "note")
+        categories = note_schema["properties"]["category"]["enum"]
         self.assertIn("user_position", categories)
         self.assertIn("question", categories)
         source = self.brain.memory.capture(title="Mi pregunta", author="Ana", role="user", scope=["writing"], text="No tengo clara mi postura.")
@@ -63,6 +66,87 @@ class InterfacesTest(unittest.TestCase):
         data["category"] = "user_position"
         self.assertFalse(server.handle(request)["result"]["isError"])
         self.assertEqual(len(self.brain.store.all("note")), 1)
+
+    def test_tools_list_advertises_exact_fields_for_observed_operations(self):
+        tools = {tool["name"]: tool for tool in tools_list(routes=self.brain.routes())}
+        observed = {
+            "sb_context": {"begin": ("note",), "help": ("entity",)},
+            "sb_memory": {"orient": ("request", "context_mode"),
+                          "read_many": ("context_mode",), "brief": ("requests",)},
+            "sb_work": {"seal": ("mode",)},
+        }
+        for tool_name, operations in observed.items():
+            branches = tools[tool_name]["inputSchema"]["oneOf"]
+            for operation, rejected_fields in operations.items():
+                branch = next(item for item in branches
+                              if item["properties"]["operation"]["const"] == operation)
+                data = branch["properties"]["data"]
+                self.assertEqual(data["additionalProperties"], False, (tool_name, operation))
+                for field in rejected_fields:
+                    self.assertNotIn(field, data["properties"], (tool_name, operation, field))
+
+        orient = next(item["properties"]["data"] for item in tools["sb_memory"]["inputSchema"]["oneOf"]
+                      if item["properties"]["operation"]["const"] == "orient")
+        self.assertIn("queries", orient["required"])
+        self.assertEqual(orient["properties"]["queries"]["type"], "array")
+        read_many = next(item["properties"]["data"] for item in tools["sb_memory"]["inputSchema"]["oneOf"]
+                         if item["properties"]["operation"]["const"] == "read_many")
+        self.assertIn("requests", read_many["required"])
+        self.assertEqual(read_many["properties"]["requests"]["type"], "array")
+
+    def test_tools_list_defaults_to_full_description_and_keeps_experimental_schemas(self):
+        tools = {item["name"]: item for item in tools_list(routes=self.brain.routes())}
+        memory = tools["sb_memory"]["description"]
+        self.assertIn("Habitual retrieval", memory)
+        self.assertIn("brief(request", memory)
+        self.assertIn("read_many(requests", memory)
+        self.assertIn("experimental explicit operations", memory)
+        self.assertIn("orient", memory)
+        self.assertIn("restricts results to the supplied scope", memory)
+        self.assertIn("prioritizes the supplied scope first without excluding other scopes", memory)
+        compact_tools = {item["name"]: item for item in tools_list(compact=True, routes=self.brain.routes())}
+        self.assertNotIn("brief(request", compact_tools["sb_memory"]["description"])
+        full_branches = tools["sb_memory"]["inputSchema"]["oneOf"]
+        self.assertEqual(full_branches, compact_tools["sb_memory"]["inputSchema"]["oneOf"])
+
+    def test_tools_list_contract_matches_every_dispatch_signature(self):
+        routes = self.brain.routes()
+        tools = {tool["name"][3:]: tool for tool in tools_list(routes=routes)}
+        self.assertEqual(set(tools), set(routes))
+        for group, operations in routes.items():
+            schema = tools[group]["inputSchema"]
+            self.assertEqual(schema["properties"]["operation"]["enum"], sorted(operations))
+            branches = {item["properties"]["operation"]["const"]: item
+                        for item in schema["oneOf"]}
+            self.assertEqual(set(branches), set(operations))
+            for operation, function in operations.items():
+                self.assertEqual(branches[operation]["properties"]["data"],
+                                 operation_schema(group, operation, function))
+
+    def test_server_rejects_fields_excluded_by_advertised_operation_contract(self):
+        server = Server(self.brain)
+        server.handle({"jsonrpc": "2.0", "id": 1, "method": "initialize"})
+        cases = [
+            ("sb_context", "begin", {"note": "wrong"}, "data.note"),
+            ("sb_memory", "orient", {"queries": ["test"], "request": "test"}, "data.request"),
+            ("sb_memory", "read_many", {"requests": [], "context_mode": "full"}, "data.context_mode"),
+            ("sb_work", "seal", {"job": "missing", "expected": None,
+                                   "memory_summary": "none", "mode": "quick"}, "data.mode"),
+        ]
+        for index, (name, operation, data, field) in enumerate(cases, 2):
+            reply = server.handle({"jsonrpc": "2.0", "id": index, "method": "tools/call",
+                                   "params": {"name": name, "arguments": {"operation": operation, "data": data}}})
+            error = reply["result"]["structuredContent"]["error"]
+            self.assertEqual(error["field"], field)
+
+    def test_nullable_enum_accepts_null_and_reports_invalid_values(self):
+        schema = {"type": ["string", "null"], "enum": ["active", None]}
+        validate(schema, None)
+        validate(schema, "active")
+        with self.assertRaises(BrainError) as caught:
+            validate(schema, "retired-ish")
+        self.assertIn("active", str(caught.exception))
+        self.assertIn("None", str(caught.exception))
 
     def test_onboarding_is_explicit_not_an_empty_search(self):
         self.assertEqual(self.brain.context()["onboarding"], "not_completed")

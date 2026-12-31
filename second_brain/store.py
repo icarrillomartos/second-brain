@@ -19,14 +19,24 @@ from pathlib import Path
 class BrainError(Exception):
     """A recoverable domain error, suitable for a conversational explanation."""
 
+    def __init__(self, message, *, code="invalid_input", field=None, recoverable=True, next_operation=None):
+        super().__init__(message)
+        self.code, self.field = code, field
+        self.recoverable, self.next_operation = recoverable, next_operation
+
+    def as_dict(self):
+        return {"code": self.code, "field": self.field, "why": str(self),
+                "recoverable": self.recoverable, "next_operation": self.next_operation}
+
 
 class Conflict(BrainError):
-    pass
+    def __init__(self, message, **kwargs):
+        super().__init__(message, code="conflict", next_operation="context.get", **kwargs)
 
 
-def require(condition, message):
+def require(condition, message, **details):
     if not condition:
-        raise BrainError(message)
+        raise BrainError(message, **details)
 
 
 def canonical(value):
@@ -75,15 +85,21 @@ INDEX_TABLES = ("search", "topics", "links", "cards", "scopes", "cites")
 
 
 class Store:
-    def __init__(self, root):
+    def __init__(self, root, readonly=False):
+        self.readonly = readonly
         self.root = Path(root).resolve()
         path = self.root / "instance.json"
         require(path.is_file(), "Esta instancia aún no está preparada. Usa el asistente de instalación.")
         self.config = json.loads(path.read_text(encoding="utf-8"))
         require(self.config.get("schema") == 1, "Versión de instancia no compatible; no se ha modificado.")
         self.vault = Path(self.config["vault"]).resolve()
-        self.db = sqlite3.connect(str(self.root / "state.sqlite3"), timeout=15, isolation_level=None)
+        db_path = self.root / "state.sqlite3"
+        self.db = sqlite3.connect(db_path.as_uri() + "?mode=ro" if readonly else str(db_path),
+                                  uri=readonly, timeout=15, isolation_level=None)
         self.db.row_factory = sqlite3.Row
+        if readonly:
+            self.db.execute("PRAGMA query_only=ON")
+            return  # never initialize, migrate, reindex or clean while querying
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.execute("PRAGMA synchronous=FULL")
         self.db.execute("PRAGMA foreign_keys=ON")
@@ -96,9 +112,11 @@ class Store:
             attempts INTEGER NOT NULL DEFAULT 0, error TEXT, acknowledged TEXT);
           CREATE TABLE IF NOT EXISTS local(key TEXT PRIMARY KEY,value TEXT NOT NULL);
           CREATE INDEX IF NOT EXISTS events_entity ON events(entity);
+          CREATE INDEX IF NOT EXISTS events_kind ON events(kind);
           CREATE VIRTUAL TABLE IF NOT EXISTS search USING fts5(entity UNINDEXED, title, body, tags,
             tokenize='unicode61 remove_diacritics 2');
           CREATE TABLE IF NOT EXISTS topics(topic TEXT NOT NULL,entity TEXT NOT NULL, PRIMARY KEY(topic,entity));
+          CREATE INDEX IF NOT EXISTS topics_entity ON topics(entity);
           CREATE TABLE IF NOT EXISTS links(source TEXT NOT NULL,target TEXT NOT NULL,relation TEXT NOT NULL,reason TEXT NOT NULL);
           CREATE INDEX IF NOT EXISTS links_source ON links(source);
           CREATE INDEX IF NOT EXISTS links_target ON links(target);
@@ -117,7 +135,7 @@ class Store:
                 for table in INDEX_TABLES:
                     self.db.execute("DELETE FROM " + table)
                 for event in self.all():
-                    self._index(event)
+                    self._index(event, clear_existing=False)
                 self.local("index_version", INDEX_VERSION)
 
     @classmethod
@@ -134,13 +152,26 @@ class Store:
                     "Los originales necesitan un almacén separado de la instancia, y la instancia no puede vivir dentro de él (Dropbox copiaría la base de datos abierta).")
             vault.mkdir(parents=True, exist_ok=True)
             config = {"schema": 1, "instance": instance_id or str(uuid.uuid4()), "device": str(uuid.uuid4()),
-                      "vault": str(vault), "created": now(), "sync": {"enabled": False}}
+                      "vault": str(vault), "created": now(), "sync": {"enabled": False},
+                      "delivery_policy": "vault", "learning_policy": "v2"}
             atomic(root / "instance.json", canonical(config))
             # Keep initialization serialized until SQLite schema/WAL exist too.
             return cls(root)
 
     def close(self):
         self.db.close()
+
+    @contextmanager
+    def snapshot(self):
+        """One read transaction across a compound query; no maintenance side effects."""
+        nested = self.db.in_transaction
+        if not nested:
+            self.db.execute("BEGIN")
+        try:
+            yield
+        finally:
+            if not nested:
+                self.db.execute("ROLLBACK")
 
     def integrity(self):
         """Check a fresh read snapshot, including all reported failures.
@@ -162,6 +193,7 @@ class Store:
 
     @contextmanager
     def transaction(self):
+        require(not self.readonly, "La sesión solo admite consultas.", code="read_only")
         nested = self.db.in_transaction
         savepoint = "sb_" + uuid.uuid4().hex
         self.db.execute("SAVEPOINT " + savepoint if nested else "BEGIN IMMEDIATE")
@@ -208,15 +240,28 @@ class Store:
         return [self.event(r[0]) for r in self.db.execute("SELECT id FROM events WHERE entity=? ORDER BY rowid", (entity,))]
 
     def put_blob(self, data):
+        require(not self.readonly, "La sesión solo admite consultas.", code="read_only")
         require(isinstance(data, bytes), "El original debe conservarse como bytes.")
-        require(self.vault.is_dir(), "El almacén de originales no está disponible; reconéctalo antes de guardar archivos.")
-        value = digest(data)
-        path = self.blob_path(value)
-        if path.exists():
-            require(digest(path.read_bytes()) == value, "Original dañado; no se sobrescribe.")
-        else:
-            atomic(path, data)
-        return {"$blob": value, "bytes": len(data)}
+        with tempfile.TemporaryDirectory(prefix=".resource-input-", dir=str(self.root)) as folder:
+            path = Path(folder) / "input"
+            path.write_bytes(data)
+            return self.put_blob_file(path)
+
+    def put_blob_file(self, path, max_bytes=None, cancel=None, allow_pending=True):
+        from .resources import LocalResources
+        return LocalResources(self).put_file(path, max_bytes=max_bytes, cancel=cancel, allow_pending=allow_pending)
+
+    def verify_blob(self, ref):
+        from .resources import LocalResources
+        return LocalResources(self).verify(ref)
+
+    def materialize_blob(self, ref, destination, cancel=None):
+        from .resources import LocalResources
+        return LocalResources(self).materialize(ref, destination, cancel=cancel)
+
+    def promote_pending(self, limit=20):
+        from .resources import LocalResources
+        return LocalResources(self).promote_pending(limit)
 
     def blob_path(self, value):
         require(isinstance(value, str) and re.fullmatch(r"[a-f0-9]{64}", value), "Identificador de original inválido.")
@@ -225,14 +270,9 @@ class Store:
         return path
 
     def read_blob(self, ref):
-        value = ref["$blob"] if isinstance(ref, dict) else ref
-        path = self.blob_path(value)
-        require(path.is_file(), "Falta el original: " + value)
-        data = path.read_bytes()
-        require(digest(data) == value, "La huella del original no coincide: " + value)
-        if isinstance(ref, dict) and "bytes" in ref:
-            require(len(data) == ref["bytes"], "Tamaño de original incoherente.")
-        return data
+        # Compatibility API for consumers needing bytes. Capture/materialization
+        # and integrity checks use streaming methods instead.
+        return self.verify_blob(ref).read_bytes()
 
     def put(self, entity, kind, payload, expected=None):
         return self.batch([(entity, kind, payload, expected)])[0]
@@ -270,31 +310,38 @@ class Store:
             if self.db.execute("SELECT 1 FROM pending_objects WHERE blob=?", (value,)).fetchone():
                 # An original already declared pending may be cited again by later revisions (a
                 # checkpoint, an approval, a new draft): continuing the work must not need its bytes.
-                if path.is_file() and digest(path.read_bytes()) == value:
+                if path.is_file() and self._blob_matches(path, value):
                     self.db.execute("DELETE FROM pending_objects WHERE blob=?", (value,))
                 continue
             if require_objects:
-                self.read_blob(value)
-            elif path.is_file() and digest(path.read_bytes()) == value:
+                verified = self.verify_blob(value)
+                if verified != path:
+                    self.db.execute("INSERT OR IGNORE INTO pending_objects VALUES(?,?,?,?)",
+                                    (value, event_id, now(), "vault_unavailable"))
+            elif path.is_file() and self._blob_matches(path, value):
                 continue
             else:
                 # Two channels: the event (text) travels by Git; its original arrives by the shared
                 # folder on its own schedule. Record what is missing or damaged instead of pretending.
                 self.db.execute("INSERT OR IGNORE INTO pending_objects VALUES(?,?,?,?)",
                                 (value, event_id, now(), "hash_mismatch" if path.is_file() else "missing"))
+        first_revision = not self.db.execute("SELECT 1 FROM events WHERE entity=? LIMIT 1", (doc["entity"],)).fetchone()
         self.db.execute("INSERT INTO events VALUES(?,?,?,?,?)", (event_id, doc["entity"], doc["kind"], canonical(doc).decode(), doc["at"]))
         for parent in doc["parents"]:
             self.db.execute("DELETE FROM heads WHERE entity=? AND event=?", (doc["entity"], parent))
         self.db.execute("INSERT INTO heads VALUES(?,?)", (doc["entity"], event_id))
-        self._index(doc)
+        self._index(doc, clear_existing=not first_revision)
         if local:
             self.db.execute("INSERT INTO outbox(event) VALUES(?)", (event_id,))
 
-    def _index(self, doc):
+    def _index(self, doc, clear_existing=True):
         """Rebuildable projections of one entity: text, scopes, topics, explicit links, citations."""
         entity = doc["entity"]
-        for table, column in (("search", "entity"), ("topics", "entity"), ("links", "source"), ("cards", "entity"), ("scopes", "entity"), ("cites", "note")):
-            self.db.execute("DELETE FROM " + table + " WHERE " + column + "=?", (entity,))
+        # A first revision has no projection to remove. In particular FTS5's
+        # unindexed identity lookup must not scan the full corpus for each insert.
+        if clear_existing:
+            for table, column in (("search", "entity"), ("topics", "entity"), ("links", "source"), ("cards", "entity"), ("scopes", "entity"), ("cites", "note")):
+                self.db.execute("DELETE FROM " + table + " WHERE " + column + "=?", (entity,))
         if len(self.heads(entity)) != 1:
             return
         p = doc["payload"]
@@ -311,8 +358,40 @@ class Store:
         self.db.executemany("INSERT OR IGNORE INTO cites VALUES(?,?,?)", [(entity, x["entity"], x.get("revision", "")) for x in p.get("provenance", [])
                             if isinstance(x, dict) and x.get("entity")])
 
-    def export_events(self):
-        return [self.event(row[0]) for row in self.db.execute("SELECT id FROM events ORDER BY rowid")]
+    def export_events(self, ids=None):
+        if ids is None:
+            return [self.event(row[0]) for row in self.db.execute("SELECT id FROM events ORDER BY rowid")]
+        wanted = set(ids)
+        return [self.event(row[0]) for row in self.db.execute("SELECT id FROM events ORDER BY rowid") if row[0] in wanted]
+
+    def event_dependency_closure(self, ids):
+        """Immutable parent and explicit revision closure, in insertion order."""
+        found, queue = set(), list(ids)
+        def revisions(value):
+            if isinstance(value, dict):
+                for key, item in value.items():
+                    if key in {"revision", "source_revision", "job_revision", "contract_revision"} and isinstance(item, str):
+                        if self.db.execute("SELECT 1 FROM events WHERE id=?", (item,)).fetchone():
+                            yield item
+                    else:
+                        yield from revisions(item)
+            elif isinstance(value, list):
+                for item in value:
+                    yield from revisions(item)
+        while queue:
+            identity = queue.pop()
+            if identity in found:
+                continue
+            event = self.event(identity)
+            found.add(identity)
+            queue.extend(event["parents"])
+            queue.extend(revisions(event["payload"]))
+        return self.export_events(found)
+
+    @staticmethod
+    def _blob_matches(path, value):
+        from .resources import hash_file
+        return hash_file(path)[0] == value
 
     def import_events(self, events, require_objects=True):
         pending = {e["id"]: {k: v for k, v in e.items() if k != "id"} for e in events}
@@ -330,8 +409,9 @@ class Store:
         still = []
         for blob, event, since, reason in rows:
             path = self.blob_path(blob)
-            if path.is_file() and digest(path.read_bytes()) == blob:
-                self.db.execute("DELETE FROM pending_objects WHERE blob=?", (blob,))
+            if path.is_file() and self._blob_matches(path, blob):
+                if not self.readonly:
+                    self.db.execute("DELETE FROM pending_objects WHERE blob=?", (blob,))
             else:
                 still.append({"blob": blob, "event": event, "since": since, "reason": "hash_mismatch" if path.is_file() else "missing"})
         return still
@@ -350,7 +430,7 @@ class Store:
                 path = self.blob_path(value)
                 if not path.is_file():
                     problems.append({"blob": value, "event": e["id"], "reason": "missing"})
-                elif digest(path.read_bytes()) != value:
+                elif not self._blob_matches(path, value):
                     problems.append({"blob": value, "event": e["id"], "reason": "hash_mismatch"})
         return problems
 
@@ -373,8 +453,9 @@ class Store:
         return {"entity": entity, "released": cursor.rowcount > 0}
 
     def leases(self, holder=None):
-        self._expire_leases()
-        rows = self.db.execute("SELECT entity, holder, device, note, until FROM leases ORDER BY until").fetchall()
+        if not self.readonly:
+            self._expire_leases()
+        rows = self.db.execute("SELECT entity, holder, device, note, until FROM leases WHERE until>=? ORDER BY until", (now(),)).fetchall()
         return [{"entity": r[0], "holder": r[1], "device": r[2], "note": r[3], "until": r[4], "mine": r[1] == holder} for r in rows]
 
     def _expire_leases(self):
@@ -385,6 +466,7 @@ class Store:
 
     def local(self, key, value=None):
         if value is not None:
+            require(not self.readonly, "La sesión solo admite consultas.", code="read_only")
             self.db.execute("INSERT OR REPLACE INTO local VALUES(?,?)", (key, canonical(value).decode()))
         row = self.db.execute("SELECT value FROM local WHERE key=?", (key,)).fetchone()
         return json.loads(row[0]) if row else None

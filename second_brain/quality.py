@@ -178,3 +178,29 @@ def validate_support_quotes(claims, supports):
         if not any(content.startswith(quote, offset) for content in contents):
             errors.append("{}: la cita no coincide exactamente en el offset {} de la revisión indicada.".format(label, offset))
     return {"valid": not errors, "errors": errors, "entailment_checked": False}
+
+
+def validate_literal_quote_body(body, provenance, supports):
+    """Require a new quote note's complete body to occur in a cited source.
+
+    This proves literal presence only. It does not authenticate the source or
+    establish that its declared author actually said the text.
+    """
+    if not isinstance(body, str) or not body:
+        return {"valid": False, "errors": ["La cita necesita un cuerpo de texto no vacío."],
+                "literal_checked": False, "author_authenticated": False,
+                "entailment_checked": False}
+    refs = {(ref.get("entity"), ref.get("revision")) for ref in provenance if isinstance(ref, dict)}
+    for event in supports:
+        if not isinstance(event, dict) or event.get("kind") != "source":
+            continue
+        if _support_identity(event) not in refs:
+            continue
+        text = _support_field(event, "text")
+        if isinstance(text, str) and body in text:
+            return {"valid": True, "errors": [], "literal_checked": True,
+                    "author_authenticated": False, "entailment_checked": False}
+    return {"valid": False,
+            "errors": ["Una nota quote nueva debe conservar literalmente todo el body dentro de text de una fuente de tipo source citada en provenance; los claims no sustituyen esa comprobación y la coincidencia no autentica author. Cita la fuente original o conserva una paráfrasis como synthesis con author='assistant'."],
+            "literal_checked": False, "author_authenticated": False,
+            "entailment_checked": False}

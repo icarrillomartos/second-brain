@@ -1,0 +1,23 @@
+{
+  "kind": "local_regression_suite",
+  "status": "passed",
+  "runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
+  "python": "3.12.16",
+  "system": "Darwin",
+  "tests": 410,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 28.272,
+  "real_prepared_local_encoder_tests": 4,
+  "baseline_runtime": "5.3.0",
+  "raw_log_sha256": "8edb181ecdbb87caf3185f98e36b723769135d6a65f45cf585b71e923bf5472c",
+  "limits": [
+    "Native application behavior and launchd are separate checks",
+    "Cross-platform CI observations retain their own source commits",
+    "A passing unit suite does not pass the release gate"
+  ],
+  "finished_at": "2026-12-31T10:36:36.857755+00:00",
+  "test_definitions_sha256": "40c3ce5d34f943b6a34ea11e41edd1a6b30d5ae19057a47e07d77d4d6d4d720a",
+  "test_definitions_encoding": "SHA-256 of UTF-8 compact sorted JSON mapping relative test paths to SHA-256"
+}

@@ -1,0 +1,12 @@
+{
+  "status": "frozen_before_model_runs",
+  "source_zip_sha256": "11556bc641fa0b8d0effcf495d7588b7d24087e666c0c6f2e6422daa42da727f",
+  "private_frozen_inputs": [
+    {"name":"tasks.json","sha256":"4dd20eb737b79344ff97802454eafa19ccb72465ef7dbbecc07623729beb361b","bytes":1750},
+    {"name":"rubric.json","sha256":"a8cdebb2c8c7cd8a0584f14cf48389eeb58bbacaa2f065089ba0ee6bb7dc951f","bytes":3607},
+    {"name":"guide-videos.md","sha256":"4464ff6c84fcb2bad70a63c57844c2dc52aae2298218ee04296f956b9c2ea412","bytes":10793}
+  ],
+  "private_location": "Retained outside this repository in the authorized private evaluation workspace",
+  "content_policy": "Prompts and guide contain personal source material and remain outside the repository. Public artifacts contain hashes, synthetic retrieval fixtures, and aggregate measurements only.",
+  "script_policy": "ZIP scripts were inspected as untrusted data and not executed."
+}

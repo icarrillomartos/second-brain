@@ -1,0 +1,207 @@
+{
+  "kind": "r17_post_step_cost_evidence_index",
+  "status": "observed_not_release_approval",
+  "runtime_sha256": "39e687ac0065de182576f6f46a81740dca41c595f011a58c4de7511af94cff76",
+  "count": 18,
+  "contract_valid_count": 18,
+  "reports": [
+    {
+      "trial_id": "r3-E01-5.3",
+      "condition": "5.3",
+      "status": "observed",
+      "path": "docs/evidence/next54/r17-post-step-cost/r3-E01-5.3-aggregate.json",
+      "sha256": "c0a2b7cc847e87592d377a20dc836c9b5b094d4b6cc45bed6ad524563a9aa3bf",
+      "local_call_ids": [
+        "local:r3-E01-5.3:initial:44f03f3d9fedb7f2",
+        "local:r3-E01-5.3:later:7befaf85eb85cb86"
+      ]
+    },
+    {
+      "trial_id": "r3-E02-5.3",
+      "condition": "5.3",
+      "status": "observed",
+      "path": "docs/evidence/next54/r17-post-step-cost/r3-E02-5.3-aggregate.json",
+      "sha256": "9ed765cf24768ba461b9d4202f6764e418cd16d297d0089c31d3102445b522a9",
+      "local_call_ids": [
+        "local:r3-E02-5.3:initial:500862dbf890eee9",
+        "local:r3-E02-5.3:later:965f033d6d1c73dd"
+      ]
+    },
+    {
+      "trial_id": "r3-E03-5.3",
+      "condition": "5.3",
+      "status": "observed",
+      "path": "docs/evidence/next54/r17-post-step-cost/r3-E03-5.3-aggregate.json",
+      "sha256": "745aa2163f7d3652e087f706407fc6b881735e66a4ce888056e8758ddd5fbe20",
+      "local_call_ids": [
+        "local:r3-E03-5.3:initial:55dcfcfa5314a71d",
+        "local:r3-E03-5.3:later:95ee6247d50573ae"
+      ]
+    },
+    {
+      "trial_id": "r3-E04-5.3",
+      "condition": "5.3",
+      "status": "observed",
+      "path": "docs/evidence/next54/r17-post-step-cost/r3-E04-5.3-aggregate.json",
+      "sha256": "5cc37be66a72333a5cb477571aa2c9329745fef6c45d907cb971446492ca8105",
+      "local_call_ids": [
+        "local:r3-E04-5.3:initial:ba761af0b1f7ce5c",
+        "local:r3-E04-5.3:later:d9d6e0ceb3bc9523"
+      ]
+    },
+    {
+      "trial_id": "r3-E05-5.3",
+      "condition": "5.3",
+      "status": "observed",
+      "path": "docs/evidence/next54/r17-post-step-cost/r3-E05-5.3-aggregate.json",
+      "sha256": "64ff80453f12562fcaa2bc13cf6856d374b0517a1649c592fa55dfefb294a639",
+      "local_call_ids": [
+        "local:r3-E05-5.3:initial:f9b328922a637bc6",
+        "local:r3-E05-5.3:later:93461b0ef234ed3e"
+      ]
+    },
+    {
+      "trial_id": "r3-E06-5.3",
+      "condition": "5.3",
+      "status": "observed",
+      "path": "docs/evidence/next54/r17-post-step-cost/r3-E06-5.3-aggregate.json",
+      "sha256": "6afb0d64f277b6415ab7ef93d1e3cd010040f108f8d53fd51c4b42108f14c3b1",
+      "local_call_ids": [
+        "local:r3-E06-5.3:initial:94bdc57f2d685be8",
+        "local:r3-E06-5.3:later:dbaf39d7608f66f9"
+      ]
+    },
+    {
+      "trial_id": "r3-E01-5.4_habitual",
+      "condition": "5.4_habitual",
+      "status": "observed",
+      "path": "docs/evidence/next54/r17-post-step-cost/r3-E01-5.4_habitual-aggregate.json",
+      "sha256": "06e831ec19bcbc3914facff60d46229782ec5b6d9aa6b5f7ba9f1761e8f47f6b",
+      "local_call_ids": [
+        "local:r3-E01-5.4_habitual:initial:020a6af386dfd9ef",
+        "local:r3-E01-5.4_habitual:later:35b8a08e3599936d"
+      ]
+    },
+    {
+      "trial_id": "r3-E02-5.4_habitual",
+      "condition": "5.4_habitual",
+      "status": "observed",
+      "path": "docs/evidence/next54/r17-post-step-cost/r3-E02-5.4_habitual-aggregate.json",
+      "sha256": "180469e913c5799f7436e442ba738e965f1b89a8d94b9573920718a3a1ebce4d",
+      "local_call_ids": [
+        "local:r3-E02-5.4_habitual:initial:86aaaec004ac3c6e",
+        "local:r3-E02-5.4_habitual:later:0b0a4c5128f056a4"
+      ]
+    },
+    {
+      "trial_id": "r3-E03-5.4_habitual",
+      "condition": "5.4_habitual",
+      "status": "observed",
+      "path": "docs/evidence/next54/r17-post-step-cost/r3-E03-5.4_habitual-aggregate.json",
+      "sha256": "c5ae8a9910b5e36259fc2bb154591ef3add32f5b3324838e7874481a0553f6cd",
+      "local_call_ids": [
+        "local:r3-E03-5.4_habitual:initial:19cdc70e585753d1",
+        "local:r3-E03-5.4_habitual:later:00a467750a921ceb"
+      ]
+    },
+    {
+      "trial_id": "r3-E04-5.4_habitual",
+      "condition": "5.4_habitual",
+      "status": "observed",
+      "path": "docs/evidence/next54/r17-post-step-cost/r3-E04-5.4_habitual-aggregate.json",
+      "sha256": "2260764ebc7bf9002cb6b8a9d51a48e6c01d5b152f429e0a60e266ee46ee9bea",
+      "local_call_ids": [
+        "local:r3-E04-5.4_habitual:initial:7d251d1bdb43f3fe",
+        "local:r3-E04-5.4_habitual:later:b8ade6579d6cdfd7"
+      ]
+    },
+    {
+      "trial_id": "r3-E05-5.4_habitual",
+      "condition": "5.4_habitual",
+      "status": "observed",
+      "path": "docs/evidence/next54/r17-post-step-cost/r3-E05-5.4_habitual-aggregate.json",
+      "sha256": "88fa7a90fb03eb391bd078346cac6eef70c1ae45fb19d53b99f2bcc71b6432a1",
+      "local_call_ids": [
+        "local:r3-E05-5.4_habitual:initial:0aedaf3384738818",
+        "local:r3-E05-5.4_habitual:later:3822417f6c59f497"
+      ]
+    },
+    {
+      "trial_id": "r3-E06-5.4_habitual",
+      "condition": "5.4_habitual",
+      "status": "observed",
+      "path": "docs/evidence/next54/r17-post-step-cost/r3-E06-5.4_habitual-aggregate.json",
+      "sha256": "8289c9befea8bb2b5127dbe5c1cc61874c9cd89a8bb9770e765959608558555c",
+      "local_call_ids": [
+        "local:r3-E06-5.4_habitual:initial:32e55ac34fe1785b",
+        "local:r3-E06-5.4_habitual:later:f803b5200b8af785"
+      ]
+    },
+    {
+      "trial_id": "r3-E01-guide",
+      "condition": "guide",
+      "status": "observed",
+      "path": "docs/evidence/next54/r17-post-step-cost/r3-E01-guide-aggregate.json",
+      "sha256": "4b7705042d6e58bbfa8023917ae7e61c5846bd014d34e25ef92e5e78d3c89e1f",
+      "local_call_ids": [
+        "local:r3-E01-guide:initial:9d4a9c1061d14b30",
+        "local:r3-E01-guide:later:34b1d4a4613e11fe"
+      ]
+    },
+    {
+      "trial_id": "r3-E02-guide",
+      "condition": "guide",
+      "status": "observed",
+      "path": "docs/evidence/next54/r17-post-step-cost/r3-E02-guide-aggregate.json",
+      "sha256": "58cae065ff1c08b8039ab50995b4b5bca80570e6fc6281b9ee122f8dfd528e96",
+      "local_call_ids": [
+        "local:r3-E02-guide:initial:c4db107a5bb1e9f7",
+        "local:r3-E02-guide:later:c1d753d5c69aca55"
+      ]
+    },
+    {
+      "trial_id": "r3-E03-guide",
+      "condition": "guide",
+      "status": "observed",
+      "path": "docs/evidence/next54/r17-post-step-cost/r3-E03-guide-aggregate.json",
+      "sha256": "69a6db400ca012c3e40a98dc857ce5b100427e5bb22a11f217ee66e4cfd79b5d",
+      "local_call_ids": [
+        "local:r3-E03-guide:initial:09ed645280fd21db",
+        "local:r3-E03-guide:later:ffbd3592d6cb27ee"
+      ]
+    },
+    {
+      "trial_id": "r3-E04-guide",
+      "condition": "guide",
+      "status": "observed",
+      "path": "docs/evidence/next54/r17-post-step-cost/r3-E04-guide-aggregate.json",
+      "sha256": "4eb381f54f8fa5f4e7d7d4dc6f9bb6c6c6ba732f9ae90d5ad16bca20c0417543",
+      "local_call_ids": [
+        "local:r3-E04-guide:initial:8c602927d705ffb0",
+        "local:r3-E04-guide:later:0060216eaa11b0b3"
+      ]
+    },
+    {
+      "trial_id": "r3-E05-guide",
+      "condition": "guide",
+      "status": "observed",
+      "path": "docs/evidence/next54/r17-post-step-cost/r3-E05-guide-aggregate.json",
+      "sha256": "c2cf76bb58fd5f10114fa0f9576388ee2af0cc072513d5dfb670331f65168e1d",
+      "local_call_ids": [
+        "local:r3-E05-guide:initial:7675c0bfcfb85c3b",
+        "local:r3-E05-guide:later:9704bc9a2f1acd0d"
+      ]
+    },
+    {
+      "trial_id": "r3-E06-guide",
+      "condition": "guide",
+      "status": "observed",
+      "path": "docs/evidence/next54/r17-post-step-cost/r3-E06-guide-aggregate.json",
+      "sha256": "ef89916500e2bc0dcf34e0ae3f54f6249b5ba169c3695d2cc17be8cd05528b71",
+      "local_call_ids": [
+        "local:r3-E06-guide:initial:a67b87982f448f9b",
+        "local:r3-E06-guide:later:7c0b825877ed1b55"
+      ]
+    }
+  ]
+}
