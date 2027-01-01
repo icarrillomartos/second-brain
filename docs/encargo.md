@@ -1,6 +1,6 @@
 # Encargo
 
-Un encargo es la unidad de trabajo de Second Brain 5.0: una petición con su acuerdo, sus borradores, sus comprobaciones y su recibo. Este documento recorre todas las operaciones de `sb_work` en el orden en que se usan. Implementación: [`second_brain/work.py`](../second_brain/work.py), envuelta por [`second_brain/api.py`](../second_brain/api.py), que añade lo que depende de la sesión (productor, revisor, lecturas). Diagramas: [ciclo del encargo](architecture/diagrams.md#ciclo-del-encargo-con-retornos) y [fiscalización y cierre](architecture/diagrams.md#fiscalización-y-cierre).
+Un encargo es la unidad de trabajo de Second Brain 5.4.1: una petición con su acuerdo, sus borradores, sus comprobaciones y su recibo. Este documento recorre las operaciones de `sb_work` en el orden en que se usan. Implementación: [`second_brain/work.py`](../second_brain/work.py), envuelta por [`second_brain/api.py`](../second_brain/api.py), que añade lo que depende de la sesión (productor, revisor, lecturas). Diagramas: [ciclo del encargo](architecture/diagrams.md#ciclo-del-encargo-con-retornos) y [fiscalización y cierre](architecture/diagrams.md#fiscalización-y-cierre).
 
 ## Estados
 
@@ -84,7 +84,7 @@ Escribe una señal `plan_approved_directly` (sin enmiendas ni correcciones) o `p
 
 ### `artifact`: borradores
 
-`artifact(job, expected, name, text | path, dependencies?)` guarda un borrador (hasta 256 MB) como objeto con huella en la carpeta de originales. Solo en un encargo aprobado y en trabajo. `dependencies` son `{entity, revision}` de memoria en las que se apoya. El **productor** (modelo observado y sesión) lo pone el sistema a partir de la sesión de `begin`; el agente no puede declararlo.
+`artifact(job, expected, name, text | path, dependencies?)` guarda un borrador como objeto con huella en la carpeta de originales. Solo en un encargo aprobado y en trabajo. No tiene un tope universal de 256 MB: se aplica el límite `resources.max_bytes` de la instancia (64 GiB si no se configura otro valor), además del espacio disponible. `dependencies` son `{entity, revision}` de memoria en las que se apoya. El **productor** (modelo observado y sesión) lo pone el sistema a partir de la sesión de `begin`; el agente no puede declararlo.
 
 ### `review`: revisor identificado
 
@@ -95,6 +95,8 @@ Escribe una señal `plan_approved_directly` (sin enmiendas ni correcciones) o `p
 - `role`: `producer`, `reviewer` o `auditor`; `model`: el modelo observado.
 - Sin `delegation`, la sesión del revisor es la de este proceso, la misma que la del productor.
 - Con `delegation` (el `call_id` de un paso registrado con `usage.record` en canal `subagent` o `native_cli` para este encargo), la sesión pasa a `delegated:<call_id>` y el modelo se toma del registro. Declarar otro nombre de sesión o de modelo no acredita nada.
+
+`review_batch(job, expected, reviews)` aplica varias revisiones por criterio contra una sola revisión esperada del encargo. Cada entrada conserva los campos de `review`; el lote se escribe en una transacción y se revierte entero si una entrada no es válida.
 
 ### `audit` y `seal`: el portero
 
@@ -114,17 +116,20 @@ Escribe una señal `plan_approved_directly` (sin enmiendas ni correcciones) o `p
 
 Si la escritura falla, no queda ni recibo ni estado entregado: todo o nada (`test_failed_persistence_rolls_back_receipt_and_closed_state`).
 
+`close(job, expected, memory_summary, memory_refs?, idempotency_key, wait_seconds?)` ofrece el cierre reanudable. Reutiliza una clave estable para que un reintento recupere el mismo recibo; no se puede reutilizar la clave con otros argumentos. El cierre registra su avance, sella, materializa la entrega en el almacén de originales y limpia temporales del encargo. Esas fases pueden reanudarse; la operación completa no es una única transacción. `wait_seconds` acepta de 0 a 30 y solo espera por una solicitud de sincronización que se haya encolado. Un `busy` o un bloqueo no significa que se haya encolado.
+
 ### `tidy`, `scratch` y `deliver`
 
 - `scratch(job)` da una carpeta temporal del encargo dentro del espacio.
 - `tidy(job)`, solo tras sellar: borra esa carpeta y las trazas (`trace.jsonl`, `stderr.txt`) de los pasos de modelo del encargo. Los eventos y los originales se conservan siempre.
-- `deliver(receipt, wait_seconds?)` espera la sincronización como máximo `wait_seconds` (de 0 a 120; por defecto 5), copia cada entregable a `deliveries/<revisión del recibo>/<nombre>` sin sobrescribir una copia editada, y devuelve el **estado remoto observado** de esta entrega:
+- `deliver(receipt, wait_seconds?)` acepta `wait_seconds` de 0 a 120 (por defecto 5), pero la espera efectiva del coordinador no supera 30 segundos. Vencerla no cancela el trabajo en segundo plano. Con `delivery_policy='vault'` (valor predeterminado), copia cada entregable a `<originales>/entregas/<encargo>/<revisión del recibo>/<nombre>`; una instancia legacy puede usar `deliveries/<revisión del recibo>/<nombre>`. No sobrescribe una copia editada. Devuelve el estado observado de esta entrega:
 
 | Estado | Cuándo |
 |---|---|
 | `local_only` | No hay continuidad configurada. |
-| `pending` | El recibo o el encargo aún no constan confirmados por el remoto, o algún original sigue pendiente. La cola sigue y se reintenta sola. |
-| `verified` | Los eventos de esta entrega constan confirmados, sus originales están presentes y la última sincronización verificó. Una carpeta de Dropbox no prueba la subida a la nube. |
+| `pending` | La sincronización está configurada, pero esta entrega todavía no tiene una verificación remota propia. La cola conserva el trabajo; una verificación de eventos no prueba por sí sola la subida del objeto al proveedor. |
+
+`deliver` devuelve `local_only` o `pending`; no devuelve `verified` basándose en una carpeta Dropbox ni en una sincronización anterior. Consulta `sb_sync status` para el estado de eventos y comprueba por separado la disponibilidad de originales en su proveedor.
 
 Un entregable cuyo original aún no ha llegado a este equipo no se entrega.
 

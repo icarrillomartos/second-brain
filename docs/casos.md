@@ -1,6 +1,6 @@
 # Casos reproducibles
 
-Cada caso describe una situación de uso, qué hace Second Brain 5.0 y cómo reproducirlo. Etiquetas:
+Cada caso describe una situación de uso de la línea 5.4.1 y cómo reproducirla. Los casos con tests todavía pueden incluir evidencia de versiones anteriores; sus resultados no sustituyen el informe de la versión actual. Etiquetas:
 
 - **Prueba de código:** una prueba automática o un guion comprueba el mecanismo con datos sintéticos. Se reproduce en segundos.
 - **Demostración guionizada:** un guion recorre el caso completo con llamadas fijadas de antemano, sin modelo. Muestra el mecanismo, no el juicio del agente.
@@ -49,7 +49,7 @@ La persona corrige un tono. El agente registra una preferencia con la cita y el 
 
 ## 6 · Cerrar sin feedback y retomar en otro equipo
 
-Se sella y la persona cierra sin decir nada. El encargo queda entregado con aceptación pendiente. En otro equipo, `restore` recupera la instancia con la misma identidad; `begin` sincroniza antes de leer y muestra el encargo con su siguiente acción, sin repetir la bienvenida. Un feedback tardío reabre el encargo sin perder el recibo anterior.
+Se sella y la persona cierra sin decir nada. El encargo queda entregado con aceptación pendiente. En otro equipo, `restore` recupera la instancia con la misma identidad; `begin` abre una sesión local y muestra el encargo con su siguiente acción, sin repetir la bienvenida. La frescura remota solo se exige si la tarea la pide explícitamente; el trabajo local no espera a una sincronización. Un feedback tardío reabre el encargo sin perder el recibo anterior.
 
 - Prueba de código: `test_r1_r2_r5_r6_resume_on_another_computer_without_asking_to_sync` en `tests/test_continuity.py`; `test_no_feedback_still_persists_and_late_feedback_reopens` en `tests/test_runtime.py`; `test_restore_preserves_identity_without_restarting_profile` en `tests/test_interfaces.py`.
 - Guion: `python3 scripts/check-continuity.py` (procesos reales y Git local).

@@ -7,27 +7,31 @@ flowchart TB
         TX -->|Revisión cambiada| RE[Conflicto local: recuperar y reintentar]
         TX -->|COMMIT| OUT[Cola durable outbox]
     end
-    subgraph S[Trabajador de sincronización]
+    subgraph S[Coordinador independiente por instancia]
         direction TB
-        WK[Un sincronizador por instancia, .sync.lock] --> F[Traer y verificar el remoto en la caché]
+        WK[Servicio registrado y propietario único, .owner.lock] --> OUTREAD[Leer cola durable outbox]
+        OUTREAD --> F[Traer y verificar el remoto en la caché]
         F --> IM[Importar eventos nuevos]
         IM --> PUB[Publicar eventos inmutables, sin force push]
         PUB --> V{Volver a traer y verificar la unión}
-        V -->|Fallo u offline| Q[Conservar cola y error, reintentar en 20 s]
-        Q --> WK
-        V -->|Eventos confirmados| ACK[Marcar outbox confirmado]
+        V -->|Fallo transitorio u offline| Q[Conservar cola y error; reintento acotado]
+        Q --> OUTREAD
+        V -->|Eventos confirmados| ACK[Git verificado en este corte; marcar outbox]
         ACK --> OBJ{Originales citados presentes en la carpeta de originales}
         OBJ -->|No| PO[pending_objects declarados]
-        OBJ -->|Sí| VER[verified]
+        OBJ -->|Sí| VER[Eventos Git verificados en este corte; originales presentes localmente, sin prueba Dropbox]
     end
     subgraph R[Otro equipo]
         direction TB
-        RS[restore en carpeta nueva: misma instancia, dispositivo nuevo] --> BG[begin: sincronizar antes de leer]
-        BG --> HD{Dos cabezas}
+        RS[restore en carpeta nueva: misma instancia, dispositivo nuevo] --> BG[begin: sesión y contexto local]
+        BG --> FRESH{require_fresh=true?}
+        FRESH -->|No| HD{Dos cabezas locales}
+        FRESH -->|Sí| ASK[Solicitar refresh durable; ready=false si falta frescura; local_ready independiente]
+        ASK --> HD
         HD -->|Sí| CF[Conflicto conservado, fuera de la búsqueda normal]
         CF --> RV[resolve con ambas cabezas y explicación]
-        HD -->|No| OK[Contexto actual]
+        HD -->|No| OK[Contexto local disponible]
         DBX[(Dropbox copia la carpeta de originales)] --> OK
     end
-    OUT --> WK
+    OUT --> OUTREAD
     PUB -->|Git: solo texto| R

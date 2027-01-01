@@ -1,11 +1,11 @@
 # Modelos
 
-## Extensión 5.2: Antigravity
+## Integración con Antigravity
 
 `usage.plan(client="antigravity")` reconoce el canal `subagent` del cliente, sin reutilizar el ejecutor Codex CLI. La selección efectiva, la disponibilidad y el consumo siguen siendo observaciones del host. El adaptador no cambia el modelo de la ventana ni garantiza que cada cuenta/superficie ofrezca delegación. Si no hay canal real, el agente debe usar el plan sin cliente delegado y declarar el mismo modelo. Véase [compatibilidad y evidencia](antigravity.md).
 
 
-Second Brain 5.0 no trae su propio modelo de lenguaje: trabaja con el que ejecute el cliente (Claude Code o Codex). Lo que aporta es un reparto de modelos por tarea, el registro honesto de qué modelo hizo qué y cuánto costó, y, en Codex, un ejecutor opcional para pasos acotados con otro modelo. Implementación: [`second_brain/models.py`](../second_brain/models.py) y [`second_brain/native_models.py`](../second_brain/native_models.py). Diagrama: [selección y ejecución de modelos](architecture/diagrams.md#selección-y-ejecución-de-modelos).
+Second Brain 5.4.1 no trae su propio modelo de lenguaje: trabaja con el modelo que ejecute el cliente (Claude Code, Codex o Antigravity). Aporta un plan por tarea y el registro de modelos, canales y consumo observados; en Codex hay un ejecutor opcional para pasos acotados con otro modelo. La disponibilidad real de cada canal la determina y reporta el host. Implementación: [`second_brain/models.py`](../second_brain/models.py) y [`second_brain/native_models.py`](../second_brain/native_models.py). Diagrama: [selección y ejecución de modelos](architecture/diagrams.md#selección-y-ejecución-de-modelos).
 
 ## Política
 
@@ -22,7 +22,7 @@ Dirección con el más capaz, ejecución con el más barato capaz, revisor disti
 | Canal | Qué es | Dónde existe |
 |---|---|---|
 | `host_window` | La ventana del chat: el modelo que la persona tiene seleccionado. Es siempre el director. | Claude Code y Codex. |
-| `subagent` | Un subagente del cliente, con su propio modelo. | Claude Code y Codex. |
+| `subagent` | Un subagente del cliente, con su propio modelo si el host ofrece ese canal. | Claude Code, Codex y Antigravity; disponibilidad y uso efectivo se registran como observaciones del host. |
 | `native_cli` | El ejecutor nativo de Second Brain sobre Codex CLI, con modelo explícito. | Codex, con autorización local. |
 | `deterministic` | Código, sin modelo. | Siempre. |
 

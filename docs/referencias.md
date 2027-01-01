@@ -1,6 +1,6 @@
 # Referencias y procedencia
 
-Second Brain 5.0 se construyó desde cero, con historial, código y documentación propios. Las ideas de otros sistemas se reimplementaron de forma independiente: no se ha incorporado código de ellos ni se atribuyen a este producto sus resultados publicados.
+Esta página registra el origen del diseño de Second Brain 5.0 y las fuentes de sus decisiones. No es una ficha de capacidades o aceptación de 5.4.1. La línea se construyó desde cero, con historial, código y documentación propios; las ideas de otros sistemas se reimplementaron de forma independiente y no se atribuyen a este producto sus resultados publicados.
 
 ## De dónde viene
 
@@ -40,6 +40,6 @@ Estas fuentes sustentan decisiones de diseño; no constituyen una clasificación
 
 El núcleo usa solo la biblioteca estándar de Python y SQLite con FTS5. La aplicación Mac añade el runtime Python empaquetado con PyInstaller y frameworks del sistema de Apple (AppKit, CryptoKit, PDFKit, Vision, Speech). Los avisos de terceros acompañan la aplicación: [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) y [licencias](licenses/).
 
-## Componente semántico 5.1
+## Búsqueda semántica local (incorporada en 5.1)
 
 Consulta [búsqueda semántica local](busqueda-semantica.md) para preparación, estado, lotes, modelos, licencias y reversión. Los vectores y pesos son locales y reconstruibles; no se sincronizan como eventos. El núcleo sin extra sigue funcionando con búsqueda textual. El instalador semántico incluye componentes adicionales y el modelo.

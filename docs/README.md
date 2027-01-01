@@ -4,6 +4,8 @@ Esta documentación cubre Second Brain 5.4.1. Consulta la [guía de instalación
 
 Esta es la documentación técnica y funcional de la línea 5.4. La [verificación pública de 5.3](evidence/official-release/publication-5.3.md) conserva sus refs, URLs y huellas históricas; no acredita 5.4.1. Si buscas una explicación de una página, empieza por el [README principal](../README.md). Aquí cada documento profundiza en una pieza, con referencias al código, las pruebas y sus límites.
 
+La superficie MCP de 5.4.1 contiene seis herramientas agrupadas y 67 operaciones; el paquete fuente contiene 31 módulos Python. Los contratos actuales se listan en [Arquitectura](arquitectura.md) y se derivan de las rutas y esquemas publicados.
+
 Una convención recorre todos los documentos: el producto tiene **puertas en el código**, que no se pueden saltar, y **conducta en las instrucciones**, que orienta al agente dentro de cada tramo. Cuando una afirmación depende de la conducta del agente o del cliente (Claude Code, Codex o Antigravity), se dice en su sección de garantías, no en cada párrafo.
 
 ## Usar e instalar
@@ -14,12 +16,12 @@ Una convención recorre todos los documentos: el producto tiene **puertas en el 
 | [Mac y Windows](windows.md) | Instalación portable, componentes, diferencias y validación por plataforma, con sus límites de escritorio y primer uso. |
 | [Gemini/Antigravity](antigravity.md) | Descubrimiento, registro por UUID, selección de identidad, recarga y retirada. |
 | [Aceptación acumulativa 5.3 (histórica)](requirements/release-5.3.md) | Requisitos y evidencia del release 5.3; el estado 5.4 se conserva en `requirements/next54-status.json`. |
-| [Migración desde 4.3.1](migracion.md) | Cómo pasar la memoria de Second Brain 4.3.1 a 5.0. |
+| [Migración desde 4.3.1](migracion.md) | Procedimiento histórico de la línea 5.0 para pasar una memoria 4.3.1. No es una guía de actualización 5.4.1. |
 | [Operación](operacion.md) | Diagnóstico, fallos típicos y qué hacer, dónde vive cada cosa en disco y copia de seguridad. |
 
 ## Cómo funciona
 
-[Búsqueda semántica local](busqueda-semantica.md): novedades 5.1, preparación, índice incremental, costes, evaluación y reversión.
+[Búsqueda semántica local](busqueda-semantica.md): comportamiento actual en 5.4.1, función incorporada en 5.1, preparación, índice incremental, costes, evaluación y reversión.
 
 
 | Documento | Qué contiene |
@@ -39,7 +41,7 @@ Una convención recorre todos los documentos: el producto tiene **puertas en el 
 | [Diagramas](architecture/diagrams.md) | Siete diagramas Mermaid versionados con su explicación y enlaces al código. |
 | [Pruebas](pruebas.md) | Qué demuestra cada prueba y cada guion, cómo ejecutarlos, las regresiones de la auditoría y las pruebas que solo puede hacer Iván. |
 | [Casos](casos.md) | Casos reproducibles, etiquetados como prueba de código, demostración guionizada o pendiente en un cliente real. |
-| [Frente a LLM Wiki de Karpathy](karpathy.md) | Qué comparte y qué añade Second Brain 5.0, a qué coste y cuándo basta la wiki. |
+| [Frente a LLM Wiki de Karpathy](karpathy.md) | Comparación de diseño escrita para la línea 5.0; sus mediciones y conclusiones son históricas, no una evaluación de 5.4.1. |
 | [Matriz de aceptación](requirements/acceptance.md) | Requisitos SB-01 a SB-27, controles DOC-01 a DOC-07 y correcciones C1 a C22 con su estado. |
 | [Decisiones del producto](requirements/decisions.md) | Las decisiones D01 a D21 de la entrevista de producto y las condiciones de construcción. |
 | [Referencias](referencias.md) | Procedencia de las ideas y fuentes de integración. |

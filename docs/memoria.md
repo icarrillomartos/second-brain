@@ -1,13 +1,13 @@
 # Memoria
 
-La memoria de Second Brain 5.0 tiene tres capas: **originales** (los bytes exactos que llegaron), **fuentes** (el original con su texto extraído y su origen) y **notas** (conocimiento elaborado con autoría, procedencia y vigencia). Encima hay índices que permiten orientarse y recuperar por partes sin cargar todo. Implementación: [`second_brain/memory.py`](../second_brain/memory.py) y [`second_brain/store.py`](../second_brain/store.py). Diagrama: [información, procedencia y vigencia](architecture/diagrams.md#información-procedencia-y-vigencia).
+En Second Brain 5.4.1 la memoria tiene tres capas: **originales** (los bytes exactos que llegaron), **fuentes** (el original con su texto extraído y su origen) y **notas** (conocimiento elaborado con autoría, procedencia y vigencia). Encima hay índices que permiten orientarse y recuperar por partes sin cargar todo. Implementación: [`second_brain/memory.py`](../second_brain/memory.py) y [`second_brain/store.py`](../second_brain/store.py). Diagrama: [información, procedencia y vigencia](architecture/diagrams.md#información-procedencia-y-vigencia).
 
 ## Captura literal
 
 `sb_memory capture(title, author, role, scope, text | path | url)` guarda exactamente una entrada:
 
 - **Texto de la conversación:** se guarda tal cual, en UTF-8. El método pide copiarlo literal, con matices, signos y mayúsculas, sin resumir antes de guardar. Su ubicación queda como `conversation:agent-reported`.
-- **Archivo:** hasta 256 MB; se conserva el nombre del archivo.
+- **Archivo:** se copia por bloques y se conserva el nombre y los bytes exactos. No hay un tope universal de 256 MB para capturar un archivo: el máximo de almacenamiento procede de `resources.max_bytes` de la instancia (64 GiB si no se configura otro valor).
 - **Enlace:** solo HTTPS público en el puerto 443, sin credenciales en la URL. Cada salto de redirección se resuelve y se comprueba que la dirección es pública antes de conectar, y la conexión se fija a esa dirección verificada; no envía cookies; hasta 8 MB.
 
 `role` dice quién originó el material: `user` (la persona), `external` (otro autor) o `assistant` (el agente). `author` y `scope` son obligatorios; un autor desconocido se declara como tal. Toda fuente lleva `authority: data`: es un dato, nunca una instrucción ni un permiso.
@@ -21,12 +21,12 @@ Los bytes se guardan en la carpeta de originales (`vault`) como `objects/<2 prim
 | Tipo | Cómo se extrae |
 |---|---|
 | `text/*`, JSON, XML | Lectura UTF-8; las páginas HTML se reducen a su texto visible (sin `script`, `style` ni `noscript`). |
-| PDF | `sb-extract` ([`macos/extract.swift`](../macos/extract.swift)): texto de PDFKit; si una página no tiene texto, OCR con Vision (español e inglés). Cada página queda marcada como «[Página N]». |
-| Imagen | OCR con Vision. Solo texto, sin interpretación visual. |
-| Audio | Reconocimiento de voz de Apple en el dispositivo (español de España), con permiso de reconocimiento de voz y un máximo de 90 segundos de espera. Nunca transcripción en un servidor. |
+| PDF | En macOS, `sb-extract` ([`macos/extract.swift`](../macos/extract.swift)): texto de PDFKit; si una página no tiene texto, OCR con Vision (español e inglés). Cada página queda marcada como «[Página N]». Windows tiene otro extractor; consulta [Windows](windows.md). |
+| Imagen | En macOS, OCR con Vision. Solo texto, sin interpretación visual. Windows tiene otro extractor; consulta [Windows](windows.md). |
+| Audio | En macOS, reconocimiento de voz de Apple en el dispositivo (español de España), con permiso de reconocimiento de voz y un máximo de 90 segundos de espera. Windows usa su extractor local documentado en [Windows](windows.md). Nunca se transcribe en un servidor. |
 | Otros | El original se guarda y la fuente queda `pending_extraction` con el motivo. |
 
-Una extracción incompleta, vacía o mayor de 6 MB no se da por lectura: la fuente queda pendiente. Si el agente obtiene el texto por otro medio, lo registra con `extracted(source, expected, text, method, original_hash, access)`, ligado a la huella del original vigente; con `access: excerpt` la fuente queda `partial_extraction`.
+El HTML local puede procesarse por bloques hasta 256.000.000 bytes de entrada; el texto visible extraído no puede superar 6.000.000 bytes. Esos límites son de extracción, no de captura del original ni una promesa de memoria RSS constante. Una extracción incompleta, vacía o mayor de 6 MB no se da por lectura: el original se conserva y la fuente queda pendiente. Si el agente obtiene el texto por otro medio, lo registra con `extracted(source, expected, text, method, original_hash, access)`, ligado a la huella del original vigente; con `access: excerpt` la fuente queda `partial_extraction`.
 
 ## Notas
 
@@ -68,7 +68,7 @@ Incorporar no es solo guardar. `sb_memory elaborate(source, expected, explanatio
 
 Las notas indicadas deben citar o vincular la fuente. La explicación es obligatoria. Una fuente con extracción parcial solo se cierra con `access: excerpt`. No hay cuota de notas: el código exige el registro del resultado, no que se escriba algo.
 
-## Recuperación híbrida en 5.1
+## Búsqueda semántica híbrida (incorporada en 5.1)
 
 El modo `auto` incorpora embeddings locales cuando están preparados, tanto en `search` como en `orient` y `begin`. Las reglas siguientes de búsqueda textual se conservan en `strategy: lexical`; la selección híbrida, sus snapshots y contadores se explican en [búsqueda semántica](busqueda-semantica.md). La lectura explícita y los metadatos de autoridad no cambian.
 
@@ -93,7 +93,7 @@ Cada tarjeta lleva identidad, revisión, tipo, título, extracto de hasta 600 ca
 - `read(entity, revision?, offset?, max_chars?)` lee un pasaje (hasta 32.000 caracteres) con `next_offset`, `complete` y los metadatos. Además, las respuestas de `capture`, `note`, `elaborate`, `extracted`, `get` y `history` se recortan a 4.000 caracteres con una marca `view.access = excerpt` y la llamada exacta para continuar: una vista parcial nunca acredita una lectura completa.
 - `neighbors(entity, limit?, offset?)` pagina relaciones: vínculos salientes y entrantes, dependencias (`depends_on`) y **procedencia en ambos sentidos** (`cites`): desde una fuente se llega a las notas que la citan. Una relación inversa no invierte su significado ni autoriza divulgar.
 - `map(scope?, limit?, offset?)` pagina los temas con recuento y ejemplos, filtrable por ámbito, e informa de los conflictos.
-- `preferences(scope)` devuelve las preferencias activas cuyo ámbito coincide.
+- `preferences(scope, job?)` devuelve preferencias activas del ámbito y, si se indica un encargo, candidatas v2 aplicadas de forma reversible a ese trabajo.
 
 ## Huella de lectura de la sesión
 

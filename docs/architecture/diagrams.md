@@ -1,12 +1,12 @@
 # Diagramas
 
-Siete diagramas Mermaid versionados describen Second Brain 5.0. Cada uno tiene su fuente editable (`.mmd`) y su versión renderizada (`.svg`, generada con `npx -y @mermaid-js/mermaid-cli -i diagram-0N.mmd -o diagram-0N.svg -b white`). Las flechas hacia el cliente describen obligaciones de conducta, no garantías del código; la separación está en [Recorrido](../recorrido.md#puertas-en-código-frente-a-conducta-del-agente).
+Siete diagramas Mermaid versionados documentan la arquitectura y los recorridos de la línea. Cada uno tiene su fuente editable (`.mmd`) y su versión renderizada (`.svg`, generada con `npx -y @mermaid-js/mermaid-cli -i diagram-0N.mmd -o diagram-0N.svg -b white`). Algunos diagramas conservan pasos del onboarding histórico; sus flechas hacia el cliente describen obligaciones de conducta, no garantías del código. La separación actual está en [Recorrido](../recorrido.md#puertas-en-código-frente-a-conducta-del-agente).
 
 ## Arquitectura y autoridad
 
 <img src="diagram-01.svg" alt="Arquitectura y autoridad" width="760" />
 
-[Fuente](diagram-01.mmd). La persona habla con el cliente; el modelo de la ventana dirige. El cliente lee la conducta en `METHOD.md` y llama a las seis herramientas MCP, que la clase `Brain` de [`api.py`](../../second_brain/api.py) enruta a los módulos. Las herramientas propias del cliente (shell, archivos, web) solo obedecen a los permisos del cliente y de macOS: el contexto recuperado nunca es un permiso y el servidor MCP no es un sandbox. El texto viaja por Git y lo pesado por Dropbox. Pruebas: [`tests/test_interfaces.py`](../../tests/test_interfaces.py) (protocolo en un proceso real) y [`tests/test_boundaries.py`](../../tests/test_boundaries.py) (límites de red, remoto y permisos).
+[Fuente](diagram-01.mmd). La persona habla con el cliente; el modelo de la ventana dirige. El cliente lee la conducta en `METHOD.md` y llama a las seis herramientas MCP, que la clase `Brain` de [`api.py`](../../second_brain/api.py) enruta a los módulos. El cliente guarda solicitudes durables; el coordinador independiente por instancia consume la cola y `sync.py` realiza el transporte. Las herramientas propias del cliente (shell, archivos, web) solo obedecen a los permisos del cliente y de macOS: el contexto recuperado nunca es un permiso y el servidor MCP no es un sandbox. El texto viaja por Git y lo pesado por Dropbox. Pruebas: [`tests/test_interfaces.py`](../../tests/test_interfaces.py) (protocolo en un proceso real) y [`tests/test_boundaries.py`](../../tests/test_boundaries.py) (límites de red, remoto y permisos).
 
 ## Ciclo del encargo con retornos
 
@@ -24,13 +24,13 @@ Siete diagramas Mermaid versionados describen Second Brain 5.0. Cada uno tiene s
 
 <img src="diagram-04.svg" alt="Fiscalización y cierre" width="900" />
 
-[Fuente](diagram-04.mmd). El productor sale de la sesión; el revisor delegado se acredita con un paso registrado. El sello vuelve a auditar dentro de la transacción y es todo o nada; con un revisor independiente disponible, rechaza la autorrevisión. Después, limpieza y entrega con el estado remoto observado. Caminos de fallo: evidencia obsoleta, criterio fallido, original pendiente, autorrevisión y error de persistencia. Ver [Encargo](../encargo.md). Pruebas: `test_gatekeeper_blocks_self_review_when_an_independent_reviewer_exists`, `test_stale_review_after_draft_change_blocks_sealing`, `test_failed_persistence_rolls_back_receipt_and_closed_state`.
+[Fuente](diagram-04.mmd). El productor sale de la sesión; el revisor delegado se acredita con un paso registrado. El sello vuelve a auditar dentro de la transacción y es todo o nada; con un revisor independiente disponible, rechaza la autorrevisión. `review_batch` agrupa comprobaciones por criterio. Después, la limpieza y la entrega materializan con la política `vault` (la ruta `deliveries` permanece para instancias legacy). `deliver` devuelve `local_only` o `pending`; el ACK de eventos no acredita la subida de originales al proveedor. `close` ofrece un cierre reanudable, no una transacción única. Caminos de fallo: evidencia obsoleta, criterio fallido, original pendiente, autorrevisión y error de persistencia. Ver [Encargo](../encargo.md). Pruebas: `test_gatekeeper_blocks_self_review_when_an_independent_reviewer_exists`, `test_stale_review_after_draft_change_blocks_sealing`, `test_failed_persistence_rolls_back_receipt_and_closed_state`.
 
 ## Sincronización y recuperación con concurrencia
 
 <img src="diagram-05.svg" alt="Sincronización y recuperación" width="600" />
 
-[Fuente](diagram-05.mmd). Las sesiones escriben con revisión esperada y no se bloquean; las reservas solo avisan. Un sincronizador por instancia publica eventos inmutables sin forzar, verifica la unión y declara pendientes los originales que no han llegado. En otro equipo, `restore` conserva la identidad de instancia y `begin` sincroniza antes de leer; los conflictos se conservan y se reconcilian con `resolve`. Ver [Continuidad](../continuidad.md). Pruebas: [`tests/test_continuity.py`](../../tests/test_continuity.py), [`tests/test_freshness.py`](../../tests/test_freshness.py), [`scripts/check-mcp-concurrency.py`](../../scripts/check-mcp-concurrency.py).
+[Fuente](diagram-05.mmd). `begin` abre una sesión local; solo exige frescura remota cuando se pidió `require_fresh=true`. El coordinador independiente consume la cola durable, publica eventos inmutables sin forzar y verifica la unión. Consulta [Continuidad](../continuidad.md) y [Recorrido](../recorrido.md) para el contrato. Las sesiones escriben con revisión esperada y las reservas solo avisan; los originales que no han llegado quedan pendientes. Pruebas: [`tests/test_continuity.py`](../../tests/test_continuity.py), [`tests/test_freshness.py`](../../tests/test_freshness.py), [`scripts/check-mcp-concurrency.py`](../../scripts/check-mcp-concurrency.py).
 
 ## Instalador
 

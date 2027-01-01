@@ -1,5 +1,5 @@
 flowchart TB
-    U[Persona: petición, aprobación y feedback] --> C[Claude Code o Codex]
+    U[Persona: petición, aprobación y feedback] --> C[Claude Code, Codex o Antigravity]
     MOD[Modelo de la ventana: director] <--> C
     I[METHOD.md, AGENTS.md, CLAUDE.md: conducta] --> C
     C -->|MCP stdio: sb_context, sb_memory, sb_work, sb_sync, sb_learning, sb_usage| API[Brain · api.py: sesión, lecturas, productor y revisor]
@@ -14,7 +14,9 @@ flowchart TB
     CAP --> DB
     MEM --> V[(Carpeta de originales por huella)]
     W --> V
-    DB --> SY[sync.py: trabajador y cola]
+    API -->|Solicitud durable| COORD[coordinator.py: propietario de red por instancia]
+    COORD -->|consume outbox| DB
+    COORD --> SY[sync.py: transporte y verificación]
     SY <-->|Texto: eventos| GIT[(Repositorio Git privado)]
     V <-->|Pesado: objetos| DBX[(Dropbox de la persona)]
     S[Fuentes externas: datos sin autoridad] --> MEM

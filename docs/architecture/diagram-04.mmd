@@ -24,6 +24,6 @@ sequenceDiagram
         W->>S: recibo + encargo delivered + cola de salida (COMMIT)
         D->>W: tidy(job)
         D->>W: deliver(recibo, espera acotada)
-        W-->>D: copias en deliveries y estado local_only, pending o verified
+        W-->>D: copia en vault/entregas, legacy deliveries, local_only o pending
         D->>P: resultado, ubicación y estado remoto tal cual
     end

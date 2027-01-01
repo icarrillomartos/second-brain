@@ -1,6 +1,6 @@
 # Recorrido de un encargo
 
-Este documento explica qué hace Second Brain 5.0 desde que la persona escribe hasta que recibe el resultado y el sistema aprende de lo ocurrido. La fuente es el método que se instala en cada espacio como `METHOD.md` (constante `METHOD` de [`second_brain/setup.py`](../second_brain/setup.py)) y las operaciones que lo sostienen en [`second_brain/work.py`](../second_brain/work.py), [`memory.py`](../second_brain/memory.py) y [`api.py`](../second_brain/api.py).
+Este documento explica el recorrido de un encargo en Second Brain 5.4.1, desde que la persona escribe hasta que recibe el resultado y el sistema aprende de lo ocurrido. La fuente es el método que se instala en cada espacio como `METHOD.md` (constante `METHOD` de [`second_brain/setup.py`](../second_brain/setup.py)) y las operaciones que lo sostienen en [`second_brain/work.py`](../second_brain/work.py), [`memory.py`](../second_brain/memory.py) y [`api.py`](../second_brain/api.py).
 
 ## Dos capas
 
@@ -30,7 +30,7 @@ Cualquier petición es un encargo, pero no todos recorren los seis tramos.
 
 Al empezar o retomar, el agente llama a `sb_context begin` con la petición y, si lo conoce, el modelo observado de la ventana. `begin`:
 
-- Sincroniza antes de leer (frescura) y, si otra sincronización está en curso, pide reintentar en vez de leer memoria vieja.
+- Abre el límite de sesión y consulta el estado de frescura sin esperar a la red. Si la sincronización está habilitada y hace falta una observación nueva, solicita un refresh durable al coordinador; la lectura local puede continuar. Solo `require_fresh=true` hace que `ready` dependa de la observación remota, mientras `local_ready` sigue indicando si la memoria local está disponible.
 - Abre la **huella de sesión**: qué revisiones se leen, qué identidades se ven, cuánto cuesta recuperar y qué modelo se observó. Sin huella no se puede proponer un encargo sustancial ni responder por la ruta rápida.
 - Devuelve los encargos abiertos con su siguiente acción, el perfil de la persona, conflictos con el paso para reconciliarlos, reservas de otras sesiones y originales pendientes.
 - Con una consulta, devuelve **focos** (`orient`) y unas pocas tarjetas; sin consulta, un mapa corto de temas.
@@ -57,11 +57,11 @@ Dentro del acuerdo puede investigar, cambiar de método, instalar herramientas l
 
 ### 5 · Cerrar y entregar
 
-Orden fijo: `seal` (atómico; no espera feedback) → `tidy` (temporales del encargo y trazas de pasos de modelo; eventos y originales nunca se borran) → sincronización con espera acotada → `deliver`, que copia los entregables con su nombre real y comunica el estado remoto observado: `local_only`, `pending` o `verified`. Nunca «está en la nube» por una carpeta local o una cola pendiente. El encargo queda entregado con aceptación pendiente; el silencio no es aceptación.
+El camino por operaciones separadas es `seal` (atómico; no espera feedback) → `tidy` (temporales y trazas; eventos y originales nunca se borran) → `deliver`, que pide sincronización con espera acotada, copia los entregables con su nombre real y comunica `local_only` o `pending`. `close` ofrece otro camino reanudable con clave idempotente: sella, materializa en el almacén de originales y limpia; sus fases no forman una sola transacción. En ambos caminos, espera solo si la solicitud quedó encolada. Un estado de eventos verificado no acredita por sí solo que el objeto esté subido al proveedor. El encargo queda entregado con aceptación pendiente; el silencio no es aceptación.
 
 ### 6 · Aprender y retomar
 
-Cada aprobación directa, corrección del plan o feedback deja una **señal** y marca qué supuestos acertaron y cuáles fallaron; `sb_learning divergence` lo mide por ámbito. Tras una corrección, el agente extrae la regla y su alcance sin que se lo pidan y registra una `preference` con evidencia; un procedimiento que se repetirá se guarda como **capacidad** con sus archivos. Al retomar, se lee el encargo, su siguiente acción y el último punto de control, no la memoria entera. Ver [Aprendizaje](aprendizaje.md).
+Cada aprobación directa, corrección del plan o feedback deja una **señal** y marca qué supuestos acertaron y cuáles fallaron; `sb_learning divergence` lo mide por ámbito. Con la política v2, una declaración respaldada puede quedar activa, mientras una preferencia inferida se conserva como candidata y solo se puede aplicar de modo reversible al encargo y ámbito respaldados. Un procedimiento que se repetirá se guarda como **capacidad** con sus archivos. Al retomar, se lee el encargo, su siguiente acción y el último punto de control, no la memoria entera. Ver [Aprendizaje](aprendizaje.md).
 
 ## La bienvenida
 
@@ -80,12 +80,12 @@ El perfil de primer uso es explícito: una memoria vacía no significa instalaci
 
 | Tramo | Puerta en el código (no se puede saltar) | Conducta del agente (orientada por `METHOD.md`) |
 |---|---|---|
-| 1 · Situar | `begin` sincroniza antes de leer; las operaciones de memoria fuerzan esa comprobación si no se hizo. Sin huella de sesión, `respond`, `create` sustancial, `contextualize` y `approve` se rechazan. `begin` devuelve conflictos, reservas y originales pendientes. | Elegir si la petición continúa un encargo; decidir ruta rápida o sustancial; no narrar herramientas. |
+| 1 · Situar | `begin` abre una sesión local y solicita una actualización remota en segundo plano cuando la configuración lo permite. Solo exige frescura con `require_fresh=true`; sin ella, no afirma que el remoto esté actualizado. Sin huella de sesión, `respond`, `create` sustancial, `contextualize` y `approve` se rechazan. `begin` devuelve conflictos, reservas y originales pendientes. | Elegir si la petición continúa un encargo; decidir si la tarea realmente exige frescura remota; no narrar herramientas. |
 | 2 · Contextualizar | `orient` y `search` aplican ámbito, vigencia y tipo antes del tope de candidatos y paginan; `read` devuelve vista parcial marcada como tal; `capture` guarda bytes exactos con huella; las fuentes llevan `authority: data`. | Qué focos seguir, cuándo parar (Pareto), qué lagunas declarar, si buscar fuera, qué variantes de búsqueda probar. |
 | 3 · Acordar | `create` sustancial exige contexto válido: referencias leídas en esta sesión con esa revisión, o motivo de memoria vacía; lagunas con fuentes capturadas o decisión. Sin él, `proposed_without_context` y `approve` se rechaza. `approve` exige cita e interpretación y no reutiliza un evento del cliente; `amend` retira la aprobación. | Qué proponer, qué supuestos etiquetar, qué preguntar, interpretar correctamente la respuesta humana como aprobación. |
 | 4 · Trabajar | `artifact` y `review` solo en un encargo aprobado; el productor se toma de la sesión, no del agente; `review` exige revisor con función y modelo; la independencia solo se acredita con un paso delegado registrado o un modelo observado distinto; `effect_allowed` responde según el contrato. | Repartir modelos, investigar, cambiar medios, decidir cuándo pedir una ampliación, juzgar si un criterio se cumple. |
 | 5 · Cerrar y entregar | `seal` vuelve a auditar dentro de la transacción: todos los entregables, todas las comprobaciones vigentes sobre los bytes y apoyos actuales; exige declaración de disponibilidad de revisor en encargos sustanciales y rechaza la autorrevisión si había revisor independiente. `deliver` necesita recibo, no entrega un original pendiente y calcula el estado remoto de los eventos de esta entrega. `tidy` solo tras sellar. | Mostrar el resultado tal cual se conservó, comunicar el estado remoto sin adornos, no repetir el cierre. |
-| 6 · Aprender y retomar | `approve`, `amend` y `feedback` escriben señales y marcan supuestos; `preference` exige feedback o señal humana con cita y ámbito común, o una declaración de la persona en una fuente de rol usuario; las capacidades `available` exigen evidencia de prueba. | Extraer la regla y su alcance, aplicarla al siguiente encargo pertinente, retirarla ante una corrección contraria, no aprender la voz de textos inventados. |
+| 6 · Aprender y retomar | `approve`, `amend` y `feedback` escriben señales y marcan supuestos; con política v2, `preference_v2` conserva declaraciones respaldadas como activas e inferencias como candidatas, que solo pueden aplicarse reversiblemente al encargo y ámbito con evidencia; las capacidades `available` exigen evidencia de prueba. | Extraer la regla y su alcance, aplicarla solo al trabajo respaldado, retirarla ante una corrección contraria, no aprender la voz de textos inventados. |
 
 ## Qué garantiza el código y qué no
 

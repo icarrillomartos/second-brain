@@ -23,7 +23,7 @@ El bootstrap deja expresamente `installation_status: incomplete`: instalar el pr
 | Audio | faster-whisper, Whisper small, CPU int8; modelo preparado al instalar | Se conserva el extractor Apple |
 | Configuración MCP | Python dentro de `venv/Scripts`, argumentos separados, UTF-8 | Python dentro de `venv/bin` |
 
-La extracción de imagen reconoce texto; no interpreta escenas. El OCR y la transcripción son automáticos y revisables. Un PDF ilegible, audio silencioso, documento excesivo o tiempo agotado conserva el original pendiente, nunca se marca como leído. El límite de captura es 256 MB y 100 segundos de extracción; el lector PDF acota 500 páginas. Los documentos extensos pueden necesitar división. No se envían documentos a servicios externos para extraerlos.
+La extracción de imagen reconoce texto; no interpreta escenas. El OCR y la transcripción son automáticos y revisables. Un PDF ilegible, audio silencioso, documento excesivo o tiempo agotado conserva el original pendiente, nunca se marca como leído. No hay un límite universal de captura de 256 MB: el almacenamiento del original sigue `resources.max_bytes` de la instancia. Para HTML, la extracción local admite hasta 256.000.000 bytes de entrada y hasta 6.000.000 bytes de texto visible. El extractor de PDF, imagen y audio tiene una espera máxima de 100 segundos; el lector PDF acota 500 páginas. Si se supera un límite, el original se conserva y la extracción queda pendiente. Los documentos extensos pueden necesitar división. No se envían documentos a servicios externos para extraerlos.
 
 La descarga de bibliotecas y modelos usa sus distribuidores públicos. La búsqueda y la extracción posteriores utilizan archivos locales. El cliente de IA conserva su propio funcionamiento y condiciones.
 
