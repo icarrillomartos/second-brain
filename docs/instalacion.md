@@ -2,7 +2,7 @@
 
 ## Flujo vigente: URL, agente y MCP
 
-En la versión estable 5.4.0, el recorrido del producto es pegar la petición de la página de instalación en el chat. El agente instala el runtime y guía por separado la preparación de la instancia, las dependencias semánticas, el modelo y el índice; la verificación aislada del bootstrap no completó esas fases. La conexión nativa de cada cliente todavía requiere comprobación en ese host. La instalación Windows x64 y sus límites se describen en [Windows](windows.md). No se distribuye una nueva app instaladora ni un DMG para este recorrido.
+La instalación de Second Brain 5.4.1 parte de la petición de la página de instalación, que se pega en el chat. El agente instala el runtime y guía por separado la preparación de la instancia, las dependencias semánticas, el modelo y el índice. La verificación aislada del bootstrap no completó esas fases. La conexión nativa de cada cliente todavía requiere comprobación en ese host. La instalación Windows x64 y sus límites se describen en [Windows](windows.md). No se distribuye una nueva app instaladora ni un DMG para este recorrido.
 
 **Archivo histórico:** las secciones siguientes documentan el asistente Mac de 5.0–5.2 y sus pruebas originales; no son las instrucciones de entrada actuales.
 

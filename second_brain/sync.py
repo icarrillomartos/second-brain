@@ -364,6 +364,7 @@ class Sync:
         return __import__("hashlib").sha256(canonical(value)).hexdigest()
 
     def configure(self, provider, location, authorization, branch="main"):
+        require(not self.store.readonly, "La sesión solo admite consultas.", code="read_only")
         require(provider in {"folder", "git"} and authorization.strip(), "Se necesita destino y autorización expresa para copiar la instancia.")
         if provider == "folder":
             path = Path(location).expanduser().resolve()
@@ -382,6 +383,7 @@ class Sync:
         return {"configured": True, "verified": False, "note": "La carpeta de un proveedor no acredita su subida a la nube."}
 
     def run(self, wait_for_active=False, batch_limit=None):
+        require(not self.store.readonly, "La sesión solo admite consultas.", code="read_only")
         attempt_deadline = time.monotonic() + 120
         # Another client may have configured continuity since this server began.
         disk = json.loads((self.store.root / "instance.json").read_text(encoding="utf-8"))

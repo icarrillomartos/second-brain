@@ -1,0 +1,655 @@
+{
+  "schema": 1,
+  "candidate": "5.4.1",
+  "runtime_sha256": "34f2bdda086b1a4cd3004b04d01bfe471c6646fa13f242390fa986cdfcc4cddc",
+  "prior_5_4_0_status": {
+    "path": "docs/requirements/next54-status.json",
+    "sha256": "9aee9de2c146ca174bad717fd82b439fcfdc747f671f4c354b435c05c65e3aa6",
+    "relationship": "historical_only"
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "topic": "Contexto en una llamada",
+      "decision": "Adaptar · P1",
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate.",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": []
+    },
+    {
+      "id": "R2",
+      "topic": "Solo consulta",
+      "decision": "Implementar · P0",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": [],
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate."
+    },
+    {
+      "id": "R3",
+      "topic": "Presencia al empezar",
+      "decision": "Adaptar · P1",
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate.",
+      "historical_5_4_0_status": "incomplete",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": []
+    },
+    {
+      "id": "R4",
+      "topic": "Descripciones y tipos",
+      "decision": "Implementar · P1",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": [],
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate."
+    },
+    {
+      "id": "R5",
+      "topic": "Lectura por lotes",
+      "decision": "Implementar · P1",
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate.",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": []
+    },
+    {
+      "id": "R6",
+      "topic": "Cierre con menos llamadas",
+      "decision": "Implementar · P1",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": [],
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate."
+    },
+    {
+      "id": "R7",
+      "topic": "Entrega según acuerdo vigente",
+      "decision": "Corregir · P0",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": [],
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate."
+    },
+    {
+      "id": "R8",
+      "topic": "Validar reconciliación",
+      "decision": "Corregir · P0",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        },
+        {
+          "path": "docs/evidence/next54/quote-validation-summary.json",
+          "sha256": "5cc71c59aca8feaab24e23c59b0ed17e1caade376425997e211e5343014e67be",
+          "role": "literal_quote_integrity_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": [],
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate."
+    },
+    {
+      "id": "R9",
+      "topic": "Preferencias candidatas",
+      "decision": "Adaptar a gestión autónoma · P0",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": [],
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate."
+    },
+    {
+      "id": "R10",
+      "topic": "Origen verificable",
+      "decision": "Implementar con límites · P0",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        },
+        {
+          "path": "docs/evidence/next54/quote-validation-summary.json",
+          "sha256": "5cc71c59aca8feaab24e23c59b0ed17e1caade376425997e211e5343014e67be",
+          "role": "literal_quote_integrity_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": [],
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate."
+    },
+    {
+      "id": "R11",
+      "topic": "Pendientes visibles",
+      "decision": "Corregir · P0",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": [],
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate."
+    },
+    {
+      "id": "R12",
+      "topic": "Instalación, licencia e idioma",
+      "decision": "Implementar parcialmente · P1",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": [],
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate."
+    },
+    {
+      "id": "R13",
+      "topic": "Errores accionables",
+      "decision": "Implementar · P0/P1",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": [],
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate."
+    },
+    {
+      "id": "R14",
+      "topic": "Sesiones separadas",
+      "decision": "Corregir · P0",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": [],
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate."
+    },
+    {
+      "id": "R15",
+      "topic": "Visibilidad y corrección de memoria",
+      "decision": "Adaptar al uso conversacional; retirar interfaz · P1",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": [],
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate."
+    },
+    {
+      "id": "R16",
+      "topic": "Medir escala",
+      "decision": "Implementar medición y optimizaciones justificadas · P1",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": [],
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate."
+    },
+    {
+      "id": "R17",
+      "topic": "Medidas reproducibles",
+      "decision": "Adaptar · P1",
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate.",
+      "historical_5_4_0_status": "failed",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/r17-quality-review.json",
+          "sha256": "32c594df56dba751bb3b45fbed9ad465c0d6290a9c0c358d9a79dfa9e5db867c",
+          "role": "failed_quality_comparison"
+        }
+      ],
+      "status": "failed",
+      "evidence": []
+    },
+    {
+      "id": "S1",
+      "topic": "Entrada no bloqueada por sincronización",
+      "decision": "Corregir P0",
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate.",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        },
+        {
+          "path": "docs/evidence/next54/local-entry-latency.json",
+          "sha256": "ab8535fbcf1d5a7d36e8e6a28f3823c34f4998dd416f12ea244c4c5fe96af709",
+          "role": "synthetic_busy_transport_latency"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": []
+    },
+    {
+      "id": "S2",
+      "topic": "Coordinador único y cola",
+      "decision": "Implementar P0",
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate.",
+      "historical_5_4_0_status": "incomplete",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": []
+    },
+    {
+      "id": "S3",
+      "topic": "Dropbox y estados por canal",
+      "decision": "Implementar P0",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": [],
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate."
+    },
+    {
+      "id": "S4",
+      "topic": "Destinos y limpieza",
+      "decision": "Implementar P0",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": [],
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate."
+    },
+    {
+      "id": "S5",
+      "topic": "Archivos grandes",
+      "decision": "Implementar P0",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": [],
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate."
+    },
+    {
+      "id": "S6",
+      "topic": "Servicio offline y fallos",
+      "decision": "Implementar P0",
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate.",
+      "historical_5_4_0_status": "incomplete",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": []
+    },
+    {
+      "id": "S7",
+      "topic": "Versionado y producción",
+      "decision": "5.4.0 compatible",
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate.",
+      "historical_5_4_0_status": "incomplete",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": []
+    },
+    {
+      "id": "S8",
+      "topic": "Base local del cerebro servidor y despliegue futuro",
+      "decision": "Base implementada P1; despliegue remoto P2",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": [],
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate."
+    },
+    {
+      "id": "S9",
+      "topic": "Conservación y no regresión",
+      "decision": "Obligatorio P0",
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate.",
+      "historical_5_4_0_status": "incomplete",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": []
+    },
+    {
+      "id": "X1",
+      "topic": "Reparto de modelos",
+      "decision": "Adaptar P1; piloto P2",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": [],
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate."
+    },
+    {
+      "id": "X2",
+      "topic": "Guía como control",
+      "decision": "Implementar P1",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": [],
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate."
+    },
+    {
+      "id": "X3",
+      "topic": "Encargo completo y trazabilidad del contexto",
+      "decision": "Implementar P1",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": [],
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate."
+    },
+    {
+      "id": "X4",
+      "topic": "Paquete de aprendizaje futuro",
+      "decision": "Contrato P1; despliegue P2",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": [],
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate."
+    },
+    {
+      "id": "X5",
+      "topic": "Edición local sin agente",
+      "decision": "Descartar por preferencia de uso",
+      "historical_5_4_0_status": "excluded_as_approved",
+      "status": "excluded_as_approved",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/x5-scope-exclusion.json",
+          "sha256": "8d367758efab799a49103368c8bc9cd794f282525d17cd5f065ae9f6253d40b9",
+          "role": "scope_exclusion"
+        }
+      ],
+      "observation": "The prior user-approved scope exclusion remains in force; this does not mark product acceptance passed."
+    },
+    {
+      "id": "X6",
+      "topic": "Fuera del alcance actual",
+      "decision": "Exclusión visible",
+      "historical_5_4_0_status": "excluded_as_approved",
+      "status": "excluded_as_approved",
+      "evidence": [
+        {
+          "path": "docs/evidence/next54/x6-scope-exclusion.json",
+          "sha256": "c3323f3d735ecac15a1d4d1971c62fa8830547fc4cd91e67fb46413b07e5bf92",
+          "role": "scope_exclusion"
+        }
+      ],
+      "observation": "The prior user-approved scope exclusion remains in force; this does not mark product acceptance passed."
+    },
+    {
+      "id": "X7",
+      "topic": "Memoria autónoma y conversación",
+      "decision": "Obligatorio P0",
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate.",
+      "historical_5_4_0_status": "incomplete",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": []
+    },
+    {
+      "id": "X8",
+      "topic": "Base implementada para cerebro servidor",
+      "decision": "Implementar P1",
+      "historical_5_4_0_status": "implemented_with_local_evidence",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": [],
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate."
+    },
+    {
+      "id": "X9",
+      "topic": "Consolidación de funciones actuales",
+      "decision": "Obligatorio P0",
+      "observation": "The prior 5.4.0 result is historical and does not establish this 5.4.1 candidate.",
+      "historical_5_4_0_status": "incomplete",
+      "historical_5_4_0_evidence": [
+        {
+          "path": "docs/evidence/next54/tests-summary.json",
+          "sha256": "7f24847ae51ff078da24c5a2690a601a1849ef765c6747c61c2e833277e00add",
+          "role": "local_regression"
+        }
+      ],
+      "status": "incomplete",
+      "evidence": []
+    }
+  ],
+  "patch_regressions": {
+    "path": "docs/evidence/next541/tests-summary.json",
+    "sha256": "15c202fad1595500bddebe091b45b5d2a6aac66255508ff6860f883b39828678",
+    "scope": [
+      "CLI read-only mutation guards",
+      "bounded large HTML extraction",
+      "capture bound to preserved original"
+    ]
+  },
+  "soak": {
+    "duration_required_seconds": 172800,
+    "excluded_gap_seconds": 0,
+    "failures": [],
+    "finished_at": null,
+    "last_sample_at": "2026-12-31T18:59:13.352882+00:00",
+    "model_calls": 0,
+    "observed_seconds": 29468.063225541962,
+    "restarts": 1,
+    "runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
+    "samples": 492,
+    "schema": 1,
+    "scope": "two_isolated_local_peers_not_two_physical_computers",
+    "started_at": "2026-12-31T10:48:00.843927+00:00",
+    "status": "interrupted_historical_only",
+    "attribution_cutoff_exclusive": "2026-12-31T19:00:00Z",
+    "raw_samples_preserved": 494,
+    "excluded_tail_samples": 2,
+    "transferred_to_current_runtime": false,
+    "evidence": [
+      {
+        "path": "docs/evidence/next54/soak-interrupted-8692.json",
+        "sha256": "539e9705ab010682aab32a63abceedab140117f44960bfdc35f22ff950798b8c",
+        "role": "historical_interrupted_observation"
+      }
+    ],
+    "transfer_duration_to_current_runtime": false
+  },
+  "quality_comparison": {
+    "status": "not_retested_after_patch",
+    "historical_runtime_sha256": "d6232e1b327c5ef83bda827d15ae1540aba8bf9539a5386b67f39608aae24d50",
+    "historical_evidence": []
+  },
+  "native_clients": {
+    "status": "not_retested_after_patch",
+    "historical_runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
+    "historical_evidence": [
+      {
+        "path": "docs/evidence/next54/native-clients-8692.json",
+        "sha256": "24eb3a468c5d74583b0b9b865db6c04b174f26a7142e6dca52137a94819f909e",
+        "role": "independent_partial_native_observation"
+      }
+    ]
+  },
+  "upgrade_restore": {
+    "status": "not_retested_after_patch",
+    "historical_runtime_sha256": "d6232e1b327c5ef83bda827d15ae1540aba8bf9539a5386b67f39608aae24d50",
+    "historical_evidence": []
+  },
+  "platforms": {
+    "status": "not_retested_after_patch",
+    "historical_runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
+    "historical_evidence": [
+      {
+        "path": "docs/evidence/next54/ci-summary.json",
+        "sha256": "33f29169bd0a14daac188d4154538e0e7ceac72dadc8ebb6f53079f97cafddba",
+        "role": "automated_cross_platform_checks"
+      }
+    ]
+  },
+  "technical_acceptance_passed": false
+}

@@ -61,8 +61,11 @@ class RetrievalDifferentialTest(unittest.TestCase):
 
             # The second database is a byte-for-byte copy of the exact same fixture events.
             shutil.copytree(candidate_root, baseline_root)
-            observed = subprocess.run([BASELINE, "-c", "import second_brain; print(second_brain.__version__)"]
-                                      , cwd=temp, capture_output=True, text=True, timeout=20)
+            baseline_env = os.environ.copy()
+            baseline_env.pop("PYTHONPATH", None)
+            observed = subprocess.run(
+                [BASELINE, "-c", "import second_brain; print(second_brain.__version__)"],
+                cwd=temp, capture_output=True, text=True, timeout=20, env=baseline_env)
             self.assertEqual(observed.returncode, 0, observed.stderr)
             self.assertEqual(observed.stdout.strip(), "5.3.0")
 

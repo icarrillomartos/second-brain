@@ -52,7 +52,7 @@ Instala el producto en un entorno estable y ejecuta el servicio con el mismo Pyt
 
 `install_service(..., activate=True)` validates the instance-specific label, bootstraps the generated definition, enables it, and starts it. `uninstall_service(...)` boots it out and removes only a matching definition. Verify the Python path and instance root before activation. Installing the service does not enable the sync configuration in `instance.json`.
 
-En la prueba nativa de esta candidata, macOS denegó al servicio acceso a Documentos. Registrar un LaunchAgent o ver su PID no demuestra que pueda abrir la instancia. Ese ensayo queda bloqueado hasta conceder el permiso del sistema y comprobar el servicio real; las pruebas de procesos iniciados desde una terminal no lo sustituyen.
+Una prueba temporal de LaunchAgent que ejecutaba `/bin/sh` y `cat` fue denegada por permisos; no ejerció el coordinador Python de 5.4.0 ni el código de 5.4.1. Registrar un LaunchAgent o ver su PID no demuestra que pueda abrir la instancia. La aceptación del servicio en 5.4.1 sigue pendiente; las pruebas de procesos iniciados desde una terminal no la sustituyen.
 
 ## Windows (Task Scheduler)
 

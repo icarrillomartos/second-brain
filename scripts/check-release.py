@@ -102,7 +102,9 @@ next54_passed = None
 if candidate and candidate >= (5, 4, 0):
     sys.path.insert(0, str(root))
     from second_brain.release_evidence import check_next54
-    current = check_next54(root)
+    status_path = ("docs/requirements/next541-status.json" if candidate == (5, 4, 1)
+                   else "docs/requirements/next54-status.json")
+    current = check_next54(root, status_path)
     next54_passed = current["passed"]
     next54_problems = current["problems"]
     problems.extend(next54_problems)
@@ -122,6 +124,24 @@ if candidate == (5, 4, 0):
         "release_allowed": release_allowed,
         "publication_authorized": bool(decision["authorized"]),
         "technical_acceptance_passed": bool(next54_passed and not observed_open_conditions),
+        "runtime_sha256": current["runtime_sha256"],
+        "deferred_to_user_not_passed": deferred,
+        "open_conditions": decision.get("open_conditions", observed_open_conditions),
+        "problems": hard_problems if release_allowed else hard_problems + observed_open_conditions,
+    }
+elif candidate == (5, 4, 1):
+    from release_authorization import evaluate_541_publication
+    integrity_prefix = "La evidencia corresponde a otro contenido: "
+    integrity_problems = [item for item in problems if item.startswith(integrity_prefix)]
+    observed_open_conditions = [item for item in problems if not item.startswith(integrity_prefix)]
+    decision = evaluate_541_publication(
+        root, "5.4.1", current["runtime_sha256"], observed_open_conditions)
+    hard_problems = integrity_problems + decision["problems"]
+    release_allowed = bool(decision["authorized"] and not integrity_problems)
+    result = {
+        "release_allowed": release_allowed,
+        "publication_authorized": bool(decision["authorized"]),
+        "technical_acceptance_passed": False,
         "runtime_sha256": current["runtime_sha256"],
         "deferred_to_user_not_passed": deferred,
         "open_conditions": decision.get("open_conditions", observed_open_conditions),

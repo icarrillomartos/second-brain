@@ -1,10 +1,14 @@
-# Second Brain 5.4.0
+# Second Brain 5.4.1 · consolidation patch
+
+Second Brain 5.4.1 is the patch release for this line. The installer resolves its version and resources through `releases/latest/download/manifest.json`. The 5.4.0 authorization and evidence are version-specific; 5.4.1 has its own test report and publication decision.
 
 Second Brain keeps a local, sourced memory for work with Claude Code, Codex, and Antigravity. It helps recover relevant context, agree on substantial work, keep evidence with deliverables, and apply corrections later.
 
-**Second Brain 5.4.0** is the stable edition under an explicit owner authorization. Publication does not mean every acceptance gate passed. Quality non-inferiority remains failed, and native-client and long-running acceptance remain incomplete. See the [5.4 evidence and limits](docs/evidence/next54/README.md).
+**Second Brain 5.4.1** has a limited publication authorization. Publication does not mean every acceptance gate passed. R17 remains failed, and native-client, platform, and long-running acceptance remain incomplete. See the [5.4.1 evidence and limits](docs/evidence/next541/README.md).
 
-The prior 8692 48-hour observation was interrupted after about 8.2 hours; its time does not transfer to the corrected runtime. The corrected runtime passed 420 local tests with 8 explicit skips and is awaiting CI. Native service and platform acceptance remain incomplete. The stable installer selects 5.4.0 through the [GitHub release manifest](https://github.com/icarrillomartos/second-brain/releases/latest/download/manifest.json).
+The 5.4.1 patch fixes three reproduced defects: mutating CLI commands under read-only mode, extraction of large HTML files with little visible text, and capture text becoming detached from the preserved original after an external edit. The GitHub manifest determines which version the installer selects. The 5.4.1 local suite recorded 435 tests: 431 passed, 0 failed, and 4 encoder tests were skipped because the fixture did not include a public model. R17 remains failed; native-client, platform, and long-running acceptance for 5.4.1 remain open.
+
+The prior 8692 48-hour observation was interrupted after about 8.2 hours; its time does not transfer to 5.4.1. Native-client, platform, and long-running acceptance for 5.4.1 remain incomplete. The installer resolves the current release from the [GitHub `latest` manifest](https://github.com/icarrillomartos/second-brain/releases/latest/download/manifest.json).
 
 ## Install
 
@@ -18,4 +22,4 @@ The instance and original files stay in the locations chosen by the user. Lifecy
 
 ## Validation status
 
-This repository is the product source. Personal instances, private sources, and credentials do not belong in it. The release authorization is limited to 5.4.0 and records the open acceptance conditions; it does not mark those conditions as passed or authorize future versions.
+This repository is the product source. Personal instances, private sources, and credentials do not belong in it. The 5.4.0 release authorization records its own open acceptance conditions and does not authorize 5.4.1. The 5.4.1 decision is version-specific and does not mark its open conditions as passed.

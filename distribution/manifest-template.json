@@ -2,8 +2,8 @@
   "schema": 1,
   "product": "Second Brain",
   "entry": "./agente.md",
-  "prepared": "2026-12-31",
-  "default_version": "5.4.0",
+  "prepared": "2027-01-01",
+  "default_version": "5.4.1",
   "resources": {
     "bootstrap": "./bootstrap.py",
     "status_schema": "./estado.schema.json",
@@ -15,11 +15,11 @@
   },
   "packages": [
     {
-      "version": "5.4.0",
+      "version": "5.4.1",
       "channel": "stable",
       "recommended": true,
       "commit": null,
-      "archive": "https://github.com/icarrillomartos/second-brain/releases/download/5.4.0/second-brain-5.4.0-fuente.zip",
+      "archive": "https://github.com/icarrillomartos/second-brain/releases/download/5.4.1/second-brain-5.4.1-fuente.zip",
       "bytes": null,
       "sha256": null,
       "source_manifest": "SOURCE.json",
@@ -36,8 +36,181 @@
       "extractor": "Windows: PDFium + RapidOCR + Whisper small CPU; macOS: Apple extractor",
       "semantic_extra": "required; included in every Next installation",
       "gui_installer": false,
-      "release_gate": "owner_authorized_with_open_acceptance_conditions; see docs/evidence/next54/README.md",
+      "release_gate": "owner_authorized_with_open_acceptance_conditions; see docs/evidence/next541/README.md",
       "public_distribution": "pending_github_release",
+      "required_components": [
+        {
+          "id": "runtime",
+          "description": "El programa de Next permite trabajar con tu memoria desde el chat.",
+          "phase": "runtime",
+          "installed_bytes": null
+        },
+        {
+          "id": "local_memory",
+          "description": "La memoria local guarda tu conocimiento y los archivos originales.",
+          "phase": "instance",
+          "installed_bytes": null
+        },
+        {
+          "id": "semantic_dependencies",
+          "description": "Las bibliotecas de búsqueda permiten ejecutar el modelo en tu ordenador.",
+          "phase": "semantic_dependencies",
+          "python_extra": "semantic",
+          "dependencies": [
+            "fastembed==0.7.4",
+            "numpy>=1.24,<2"
+          ],
+          "installed_bytes": null
+        },
+        {
+          "id": "semantic_model",
+          "description": "El modelo local encuentra ideas aunque uses otras palabras.",
+          "phase": "semantic_model",
+          "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "installed_bytes": null
+        },
+        {
+          "id": "semantic_index",
+          "description": "El índice organiza tu memoria para buscar por significado.",
+          "phase": "semantic_index",
+          "installed_bytes": null,
+          "completion": {
+            "enabled": true,
+            "prepared": true,
+            "pending": 0,
+            "building_model": null
+          }
+        }
+      ],
+      "platforms": [
+        "Windows",
+        "Darwin"
+      ],
+      "portable_media": true,
+      "platform_components": {
+        "Windows": [
+          {
+            "id": "pdf_ocr",
+            "phase": "extractor",
+            "description": "Lector PDF y OCR local de imágenes",
+            "python_extra": "media",
+            "dependencies": [
+              "pypdfium2>=4.30,<6",
+              "rapidocr-onnxruntime==1.4.4",
+              "opencv-python<4.12"
+            ],
+            "installed_bytes": null
+          },
+          {
+            "id": "audio_model",
+            "phase": "extractor",
+            "description": "Modelo local de transcripción de audio",
+            "model": "Systran/faster-whisper-small",
+            "dependencies": [
+              "faster-whisper==1.2.1",
+              "av>=11,<19"
+            ],
+            "installed_bytes": null
+          }
+        ]
+      },
+      "historical_validation": {
+        "runtime_sha256": "d6232e1b327c5ef83bda827d15ae1540aba8bf9539a5386b67f39608aae24d50",
+        "status": "local_suite_passed_with_open_acceptance_conditions_ci_pending",
+        "local_suite": {
+          "tests": 420,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 8,
+          "evidence": "https://github.com/icarrillomartos/second-brain/blob/main/docs/evidence/next54/tests-summary.json"
+        },
+        "ci_summary": "CI has not yet run for the corrected runtime. The previous Windows/macOS CI result is preserved under historical_validation.",
+        "quality_comparison": {
+          "status": "historical_failed_not_retested_after_runtime_change",
+          "paired_cases": 12,
+          "inferior_pairs": 3,
+          "critical_new_content_issue": true
+        },
+        "native_clients": {
+          "status": "historical_partial_not_retested_after_runtime_change",
+          "historical_runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
+          "invocations": 6,
+          "output_threshold_exceeded_by": 3006,
+          "complete_native_hooks_or_service": false,
+          "antigravity_acceptance": "not verified"
+        },
+        "isolated_bootstrap": {
+          "status": "pending_retest_after_runtime_change",
+          "historical_runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
+          "service_created": false
+        },
+        "soak_48h": {
+          "status": "interrupted_historical_only",
+          "historical_runtime_sha256": "8692d1a161b879fe65c03f699f6b55b56f019ec2cee32979b1a3772ccc7e07af",
+          "observed_seconds": 29468.063225541962,
+          "attributed_samples": 492,
+          "excluded_tail_samples": 2,
+          "passed_48_hours": false,
+          "transfer_duration_to_current_runtime": false
+        },
+        "upgrade_restore": "pending",
+        "evidence": "https://github.com/icarrillomartos/second-brain/blob/main/docs/evidence/next54/README.md"
+      },
+      "validation": {
+        "runtime_sha256": "34f2bdda086b1a4cd3004b04d01bfe471c6646fa13f242390fa986cdfcc4cddc",
+        "status": "local_suite_passed_with_open_acceptance_conditions",
+        "local_suite": {
+          "tests": 435,
+          "passed": 431,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 4,
+          "evidence": "https://github.com/icarrillomartos/second-brain/blob/main/docs/evidence/next541/tests-summary.json"
+        },
+        "ci_summary": "The release workflow must run its final Mac and Windows checks against the exact 5.4.1 tag before GitHub assets are published.",
+        "quality_comparison": {
+          "status": "not_retested_for_5.4.1",
+          "historical_5_4_0_result": "failed; see the version-specific 5.4.0 evidence"
+        },
+        "native_clients": {
+          "status": "not_retested_for_5.4.1",
+          "historical_5_4_0_result": "partial; not transferred"
+        },
+        "isolated_bootstrap": {
+          "status": "pending_final_5.4.1_retest"
+        },
+        "soak_48h": {
+          "status": "not_started_on_5.4.1",
+          "historical_5_4_0_result": "interrupted; duration not transferred"
+        },
+        "upgrade_restore": "pending_5.4.1_instance_specific_review",
+        "evidence": "https://github.com/icarrillomartos/second-brain/blob/main/docs/evidence/next541/README.md"
+      }
+    },
+    {
+      "version": "5.4.0",
+      "channel": "stable",
+      "recommended": false,
+      "commit": "46be4aedd1530f68611eea32cf96c0fa287d68d3",
+      "archive": "https://github.com/icarrillomartos/second-brain/releases/download/5.4.0/second-brain-5.4.0-fuente.zip",
+      "bytes": 334963,
+      "sha256": "5f23e52b8635ce8f7b08c4bd44fa05b150cd2cda671a729ca85fc17a4ac26491",
+      "source_manifest": "SOURCE.json",
+      "python": "Python 3.12 recommended; Windows requires Python 3.12 x64",
+      "mcp_clients": [
+        "antigravity",
+        "codex",
+        "claude",
+        "both",
+        "all",
+        "codex+antigravity",
+        "claude+antigravity"
+      ],
+      "extractor": "Windows: PDFium + RapidOCR + Whisper small CPU; macOS: Apple extractor",
+      "semantic_extra": "required; included in every Next installation",
+      "gui_installer": false,
+      "release_gate": "historical_5.4.0_owner_authorized_with_open_acceptance_conditions; see docs/evidence/next54/README.md",
+      "public_distribution": "github_release",
       "required_components": [
         {
           "id": "runtime",
@@ -436,6 +609,15 @@
         "automatic_upgrade_verified": false,
         "requires_explicit_opt_in": true,
         "validation": "No universal compatibility claim. An individually assessed, assisted transition may proceed only after a coherent backup, isolated-copy checks, exact root/UUID verification and explicit approval. Keep sync disabled while the 5.3 MCP worker is stopped and confirmed not to relaunch; enable only the 5.4 coordinator after the 5.4 client is verified. See docs/next54-install.md."
+      },
+      {
+        "from": "5.4.0",
+        "to": "5.4.1",
+        "instance_schema": 1,
+        "channel": "stable",
+        "automatic_upgrade_verified": false,
+        "requires_explicit_opt_in": true,
+        "validation": "No universal compatibility claim. An individually assessed, assisted transition may proceed only after a coherent backup, isolated-copy checks, exact root/UUID verification and explicit approval. Keep sync disabled while old managed MCP servers are stopped and confirmed not to relaunch; enable only the 5.4.1 coordinator after the 5.4.1 client is verified. See docs/next54-install.md."
       }
     ],
     "migration_paths": [
@@ -450,9 +632,10 @@
   "installation_flow": "agent_guided_url_then_local_mcp",
   "graphical_installer": "retired_from_current_flow_by_product_decision_2026-12-13",
   "publication_status": {
-    "version": "5.4.0",
+    "version": "5.4.1",
     "publication_authorized": true,
     "technical_acceptance_passed": false,
-    "open_conditions": "See docs/evidence/next54/README.md; publication authorization does not change acceptance evidence."
+    "release_workflow_pending": true,
+    "open_conditions": "See docs/evidence/next541/README.md; authorization does not change acceptance evidence."
   }
 }

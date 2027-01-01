@@ -44,6 +44,13 @@ def main():
     args = parser.parse_args()
     brain = None
     try:
+        # `--read-only` is a CLI-wide contract, not just an API surface flag.
+        # These commands mutate before a Brain(readonly=True) is constructed.
+        mutating_commands = {"init", "setup", "restore", "migrate",
+                             "antigravity-register", "antigravity-unregister", "sync"}
+        if args.read_only and (args.command in mutating_commands or
+                               args.command == "sync-service" and args.action != "status"):
+            raise BrainError("El modo de solo consulta no permite esta operación.", code="read_only")
         if args.expected_instance is not None:
             from .antigravity import instance_identity
             instance_identity(args.root, args.expected_instance)

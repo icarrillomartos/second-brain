@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "second-brain"
-version = "5.4.0"
+version = "5.4.1"
 description = "Local-first persistent work and memory for conversational agents"
 requires-python = ">=3.9,<3.14"
 dependencies = []

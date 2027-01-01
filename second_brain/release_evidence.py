@@ -329,11 +329,11 @@ def valid_scope_exclusion(root, identity, row):
     return False
 
 
-def check_next54(root):
+def check_next54(root, status_path="docs/requirements/next54-status.json"):
     root = Path(root).resolve()
-    path = root / "docs/requirements/next54-status.json"
+    path = root / status_path
     if not path.is_file():
-        return {"passed": False, "problems": ["Missing 5.4 acceptance evidence"]}
+        return {"passed": False, "problems": ["Missing acceptance evidence: " + status_path]}
     state = json.loads(path.read_text(encoding="utf-8"))
     fingerprint, _ = runtime_fingerprint(root)
     problems = []
