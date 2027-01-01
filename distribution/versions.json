@@ -4,6 +4,18 @@
   "scope": "Versiones documentadas por releases, etiquetas y revisiones Git conservadas; no se inventan fechas de lanzamiento para candidatos o etiquetas sin release.",
   "versions": [
     {
+      "version": "5.4.1",
+      "date": "2027-01-01",
+      "status": "stable",
+      "date_basis": "Fecha de preparación de la versión; la fecha real de publicación se fijará al observar la release de GitHub.",
+      "changes": [
+        "Bloquea las rutas mutadoras del CLI y la API de sincronización cuando la instancia se abre en solo consulta.",
+        "Extrae HTML de más de 6 MB mediante lectura incremental con límites explícitos; el original se conserva si se supera el límite.",
+        "Vincula la extracción de archivos a los bytes inmutables guardados y evita mezclar una edición externa posterior.",
+        "La decisión de publicación es específica de 5.4.1; R17, las comprobaciones nativas/plataforma y la observación prolongada permanecen abiertas."
+      ]
+    },
+    {
       "version": "5.4.0",
       "date": "2026-12-31",
       "status": "stable",

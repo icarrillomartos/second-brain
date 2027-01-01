@@ -1,6 +1,8 @@
-# 5.4.0: installation and client lifecycle
+# 5.4: installation and client lifecycle
 
-This guide describes the 5.4.0 stable distribution and its client lifecycle. Publication was explicitly authorized while named acceptance conditions remain open; see the [evidence summary](https://github.com/icarrillomartos/second-brain/blob/main/docs/evidence/next54/README.md). Publication does not mean that every acceptance gate passed.
+This guide describes Second Brain 5.4.1 installation and client lifecycle. Its release authorization is limited to named open acceptance conditions; see the [version evidence](evidence/next541/README.md). Publication authorization does not mean that every acceptance gate passed.
+
+The installer resolves its version and assets from the public `latest` manifest. The tagged release workflow builds versioned assets from the reviewed source commit. The 5.4.1 patch fixes read-only CLI mutation paths, large-HTML extraction with explicit input/output limits, and binding captured text to the immutable stored original. See the [5.4.1 release notes](../distribution/release-notes.md) and its [version evidence](evidence/next541/README.md).
 
 The isolated bootstrap check installed the runtime, semantic dependencies, and extractor only. Instance initialization, onboarding, model/index preparation, and sync remain separate pending phases; that check did not start a system service or download a semantic model.
 

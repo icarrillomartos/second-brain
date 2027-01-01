@@ -1,8 +1,8 @@
-# Documentación de Second Brain 5.4.0
+# Documentación de Second Brain 5.4
 
-La edición estable 5.4.0 cuenta con [guía de instalación y ciclo de vida](next54-install.md). Su autorización de publicación conserva límites técnicos abiertos; consulta la [evidencia y sus límites](evidence/next54/README.md).
+Esta documentación cubre Second Brain 5.4.1. Consulta la [guía de instalación y ciclo de vida](next54-install.md) y la [evidencia de 5.4.1](evidence/next541/README.md). La autorización de publicación de 5.4.0 conserva sus límites históricos y no se transfiere a 5.4.1.
 
-Esta es la documentación técnica y funcional de Second Brain 5.4.0. La [verificación pública de 5.3](evidence/official-release/publication-5.3.md) conserva sus refs, URLs y huellas históricas; no acredita el release actual. Si buscas una explicación de una página, empieza por el [README principal](../README.md). Aquí cada documento profundiza en una pieza, con referencias al código, las pruebas y sus límites.
+Esta es la documentación técnica y funcional de la línea 5.4. La [verificación pública de 5.3](evidence/official-release/publication-5.3.md) conserva sus refs, URLs y huellas históricas; no acredita 5.4.1. Si buscas una explicación de una página, empieza por el [README principal](../README.md). Aquí cada documento profundiza en una pieza, con referencias al código, las pruebas y sus límites.
 
 Una convención recorre todos los documentos: el producto tiene **puertas en el código**, que no se pueden saltar, y **conducta en las instrucciones**, que orienta al agente dentro de cada tramo. Cuando una afirmación depende de la conducta del agente o del cliente (Claude Code, Codex o Antigravity), se dice en su sección de garantías, no en cada párrafo.
 

@@ -1,6 +1,6 @@
-# Windows: versión 5.4.0
+# Windows: Second Brain 5.4.1
 
-El recorrido previsto es el mismo que en Mac: copiar la petición de la web, pegarla en un cliente con herramientas locales y seguir la conversación. La implementación Windows usa procesos nativos; no necesita WSL. La versión 5.4.0 pasó comprobaciones automatizadas en Windows, con omisiones declaradas. Estas no verifican un cliente de escritorio nativo, permisos del sistema ni una instalación completa; consulta la [evidencia de 5.4](evidence/next54/README.md).
+El recorrido previsto es el mismo que en Mac: copiar la petición de la web, pegarla en un cliente con herramientas locales y seguir la conversación. La implementación Windows usa procesos nativos; no necesita WSL. El workflow de release debe ejecutar las comprobaciones finales de plataforma de 5.4.1 sobre el tag exacto. Las pruebas automatizadas no verifican por sí solas un cliente de escritorio nativo, permisos del sistema ni una instalación completa; consulta el historial de [evidencia de 5.4.0](evidence/next54/README.md) y el [estado de 5.4.1](evidence/next541/README.md).
 
 ## Qué prepara el agente
 

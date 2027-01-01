@@ -8,6 +8,7 @@ import socket
 import ssl
 import subprocess
 import uuid
+import codecs
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -21,6 +22,9 @@ NOTE_CATEGORIES = ("user_position", "external_claim", "quote", "synthesis", "hyp
 NOTE_STATUSES = ("current", "superseded", "archived", "needs_review")
 ELABORATION_OUTCOMES = ("elaborated", "supports", "no_knowledge_change")
 HISTORY_STATUSES = ("superseded", "archived", "retired", "rejected")
+MAX_EXTRACTED_TEXT_BYTES = 6_000_000
+MAX_STREAM_HTML_BYTES = 256_000_000
+HTML_READ_CHUNK_BYTES = 64 * 1024
 
 
 def scope_values(scope):
@@ -61,16 +65,28 @@ def support_is_current(store, ref):
 
 
 class PageText(HTMLParser):
-    def __init__(self):
+    def __init__(self, max_bytes=MAX_EXTRACTED_TEXT_BYTES):
         super().__init__()
         self.skip = 0
         self.parts = []
+        self.max_bytes = max_bytes
+        self.output_bytes = 0
+
+    def append(self, value):
+        self.output_bytes += len(value.encode("utf-8"))
+        require(self.output_bytes <= self.max_bytes,
+                "Extracción demasiado grande; necesita segmentarse.")
+        self.parts.append(value)
+
+    @property
+    def text(self):
+        return ''.join(self.parts)
 
     def handle_starttag(self, tag, attrs):
         if tag in {"script", "style", "noscript"}:
             self.skip += 1
         elif not self.skip and tag in {"p", "br", "h1", "h2", "li", "div"}:
-            self.parts.append("\n")
+            self.append("\n")
 
     def handle_endtag(self, tag):
         if tag in {"script", "style", "noscript"} and self.skip:
@@ -78,7 +94,7 @@ class PageText(HTMLParser):
 
     def handle_data(self, data):
         if not self.skip:
-            self.parts.append(data)
+            self.append(data)
 
 
 def fetch_public(url, max_bytes=8_000_000):
@@ -133,10 +149,40 @@ class Memory:
         if cached is not None: return cached['text'], cached['method']
         body = data.decode('utf-8-sig')
         if 'html' in mime:
-            parser = PageText(); parser.feed(body); body = ''.join(parser.parts)
+            parser = PageText(); parser.feed(body); body = parser.text
         method = 'html-visible-text' if 'html' in mime else 'text-utf8'
-        if body.strip() and len(body.encode()) <= 6_000_000: cache.put(key, body, method)
+        if body.strip() and len(body.encode()) <= MAX_EXTRACTED_TEXT_BYTES: cache.put(key, body, method)
         return body, method
+
+    def _extract_html_file(self, path):
+        """Extract visible HTML with explicit input/output limits using the standard parser."""
+        path = Path(path)
+        require(path.stat().st_size <= MAX_STREAM_HTML_BYTES,
+                "El HTML supera el límite local de extracción por streaming; el original sigue conservado.",
+                code="extraction_limit")
+        parser = PageText()
+        decoder = codecs.getincrementaldecoder("utf-8-sig")("strict")
+        input_bytes = 0
+        with path.open("rb") as stream:
+            while True:
+                chunk = stream.read(HTML_READ_CHUNK_BYTES)
+                if not chunk:
+                    break
+                input_bytes += len(chunk)
+                require(input_bytes <= MAX_STREAM_HTML_BYTES,
+                        "El HTML supera el límite local de extracción por streaming; el original sigue conservado.",
+                        code="extraction_limit")
+                parser.feed(decoder.decode(chunk, final=False))
+            parser.feed(decoder.decode(b"", final=True))
+            parser.close()
+        require(input_bytes <= MAX_STREAM_HTML_BYTES,
+                "El HTML supera el límite local de extracción por streaming; el original sigue conservado.",
+                code="extraction_limit")
+        body = parser.text
+        require(parser.output_bytes <= MAX_EXTRACTED_TEXT_BYTES,
+                "Extracción demasiado grande; necesita segmentarse.", code="extraction_limit")
+        require(body.strip(), "No se obtuvo texto; puede requerir OCR o transcripción.")
+        return body, "html-visible-text"
 
     def capture(self, *, title, author, role, scope, text=None, path=None, url=None, origin_event=None):
         require(role in {"user", "external", "assistant"}, "Identifica quién originó el material.")
@@ -150,6 +196,7 @@ class Memory:
             origin["reported_event"] = dict(origin_event)
             origin["event_verification"] = "agent_reported_not_authenticated"
         original = None
+        stream_html_path = None
         if text is not None:
             require(isinstance(text, str), "El texto debe ser una cadena.")
             data, mime = text.encode(), "text/plain"
@@ -159,7 +206,15 @@ class Memory:
             require(file.is_file(), "Archivo ausente.", field="path")
             original = self.store.put_blob_file(file)
             mime = mimetypes.guess_type(file.name)[0] or "application/octet-stream"
-            data = file.read_bytes() if file.stat().st_size <= 6_000_000 else None
+            if original["bytes"] <= MAX_EXTRACTED_TEXT_BYTES:
+                # Extract only from the immutable content-addressed copy. The
+                # caller's path may change immediately after put_blob_file returns.
+                data = self.store.read_blob(original)
+            elif "html" in mime and original["bytes"] <= MAX_STREAM_HTML_BYTES:
+                stream_html_path = self.store.verify_blob(original)
+                data = None
+            else:
+                data = None
             origin.update(location=file.name, filename=file.name)
         else:
             data, mime, final_url = fetch_public(url)
@@ -168,7 +223,9 @@ class Memory:
         original = original or self.store.put_blob(data)
         body, error, method = None, None, None
         try:
-            if data is None and (mime.startswith("text/") or mime in {"application/json", "application/xml"}):
+            if stream_html_path is not None:
+                body, method = self._extract_html_file(stream_html_path)
+            elif data is None and (mime.startswith("text/") or mime in {"application/json", "application/xml"}):
                 error = "Original conservado por bloques; la extracción grande queda pendiente de segmentar."
             elif mime.startswith("text/") or mime in {"application/json", "application/xml"}:
                 body, method = self._extract_text(data, mime)
@@ -183,7 +240,7 @@ class Memory:
                 error = "Necesita extractor de " + mime + ". El original está guardado, su contenido aún no se ha leído."
             if body is not None:
                 require(body.strip(), "No se obtuvo texto; puede requerir OCR o transcripción.")
-                require(len(body.encode()) <= 6_000_000, "Extracción demasiado grande; necesita segmentarse.")
+                require(len(body.encode()) <= MAX_EXTRACTED_TEXT_BYTES, "Extracción demasiado grande; necesita segmentarse.")
         except (BrainError, UnicodeError, OSError, ValueError, subprocess.TimeoutExpired) as exc:
             body, error = None, str(exc)
         entity = "source/" + str(uuid.uuid4())

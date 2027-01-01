@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "version": "5.4.1",
+  "runtime_sha256": "34f2bdda086b1a4cd3004b04d01bfe471c6646fa13f242390fa986cdfcc4cddc",
+  "suite": {
+    "command": "unittest discover -s tests -v with the configured Python 3.12 runtime environment; SB_53_PYTHON points to the installed 5.3 baseline; PYTHONPATH unset for baseline isolation",
+    "python": "3.12.16",
+    "tests": 435,
+    "tests_run": 435,
+    "passed": 431,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 4,
+    "skips": [
+      "test_long_query_degrades_explicitly: requires prepared public model; no implicit download",
+      "test_long_text_is_segmented_without_loss: requires prepared public model; no implicit download",
+      "test_mixed_lengths_encode_offline: requires prepared public model; no implicit download",
+      "test_real_index_and_readable_provenance: requires prepared public model; no implicit download"
+    ],
+    "environment_note": "NumPy and FastEmbed were available in the configured runtime environment. The optional prepared-model fixture was not supplied; no instance or model download was used."
+  },
+  "targeted_regressions": {
+    "in_repo": "tests/test_readonly_and_capture_compat.py",
+    "independent_review": "11 adversarial and compatibility regressions passed; no private fixture content included"
+  },
+  "acceptance_note": "Local automated checks only. They do not pass R17 or establish native-client, service, full platform, upgrade/restore, or 48-hour acceptance."
+}

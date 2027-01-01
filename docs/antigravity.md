@@ -1,6 +1,6 @@
 # Gemini y Antigravity · conexión de Second Brain
 
-Second Brain se conecta por MCP local. La persona entrega la URL de documentación a su agente; el agente prepara el programa y configura la memoria elegida. No se utiliza instalador gráfico. El soporte forma parte de la versión 5.3 preparada para publicación y conserva el formato de memoria, originales, perfiles y conexiones de otros clientes.
+Second Brain se conecta por MCP local. La persona entrega la URL de documentación a su agente; el agente prepara el programa y configura la memoria elegida. No se utiliza instalador gráfico. La versión 5.4.1 conserva el formato de memoria, originales y perfiles, pero la aceptación nativa de Antigravity para esa versión aún no está verificada.
 
 ## Descubrimiento y selección
 
