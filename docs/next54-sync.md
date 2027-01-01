@@ -12,13 +12,14 @@ coordinator.start()
 request = coordinator.request("cambios de este encargo")
 delivery = coordinator.request("entrega", priority=True)
 handoff = coordinator.prepare_handoff(request_id="handoff-unique-id")
-delivery_state = coordinator.wait(delivery["request_id"], timeout=5)
-handoff_state = coordinator.wait(handoff["request"]["request_id"], timeout=30)
+delivery_state = coordinator.wait(delivery["request_id"], timeout=5) if delivery.get("queued") else delivery
+handoff_request = handoff["request"]
+handoff_state = coordinator.wait(handoff_request["request_id"], timeout=30) if handoff_request.get("queued") else handoff_request
 state = coordinator.status()
 coordinator.close()
 ```
 
-`Sync.run()` y `Sync.status()` se conservan para compatibilidad. Un ciclo fija los IDs de outbox antes de la red y confirma solo esos IDs. El transporte Git usa eventos inmutables y mantiene los objetos en la carpeta de originales; si no existe prueba del proveedor, el estado no acredita subida a la nube. El servicio nunca sincroniza el archivo SQLite abierto.
+Espera por un resultado solo cuando la respuesta tenga `queued: true`; `busy` o un bloqueo no encolan trabajo y no deben pasarse a `wait`. `Sync.run()` y `Sync.status()` se conservan para compatibilidad. Un ciclo fija los IDs de outbox antes de la red y confirma solo esos IDs. El transporte Git usa eventos inmutables y mantiene los objetos en la carpeta de originales; si no existe prueba del proveedor, el estado no acredita subida a la nube. El servicio nunca sincroniza el archivo SQLite abierto.
 
 La operación MCP `sb_sync run` solicita el trabajo al coordinador; no inicia red dentro del cliente. `begin`, cierre y avisos automáticos conservan un bloqueo por permisos o integridad. Tras corregir su causa, una solicitud explícita `run` o `handoff` permite volver a intentarlo. Una petición prioritaria permanece pendiente hasta terminar sus páginas de salida y entrada. Un traspaso conserva su manifiesto como observación técnica, separado de las notas recuperables.
 
@@ -52,7 +53,7 @@ Instala el producto en un entorno estable y ejecuta el servicio con el mismo Pyt
 
 `install_service(..., activate=True)` validates the instance-specific label, bootstraps the generated definition, enables it, and starts it. `uninstall_service(...)` boots it out and removes only a matching definition. Verify the Python path and instance root before activation. Installing the service does not enable the sync configuration in `instance.json`.
 
-Una prueba temporal de LaunchAgent que ejecutaba `/bin/sh` y `cat` fue denegada por permisos; no ejerció el coordinador Python de 5.4.0 ni el código de 5.4.1. Registrar un LaunchAgent o ver su PID no demuestra que pueda abrir la instancia. La aceptación del servicio en 5.4.1 sigue pendiente; las pruebas de procesos iniciados desde una terminal no la sustituyen.
+Una prueba temporal anterior de LaunchAgent que ejecutaba `/bin/sh` y `cat` fue denegada por permisos; no ejerció el coordinador Python de 5.4.0 ni el código de 5.4.1. Una respuesta exitosa de `activate`, `sync.enabled=true` o un PID de LaunchAgent no demuestra que el worker haya abierto la instancia ni completado sincronización. Verifica un estado fresco con `coordinator=running` y un intento actual que haya procesado la cola esperada; la presencia de eventos en outbox o un ACK anterior no sustituye esa observación. En macOS, el Python del runtime puede recibir una solicitud de acceso a Documents: espera la decisión real del sistema y la persona, no cambies TCC ni uses otro ejecutor para rodear un rechazo. Las pruebas de procesos iniciados desde una terminal no sustituyen la comprobación del servicio instalado.
 
 ## Windows (Task Scheduler)
 

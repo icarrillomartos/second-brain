@@ -1,10 +1,10 @@
-# Búsqueda semántica local · 5.1.0
+# Búsqueda semántica local · 5.4.1
 
 Second Brain encuentra ideas aunque la pregunta use otras palabras. Combina SQLite FTS5 con embeddings locales y conserva las relaciones explícitas entre notas. Es recuperación híbrida con grafo existente; no implementa GraphRAG de comunidades. No implica entrenamiento de tus datos ni garantiza encontrar toda respuesta.
 
 ## Uso normal
 
-El instalador semántico incluye el modelo multilingüe y el ejecutor. La primera interacción prepara el índice local; las siguientes escrituras y `begin` avanzan lotes de hasta 4 entidades/16 pasajes. Una colección grande necesita más lotes: el agente puede ejecutar `semantic_index` hasta completar; no se instala un daemon. Se informa de la cobertura pendiente y las notas nuevas siguen disponibles por texto. El modelo no recibe tus datos por Internet.
+La instalación semántica puede incluir el modelo multilingüe local. Si el modelo ya está disponible y la búsqueda semántica está habilitada, las operaciones de mantenimiento avanzan un lote de hasta 4 entidades/16 pasajes por interacción. Una colección grande necesita más lotes: el agente puede ejecutar `semantic_index` hasta completar; no se instala un daemon. La preparación explícita descarga el modelo solo cuando no se proporciona un directorio local verificado. Se informa de la cobertura pendiente y las notas nuevas siguen disponibles por texto. El modelo no recibe tus datos por Internet.
 
 `auto` usa recuperación híbrida si está habilitada y preparada. Sin componente, sin pesos o con un fallo recuperable vuelve a texto y comunica la degradación; una continuación paginada exige reiniciar si cambia la estrategia. `lexical` conserva el comportamiento anterior y es apropiado para códigos/citas. `semantic` exige disponibilidad, sin ocultar un fallo. No confundas falta de resultados con memoria vacía.
 
@@ -20,7 +20,7 @@ Todas pertenecen a `sb_memory`; por CLI: `second-brain --root RUTA call memory O
 | `semantic_index` | `limit=32`, `max_chunks=128` | Lote local reanudable; hasta 256 entidades/1024 pasajes por llamada. Devuelve `build_pending`, `processed` y cobertura. |
 | `semantic_rebuild` | ninguno | Borra solo vectores/progreso derivados para reparar corrupción; continuar con `semantic_index`. |
 | `semantic_status` | ninguno | Habilitación, modelo, generación, entidades indexadas/pendientes, modelo en construcción. |
-| `semantic_configure` | `enabled: true/false` | Activar o volver al comportamiento textual; no borra eventos. |
+| `semantic_configure` | `enabled`, `scoring?`, `cache_enabled?` | Activar o volver al comportamiento textual y ajustar optimizaciones locales reversibles; no borra eventos. |
 | `search` | argumentos anteriores más `strategy`, `snapshot` | Texto, semántica o combinación. |
 | `orient` | argumentos anteriores más `strategy`, `snapshot` | Agrupa candidatos del mismo recuperador. `scope` sigue siendo filtro aquí. |
 

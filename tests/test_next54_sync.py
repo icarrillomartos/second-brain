@@ -433,44 +433,112 @@ class Next54SyncTest(unittest.TestCase):
                 coordinator.wait("corrupt", timeout=0.2)
         self.assertEqual(invalid.exception.code, "coordinator_state_invalid")
 
-    def test_wait_uses_one_real_mutex_deadline_for_transient_and_exhausted_busy(self):
+    def test_read_state_uses_one_budget_for_mutex_and_file_lock(self):
+        coordinator = SyncCoordinator(self.root)
+        clock = SimpleNamespace(now=0.0)
+        lock_attempts = []
+
+        class FakeClock:
+            @staticmethod
+            def monotonic():
+                return clock.now
+
+            @staticmethod
+            def sleep(_seconds):
+                clock.now += 0.015
+
+        class ConsumingMutex:
+            def acquire(self, timeout=None):
+                self.timeout = timeout
+                clock.now += 0.03
+                return True
+
+            @staticmethod
+            def release():
+                pass
+
+        def busy_file_lock(_file, blocking=False):
+            lock_attempts.append(blocking)
+            raise BlockingIOError("fixture keeps the file lock busy")
+
+        coordinator._mutex = ConsumingMutex()
+        with patch("second_brain.coordinator.time", FakeClock), \
+             patch("second_brain.coordinator.lock_file", side_effect=busy_file_lock):
+            with self.assertRaises(TimeoutError):
+                coordinator._read_state(timeout=0.04)
+
+        self.assertAlmostEqual(coordinator._mutex.timeout, 0.04)
+        # 30 ms are consumed by the mutex; the file-lock loop gets only the
+        # remaining 10 ms and must not start another full timeout window.
+        self.assertEqual(len(lock_attempts), 2)
+        self.assertGreater(clock.now, 0.04)
+
+    def test_wait_handles_transient_and_exhausted_real_mutex_contention(self):
         coordinator = SyncCoordinator(self.root)
         request = coordinator.request("mutex deadline fixture", priority=True, request_id="mutex-wait")
         coordinator._mutate(lambda state: next(item for item in state["requests"]
                                                if item["id"] == request["request_id"]).update(status="complete"))
+        raw_mutex = coordinator._mutex
+        reader_attempted = threading.Event()
 
-        def held_mutex(release):
-            coordinator._mutex.acquire()
+        class ObservedMutex:
+            def acquire(self, *args, **kwargs):
+                reader_attempted.set()
+                return raw_mutex.acquire(*args, **kwargs)
+
+            def release(self):
+                return raw_mutex.release()
+
+        coordinator._mutex = ObservedMutex()
+        raw_mutex.acquire()
+        main_holds_mutex = True
+        result_box = {}
+        waiter = threading.Thread(target=lambda: result_box.setdefault(
+            "result", coordinator.wait(request["request_id"], timeout=0.3)))
+        waiter.start()
+        try:
+            self.assertTrue(reader_attempted.wait(timeout=1))
+            raw_mutex.release()
+            main_holds_mutex = False
+            waiter.join(timeout=1)
+            self.assertFalse(waiter.is_alive())
+            self.assertEqual(result_box["result"]["status"], "complete")
+        finally:
+            if main_holds_mutex:
+                raw_mutex.release()
+            if waiter.is_alive():
+                waiter.join(timeout=1)
+
+        reader_attempted.clear()
+        holder_ready = threading.Event()
+        release_holder = threading.Event()
+        holder_errors = []
+
+        def retain_mutex():
+            acquired = raw_mutex.acquire(timeout=1)
+            if not acquired:
+                holder_errors.append("could not acquire mutex")
+                return
             try:
-                release.set()
-                time.sleep(0.08)
+                holder_ready.set()
+                if not release_holder.wait(timeout=1):
+                    holder_errors.append("release signal was not received")
             finally:
-                coordinator._mutex.release()
+                raw_mutex.release()
 
-        held = threading.Event()
-        holder = threading.Thread(target=held_mutex, args=(held,))
+        holder = threading.Thread(target=retain_mutex)
         holder.start()
-        self.assertTrue(held.wait(timeout=1))
-        started = time.monotonic()
-        result = coordinator.wait(request["request_id"], timeout=0.3)
-        holder.join(timeout=1)
-        self.assertFalse(holder.is_alive())
-        self.assertEqual(result["status"], "complete")
-        self.assertGreaterEqual(time.monotonic() - started, 0.06)
-
-        held_again = threading.Event()
-        holder = threading.Thread(target=held_mutex, args=(held_again,))
-        holder.start()
-        self.assertTrue(held_again.wait(timeout=1))
-        started = time.monotonic()
-        result = coordinator.wait(request["request_id"], timeout=0.04)
-        elapsed = time.monotonic() - started
-        holder.join(timeout=1)
-        self.assertFalse(holder.is_alive())
-        self.assertEqual(result["status"], "unknown")
-        self.assertEqual(result["observation"], "busy")
-        self.assertTrue(result["wait_expired"])
-        self.assertLess(elapsed, 0.12)
+        try:
+            self.assertTrue(holder_ready.wait(timeout=1))
+            result = coordinator.wait(request["request_id"], timeout=0.04)
+            self.assertEqual(result["status"], "unknown")
+            self.assertEqual(result["observation"], "busy")
+            self.assertTrue(result["wait_expired"])
+        finally:
+            release_holder.set()
+            holder.join(timeout=1)
+            self.assertFalse(holder.is_alive())
+        self.assertEqual(holder_errors, [])
 
     def test_request_busy_preserves_explicit_retry_id_and_legacy_missing_id_shape(self):
         coordinator = SyncCoordinator(self.root)

@@ -20,7 +20,7 @@ For a new instance, the agreed policies are `delivery_policy='vault'` and `learn
 
 For updates, install the new runtime alongside the current runtime, back up and validate the instance, and verify the new runtime before switching the client adapter. Keep the prior runtime available for rollback. Do not copy private source material or a personal instance into this repository.
 
-The 5.4.0 manifest marks the 5.3-to-5.4 path `automatic_upgrade_verified: false`. It does not claim universal compatibility. An individually assessed, assisted transition may proceed only with a coherent backup, isolated-copy checks, explicit approval, and a reviewed result. Publication authorization is not compatibility evidence.
+The 5.4.1 manifest marks the 5.3-to-5.4 path `automatic_upgrade_verified: false`. It does not claim universal compatibility. An individually assessed, assisted transition may proceed only with a coherent backup, isolated-copy checks, explicit approval, and a reviewed result. Publication authorization is not compatibility evidence.
 
 Before enabling sync during a per-instance 5.3-to-5.4 transition, close the clients and stop their old managed MCP servers. The 5.3 worker can continue its 20-second sync loop and read configuration from disk even after the client configuration points to 5.4. With sync disabled, configure and reopen the 5.4 client, then verify the instance root and UUID. Check that the 5.3 server does not relaunch. Only then enable sync, activate the 5.4 coordinator, and verify its status. Do not run both coordinators against one instance.
 

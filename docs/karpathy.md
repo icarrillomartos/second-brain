@@ -1,4 +1,6 @@
-# Second Brain 5.0 frente a LLM Wiki de Karpathy
+# Comparación histórica: Second Brain 5.0 y LLM Wiki de Karpathy
+
+Comparación de diseño escrita para la línea 5.0. Las métricas citadas y sus conclusiones son históricas; no constituyen una evaluación comparativa de Second Brain 5.4.1.
 
 ## Qué propone LLM Wiki
 

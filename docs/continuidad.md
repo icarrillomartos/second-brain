@@ -87,12 +87,12 @@ El perfil ya existe, así que la bienvenida no se repite. Mientras un original f
 | `pending` | Guardado en este equipo; la publicación remota sigue pendiente. El coordinador activo reintenta errores transitorios; un bloqueo declarado requiere corregir su causa. | Que se haya perdido algo o que el servicio esté activo. |
 | `pending_objects` (en `run`) | Los eventos están verificados en el remoto, pero algún original no ha llegado a la carpeta de originales. | Que los originales estén en Dropbox. |
 | `verified` | Los eventos constan en el destino configurado en el momento de observarlo, y los originales citados están presentes. | Que Dropbox haya subido los bytes a la nube, ni que siga fresco mañana. |
-| `worker_active` | Otra sincronización está en marcha. | Nada sobre la frescura: hay que reintentar. |
+| `worker_active` | Un intento directo de sincronización no pudo entrar porque otro propietario trabaja. | No dice que una llamada local a `begin` deba esperar ni que la memoria local no se pueda leer. `begin` devuelve `local_ready` y exige frescura solo cuando se solicitó `require_fresh=true`; si se necesita esa frescura, consulta `sb_sync status` y explica que no está verificada hasta que haya una observación remota válida. |
 
 ## Garantías del código frente a pruebas pendientes
 
-Las pruebas con procesos reales, remoto Git local y dos instancias en un ordenador cubren dos canales, conflictos, reservas, espera acotada, limpieza y originales pendientes o dañados ([Pruebas](pruebas.md)). No acreditan por sí solas R1–R6 en dos equipos físicos ni que el supervisor nativo funcione con los clientes cerrados. Contra GitHub real existe una prueba sintética histórica del 7 de noviembre ([evidencia](evidence/cloud-continuity.json)), anterior al diseño en dos canales. La [evidencia 5.4](evidence/next54/README.md) conserva los resultados actuales y sus límites: servicio nativo, continuidad real y observación de 48 horas siguen siendo controles separados.
+Las pruebas con procesos reales, remoto Git local y dos instancias en un ordenador cubren dos canales, conflictos, reservas, espera acotada, limpieza y originales pendientes o dañados ([Pruebas](pruebas.md)). No acreditan por sí solas R1–R6 en dos equipos físicos ni que el supervisor nativo funcione con los clientes cerrados. Contra GitHub real existe una prueba sintética histórica del 7 de noviembre ([evidencia](evidence/cloud-continuity.json)), anterior al diseño en dos canales. La [evidencia 5.4](evidence/next54/README.md) conserva los resultados actuales y sus límites: aceptación de servicio nativo y continuidad real requieren sus propias observaciones. El soak histórico no cubrió 48 horas y no se presenta como aprobado.
 
-## Componente semántico 5.1
+## Búsqueda semántica local
 
 Consulta [búsqueda semántica local](busqueda-semantica.md) para preparación, estado, lotes, modelos, licencias y reversión. Los vectores y pesos son locales y reconstruibles; no se sincronizan como eventos. El núcleo sin extra sigue funcionando con búsqueda textual. El instalador semántico incluye componentes adicionales y el modelo.

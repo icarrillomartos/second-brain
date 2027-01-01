@@ -1,29 +1,38 @@
 # Arquitectura
 
-## Extensión aditiva 5.2
+## Integración con Antigravity
 
-Antigravity es un tercer adaptador de instalación y un canal de subagentes. Comparte las seis herramientas MCP, el esquema de datos y el motor 5.1. No modifica persistencia, recuperación, acuerdos ni sincronización. La conexión de proyecto vive en `.agents/mcp_config.json`; el método y la skill se comparten. Véase [Antigravity](antigravity.md).
+Antigravity es un cliente compatible con el mismo esquema de datos y los seis grupos de herramientas MCP. `usage.plan` reconoce su canal `subagent`, pero la disponibilidad efectiva y el uso se observan en el host; la integración no cambia persistencia, recuperación, acuerdos ni sincronización. Véase [Antigravity](antigravity.md).
 
 
-Second Brain 5.0 se instala junto a un agente existente (Claude Code o Codex). El modelo del cliente interpreta, investiga, escribe y juzga; Second Brain aporta el método, la memoria durable, el contrato de trabajo y las puertas sobre los datos que gestiona. No incluye otro modelo de lenguaje. Diagramas: [arquitectura y autoridad](architecture/diagrams.md#arquitectura-y-autoridad).
+Second Brain 5.4.1 se instala junto a un cliente de IA (Claude Code, Codex o Antigravity). El modelo del cliente interpreta, investiga, escribe y juzga; Second Brain aporta el método, la memoria durable, el contrato de trabajo y las puertas sobre los datos que gestiona. No incluye un modelo de lenguaje; la búsqueda semántica usa un modelo local de embeddings cuando está preparado. Diagramas: [arquitectura y autoridad](architecture/diagrams.md#arquitectura-y-autoridad).
 
 ## Módulos
+
+El paquete fuente contiene 31 módulos Python. Esta tabla destaca sus responsabilidades principales.
 
 | Módulo | Responsabilidad |
 |---|---|
 | [`store.py`](../second_brain/store.py) | Revisiones inmutables, cabezas, conflictos, cola de salida, originales por huella, originales pendientes, reservas, índices derivados, exportación Markdown. Frontera transaccional local (SQLite). |
 | [`memory.py`](../second_brain/memory.py) | Captura (texto, archivo, HTTPS público), extracción, notas con autoría y procedencia, elaboración, vigencia de apoyos, `orient`, `search`, `read`, `neighbors`, `map`, preferencias. |
+| [`resources.py`](../second_brain/resources.py) | Copia, huella, verificación y recuperación por bloques de originales y archivos de entregables. |
+| [`retrieval.py`](../second_brain/retrieval.py), [`context_views.py`](../second_brain/context_views.py) | Selección y presentación de contexto; las vistas no sustituyen la lectura de las entidades. |
 | [`work.py`](../second_brain/work.py) | Contrato de encargo, contexto antes de proponer, supuestos, aprobación, enmienda, puntos de control, borradores, revisión, auditoría, sello atómico, entrega, limpieza, feedback, efectos. |
-| [`sync.py`](../second_brain/sync.py) | Replicación de eventos por carpeta o Git, verificación, trabajador en segundo plano, recuperación en otro equipo. |
+| [`sync.py`](../second_brain/sync.py), [`coordinator.py`](../second_brain/coordinator.py) | Transporte y verificación de eventos; cola durable y propietario de red en un coordinador separado del cliente MCP. |
 | [`models.py`](../second_brain/models.py) | `choose`, `plan`, registro y auditoría de uso. |
 | [`native_models.py`](../second_brain/native_models.py) | Ejecutor opcional de pasos de texto con Codex CLI. |
 | [`capabilities.py`](../second_brain/capabilities.py) | Capacidades empaquetadas, exportación e importación como skill. |
-| [`contracts.py`](../second_brain/contracts.py) | Esquemas compartidos de los argumentos anidados, usados para anunciar las herramientas y para validar. |
+| [`contracts.py`](../second_brain/contracts.py), [`validators.py`](../second_brain/validators.py), [`helptext.py`](../second_brain/helptext.py) | Esquemas y validadores por operación; ayuda breve y extensa del servidor. |
 | [`api.py`](../second_brain/api.py) | Clase `Brain`: sesión (`begin`), huella de lecturas, identidad del productor y del revisor, declaración de revisor, entrega con espera acotada, diagnóstico, enrutado de todas las operaciones. Común a CLI y MCP. |
-| [`mcp.py`](../second_brain/mcp.py) | Servidor MCP por stdio (JSON-RPC por líneas, protocolo 2025-11-25). |
+| [`mcp.py`](../second_brain/mcp.py), [`lifecycle.py`](../second_brain/lifecycle.py) | Servidor MCP por stdio (JSON-RPC por líneas, protocolo 2025-11-25) y respuestas de ciclo de sesión deterministas. |
 | [`cli.py`](../second_brain/cli.py) | Línea de comandos: `init`, `setup`, `restore`, `migrate`, `doctor`, `sync`, `serve`, `call`. |
 | [`migrate.py`](../second_brain/migrate.py) | Migración desde una bóveda 4.3.1 en tres pasadas (mecánica, revisión, ida y vuelta), idempotente. Ver [Migración](migracion.md). |
 | [`setup.py`](../second_brain/setup.py) | Adaptadores de proyecto, método (`METHOD.md`), bienvenida y perfiles de permisos. |
+| [`semantic.py`](../second_brain/semantic.py), [`vector_scoring.py`](../second_brain/vector_scoring.py) | Embeddings e índice derivados locales, recuperación híbrida y puntuación matricial o escalar. |
+| [`evaluation.py`](../second_brain/evaluation.py), [`quality.py`](../second_brain/quality.py) | Medidas y señales diagnósticas de recuperación; no certifican calidad universal del agente. |
+| [`extraction_cache.py`](../second_brain/extraction_cache.py), [`extract.py`](../second_brain/extract.py) | Caché descartable de extracción textual y punto de entrada para extractor local. |
+| [`portability.py`](../second_brain/portability.py) | Primitivas portables de bloqueo, publicación y sincronización de archivos. |
+| [`release_evidence.py`](../second_brain/release_evidence.py) | Comprobaciones de procedencia, snapshot y decisión específica de publicación. |
 | [`macos/Onboarding.swift`](../macos/Onboarding.swift), [`Launcher.swift`](../macos/Launcher.swift) | Instalador Mac (AppKit). |
 | [`macos/RuntimeInstall.swift`](../macos/RuntimeInstall.swift) | Instalación del runtime empaquetado por huellas. |
 | [`macos/extract.swift`](../macos/extract.swift) | Extractor `sb-extract`: PDFKit, Vision OCR y reconocimiento de voz en el dispositivo. |
@@ -55,18 +64,20 @@ Tablas de SQLite: `events`, `heads`, `outbox`, `local` (estado de la sesión y d
 
 ## Servidor MCP
 
-`second-brain --root <espacio> serve` habla JSON-RPC 2.0 por líneas en stdio. Métodos: `initialize`, `ping`, `tools/list`, `tools/call`, `prompts/list` y `prompts/get` (prompts `empezar`, `continuar`, `sincronizar`). Mensajes de más de 8 MB cierran la sesión; un JSON inválido no ejecuta nada. El diagnóstico nunca se escribe en la salida del protocolo. Al iniciar, el servidor arranca el trabajador de sincronización.
+`second-brain --root <espacio> serve` habla JSON-RPC 2.0 por líneas en stdio. Métodos: `initialize`, `ping`, `tools/list`, `tools/call`, `prompts/list` y `prompts/get` (prompts `empezar`, `continuar`, `sincronizar` y `bienvenida`). Mensajes de más de 8 MB cierran la sesión; un JSON inválido no ejecuta nada. El diagnóstico nunca se escribe en la salida del protocolo. El servidor MCP no es dueño de la red ni arranca un trabajador de sincronización: los clientes escriben solicitudes durables y el servicio coordinador independiente realiza el trabajo remoto cuando está configurado y activo.
 
-Seis herramientas, cada una con `operation` y `data`:
+Las conexiones MCP de consulta pueden usar `--read-only`. Este modo restringe las operaciones anunciadas y rechaza mutaciones antes del despacho; consulta [sus garantías y límites de SQLite](next54-readonly.md).
+
+Seis herramientas de grupo, con 67 operaciones en total. El servidor anuncia un esquema de grupo con un `oneOf` que vincula cada valor de `operation` a su esquema específico de `data`:
 
 | Herramienta | Operaciones |
 |---|---|
-| `sb_context` | `begin`, `onboard`, `get`, `history`, `doctor`, `resolve`, `export`, `lease`, `release` |
-| `sb_memory` | `capture`, `original`, `note`, `elaborate`, `extracted`, `orient`, `search`, `read`, `neighbors`, `map`, `preferences` |
-| `sb_work` | `respond`, `create`, `contextualize`, `approve`, `amend`, `checkpoint`, `artifact`, `review`, `audit`, `seal`, `tidy`, `deliver`, `scratch`, `feedback`, `effect_allowed` |
-| `sb_sync` | `configure`, `run`, `status` |
-| `sb_learning` | `divergence`, `preference`, `capability`, `capability_export`, `capability_import` |
-| `sb_usage` | `plan`, `record`, `audit`, `choose`, `native_status`, `native_configure`, `native_run` |
+| `sb_context` (11) | `begin`, `onboard`, `doctor`, `get`, `history`, `resolve`, `export`, `lease`, `release`, `jobs`, `help` |
+| `sb_memory` (22) | `capture`, `extracted`, `original`, `note`, `semantic_prepare`, `semantic_index`, `semantic_rebuild`, `semantic_status`, `semantic_configure`, `elaborate`, `search`, `orient`, `read`, `assess`, `evidence`, `extraction_configure`, `neighbors`, `map`, `preferences`, `read_many`, `brief`, `resource` |
+| `sb_work` (17) | `respond`, `create`, `contextualize`, `approve`, `amend`, `checkpoint`, `artifact`, `review`, `audit`, `seal`, `deliver`, `tidy`, `scratch`, `feedback`, `effect_allowed`, `review_batch`, `close` |
+| `sb_sync` (4) | `configure`, `run`, `status`, `handoff` |
+| `sb_learning` (6) | `preference`, `preference_v2`, `divergence`, `capability`, `capability_export`, `capability_import` |
+| `sb_usage` (7) | `record`, `audit`, `choose`, `plan`, `native_status`, `native_configure`, `native_run` |
 
 La descripción completa de cada operación está en `OPERATIONS` de [`mcp.py`](../second_brain/mcp.py), que es lo que lee el agente. Un error de dominio vuelve como resultado con `isError: true` y un mensaje en castellano que explica cómo repararlo.
 
@@ -92,7 +103,7 @@ La CLI ([Instalación](instalacion.md#línea-de-comandos-para-desarrolladores)) 
 4. **Originales aparte, por huella.** Los bytes nunca se reescriben; la memoria de texto y los archivos pesados tienen ciclos y canales distintos.
 5. **Sincronizar revisiones, no carpetas abiertas.** Nunca se sincroniza la base SQLite viva; los conflictos se conservan y se reconcilian a la vista.
 6. **Dos canales.** Git para texto con historial; Dropbox para lo pesado. Git no es buen almacén de binarios grandes.
-7. **Recuperación progresiva.** Focos, tarjetas, vecinos y pasajes con presupuesto antes que cargar todo; recuperación lexical declarada como tal, combinada con embeddings locales opcionales desde 5.1; la similitud no acredita comprensión.
+7. **Recuperación progresiva.** Focos, tarjetas, vecinos y pasajes con presupuesto antes que cargar todo; recuperación lexical declarada como tal, combinada con embeddings locales opcionales incorporados en 5.1; la similitud no acredita comprensión.
 8. **Fiscalización ligada a bytes y apoyos.** Cambiar un archivo invalida solo las comprobaciones que lo tocan; cambiar el contrato, todas.
 9. **Aprendizaje trazable y reversible.** Señales, preferencias y capacidades con evidencia humana, alcance e historia; ninguna da permisos.
 10. **Modelos y coste como hechos observados.** Recomendar no es seleccionar; lo desconocido se declara desconocido.
